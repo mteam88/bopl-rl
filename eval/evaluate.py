@@ -54,7 +54,7 @@ def main():
     parser.add_argument('--seed-base',type=int,default=10001)
     parser.add_argument('--heldout-seed-base',type=int,default=20001)
     parser.add_argument('--selfplay-seed',type=int,default=30001)
-    parser.add_argument('--suite',choices=('diagnostic','final'),default='diagnostic')
+    parser.add_argument('--suite',choices=('diagnostic','final','watch'),default='diagnostic')
     parser.add_argument('--workers',type=int,default=2)
     parser.add_argument('--game',type=Path,help='Unity player (otherwise BOPL_RL_GAME or LinuxIL2CPP)')
     parser.add_argument('--loadout',type=selection_arg(loadout_ids),default=None)
@@ -111,7 +111,7 @@ def main():
     tasks,group_keys=schedule(args.evaluation_maps,args.heldout_maps,frozen,args.games_per_opponent,
                               args.heldout_games,args.frozen_games,args.seed_base,args.heldout_seed_base,args.selfplay_seed,
                               scripted=args.scripted_opponents)
-    out=args.run/('evaluations' if args.suite=='diagnostic' else 'final-evaluations')/f'{step:09d}'
+    out=args.run/('final-evaluations' if args.suite=='final' else 'evaluations')/f'{step:09d}'
     if (out/'result.json').exists():
         previous=json.loads((out/'result.json').read_text())
         expected={(t['opponent'],t['map'],t['seed'],t['side']) for t in tasks}
@@ -270,7 +270,7 @@ def main():
         row=overflow_totals.setdefault(str(ability),dict(rows=0,dropped=0))
         row['rate']=row['dropped']/row['rows'] if row['rows'] else None
     report=dict(schema=2,decision_dump_schema=1,map_catalogue=map_catalogue.IDENTITY,
-                step=step,suite=args.suite,checkpoint=args.checkpoint.name,
+                step=step,learner_steps=checkpoint.get('learner_steps'),suite=args.suite,checkpoint=args.checkpoint.name,
                 checkpoint_identity=checkpoint_id, baseline_identity=baseline_id,
                 frozen_opponents=frozen,scripted_opponents=args.scripted_opponents,
                 evaluation_maps=args.evaluation_maps,heldout_maps=args.heldout_maps,

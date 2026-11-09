@@ -241,7 +241,7 @@ def _compact_report(path, inode, modified, size):
         return None
     report = map_catalogue.normalize_record(report, *map_catalogue.run_records(path.parents[2]))
     value = {key: report[key] for key in
-             ('schema', 'step', 'suite', 'groups', 'frozen_opponents', 'flags', 'flag_metrics')
+             ('schema', 'step', 'learner_steps', 'suite', 'groups', 'frozen_opponents', 'flags', 'flag_metrics')
              if key in report}
     value['games'] = [{key: game[key] for key in
                        ('name', 'opponent', 'map', 'seed', 'side', 'save', 'win',
@@ -294,6 +294,8 @@ def evaluation_record(result_file):
     return {
         'directory': result_file.parent.name,
         'step': report.get('step'),
+        'learner_steps': report.get('learner_steps'),
+        'suite': report.get('suite'),
         'wins': wins, 'losses': losses, 'draws': draws,
         'score': ((wins + 0.5 * draws) / played) if played else None,
     }

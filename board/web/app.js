@@ -487,7 +487,7 @@
         `<a class="chip" href="/agent/${encodeURIComponent(m.id)}" style="color:${kindColor(m.kind)}">${esc(m.name || short(m.id))}<span>${big(m.step)}</span></a>`).join("") + `</div>`
       : `<p class="caption">No checkpoint from this run has been admitted to the league yet.</p>`;
 
-    const evals = (run.evaluations || []).filter((e) => e.score != null && e.step != null);
+    const evals = (run.evaluations || []).filter((e) => e.suite !== "watch" && e.score != null && e.step != null);
     chart($("runEval"), [{ label: "Evaluation score", color: "#3ee0c5", points: evals.map((e) => ({ x: e.step, y: e.score })) }],
       { lo: 0, hi: 1, base: 0.5, format: (v) => `${(100 * v).toFixed(0)}%` });
 
@@ -588,12 +588,19 @@
     if (!run) return;
     const evals = run.evaluations || [];
     $("checkpoint").innerHTML = evals.map((e) =>
-      `<option value="${esc(e.directory)}">${big(e.step)} · ${pct(e.score, 0)}</option>`).join("");
+      `<option value="${esc(e.directory)}">${big(e.learner_steps ?? e.step)} steps · ${e.suite === "watch" ? "replay sample" : pct(e.score, 0)}</option>`).join("");
     if (evals.length) {
       if (!evaluation || !evals.some((e) => e.directory === evaluation.directory)) {
         $("checkpoint").value = evals[evals.length - 1].directory;
       }
       await selectEvaluation();
+    } else {
+      playing = false; replay = null; game = null; evaluation = null;
+      $("match").innerHTML = "";
+      $("play").disabled = true;
+      $("emptyReplay").style.display = "";
+      $("emptyReplay").textContent = "No recorded matches for this run yet.";
+      $("replayTag").textContent = "No replay";
     }
   }
 
@@ -607,7 +614,11 @@
     const games = (evaluation.games || []).filter((g) => g.visual);
     $("match").innerHTML = games.map((g) =>
       `<option value="${esc(g.name)}">${esc(g.name)} · ${g.timeout ? "timeout" : g.win ? "win" : "loss"}</option>`).join("");
-    if (games.length) await selectMatch();
+    if (games.length) {
+      // Prefer a trained opponent over the random-bot warm-up match.
+      $("match").value = (games.find((g) => g.opponent === "initial") || games[0]).name;
+      await selectMatch();
+    }
     else { $("emptyReplay").style.display = ""; $("play").disabled = true; $("replayTag").textContent = "No replay"; }
   }
 
@@ -785,6 +796,7 @@
             metrics = null; evaluation = null; game = null; replay = null;
           }
           run = next;
+          document.querySelector('nav a[data-nav="watch"]').href = `/watch?run=${encodeURIComponent(want)}`;
         } else if (!want) run = null;
         if (r.view === "run") renderRun(); else await renderWatch();
       }
