@@ -881,6 +881,13 @@ def main():
     def runs_encoded():
         def build():
             members, _ = league_data()
+            # Resolve each origin once, rather than resolving every member for
+            # every archived run (tens of thousands of filesystem traversals).
+            member_counts = defaultdict(int)
+            for member in members:
+                origin = (member.get('origin') or {}).get('run')
+                if origin:
+                    member_counts[(registry.ROOT / origin).resolve()] += 1
             rows = []
             for name, directory in sorted(catalog().items()):
                 status = run_status(directory)
@@ -890,14 +897,13 @@ def main():
                     'status': status.get('status'),
                     'steps': status.get('learner_steps'),
                     'evaluations': len(reports),
-                    'members': sum(1 for member in members
-                                   if from_run(member, directory)),
+                    'members': member_counts[directory.resolve()],
                     'modified': (stamp(directory / 'status.json') or (0, 0, 0))[1],
                 })
             rows.sort(key=lambda item: -item['modified'])
             return rows
-        sig = tuple((name, stamp(path / 'status.json'), stamp(path / 'evaluations'))
-                    for name, path in sorted(catalog().items()))
+        sig = (league_sig(), tuple((name, stamp(path / 'status.json'), stamp(path / 'evaluations'))
+                                  for name, path in sorted(catalog().items())))
         return cached(page_state, ('runs',), sig, build, 8)
 
     def reference():
@@ -932,8 +938,13 @@ def main():
         sig = (stamp(directory / 'config.json'), stamp(directory / 'status.json'),
                stamp(directory / 'evaluations'), stamp(directory / 'pool'),
                stamp(directory / 'pool.jsonl'), stamp(directory / 'league'), league_sig())
-        return cached(run_state, name, sig,
-                      lambda: run_payload(directory, name, members, rated_members(), reference()), 16)
+        def build():
+            # A new research run has neither admitted members nor an in-run
+            # rating curve. Fitting the entire league cannot add data to it.
+            rated = rated_members() if any(from_run(member, directory) for member in members) else {}
+            ref = reference() if (directory / 'league').is_dir() else None
+            return run_payload(directory, name, members, rated, ref)
+        return cached(run_state, name, sig, build, 16)
 
     def metrics_encoded(directory, name):
         def build():

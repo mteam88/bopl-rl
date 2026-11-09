@@ -93,7 +93,7 @@
     const flight = inflight.get(url);
     if (flight) {
       if (onUpdate) flight.listeners.push(onUpdate);
-      return hit?.data ?? flight.promise;
+      return onUpdate && hit?.data ? hit.data : flight.promise;
     }
     const headers = { Accept: "application/json, application/x-ndjson" };
     if (hit?.etag) headers["If-None-Match"] = hit.etag;
@@ -109,7 +109,7 @@
       return payload;
     }).finally(() => inflight.delete(url));
     inflight.set(url, { promise, listeners });
-    return hit?.data ?? promise;
+    return onUpdate && hit?.data ? hit.data : promise;
   }
 
   // --------------------------------------------------------------- chart
@@ -438,6 +438,9 @@
     const list = (runs || []).filter((r) => !filter || r.name.toLowerCase().includes(filter));
     select.innerHTML = list.slice(0, 400).map((r) =>
       `<option value="${esc(r.name)}"${r.name === current ? " selected" : ""}>${esc(r.name)} · ${esc(r.status || "?")}</option>`).join("");
+    if (current && !list.slice(0, 400).some((r) => r.name === current)) {
+      select.insertAdjacentHTML("afterbegin", `<option value="${esc(current)}" selected>${esc(current)}</option>`);
+    }
   }
 
   function renderRun() {
@@ -488,8 +491,8 @@
     chart($("runEval"), [{ label: "Evaluation score", color: "#3ee0c5", points: evals.map((e) => ({ x: e.step, y: e.score })) }],
       { lo: 0, hi: 1, base: 0.5, format: (v) => `${(100 * v).toFixed(0)}%` });
 
-    if (metrics?.name !== run.name) loadMetrics();
-    else renderMetric();
+    if (metrics?.name === run.name) renderMetric();
+    loadMetrics();
   }
 
   function renderOpponents() {
@@ -741,8 +744,21 @@
   }
 
   const query = () => (condition ? `?condition=${encodeURIComponent(condition)}` : "");
+  let catalogFlight = null, pageLoad = 0;
+  function loadRunCatalog() {
+    if (!catalogFlight) {
+      catalogFlight = json("/api/runs").then((data) => {
+        runs = data;
+        fillRunSelect($("runSelect"), run?.name);
+        fillRunSelect($("watchRun"), run?.name);
+        return data;
+      }).finally(() => { catalogFlight = null; });
+    }
+    return catalogFlight;
+  }
 
   async function load() {
+    const request = ++pageLoad;
     $("notice").textContent = "";
     const r = route();
     show(r.view);
@@ -756,11 +772,19 @@
         condition = agent.condition;
         renderAgent();
       } else {
-        runs = runs || await json("/api/runs");
+        // A named run can render immediately; the archive only fills the
+        // selector and must never block the run's status or charts.
+        if (!runs && !r.name) await loadRunCatalog();
+        else if (!runs) loadRunCatalog().catch(() => {});
+        if (request !== pageLoad) return;
         const want = r.name || (r.view === "watch" ? runs[0]?.name : null);
-        if (want && run?.name !== want) {
-          run = await json(`/api/run/${runPath(want)}`);
-          metrics = null; evaluation = null; game = null; replay = null;
+        if (want) {
+          const next = await json(`/api/run/${runPath(want)}`);
+          if (request !== pageLoad) return;
+          if (run?.name !== want) {
+            metrics = null; evaluation = null; game = null; replay = null;
+          }
+          run = next;
         } else if (!want) run = null;
         if (r.view === "run") renderRun(); else await renderWatch();
       }
