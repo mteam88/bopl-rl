@@ -219,7 +219,9 @@ def main(argv=None):
     p.add_argument('--endpoint', default='anneal')
     p.add_argument('--credit', choices=('game', 'cast'), default='game')
     p.add_argument('--json', action='store_true')
+    p.add_argument('--ratio', type=float, default=RATIO, help='KH_PRE ratio bar (default %(default)s; pass the registered bar)')
     a = p.parse_args(argv)
+    globals()['RATIO'] = a.ratio
     if a.factorial:
         results = [json.loads(f.read_text()) for f in sorted(Path(a.factorial).glob('*/results.json'))]
         verdicts = factorial_rule(results, a.endpoint, a.credit)

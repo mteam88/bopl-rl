@@ -1,0 +1,12 @@
+# Offense: early kill premium at 2.0, double E10's offense_kill_10.toml (E11 fine-tune, native/rl/research/E11-2026-11.md).
+# Paid to the killer only, never mirrored as a death penalty, for each credited kill before sudden death (episode
+# tick 6960): 2.0 at 0 s falling linearly to 0 at sudden death. With reward_kill 0.288 a credited win at kickoff is
+# worth up to 3.29 instead of 1.29; a win by the opponent's own fall stays 1.29. Permanent: --style-fade-steps 1e18.
+name = "offense_kill_20"
+fade = { start = 0.999, end = 1.0 }
+
+[[term]]
+name = "early_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self"
+value = "2.0 * max(0, 1 - now / 6960)"

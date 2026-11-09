@@ -1,0 +1,57 @@
+# E11 (native/rl/research/E11-2026-11.md): kill premium 2.0 vs 1.0 fine-tune from E10's best gated checkpoint
+# (gate-40b, learner 40B, panel 0.629). 3 seeds per group, 6B constant + 1B anneal each, same opponents and
+# evals as E10. Rule: eval/kill_rate.py e11/k2-s91? --control e11/k1-s91? --endpoint anneal --ratio 1.10.
+name = "e11"
+purpose = "confirm"
+init = "native/artifacts/rl/research/e10/main/constant/checkpoints/policy-53333393408.bin"
+constant_steps = 6_000_000_000
+anneal_steps = 1_000_000_000
+checkpoint_every = 2_000_000_000
+games = 4300
+flags = { v4-ablate = 16, weight-decay = 1.5e-4 }
+exclude_opponents = ["final5-18666m", "anneal20-26666m", "team5b-6250m", "g111-20b-26027m"]
+order = "interleave"
+
+[opponents.x2-drill-kit]
+path = "x2-drill-1500m"
+pinned = true
+slot = 8
+games = 400
+endpoints = ["anneal"]
+
+[opponents.x2-missile-kit]
+path = "x2-missile-1500m"
+pinned = true
+slot = 9
+games = 400
+endpoints = ["anneal"]
+
+[opponents.x2-blinkplat-kit]
+path = "x2-blinkplat-1500m"
+pinned = true
+slot = 10
+games = 400
+endpoints = ["anneal"]
+
+[opponents.l2-me32-trap-kit]
+path = "l2-me32-trap-2000m"
+pinned = true
+slot = 11
+games = 400
+endpoints = ["anneal"]
+
+[opponents.R2-s7212-kit]
+path = "R2-s7212"
+pinned = true
+slot = 12
+games = 800
+endpoints = ["anneal"]
+
+
+[arm.k2]
+seeds = [911, 912, 913]
+flags = { style = "styles/offense_kill_20.toml", style-fade-steps = 1_000_000_000_000_000_000, add-opponents = "R2-s7211,R2x2", bank-groups = "all,all,pinned,forgotten", pinned-bank = "R2-s7211,R2x2,l2-me31-drill-grenade-2000m,x2-drill-1500m" }
+
+[arm.k1]
+seeds = [911, 912, 913]
+flags = { style = "styles/offense_kill_10.toml", style-fade-steps = 1_000_000_000_000_000_000, add-opponents = "R2-s7211,R2x2", bank-groups = "all,all,pinned,forgotten", pinned-bank = "R2-s7211,R2x2,l2-me31-drill-grenade-2000m,x2-drill-1500m" }

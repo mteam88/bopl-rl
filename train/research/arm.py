@@ -337,7 +337,7 @@ class Runner:
             while active(unit):
                 time.sleep(30)
             return
-        argv = ['systemd-run', '--user', '--quiet', '--wait', '--collect', f'--unit={unit}', '-p', f'MemoryHigh={memory}',
+        argv = ['systemd-run', '--user', *(['--slice=bopl.slice'] if (Path.home() / '.config/systemd/user/bopl.slice').exists() else []), '--quiet', '--wait', '--collect', f'--unit={unit}', '-p', f'MemoryHigh={memory}',
                 '-p', f'CPUWeight={weight}', '-p', f'WorkingDirectory={ROOT}', '--setenv=BOPL_RL_BACKEND=rust',
                 *[f'--setenv={e}' for e in env], 'bash', '-c', f'({shell}) >> {shlex.quote(str(log_path))} 2>&1']
         with self.lock:
