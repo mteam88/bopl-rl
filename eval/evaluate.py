@@ -111,6 +111,12 @@ def main():
     tasks,group_keys=schedule(args.evaluation_maps,args.heldout_maps,frozen,args.games_per_opponent,
                               args.heldout_games,args.frozen_games,args.seed_base,args.heldout_seed_base,args.selfplay_seed,
                               scripted=args.scripted_opponents)
+    if args.suite=='watch':
+        # Random-action warm-ups mostly record falls, not trained match play.
+        # Keep every scheduled trained matchup, without selecting on outcomes.
+        trained={'initial','selfplay',*(item['name'] for item in frozen)}
+        tasks=[task for task in tasks if task['opponent'] in trained]
+        group_keys=[group for group in group_keys if group[0] in trained]
     out=args.run/('final-evaluations' if args.suite=='final' else 'evaluations')/f'{step:09d}'
     if (out/'result.json').exists():
         previous=json.loads((out/'result.json').read_text())
@@ -153,7 +159,7 @@ def main():
                 episode_loadouts=env.loadouts
                 ability_before=env.ability_telemetry()
                 state=policy.initial(2,'cpu')
-                opponent=models.get(task['opponent'])
+                opponent=policy if task['opponent']=='selfplay' else models.get(task['opponent'])
                 other_state=opponent.initial(2,'cpu') if opponent is not None else None
                 env.bot(0,0); env.bot(1,0)
                 if scripted is not None: env.bot(1-task['side'],*scripted)
@@ -220,7 +226,8 @@ def main():
                                                             rate=entity_overflow[ability]/rows)
                                            for ability,rows in enumerate(entity_rows) if rows},
                         'observation_overflow':env.observation_overflow-overflow_before,
-                        'ticks':final['t'],'final_players':final['players'],'behavior':summarize(np.asarray(events)),
+                        'ticks':final['t'],'observation_layouts':layouts,
+                        'final_players':final['players'],'behavior':summarize(np.asarray(events)),
                         'action_rates':dict(zip(['jump','dash','arrow','platform'],(button_counts/max(1,decisions)).tolist())),
                         # Hold head: share of free (unlatched) decisions choosing each hold length, as the trainer's hold_* log.
                         'hold_rates':dict(zip([str(n) for n in layout.HOLD_LENGTHS],(hold_counts/max(1,hold_counts.sum())).tolist())),
