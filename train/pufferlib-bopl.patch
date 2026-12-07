@@ -3194,7 +3194,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
 +        }
 +        __syncwarp();
 +
-+        float logratio = total_log_prob - old_logp;
++        float logratio = fmaxf(-15.0f, fminf(15.0f, total_log_prob - old_logp));
 +        float ratio = __expf(logratio);
 +        if (lane == 0) g.out_ratio[nt] = from_float(ratio);
 +        float ratio_clipped = fmaxf(1.0f - a.clip_coef, fminf(1.0f + a.clip_coef, ratio));
@@ -3206,7 +3206,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
 +        if (pg_loss2 > pg_loss1) {
 +            if (ratio <= (1.0f - a.clip_coef) || ratio >= (1.0f + a.clip_coef)) d_ratio = 0.0f;
 +        }
-+        float d_new_logp = d_ratio * ratio;
++        float d_new_logp = (d_ratio == 0.0f) ? 0.0f : (d_ratio * ratio);
 +
 +        // Logit gradients, coalesced across the warp.
 +        if (aim) {
