@@ -1,0 +1,155 @@
+{
+  "description": "Strictly held-out evaluation roster paired with league/train_pool_v1.json (zero overlap)",
+  "opponents": [
+    {
+      "name": "eval-exp-beam",
+      "category": "exploiter",
+      "style": "Beam+Dash+Plat (heldout)",
+      "spec": "native/artifacts/rl/eval_exp/beam-s8101/checkpoints/policy-1200029696.bin",
+      "b_kits": [
+        [
+          28,
+          2,
+          14
+        ]
+      ],
+      "ablate": 16,
+      "score": 0.09,
+      "se": 0.0136
+    },
+    {
+      "name": "R2-s7212",
+      "category": "exploiter",
+      "style": "Burrow Drill v4.3 (R2 s2)",
+      "spec": "native/artifacts/rl/research/drill-r2/R2-s7212/anneal/checkpoints/policy-666697728.bin",
+      "b_kits": [
+        [
+          2,
+          2,
+          26
+        ],
+        [
+          2,
+          26,
+          2
+        ],
+        [
+          26,
+          2,
+          2
+        ]
+      ],
+      "ablate": 48,
+      "score": 0.486,
+      "se": 0.0253
+    },
+    {
+      "name": "e8-w512-s801",
+      "category": "main",
+      "style": "512-wide main (e8)",
+      "spec": "native/artifacts/rl/research/e8/w512-s801/anneal/checkpoints/policy-1333395456.bin",
+      "b_kits": null,
+      "ablate": 0,
+      "score": 0.567,
+      "se": 0.0195
+    },
+    {
+      "name": "anneal20-26666m",
+      "category": "main",
+      "style": "26.7B anneal20 main",
+      "spec": "native/artifacts/rl/sweeps/final-1/anneal4b/checkpoints/policy-26666729472.bin",
+      "b_kits": null,
+      "ablate": 0,
+      "score": 0.584,
+      "se": 0.0196
+    },
+    {
+      "name": "team5b-6250m",
+      "category": "main",
+      "style": "6.2B team5b main",
+      "spec": "native/artifacts/rl/sweeps/team-1/run/checkpoints/policy-6250004480.bin",
+      "b_kits": null,
+      "ablate": 0,
+      "score": 0.549,
+      "se": 0.0184
+    },
+    {
+      "name": "grapple-beam-rock",
+      "category": "specialist",
+      "style": "Grapple+Beam+Rock [27,28,9]",
+      "spec": "native/artifacts/rl/sweeps/grapple-beam-rock-long/000/checkpoints/policy-9253158912.bin",
+      "b_kits": [
+        [
+          27,
+          28,
+          9
+        ]
+      ],
+      "ablate": 10,
+      "score": 0.768,
+      "se": 0.0203
+    },
+    {
+      "name": "dash-bow-platform",
+      "category": "specialist",
+      "style": "Dash+Bow+Plat [2,4,14]",
+      "spec": "native/artifacts/rl/sweeps/dash-bow-platform-long/000/checkpoints/policy-9253158912.bin",
+      "b_kits": [
+        [
+          2,
+          4,
+          14
+        ]
+      ],
+      "ablate": 10,
+      "score": 0.843,
+      "se": 0.0168
+    },
+    {
+      "name": "roll-grenade-smoke",
+      "category": "specialist",
+      "style": "Roll+Grenade+Smoke [16,3,13]",
+      "spec": "native/artifacts/rl/sweeps/roll-grenade-smoke-long/000/checkpoints/policy-9253158912.bin",
+      "b_kits": [
+        [
+          16,
+          3,
+          13
+        ]
+      ],
+      "ablate": 10,
+      "score": 0.848,
+      "se": 0.0156
+    },
+    {
+      "name": "search-hard",
+      "category": "scripted",
+      "style": "Lookahead Search Bot",
+      "spec": "search-hard",
+      "b_kits": null,
+      "ablate": 0,
+      "score": 0.59,
+      "se": 0.0303
+    },
+    {
+      "name": "archer-v2-hard",
+      "category": "scripted",
+      "style": "Archer Scripted v2",
+      "spec": "archer-v2-hard",
+      "b_kits": null,
+      "ablate": 0,
+      "score": 0.841,
+      "se": 0.016
+    },
+    {
+      "name": "pursuer-v2-hard",
+      "category": "scripted",
+      "style": "Pursuer Scripted v2",
+      "spec": "pursuer-v2-hard",
+      "b_kits": null,
+      "ablate": 0,
+      "score": 0.849,
+      "se": 0.0166
+    }
+  ]
+}
