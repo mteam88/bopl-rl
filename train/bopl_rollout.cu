@@ -620,6 +620,18 @@ struct BrPlan {
     int tiles[BR_MAX_GROUPS + 1];
     BrActs* acts;        // [num_buffers]
     BrWt wt[BR_MAX_GROUPS];
+    // Copies of buffers br_init allocates and attaches to StaticVec; br_free
+    // runs after static_vec_close has freed `vec`, so teardown must free these
+    // from BrPlan without dereferencing pufferl->vec (use-after-free fix).
+    cudaEvent_t* owned_actions_ready;
+    unsigned* owned_gpu_flag;
+    unsigned* owned_gpu_go;
+    char** owned_pack_host;
+    char** owned_pack_dev;
+    int owned_pack_in_tail;
+    float* owned_packed_host;
+    float* owned_packed_dev;
+    int* owned_transport_mismatch;
 };
 
 static inline int br_pad8(int n) { return (n + 7) & ~7; }
@@ -1092,6 +1104,15 @@ static void br_init(PuffeRL* pufferl) {
         // the pack again when it raises every terminal.
         bopl_pack_sync(vec, 3);
     }
+    p->owned_actions_ready = vec->actions_ready;
+    p->owned_gpu_flag = vec->gpu_flag;
+    p->owned_gpu_go = vec->gpu_go;
+    p->owned_pack_host = vec->pack_host;
+    p->owned_pack_dev = vec->pack_dev;
+    p->owned_pack_in_tail = vec->pack_in_tail;
+    p->owned_packed_host = vec->packed_host;
+    p->owned_packed_dev = vec->packed_dev;
+    p->owned_transport_mismatch = vec->transport_mismatch;
     pufferl->br = p;
     fprintf(stderr, "bopl batched rollout forward: %d groups, %d of %d rows per buffer, H=%d, layers=%d, zero_copy=%d (actions %d), tf32=%d, sparse_obs=%d\n",
         p->g.n, p->rows, apb, p->H, p->layers, p->zero_copy, p->actions_zero_copy, p->tf32, p->sparse);
@@ -1149,22 +1170,26 @@ static void br_free(PuffeRL* pufferl) {
         cudaFree(w.flat); cudaFree(w.fusion); cudaFree(w.dec);
         for (int l = 0; l < p->layers; l++) cudaFree(w.gru[l]);
     }
-    StaticVec* vec = (StaticVec*)pufferl->vec;
-    if (vec && vec->actions_ready) {
-        for (int b = 0; b < pufferl->hypers.num_buffers; b++) cudaEventDestroy(vec->actions_ready[b]);
-        free(vec->actions_ready); vec->actions_ready = nullptr;
+    // Free br_init's buffers via BrPlan's own pointers: static_vec_close has
+    // already freed pufferl->vec before br_free runs.
+    if (p->owned_actions_ready) {
+        for (int b = 0; b < pufferl->hypers.num_buffers; b++) cudaEventDestroy(p->owned_actions_ready[b]);
+        free(p->owned_actions_ready); p->owned_actions_ready = nullptr;
     }
     if (p->flag_done) { cudaFree(p->flag_done); p->flag_done = nullptr; }
-    if (vec && vec->gpu_flag) { cudaFreeHost(vec->gpu_flag); vec->gpu_flag = nullptr; }
-    if (vec && vec->gpu_go) { cudaFreeHost(vec->gpu_go); vec->gpu_go = nullptr; }
-    if (vec && vec->pack_host) {
-        if (!vec->pack_in_tail)
-            for (int b = 0; b < pufferl->hypers.num_buffers; b++) { cudaFreeHost(vec->pack_host[b]); cudaFree(vec->pack_dev[b]); }
-        free(vec->pack_host); free(vec->pack_dev); vec->pack_host = vec->pack_dev = nullptr;
+    if (p->owned_gpu_flag) { cudaFreeHost(p->owned_gpu_flag); p->owned_gpu_flag = nullptr; }
+    if (p->owned_gpu_go) { cudaFreeHost(p->owned_gpu_go); p->owned_gpu_go = nullptr; }
+    if (p->owned_pack_host) {
+        if (!p->owned_pack_in_tail)
+            for (int b = 0; b < pufferl->hypers.num_buffers; b++) {
+                cudaFreeHost(p->owned_pack_host[b]); cudaFree(p->owned_pack_dev[b]);
+            }
+        free(p->owned_pack_host); free(p->owned_pack_dev);
+        p->owned_pack_host = p->owned_pack_dev = nullptr;
     }
-    if (vec && vec->packed_host) {   // the envs are closed before this (their pack pointers die with them)
-        cudaFreeHost(vec->packed_host); cudaFree(vec->packed_dev); cudaFree(vec->transport_mismatch);
-        vec->packed_host = vec->packed_dev = nullptr; vec->transport_mismatch = nullptr;
+    if (p->owned_packed_host) {   // the envs are closed before this (their pack pointers die with them)
+        cudaFreeHost(p->owned_packed_host); cudaFree(p->owned_packed_dev); cudaFree(p->owned_transport_mismatch);
+        p->owned_packed_host = p->owned_packed_dev = nullptr; p->owned_transport_mismatch = nullptr;
     }
     free(p->acts);
     delete p;

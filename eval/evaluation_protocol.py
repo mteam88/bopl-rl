@@ -98,6 +98,27 @@ def loadout_lineups(path):
     return rows
 
 
+def loadout_kits(path):
+    """Read three-ability real kits (one per line, duplicates legal, up to 256)."""
+    kits=[]
+    for number, raw in enumerate(Path(path).read_text().splitlines(), 1):
+        text=raw.split('#',1)[0].strip()
+        if not text:
+            continue
+        try:
+            values=[int(item) for item in re.split(r'[\s,|/;]+',text) if item]
+        except ValueError as error:
+            raise ValueError(f'{path}:{number}: expected three ability IDs') from error
+        if len(values)!=3 or any(ability<1 or ability>=ABILITY_COUNT for ability in values):
+            raise ValueError(f'{path}:{number}: expected three ability IDs in 1..{ABILITY_COUNT-1}')
+        kits.append(values)
+    if not kits:
+        raise ValueError(f'{path}: no kits')
+    if len(kits)>256:
+        raise ValueError(f'{path}: at most 256 kits')
+    return kits
+
+
 def resolve_loadouts(fixed=DEFAULT_LOADOUT, pool=None, lineup_file=None, no_dup=False, mirror_share=0.0):
     fixed=list(fixed)
     if pool is not None and lineup_file is not None:

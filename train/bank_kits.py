@@ -33,11 +33,21 @@ def library(module):
     return lib
 
 
-def member_rows(kits):
-    """A member's declared kits (registry.kits) as rows: its kit, the learner's own draw."""
-    rows = [[int(x) for x in kit] + [0, 0, 0] for kit in kits]
+def member_rows(kits, mirror=False):
+    """A member's declared kits (registry.kits) as rows.
+
+    Default: [kit | 0,0,0] (frozen seat pinned, learner keeps its own draw).
+    With mirror=True: emits both [kit | 0,0,0] and [kit | kit] so bopl_pin_apply
+    deals 50% cross-kit defense and 50% identical-kit mirror sparring.
+    """
+    rows = []
+    for kit in kits:
+        k = [int(x) for x in kit]
+        rows.append(k + [0, 0, 0])
+        if mirror:
+            rows.append(k + k)
     if not 1 <= len(rows) <= ROWS_MAX or any(len(r) != 6 for r in rows):
-        raise ValueError(f'a pinned member needs 1..{ROWS_MAX} three-ability kits, got {kits}')
+        raise ValueError(f'a pinned member needs 1..{ROWS_MAX} rows (got {len(rows)} from {kits})')
     return rows
 
 

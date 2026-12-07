@@ -18,7 +18,7 @@ from common import atomic_json
 import counters
 from evaluation_protocol import (SCRIPTED_KINDS, SCRIPTED_LEVELS, checkpoint_identity, opponents,
                                  DEFAULT_EVAL_SCRIPTED, DEFAULT_LOADOUT, map_ids, loadout_ids,
-                                 loadout_pool, resolve_loadouts, ability_names)
+                                 loadout_pool, loadout_kits, resolve_loadouts, ability_names)
 from native_checkpoint import write_checkpoint
 import layout
 from native_metrics import empty_counters, update
@@ -87,6 +87,19 @@ def install_loadout_set(module, rows):
     for row_index,row in enumerate(rows):
         for column,value in enumerate(row):
             storage[row_index*6+column]=value
+
+
+def install_loadout_kits(module, kits):
+    """Copy parsed 3-ability real kits into C for mixed pool/kit draws."""
+    import ctypes
+    library=ctypes.CDLL(module.__file__)
+    ctypes.c_int.in_dll(library,'bopl_loadout_kit_count').value=len(kits)
+    storage=(ctypes.c_uint8*(256*3)).in_dll(library,'bopl_loadout_kits')
+    for index in range(len(storage)):
+        storage[index]=0
+    for row_index,kit in enumerate(kits):
+        for column,value in enumerate(kit):
+            storage[row_index*3+column]=value
 
 
 class StyleBinding:
@@ -534,6 +547,10 @@ def arguments():
                    help='native per-episode slot pool: IDs, all, or all-<excluded IDs>')
     p.add_argument('--loadout-set', type=Path,
                    help='lineup file: three shared or six player-ordered ability IDs per line')
+    p.add_argument('--loadout-kits', type=Path,
+                   help='3-ability real-kit file mixed into --loadout-pool at --loadout-kits-share (drawn per seat, slots shuffled)')
+    p.add_argument('--loadout-kits-share', type=float, default=0.0,
+                   help='fraction of --loadout-pool episodes drawn from --loadout-kits instead of uniform random')
     p.add_argument('--loadout-no-dup', action='store_true',
                    help='sample distinct slots within each player (duplicates are legal by default)')
     p.add_argument('--loadout-weights', type=loadout_weights, default={},
@@ -553,9 +570,11 @@ def arguments():
     p.add_argument('--pfsp-p', type=float, default=1.,
                    help='PFSP hardness exponent: opponent weight is (1-our score)^p. 0 is uniform, '
                         'larger concentrates harder on opponents that beat us (league/pfsp.py)')
-    p.add_argument('--pfsp-f', choices=('hard', 'var'), default='hard',
-                   help='PFSP weighting: hard is (1-x)^p (--pfsp-p), var is x(1-x), peaking at even matchups '
-                        '(--pfsp-p unused). May change on --resume')
+    p.add_argument('--pfsp-f', choices=('hard', 'var', 'curriculum'), default='hard',
+                   help='PFSP weighting: hard is (1-x)^p (--pfsp-p), var is x(1-x), curriculum gates out '
+                        '100-0 shutouts while keeping a re-probe floor. May change on --resume')
+    p.add_argument('--pfsp-window', type=int, default=0,
+                   help='Sliding game window for PFSP opponent scores (0 = lifetime counts). May change on --resume')
     p.add_argument('--min-games', type=int, default=256, help='Completed games per bank before the band gate can retire the opponent')
     p.add_argument('--snapshot-interval', type=int, default=10_000_000, help='Learner decisions between pool snapshots taken regardless of win rate')
     p.add_argument('--opponent-timeout', type=int, default=50_000_000, help='Learner decisions a bank keeps one opponent before a forced swap')
@@ -568,6 +587,9 @@ def arguments():
                         "On --resume the pool's league members become exactly this set: new "
                         "members join, unnamed ones stop being drawn (how a league loop feeds a "
                         "continuing run).")
+    p.add_argument('--opponents-file', type=Path, default=None,
+                   help='Optional schema-1 league JSON manifest (e.g. league/train_pool_v1_ffn512_ar1.json) '
+                        'loaded instead of league/league.json for --opponents and --pinned-opponents')
     p.add_argument('--bank-groups', default='',
                    help="Comma list, one per policy bank, of the candidates each bank draws from: "
                         "all (own snapshots and league members), league (league members only: an "
@@ -586,6 +608,9 @@ def arguments():
                         'of every pinned member; only these leave the other groups. The rest of the pinned members '
                         'stay ordinary candidates everywhere, on their own kits (native_selfplay.candidates). '
                         'Needs a `pinned` entry in --bank-groups. May change on --resume')
+    p.add_argument('--pinned-mirror', action='store_true',
+                   help='With --pinned-opponents: deal 50%% identical-kit mirrors and 50%% random learner kits '
+                        'against pinned members (bopl_bank_kit_rows learner half)')
     p.add_argument('--scripted-bots', type=scripted_bots, default='',
                    help='Comma-separated bot kinds that take over the last banks. Without '
                         '--scripted-roster each kind is a one-entry roster at --scripted-level; '
@@ -738,6 +763,19 @@ def arguments():
         if a.loadouts['mode'] != 'pool' or set(a.loadout_weights) - set(a.loadouts['pool']):
             p.error('--loadout-weights needs --loadout-pool containing every weighted ability')
         a.loadouts=dict(a.loadouts, weights=[[ability, a.loadout_weights.get(ability, 1)] for ability in a.loadouts['pool']])
+    if a.loadout_kits is not None or a.loadout_kits_share:
+        if a.loadout_kits is None or not (0.0 < a.loadout_kits_share <= 1.0):
+            p.error('--loadout-kits and --loadout-kits-share (in (0, 1]) must be set together')
+        if a.loadouts['mode'] != 'pool':
+            p.error('--loadout-kits / --loadout-kits-share needs --loadout-pool')
+        try:
+            real_kits = loadout_kits(a.loadout_kits)
+        except (ValueError, OSError) as error:
+            p.error(str(error))
+        a.loadouts = dict(a.loadouts, kits=real_kits, kits_file=str(a.loadout_kits.resolve()),
+                          kits_share=float(a.loadout_kits_share))
+    if a.pfsp_window < 0:
+        p.error('--pfsp-window must be >= 0')
     a.pinned_opponents = [s for s in a.pinned_opponents.split(',') if s]
     if len(set(a.pinned_opponents)) != len(a.pinned_opponents):
         p.error('--pinned-opponents names a member twice')
@@ -909,6 +947,7 @@ def main():
     if not _C.gpu:
         raise RuntimeError('Native training requires the CUDA build')
     install_loadout_set(_C,a.loadouts['lineups'])
+    install_loadout_kits(_C,a.loadouts.get('kits',[]))
     install_loadout_weights(_C,a.loadouts.get('weights',[]))
     kit_lib = bank_kits.library(_C) if a.bank_kits else None
     if a.bank_kits:
@@ -1015,6 +1054,7 @@ def main():
                        loadout_pool=pool_mask&0x7fffffff, loadout_pool_hi=(pool_mask>>31)&0x7fffffff,
                        loadout_no_dup=int(a.loadouts['no_dup']),
                        **(dict(loadout_learner_first=1) if a.loadouts.get('learner_first') else {}),
+                       **(dict(loadout_kits_share_ppm=round(a.loadouts['kits_share']*1_000_000)) if a.loadouts.get('kits_share') else {}),
                        **(dict(bank_kits=1) if a.bank_kits else {}),
                        mirror_share_ppm=round(a.loadouts['mirror_share']*1_000_000),
                        max_episode_ticks=a.episode_ticks, stocks=a.stocks, reward_kill_milli=round(a.reward_kill*1000), reward_timeout_milli=round(a.reward_timeout*1000),
@@ -1035,6 +1075,8 @@ def main():
                     snapshot_interval=a.snapshot_interval, opponent_timeout=a.opponent_timeout,
                     seed=a.pool_seed, step_unit='learner_decisions', bank_groups=bank_groups,
                     **({'pfsp_f': a.pfsp_f} if a.pfsp_f != 'hard' else {}),
+                    **({'pfsp_window': a.pfsp_window} if a.pfsp_window else {}),
+                    **({'opponents_file': str(a.opponents_file.resolve())} if a.opponents_file else {}),
                     native_steps_per_learner_decision=native_per_learner, mid_match_swaps='counted in neither bank statistic')
     obs_layout_version = layout.V4_LAYOUT_VERSION if a.encoder == 'v4' else 3
     obs_size = layout.obs_size_of(obs_layout_version)
@@ -1048,7 +1090,8 @@ def main():
                   scripted_share_min=a.scripted_share_min, scripted_share_max=a.scripted_share_max,
                   scripted_banks=a.n_scripted,
                   **(dict(bank_kits=dict(pinned_opponents=a.pinned_opponents, pinned_bank=a.pinned_bank, bot_kit=a.bot_kit,
-                                         scripted_elo=a.scripted_elo)) if a.bank_kits else {}),
+                                         scripted_elo=a.scripted_elo,
+                                         **(dict(pinned_mirror=True) if a.pinned_mirror else {}))) if a.bank_kits else {}),
                   training_maps=a.training_maps, evaluation_maps=a.evaluation_maps,
                   heldout_maps=a.heldout_maps, episode_ticks=a.episode_ticks, stocks=a.stocks,
                   loadouts=a.loadouts,
@@ -1148,12 +1191,12 @@ def main():
         league_opponents = []
     else:
         names = None if a.opponents == 'league' else [s for s in a.opponents.split(',') if s]
-        league_opponents = registry.opponents(registry.load(), names, policy=run_policy)
+        league_opponents = registry.opponents(registry.load(a.opponents_file), names, policy=run_policy)
     # Pinned members (bank_kits.py): on their own kits wherever drawn, and with
     # a `pinned` bank drawn only there (native_selfplay.candidates).
     pinned_rows, pinned_kits = {}, {}
     if a.pinned_opponents:
-        league_table = registry.load()
+        league_table = registry.load(a.opponents_file)
         by_name = registry.by_name(league_table)
         if a.pinned_opponents == ['auto']:
             pinned = [o for o in league_opponents if registry.kits(by_name[o['name']])]
@@ -1166,7 +1209,7 @@ def main():
             if not kits:
                 raise SystemExit(f"--pinned-opponents: {member['name']} declares no kits of its own to pin")
             pinned_kits[member['path']] = kits
-            pinned_rows[member['path']] = bank_kits.member_rows(kits)
+            pinned_rows[member['path']] = bank_kits.member_rows(kits, mirror=a.pinned_mirror)
         pinned_paths = {member['path'] for member in pinned}
         if any((registry.writer_ablate(o['path']) or 0) & 32 for o in league_opponents + pinned):
             os.environ['BOPL_RL_FORM_BODY'] = '1'   # a layout v4.3 member writes its rows from the Drill form export
@@ -1338,9 +1381,10 @@ def main():
                                          snapshot_interval=round(a.snapshot_interval*native_per_learner),
                                          opp_timeout_steps=round(a.opponent_timeout*native_per_learner),
                                          pfsp_p=a.pfsp_p, seed=a.pool_seed, league=league_opponents,
-                                         bank_groups=bank_groups)
+                                         bank_groups=bank_groups, window=a.pfsp_window)
             ledger = native_selfplay.members(str(initial), league_opponents)
         pool['pfsp_f'] = a.pfsp_f
+        pool['window'] = a.pfsp_window
         if roster_entries:
             sync_scripted()
         style.scale(counts['learner_steps'], a.style_fade_steps or a.steps)

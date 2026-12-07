@@ -41,6 +41,19 @@ def f_var(x):
     return x * (1.0 - x)
 
 
+def f_curriculum(x, p=1.0, knee=0.20, floor=0.015):
+    """Band-gated PFSP weight for from-scratch league training.
+
+    Avoids pouring games into 100-0 shutouts (x near 0, which teach passivity)
+    while keeping a small re-probe floor so newly reachable league bots unlock
+    automatically as the learner improves. Peaks around x = knee (20% winrate)
+    and matches f_hard(x, p) once x >= knee.
+    """
+    x = max(0.0, min(1.0, float(x)))
+    gate = min(1.0, x / knee) if knee > 0 else 1.0
+    return max(floor, ((1.0 - x) ** p) * gate)
+
+
 def weights(scores, f):
     """{name: probability} proportional to f(score), normalised.
 

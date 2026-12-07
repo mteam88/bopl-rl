@@ -125,9 +125,14 @@ uint8_t bopl_roster_level[BOPL_ROSTER_MAX];
 float bopl_roster_weight[BOPL_ROSTER_MAX];
 /* Explicit two-player lineup table installed by train.py before vector creation.
  * Three-ID file rows are expanded to the same six-byte representation there. */
-enum { BOPL_LOADOUT_SET_MAX=256, BOPL_LOADOUT_FIXED=0, BOPL_LOADOUT_POOL=1, BOPL_LOADOUT_SET=2 };
+enum { BOPL_LOADOUT_SET_MAX=256, BOPL_LOADOUT_KITS_MAX=256, BOPL_LOADOUT_FIXED=0, BOPL_LOADOUT_POOL=1, BOPL_LOADOUT_SET=2 };
 int bopl_loadout_set_count=0;
 uint8_t bopl_loadout_sets[BOPL_LOADOUT_SET_MAX*6];
+/* Optional real-kit table mixed into pool draws (train.py --loadout-kits /
+ * --loadout-kits-share): 3 ability IDs per row, drawn independently per seat
+ * (with random slot order) on loadout_kits_share_ppm of pool episodes. */
+int bopl_loadout_kit_count=0;
+uint8_t bopl_loadout_kits[BOPL_LOADOUT_KITS_MAX*3];
 /* Per-ability weights for pool draws, installed by train.py (--loadout-weights).
  * All zero keeps the uniform draw, whose random stream is unchanged. */
 uint16_t bopl_loadout_weights[64];
@@ -317,6 +322,8 @@ typedef struct {
     BoplPin pin_config, pin_spare;
     uint64_t loadout_pool;
     uint8_t loadout_set[BOPL_LOADOUT_SET_MAX][6];
+    int loadout_kit_count, loadout_kits_share_ppm;
+    uint8_t loadout_kits[BOPL_LOADOUT_KITS_MAX][3];
     int loadout_weighted;
     uint16_t loadout_weight[64];
     int observation_delay, delay_cursor, no_autoreset;
@@ -1413,10 +1420,27 @@ static void bopl_draw_config(BoplPuffer *env, BoplRlConfig *config) {
                 if (config==&env->spare_config) env->spare_side=side; else env->config_side=side;
             }
         } else {
+            int use_kits=0;
+            if (env->loadout_kit_count>0 && env->loadout_kits_share_ppm>0) {
+                use_kits=env->loadout_kits_share_ppm>=1000000
+                         || (int)(bopl_random(env)%1000000u)<env->loadout_kits_share_ppm;
+            }
             for (int player=0; player<env->players; player++) {
                 if (mirror && player==1) {
                     for (uint32_t slot=0; slot<config->slots; slot++)
                         config->player[player].abilities[slot]=config->player[0].abilities[slot];
+                    continue;
+                }
+                if (use_kits) {
+                    const uint8_t *kit=env->loadout_kits[bopl_random(env)%(uint32_t)env->loadout_kit_count];
+                    uint32_t tmp[3]={kit[0], kit[1], kit[2]};
+                    /* Uniform random slot permutation (Fisher-Yates over 3 slots). */
+                    uint32_t j2=bopl_random(env)%3u;
+                    uint32_t sw=tmp[2]; tmp[2]=tmp[j2]; tmp[j2]=sw;
+                    uint32_t j1=bopl_random(env)%2u;
+                    sw=tmp[1]; tmp[1]=tmp[j1]; tmp[j1]=sw;
+                    for (uint32_t slot=0; slot<config->slots && slot<3; slot++)
+                        config->player[player].abilities[slot]=tmp[slot];
                     continue;
                 }
                 uint64_t available=pool;
@@ -1464,6 +1488,9 @@ static void bopl_draw_config(BoplPuffer *env, BoplRlConfig *config) {
 static int bopl_loadouts_valid(const BoplPuffer *env) {
     if (env->mirror_share_ppm<0 || env->mirror_share_ppm>1000000
         || env->loadout_set_count<0 || env->loadout_set_count>BOPL_LOADOUT_SET_MAX
+        || env->loadout_kit_count<0 || env->loadout_kit_count>BOPL_LOADOUT_KITS_MAX
+        || env->loadout_kits_share_ppm<0 || env->loadout_kits_share_ppm>1000000
+        || (env->loadout_kits_share_ppm>0 && env->loadout_kit_count<=0)
         || (env->loadout_mode==BOPL_LOADOUT_SET && env->players!=2)) return 0;
     int pool_count=0;
     for (uint32_t ability=1; ability<BOPL_ABILITY_COUNT; ability++) pool_count+=(int)((env->loadout_pool>>ability)&1u);
@@ -1479,6 +1506,10 @@ static int bopl_loadouts_valid(const BoplPuffer *env) {
         if (ability==0 || ability>=BOPL_ABILITY_COUNT) return 0;
         if (env->loadout_no_dup) for (int prior=0; prior<slot; prior++)
             if (env->loadout_set[row][player*3+prior]==ability) return 0;
+    }
+    for (int row=0; row<env->loadout_kit_count; row++) for (int slot=0; slot<3; slot++) {
+        uint8_t ability=env->loadout_kits[row][slot];
+        if (ability==0 || ability>=BOPL_ABILITY_COUNT) return 0;
     }
     return 1;
 }

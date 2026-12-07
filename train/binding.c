@@ -105,6 +105,10 @@ void my_init(Env *env, Dict *kwargs) {
     env->loadout_set_count=bopl_loadout_set_count;
     if (env->loadout_set_count<0 || env->loadout_set_count>BOPL_LOADOUT_SET_MAX) abort();
     if (env->loadout_set_count) memcpy(env->loadout_set,bopl_loadout_sets,(size_t)env->loadout_set_count*6);
+    env->loadout_kit_count=bopl_loadout_kit_count;
+    env->loadout_kits_share_ppm=option(kwargs,"loadout_kits_share_ppm",0);
+    if (env->loadout_kit_count<0 || env->loadout_kit_count>BOPL_LOADOUT_KITS_MAX) abort();
+    if (env->loadout_kit_count) memcpy(env->loadout_kits,bopl_loadout_kits,(size_t)env->loadout_kit_count*3);
     if (env->loadout_pool && env->loadout_set_count) abort();
     env->loadout_weighted=0;
     for (int ability=0; ability<64; ability++) {

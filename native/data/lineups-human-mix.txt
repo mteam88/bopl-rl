@@ -1,0 +1,28 @@
+# Real human 3-ability kits for mixed-pool generalist training:
+# 16 archetype combos from Matthew (native/data/lineups-matthew.txt) plus
+# 5 top replay-verified human combos from native/data/lineups-human-exploiter.txt
+# and Beam/Dash/Platform (28,2,14).
+# Three ability IDs per line (duplicates legal, e.g. 2,2,20 Dash/Dash/Meteor).
+# Drawn independently per seat (or mirrored under --mirror-share) when mixed with
+# --loadout-pool via --loadout-kits / --loadout-kits-share.
+2,4,14     # dash + bow + platform              (64% of Matthew's 2p replays)
+2,26,3     # dash + drill + grenade             (10% of Matthew's 2p replays)
+28,2,14    # beam + dash + platform
+10,11,14   # missile + spike + platform
+2,11,3     # dash + spike + grenade
+2,2,20     # dash + dash + meteor
+14,2,10    # platform + dash + missile
+6,3,2      # blink + grenade + dash
+3,2,4      # grenade + dash + bow
+13,3,28    # smoke + grenade + beam
+28,18,6    # beam + black hole + blink
+11,14,3    # spike + platform + grenade
+26,14,7    # drill + platform + gust
+7,24,14    # gust + mine + platform
+5,13,14    # engine + smoke + platform
+23,22,17   # tesla coil + push + shrink ray
+8,3,24     # growth ray + grenade + mine
+24,30,18   # mine + magnet gun + black hole
+2,24,30    # dash + mine + magnet gun           (human replay)
+7,10,11    # gust + missile + spike             (human replay)
+3,6,30     # grenade + blink + magnet gun       (human replay)

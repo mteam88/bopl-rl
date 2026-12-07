@@ -192,11 +192,13 @@ def initialise(arch, seed):
     return flat
 
 
-def surgery(weights, source_arch, target_arch, seed=0):
+def surgery(weights, source_arch, target_arch, seed=0, zero_ffn=False):
     """(flat target weights, report rows).
 
     A report row is (name, source shape or None, target shape or None, action,
-    floats copied, floats in the target tensor).
+    floats copied, floats in the target tensor). When `zero_ffn` is set, a
+    newly created `ffn_out` is zeroed so the residual FFN starts as the exact
+    identity (y = h) and stock ffn_dim=0 checkpoints embed with KL = 0.
     """
     source_tensors, target_tensors = tensors(source_arch), tensors(target_arch)
     target = initialise(target_arch, seed)
@@ -204,7 +206,11 @@ def surgery(weights, source_arch, target_arch, seed=0):
     for name, (offset, shape) in target_tensors.items():
         view = target[offset:offset + shape[0] * shape[1]].reshape(shape)
         if name not in source_tensors:
-            report.append((name, None, shape, 'initialised', 0, view.size))
+            if zero_ffn and name == 'ffn_out':
+                view.fill(0.0)
+                report.append((name, None, shape, 'zeroed', 0, view.size))
+            else:
+                report.append((name, None, shape, 'initialised', 0, view.size))
             continue
         source_offset, source_shape = source_tensors[name]
         source_view = weights[source_offset:source_offset + source_shape[0] * source_shape[1]].reshape(source_shape)
@@ -380,6 +386,8 @@ def main(argv=None):
     for key in ARCH_KEYS:
         parser.add_argument('--' + key.replace('_', '-'), type=int, help=f'target {key} (default: the source\'s)')
     parser.add_argument('--seed', type=int, default=0, help='seed for the weights that have to be initialised')
+    parser.add_argument('--zero-ffn', action='store_true',
+                        help='zero a newly created ffn_out so ffn_dim 0 -> N embeds as exact identity (KL = 0)')
     parser.add_argument('--widen', type=int, help='instead: grow hidden this many times by duplicating units, '
                                                   'keeping the policy (see widen); no other change allowed')
     parser.add_argument('--widen-noise', type=float, default=0.01, help='symmetry-breaking noise on the copies, x tensor std')
@@ -398,7 +406,7 @@ def main(argv=None):
             target, target_arch, report = widen(weights, source_arch, args.widen, args.widen_noise, args.seed)
     else:
         target_arch = dict(source_arch, **{k: v for k, v in vars(args).items() if k in source_arch and v is not None})
-        target, report = surgery(weights, source_arch, target_arch, args.seed)
+        target, report = surgery(weights, source_arch, target_arch, args.seed, zero_ffn=args.zero_ffn)
     print(format_report(report, source_arch, target_arch, args.source))
 
     kept = sum(row[4] for row in report)
@@ -412,6 +420,8 @@ def main(argv=None):
                              kept_floats=kept, total_floats=int(target.size), seed=args.seed)
     if args.widen:
         config['surgery'].update(widen=args.widen, widen_init=args.widen_init, widen_noise=args.widen_noise)
+    elif args.zero_ffn:
+        config['surgery']['zero_ffn'] = True
     written = write_checkpoint(args.target, target.tofile, obs_size=layout.V4_OBS_SIZE,
                                hidden=target_arch['hidden'], num_layers=target_arch['num_layers'],
                                architecture=layout.V4_ARCHITECTURE, game_steps=metadata['step'],

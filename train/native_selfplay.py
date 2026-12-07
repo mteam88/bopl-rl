@@ -62,7 +62,8 @@ def _thin(entries, max_size):
 
 
 def state(pool_dir, bootstrap, banks, historical_per_bank, global_step, *, max_size,
-          min_games, snapshot_interval, opp_timeout_steps, pfsp_p, seed, league=(), bank_groups=None):
+          min_games, snapshot_interval, opp_timeout_steps, pfsp_p, seed, league=(), bank_groups=None,
+          window=0):
     """`league` is the committed members this run plays besides its own history.
 
     Each is dict(name, path). They are PERMANENT candidates: eviction thins the
@@ -88,6 +89,7 @@ def state(pool_dir, bootstrap, banks, historical_per_bank, global_step, *, max_s
                 rng=np.random.default_rng(seed), max_size=max_size, min_games=min_games,
                 snapshot_interval=snapshot_interval, opp_timeout_steps=opp_timeout_steps,
                 num_banks=banks, banks=[dict(bank) for _ in range(banks)], pfsp_p=float(pfsp_p),
+                window=int(window),
                 # Every opponent this pool ever drew, in order. pfsp.realized over
                 # this is the only honest answer to "what curriculum did the
                 # learner get"; the intended weights are a wish, not a record.
@@ -291,24 +293,49 @@ def credit(pool, flat, ledger):
         member['games'] += games
         member['wins'] += wins
         member['draws'] += games - decided
+        window = int(pool.get('window') or 0)
+        if window > 0:
+            draws = games - decided
+            wg = float(member.get('w_games', 0.0)) + games
+            ww = float(member.get('w_wins', 0.0)) + wins
+            wd = float(member.get('w_draws', 0.0)) + draws
+            if wg > window:
+                scale = window / wg
+                wg, ww, wd = wg * scale, ww * scale, wd * scale
+            member['w_games'], member['w_wins'], member['w_draws'] = wg, ww, wd
 
 
 def scores(pool, ledger):
     """Our draw-aware score against every current pool member, in [0, 1].
 
     A member we have never played scores 0.5 (pfsp.score's no-games answer):
-    unknown, which is neither hopeless nor mastered.
+    unknown, which is neither hopeless nor mastered. When `window > 0`, reads
+    the exponentially windowed recent record instead of lifetime counts so an
+    improving from-scratch learner escapes early 0-500 shutouts immediately.
     """
+    window = int(pool.get('window') or 0)
     table = {}
     for entry in pool['pool']:
         row = _entry(ledger, entry['path'])
-        table[entry['path']] = pfsp.score(*_wld(row['games'], row['wins'], row['draws']))
+        if window > 0 and row.get('w_games', 0.0) > 0:
+            wg, ww, wd = row['w_games'], row['w_wins'], row['w_draws']
+            table[entry['path']] = pfsp.score(ww, max(0.0, wg - ww - wd), wd)
+        else:
+            table[entry['path']] = pfsp.score(*_wld(row['games'], row['wins'], row['draws']))
     return table
 
 
 def intent(pool, table):
     """(weights, f, used_f_var) for the current candidate set."""
-    var = pool.get('pfsp_f') == 'var' or (bool(table) and max(table.values()) < HOPELESS)
+    mode = pool.get('pfsp_f', 'hard')
+    if mode == 'curriculum':
+        f = lambda x, p=pool['pfsp_p']: pfsp.f_curriculum(x, p)
+        return pfsp.weights(table, f), f, False
+    # Exclude own snapshots from the HOPELESS check when permanent league
+    # members are present: otherwise self@0 (at 0.5) masks a 100-0 league wall.
+    permanent = {e['path'] for e in pool['pool'] if e.get('permanent') and e['path'] in table}
+    probe = [table[p] for p in permanent] if permanent else list(table.values())
+    var = mode == 'var' or (bool(probe) and max(probe) < HOPELESS)
     f = pfsp.f_var if var else (lambda x, p=pool['pfsp_p']: pfsp.f_hard(x, p))
     return pfsp.weights(table, f), f, var
 
@@ -413,7 +440,9 @@ def _saturation(pool, ledger, table):
     # 0.5 divergence there would read as a saturated pool for the opening
     # stretch of every run, so those are null until there is a sample.
     drawn, staked = bool(pool['picks']), bool(total)
-    return dict(p=pool['pfsp_p'], f='var' if used_f_var else 'hard', candidates=len(paths),
+    mode = pool.get('pfsp_f', 'hard')
+    f_label = 'curriculum' if mode == 'curriculum' else ('var' if used_f_var else 'hard')
+    return dict(p=pool['pfsp_p'], f=f_label, candidates=len(paths),
                 draws=len(pool['picks']), games=total,
                 intended=weights, realized=observed, played=played,
                 # Intended is what the pool wants NOW; realized is every draw it
