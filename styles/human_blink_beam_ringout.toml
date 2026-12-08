@@ -1,0 +1,28 @@
+# Mined human strategy #6: Blink Ring-out & Blink->Beam Pressure (85 Blink-involved kills incl.
+# 57 related_blinked ring-outs from med_dy=+20.1u; 67 Beam kills at med_d=40.6u, med_hold=103.5t;
+# Blink gun -> Beam 9 kills at 15.9s; [2,6,28] is #3 human kit; Triple Blink [6,6,6] 75% 1v1 WR).
+# Designed for 5-tick low-delay exploiter (--learner-delay 5) with permanent offense_kill_20.
+name = "human_blink_beam_ringout"
+kits = [[2, 6, 28], [6, 6, 6], [14, 26, 28], [2, 4, 6]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_blink = "ready_count(self, ability.Blink_gun) < prev(ready_count(self, ability.Blink_gun))"
+
+[[term]]
+name = "blink_ringout"
+on = "death"
+when = "ev.related_actor == self and ev.subject != self and ev.flags & death_flag.RELATED_BLINKED and ev.cause == death.RING_OUT and header.sudden_death == 0"
+value = "0.40"
+
+[[term]]
+name = "blink_combo_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and count_over(180, cast_blink) > 0"
+value = "0.25"
+
+[[term]]
+name = "beam_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and ev.source_ability == ability.Beam and header.sudden_death == 0"
+value = "0.20"

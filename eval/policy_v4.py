@@ -98,7 +98,7 @@ class PolicyV4:
         for name, (rows, cols) in self.tensors:
             self.w[name] = flat[offset:offset + rows * cols].view(rows, cols)
             offset += layout.aligned(rows * cols)
-        self.obs_size = layout.V4_OBS_SIZE
+        self.obs_size = layout.V4_OBS_TOTAL if self.shape["geo_ext"] else layout.V4_OBS_SIZE
         # The trainer runs the row MLPs in bf16 on tensor cores (fp32 accumulation,
         # bf16 activations); set to torch.bfloat16 to round the same values so max
         # pooling picks the same winners (train/check_v4.py). None: fp32 throughout.
@@ -124,7 +124,7 @@ class PolicyV4:
     def initial(self, agents):
         return torch.zeros(self.num_layers, agents, self.hidden, dtype=self.flat.dtype, device=self.flat.device)
 
-    def encode_set(self, obs, name, offset, count, width, id_column):
+    def encode_set_rows(self, obs, name, offset, count, width, id_column):
         rows = obs[:, offset:offset + count * width].reshape(obs.shape[0], count, width)
         valid = rows[:, :, 0] != 0
         if id_column is not None:
@@ -140,6 +140,10 @@ class PolicyV4:
         h = self._q(torch.relu(h))
         h = self._q(torch.relu(h @ self._q(self.w[f"{name}_w2"]).t()))
         h = h * valid.unsqueeze(-1).to(h.dtype)
+        return h, valid
+
+    def encode_set(self, obs, name, offset, count, width, id_column):
+        h, valid = self.encode_set_rows(obs, name, offset, count, width, id_column)
         pooled_max = h.max(1).values  # rows are >= 0 and invalid rows are 0, so an empty set pools to 0
         n = valid.sum(1, keepdim=True).to(h.dtype).clamp(min=1)
         pooled_mean = h.sum(1) / n
@@ -147,11 +151,48 @@ class PolicyV4:
             pooled_mean = torch.zeros_like(pooled_mean)
         return torch.cat([pooled_max, pooled_mean], -1)
 
+    def entity_attention(self, h_ent, valid_ent, flat):
+        B, R, D = h_ent.shape
+        H_e = self.shape["ent_attn"]
+        dh = D // H_e
+        kv = self._q(h_ent @ self._q(self.w["ent_kv"]).t())  # (B, R, 2*D) bf16-rounded like cuBLASLt
+        K, V = kv[:, :, :D].view(B, R, H_e, dh), kv[:, :, D:].view(B, R, H_e, dh)
+        q = (flat @ self.w["ent_q"].t() + self.w["ent_q0"]).view(B, H_e, dh)  # (B, H_e, dh)
+        scores = torch.einsum("bhd,brhd->bhr", q, K) * (dh ** -0.5)
+        scores = scores.masked_fill(~valid_ent.unsqueeze(1), -1e30)
+        mx = scores.max(dim=-1, keepdim=True).values
+        e = torch.exp(scores - mx) * valid_ent.unsqueeze(1).to(scores.dtype)
+        denom = e.sum(dim=-1, keepdim=True)
+        probs = torch.where(denom > 0, e / denom.clamp(min=1e-30), torch.zeros_like(e))
+        return torch.einsum("bhr,brhd->bhd", probs, V).reshape(B, D)
+
+    def encode_obs(self, obs):
+        flat_in = obs[:, :layout.V4_FLAT]
+        if self.shape["geo_ext"]:
+            flat_in = torch.cat([flat_in, obs[:, layout.V4_OBS_GEO_OFFSET:layout.V4_OBS_TOTAL]], -1)
+        flat = torch.relu(flat_in @ self.w["flat"].t())
+        pools = []
+        h_ent = valid_ent = None
+        for spec in layout.V4_SETS:
+            if spec[0] == "entity" and self.shape["ent_attn"]:
+                h_ent, valid_ent = self.encode_set_rows(obs, *spec)
+                p_max = h_ent.max(1).values
+                n = valid_ent.sum(1, keepdim=True).to(h_ent.dtype).clamp(min=1)
+                p_mean = h_ent.sum(1) / n if self.shape["mean_pool"] else torch.zeros_like(p_max)
+                pools.append(torch.cat([p_max, p_mean], -1))
+            else:
+                pools.append(self.encode_set(obs, *spec))
+        parts = [flat, *pools]
+        if self.shape["ent_attn"]:
+            parts.append(self.entity_attention(h_ent, valid_ent, flat))
+        u = layer_norm(torch.cat(parts, -1) @ self.w["fusion"].t())
+        if self.shape["pre_ffn_dim"]:
+            u = u + F.silu(u @ self.w["pre_ffn_in"].t()) @ self.w["pre_ffn_out"].t()
+        return u
+
     def trunk(self, obs, state):
         """(y, new_state): the actor trunk output and the recurrent state."""
-        flat = torch.relu(obs[:, :layout.V4_FLAT] @ self.w["flat"].t())
-        pools = [self.encode_set(obs, *spec) for spec in layout.V4_SETS]
-        u = layer_norm(torch.cat([flat, *pools], -1) @ self.w["fusion"].t())
+        u = self.encode_obs(obs)
         x, new_state = u, []
         for layer in range(self.num_layers):
             x, s = mingru_step(x, state[layer], self.w[f"mingru{layer}"])
@@ -161,7 +202,7 @@ class PolicyV4:
             y = y + torch.relu(layer_norm(y) @ self.w["ffn_in"].t()) @ self.w["ffn_out"].t()
         return y, torch.stack(new_state)
 
-    def value(self, y, obs):
+    def critic_logits(self, y, obs):
         if not self.shape["critic_dim"]:
             raise ValueError("critic_dim 0: the value is the actor's last row (step_raw)")
         z_in = y.detach() if self.shape["critic_detach"] else y
@@ -171,9 +212,34 @@ class PolicyV4:
         z = z + self._linear(torch.relu(self._linear(layer_norm(z), self.w["critic_b1"])), self.w["critic_b2"])
         return layer_norm(z) @ self.w["critic_out"].t()
 
+    def value(self, y, obs):
+        raw = self.critic_logits(y, obs)
+        K = self.shape["critic_bins"]
+        if not K:
+            return raw
+        w = (layout.V4_CRITIC_VMAX - layout.V4_CRITIC_VMIN) / K
+        centers = torch.linspace(layout.V4_CRITIC_VMIN + 0.5 * w, layout.V4_CRITIC_VMAX - 0.5 * w, K,
+                                 device=raw.device, dtype=raw.dtype)
+        return (torch.softmax(raw, dim=-1) * centers).sum(dim=-1, keepdim=True)
+
+    def hl_gauss_loss(self, logits, returns):
+        K = self.shape["critic_bins"]
+        w = (layout.V4_CRITIC_VMAX - layout.V4_CRITIC_VMIN) / K
+        sigma = 0.75 * w
+        edges = torch.linspace(layout.V4_CRITIC_VMIN, layout.V4_CRITIC_VMAX, K + 1,
+                               device=logits.device, dtype=logits.dtype)
+        t = returns.clamp(layout.V4_CRITIC_VMIN, layout.V4_CRITIC_VMAX).unsqueeze(-1)
+        cdf = 0.5 * (1.0 + torch.erf((edges - t) / (np.sqrt(2.0) * sigma)))
+        target = (cdf[:, 1:] - cdf[:, :-1]).clamp(min=1e-7)
+        target = target / target.sum(dim=-1, keepdim=True)
+        return -(target * F.log_softmax(logits, dim=-1)).sum(dim=-1).mean()
+
+    def belief_pred(self, y):
+        return torch.relu(y @ self.w["belief_b1"].t()) @ self.w["belief_b2"].t()
+
     def step_raw(self, obs, state):
         """(rows (B, width + 1), new_state): the raw decoder rows, logits then value."""
-        if obs.shape[1] != self.obs_size:
+        if obs.shape[1] < self.obs_size:
             raise ValueError(f"policy v4 reads {self.obs_size} observation floats, got {obs.shape[1]}")
         y, new_state = self.trunk(obs, state)
         logits = y @ self.w["actor"].t()   # (B, width + 1) already when critic_dim is 0

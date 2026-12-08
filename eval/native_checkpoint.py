@@ -32,9 +32,11 @@ def write_checkpoint(path, save_weights, *, obs_size, hidden, num_layers,
         raise ValueError("Invalid native hidden size or decision counters")
     if aim_fourier > layout.AIM_MAX_HARMONICS or aim_ar > 1:
         raise ValueError("Invalid native checkpoint aim head parameterisation")
-    if architecture == layout.V4_ARCHITECTURE and obs_size == layout.V4_OBS_SIZE:
-        # Policy v4: the whole network is described by the shape dict.
+    if architecture == layout.V4_ARCHITECTURE and obs_size in (layout.V4_OBS_SIZE, layout.V4_OBS_TOTAL):
+        # Policy v4 / Native v5: the whole network is described by the shape dict.
         v4_shape = {**layout.V4_DEFAULTS, **(v4_shape or {})}
+        if v4_shape.get("geo_ext") and obs_size != layout.V4_OBS_TOTAL:
+            raise ValueError(f"Bopl v5 geo_ext checkpoints require obs_size={layout.V4_OBS_TOTAL}, got {obs_size}")
         expected = layout.policy_v4_weights(hidden, num_layers, aim_fourier=aim_fourier, aim_ar=aim_ar, **v4_shape)
     else:
         if architecture == layout.ARCHITECTURE and obs_size == layout.OBS_SIZE:

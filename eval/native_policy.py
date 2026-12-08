@@ -40,7 +40,8 @@ REVISION = "42f70d6932c30ac977736f861006809c50168ba9"
 LIBRARY = ROOT / "native/artifacts/rl/libbopl_policy_eval.so"
 ARCHITECTURES = {"puffernet-mingru", layout.ARCHITECTURE, layout.V4_ARCHITECTURE}
 _V4_ABLATE_APPLIED = [None]   # the BOPL4_ABLATE value this process's v4 policies run under
-V4_SHAPE_KEYS = ("set_dim", "set_inner", "flat_dim", "ffn_dim", "critic_dim", "critic_privileged", "critic_detach", "mean_pool")
+V4_SHAPE_KEYS = ("set_dim", "set_inner", "flat_dim", "ffn_dim", "critic_dim", "critic_privileged", "critic_detach", "mean_pool",
+                 "ent_attn", "pre_ffn_dim", "critic_bins", "belief_aux", "geo_ext")
 HEAD_BOUNDS = [sum(layout.ACTION_SIZES[:i]) for i in range(layout.NUM_ATNS + 1)]  # logits row offsets per head
 
 
@@ -86,6 +87,9 @@ def _library(path):
     lib.bopl_policy_eval_create_aim.restype = ctypes.c_void_p
     lib.bopl_policy_eval_create_v4.argtypes = [array, ctypes.c_size_t, *([ctypes.c_int] * 5), ints]
     lib.bopl_policy_eval_create_v4.restype = ctypes.c_void_p
+    if hasattr(lib, "bopl_policy_eval_create_v4_ext"):
+        lib.bopl_policy_eval_create_v4_ext.argtypes = [array, ctypes.c_size_t, *([ctypes.c_int] * 5), ints, ctypes.c_int, ctypes.c_int]
+        lib.bopl_policy_eval_create_v4_ext.restype = ctypes.c_void_p
     lib.bopl_policy_eval_step_raw.argtypes = [ctypes.c_void_p, array, array, array, array]
     lib.bopl_policy_eval_step_raw.restype = None
     lib.bopl_policy_eval_game_logits.argtypes = [ctypes.c_void_p, array, ints, array]
@@ -108,7 +112,10 @@ class _Context:
         self.lib = lib
         if v4_shape is not None:
             shape = np.array([v4_shape[key] for key in V4_SHAPE_KEYS], dtype=np.int32)
-            self.handle = lib.bopl_policy_eval_create_v4(weights, weights.size, batch, hidden, layers, aim_fourier, aim_ar, shape)
+            if hasattr(lib, "bopl_policy_eval_create_v4_ext"):
+                self.handle = lib.bopl_policy_eval_create_v4_ext(weights, weights.size, batch, hidden, layers, aim_fourier, aim_ar, shape, len(shape), observations)
+            else:
+                self.handle = lib.bopl_policy_eval_create_v4(weights, weights.size, batch, hidden, layers, aim_fourier, aim_ar, shape[:8])
         else:
             self.handle = lib.bopl_policy_eval_create_aim(weights, weights.size, batch, observations, hidden, layers,
                                                           use_set, aim_fourier, aim_ar)
@@ -140,10 +147,11 @@ class NativePolicy:
         self.width = layout.decoder_logits(self.aim_fourier, self.aim_ar)  # decoder logit columns; the row is width + 1
         self.v4_shape = None
         if self.architecture == layout.V4_ARCHITECTURE:
-            # Policy v4: layout v4 rows, the sidecar's v4_shape sizes the network.
-            if self.obs_size != layout.V4_OBS_SIZE:
-                raise ValueError(f"Bopl v4 checkpoints require {layout.V4_OBS_SIZE} observation features")
+            # Policy v4 / Native v5: layout v4 rows (+ optional 24-float geo_ext), the sidecar's v4_shape sizes the network.
             self.v4_shape = {**layout.V4_DEFAULTS, **{k: int(v) for k, v in (v4_shape or {}).items() if k in layout.V4_DEFAULTS}}
+            allowed_obs = (layout.V4_OBS_TOTAL,) if self.v4_shape["geo_ext"] else (layout.V4_OBS_SIZE, layout.V4_OBS_TOTAL)
+            if self.obs_size not in allowed_obs:
+                raise ValueError(f"Bopl v4 checkpoints require obs_size in {allowed_obs}, got {self.obs_size}")
             expected = layout.policy_v4_weights(self.hidden, self.num_layers, aim_fourier=self.aim_fourier, aim_ar=self.aim_ar,
                                                 **self.v4_shape)
             # The writer ablation (bopl_obs_v4.h) is per player: Environment.set_layout(side,
@@ -201,8 +209,10 @@ class NativePolicy:
         """The raw decoder rows (batch, width + 1: aim block(s), buttons, hold, value) and the next state."""
         if observations.device.type != "cpu" or state.device.type != "cpu":
             raise ValueError("NativePolicy evaluates CPU tensors only")
-        if observations.ndim != 2 or observations.shape[1] != self.obs_size:
+        if observations.ndim != 2 or observations.shape[1] < self.obs_size:
             raise ValueError("Observation shape differs from native checkpoint")
+        if observations.shape[1] > self.obs_size:
+            observations = observations[:, :self.obs_size]
         batch = observations.shape[0]
         if batch < 1 or tuple(state.shape) != (self.num_layers, batch, self.hidden):
             raise ValueError("Recurrent state shape differs from native checkpoint")

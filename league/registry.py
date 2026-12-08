@@ -392,7 +392,7 @@ def shape_differs(theirs, ours):
     def comparable(shape):
         shape = dict(shape)
         if isinstance(shape.get('v4_shape'), dict):
-            shape['v4_shape'] = dict(shape['v4_shape'])
+            shape['v4_shape'] = {'ent_attn': 0, 'pre_ffn_dim': 0, 'critic_bins': 0, 'belief_aux': 0, 'geo_ext': 0, **shape['v4_shape']}
             shape['v4_shape']['ablate'] = int(shape['v4_shape'].get('ablate') or 0) & ~WRITER_REVISIONS
         return shape
     a, b = comparable(theirs), comparable(ours)
@@ -406,6 +406,16 @@ def writer_ablate(path):
         return None
     shape = json.loads(sidecar.read_text()).get('v4_shape')
     return int(shape.get('ablate') or 0) if isinstance(shape, dict) else None
+
+
+def trained_delay(path):
+    """A checkpoint's trained learner observation delay (0, 1, 5, 9) from its sidecar, or None."""
+    sidecar = Path(str(path) + '.json')
+    if not sidecar.is_file():
+        return None
+    cfg = json.loads(sidecar.read_text()).get('config') or {}
+    val = cfg.get('learner_delay_ticks', cfg.get('observation_delay_ticks'))
+    return int(val) if val is not None else None
 
 
 def policy_shape(path):

@@ -65,7 +65,8 @@ class GpuEvalTask(C.Structure):
         ("kits", C.c_uint8 * 6),
         ("bot_kind", C.c_uint8 * 2),
         ("bot_level", C.c_uint8 * 2),
-        ("pad", C.c_uint8 * 1),
+        ("delay", C.c_uint8 * 2),
+        ("pad", C.c_uint8 * 3),
         ("ablate", C.c_int32 * 2),
     ]
 
@@ -184,6 +185,10 @@ class FastV4Actor:
         self.aim_ar = self.policy.aim_ar
         self.mean_pool = bool(self.policy.shape["mean_pool"])
         self.ffn_dim = int(self.policy.shape["ffn_dim"])
+        self.ent_attn = int(self.policy.shape["ent_attn"])
+        self.pre_ffn_dim = int(self.policy.shape["pre_ffn_dim"])
+        self.geo_ext = bool(self.policy.shape["geo_ext"])
+        self.set_dim = int(self.policy.shape["set_dim"])
 
         # Pre-transpose & cast weights once for max GPU throughput
         w = self.policy.w
@@ -196,7 +201,12 @@ class FastV4Actor:
             w2_t = w[f"{sname}_w2"].to(set_dt).t().contiguous()
             emb = w["embedding"].to(set_dt).contiguous() if sname in policy_v4.SETS_WITH_EMBEDDING else None
             self.sets.append((sname, offset, count, width, id_col, w1_t, w2_t, emb))
+        self.w_ent_kv_t = w["ent_kv"].to(set_dt).t().contiguous() if self.ent_attn else None
+        self.w_ent_q_t = w["ent_q"].t().contiguous() if self.ent_attn else None
+        self.w_ent_q0 = w["ent_q0"].reshape(1, -1).contiguous() if self.ent_attn else None
         self.w_fusion_t = w["fusion"].to(set_dt).t().contiguous()
+        self.pre_ffn_in_t = w["pre_ffn_in"].t().contiguous() if self.pre_ffn_dim else None
+        self.pre_ffn_out_t = w["pre_ffn_out"].t().contiguous() if self.pre_ffn_dim else None
         self.mingru_t = [w[f"mingru{i}"].t().contiguous() for i in range(self.num_layers)]
         self.ffn_in_t = w["ffn_in"].t().contiguous() if self.ffn_dim else None
         self.ffn_out_t = w["ffn_out"].t().contiguous() if self.ffn_dim else None
@@ -223,7 +233,13 @@ class FastV4Actor:
     ) -> tuple[torch.Tensor, torch.Tensor]:
         B = obs.shape[0]
         obs_s = obs.to(self.set_dt)
-        parts = [F.relu(obs_s[:, : layout.V4_FLAT] @ self.w_flat_t)]
+        if self.geo_ext:
+            flat_in = torch.cat([obs_s[:, : layout.V4_FLAT], obs_s[:, layout.V4_OBS_GEO_OFFSET : layout.V4_OBS_TOTAL]], dim=-1)
+        else:
+            flat_in = obs_s[:, : layout.V4_FLAT]
+        flat_act = F.relu(flat_in @ self.w_flat_t)
+        parts = [flat_act]
+        h_ent = valid_ent = None
         for sname, offset, count, width, id_col, w1_t, w2_t, emb in self.sets:
             rows = obs_s[:, offset : offset + count * width].view(B, count, width)
             valid = rows[:, :, 0] != 0
@@ -238,6 +254,8 @@ class FastV4Actor:
             h = F.relu(h)
             h = F.relu(h @ w2_t)
             h = h * valid.unsqueeze(-1).to(self.set_dt)
+            if sname == "entity" and self.ent_attn:
+                h_ent, valid_ent = h, valid
             p_max = h.max(dim=1).values
             if self.mean_pool:
                 n = valid.sum(dim=1, keepdim=True).to(self.set_dt).clamp(min=1)
@@ -247,8 +265,27 @@ class FastV4Actor:
             parts.append(p_max)
             parts.append(p_mean)
 
+        if self.ent_attn:
+            D = self.set_dim
+            H_e = self.ent_attn
+            dh = D // H_e
+            kv = (h_ent @ self.w_ent_kv_t).float()
+            K = kv[:, :, :D].view(B, layout.V4_ENTITIES, H_e, dh)
+            V = kv[:, :, D:].view(B, layout.V4_ENTITIES, H_e, dh)
+            q = (flat_act.float() @ self.w_ent_q_t + self.w_ent_q0).view(B, H_e, dh)
+            sc = torch.einsum("bhd,brhd->bhr", q, K) * (dh ** -0.5)
+            sc = sc.masked_fill(~valid_ent.unsqueeze(1), -1e30)
+            mx = sc.max(dim=-1, keepdim=True).values
+            e = torch.exp(sc - mx) * valid_ent.unsqueeze(1).float()
+            denom = e.sum(dim=-1, keepdim=True)
+            probs = torch.where(denom > 0, e / denom.clamp(min=1e-30), torch.zeros_like(e))
+            attn_out = torch.einsum("bhr,brhd->bhd", probs, V).reshape(B, D).to(self.set_dt)
+            parts.append(attn_out)
+
         u = (torch.cat(parts, dim=-1) @ self.w_fusion_t).float()
         u = F.layer_norm(u, (self.hidden,), eps=policy_v4.LN_EPS)
+        if self.pre_ffn_dim:
+            u = u + F.silu(u @ self.pre_ffn_in_t) @ self.pre_ffn_out_t
 
         x = u
         new_states = []
@@ -338,6 +375,8 @@ def build_schedule(
     max_ticks: int = 10800,
     pa: dict[str, Any] | None = None,
     pb: dict[str, Any] | None = None,
+    delay_a: int = 9,
+    delay_b: int = 9,
 ) -> tuple[list[dict[str, Any]], C.Array]:
     rng = np.random.default_rng(seed_base)
     order = list(maps)
@@ -374,6 +413,8 @@ def build_schedule(
             sa, sb = side, 1 - side
             t.ablate[sa] = pa["ablate"] if pa else 0
             t.ablate[sb] = pb["ablate"] if pb else 0
+            t.delay[sa] = int(delay_a)
+            t.delay[sb] = int(delay_b)
             t.bot_kind[sa] = pa["bot_kind"] if (pa and pa["kind"] == "bot") else 0
             t.bot_level[sa] = pa["bot_level"] if (pa and pa["kind"] == "bot") else 0
             t.bot_kind[sb] = pb["bot_kind"] if (pb and pb["kind"] == "bot") else 0
@@ -395,6 +436,8 @@ def evaluate_matchup(
     n_threads: int = 12,
     max_ticks: int = 10800,
     delay_ticks: int = 9,
+    delay_a: int | None = None,
+    delay_b: int | None = None,
     device: str = "cuda",
     use_bf16: bool = True,
     temp_a: tuple[float, float, float] = (1.0, 1.0, 1.0),
@@ -422,6 +465,9 @@ def evaluate_matchup(
         if a_kits is None and pa["name"] not in ("uniform-easy", "uniform-medium", "uniform-hard"):
             a_kits = [list(DEFAULT_LOADOUT)]
 
+    eff_delay_a = delay_ticks if delay_a is None else int(delay_a)
+    eff_delay_b = delay_ticks if delay_b is None else int(delay_b)
+    ring_delay = 9 if (eff_delay_a != 0 or eff_delay_b != 0) else 0
     meta_rows, c_tasks = build_schedule(
         pairs=pairs,
         seed_base=seed_base,
@@ -432,12 +478,14 @@ def evaluate_matchup(
         max_ticks=max_ticks,
         pa=pa,
         pb=pb,
+        delay_a=eff_delay_a,
+        delay_b=eff_delay_b,
     )
     n_games = len(meta_rows)
     slots = min(n_slots, n_games)
 
     t0 = time.perf_counter()
-    pool = lib.gpu_eval_open(slots, min(n_threads, slots), delay_ticks)
+    pool = lib.gpu_eval_open(slots, min(n_threads, slots), ring_delay)
     if not pool:
         raise RuntimeError("gpu_eval_open failed")
     try:
@@ -666,6 +714,8 @@ def main() -> int:
     p.add_argument("--max-ticks", type=int, default=10800)
     p.add_argument("--temp-a", default="1.0")
     p.add_argument("--temp-b", default="1.0")
+    p.add_argument("--delay-a", type=int, choices=(0, 1, 5, 9), default=9, help="Observation delay for A in ticks (0, 1, 5, 9)")
+    p.add_argument("--delay-b", type=int, choices=(0, 1, 5, 9), default=9, help="Observation delay for B in ticks (0, 1, 5, 9)")
     p.add_argument("--fp32", action="store_true")
     p.add_argument("--device", default="cuda")
     p.add_argument("--games-out", type=Path, default=None)
@@ -685,6 +735,8 @@ def main() -> int:
         n_slots=args.slots,
         n_threads=args.threads,
         max_ticks=args.max_ticks,
+        delay_a=args.delay_a,
+        delay_b=args.delay_b,
         device=args.device,
         use_bf16=not args.fp32,
         temp_a=_parse_temp(args.temp_a),

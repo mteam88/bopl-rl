@@ -68,6 +68,13 @@ enum {
     BOPL4_OBS_SLIME_OFFSET=BOPL4_OBS_ENTITY_OFFSET+BOPL4_ENTITIES*BOPL4_ENTITY_FEATURES,
     BOPL4_OBS_PRIVILEGED_OFFSET=BOPL4_OBS_SLIME_OFFSET+BOPL4_SLIMES*BOPL4_SLIME_FEATURES,
     BOPL4_OBS_SIZE=BOPL4_OBS_PRIVILEGED_OFFSET+BOPL4_PRIVILEGED,                /* 4812 */
+    /* Native v5 legal 9-tick dead-reckoned self + terrain + opponent ring-out geometry
+     * (bopl_rays_v4.h bopl4f_geo_ext). Placed after BOPL4_OBS_SIZE so every legacy v4
+     * offset (0..4812) stays unchanged and all legacy .bin checkpoints remain loadable. */
+    BOPL4_GEO_EXT=24,
+    BOPL4_OBS_GEO_OFFSET=BOPL4_OBS_SIZE,                                        /* 4812 */
+    BOPL4_OBS_TOTAL=BOPL4_OBS_GEO_OFFSET+BOPL4_GEO_EXT,                         /* 4836 */
+    BOPL4_BELIEF_DIM=128,
     BOPL4_SLOT_ABILITY_ID=BOPL4_SLOT_FEATURES-1,
     BOPL4_ENTITY_ABILITY_ID=BOPL4_ENTITY_FEATURES-1,
     /* Layout v4.1 (BOPL4_ABLATE_AIM): the down rays at -135 and -45 degrees
@@ -81,17 +88,21 @@ enum {
      * (bopl_rays_v4.h bopl4f_line). */
     BOPL4_LINE_RAY=BOPL4_RAYS_AROUND+3,
     /* Row memory of every observation buffer shared by the layouts. */
-    BOPL_OBS_STRIDE=BOPL4_OBS_SIZE>BOPL_OBS_SIZE?BOPL4_OBS_SIZE:BOPL_OBS_SIZE
+    BOPL_OBS_STRIDE=BOPL4_OBS_TOTAL>BOPL_OBS_SIZE?BOPL4_OBS_TOTAL:BOPL_OBS_SIZE
 };
 #ifdef __cplusplus
 static_assert(BOPL4_OBS_SIZE==4812, "layout v4 size");
+static_assert(BOPL4_OBS_TOTAL==4836 && BOPL_OBS_STRIDE%4==0, "layout v5 geo_ext stride");
 #else
 _Static_assert(BOPL4_OBS_SIZE==4812, "layout v4 size");
+_Static_assert(BOPL4_OBS_TOTAL==4836 && BOPL_OBS_STRIDE%4==0, "layout v5 geo_ext stride");
 #endif
 
 /* Network shape defaults; the trainer flags and
  * the checkpoint sidecar override them, the evaluator reads the sidecar. */
 enum { BOPL4_SET_DIM=128, BOPL4_SET_INNER=128, BOPL4_FLAT_DIM=256, BOPL4_FFN_DIM=512, BOPL4_CRITIC_DIM=512 };
+#define BOPL4_CRITIC_VMIN (-2.5f)
+#define BOPL4_CRITIC_VMAX (2.5f)
 
 #define BOPL4_VELOCITY_SCALE 100.0
 #define BOPL4_POSITION_SCALE 64.0

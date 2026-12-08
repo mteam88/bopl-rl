@@ -53,6 +53,10 @@ enum { BOPL4F_FAN=1, BOPL4F_HALF=2, BOPL4F_AIM=4, BOPL4F_WATER=8, BOPL4F_AIMED=1
 typedef struct {
     int32_t flags, axis_count, rot_count, circle_count;
     float x, y, svx, svy, water_top, aim_dx, aim_dy, enemy_x, enemy_y;
+    /* Legal dead-reckoning self metadata (from delayed frame only):
+     * geo_meta bits: 0..3 delay_ticks, 4 is_space, 5 grounded, 6 in_ab, 7 suppress, 8 alive. */
+    float geo_scale, geo_ts, geo_sin, geo_cos;
+    uint32_t geo_meta;
     uint64_t axis_lethal, rot_lethal, rot_skew;
     float axis_cx[BOPL4F_WALLS], axis_cy[BOPL4F_WALLS], axis_ex[BOPL4F_WALLS], axis_ey[BOPL4F_WALLS], axis_radius[BOPL4F_WALLS];
     float rot_cx[BOPL4F_WALLS], rot_cy[BOPL4F_WALLS], rot_rx[BOPL4F_WALLS], rot_ry[BOPL4F_WALLS], rot_ux[BOPL4F_WALLS],
@@ -61,6 +65,26 @@ typedef struct {
     float cx[BOPL4F_CIRCLES], cy[BOPL4F_CIRCLES], cr[BOPL4F_CIRCLES], cvx[BOPL4F_CIRCLES], cvy[BOPL4F_CIRCLES];
     int32_t cclass[BOPL4F_CIRCLES];
 } Bopl4Scene;
+
+BOPL4F_FN void bopl4_scene_set_geo(Bopl4Scene *s, float scale, float ts, float sin_r, float cos_r,
+                                   int delay_ticks, int is_space, int grounded, int in_ab, int suppress, int alive) {
+    if (scale < 0.25f) scale = 0.25f;
+    if (scale > 3.0f) scale = 3.0f;
+    if (ts < 0.0f) ts = 0.0f;
+    if (ts > 2.0f) ts = 2.0f;
+    if (delay_ticks < 0) delay_ticks = 0;
+    if (delay_ticks > 15) delay_ticks = 15;
+    s->geo_scale = scale;
+    s->geo_ts = ts;
+    s->geo_sin = sin_r;
+    s->geo_cos = cos_r;
+    s->geo_meta = ((uint32_t)delay_ticks & 15u)
+                | (is_space ? 16u : 0u)
+                | (grounded ? 32u : 0u)
+                | (in_ab ? 64u : 0u)
+                | (suppress ? 128u : 0u)
+                | (alive ? 256u : 0u);
+}
 /* The fan's and the landing test's directions (host-computed constants). */
 typedef struct { float fan[BOPL4_RAYS][2], dash[16][2]; } Bopl4Dirs;
 /* Each wall's SDF at the body, for the culling. */
@@ -271,10 +295,10 @@ BOPL4F_FN void bopl4f_line_finish(float t, float len, uint32_t ground, float *ou
 }
 
 /* The scene as shipped in a packed slot (bopl_obs_pack.h): BOPL4F_SCENE_HEAD
- * words (flags, the three counts, the 9 scalars, the three masks as low/high
+ * words (flags, the three counts, the 9 scalars, 5 geo scalars/meta, the three masks as low/high
  * words), then each array cut to its count: the aligned walls' 5, the rotated
  * walls' 9, the circles' 5 and their classes. */
-enum { BOPL4F_SCENE_HEAD=19 };
+enum { BOPL4F_SCENE_HEAD=24 };
 BOPL4F_FN int bopl4f_scene_words(const Bopl4Scene *s) {
     return BOPL4F_SCENE_HEAD+5*s->axis_count+9*s->rot_count+6*s->circle_count;
 }
@@ -283,9 +307,10 @@ static void bopl4f_scene_write(const Bopl4Scene *s, float *out) {
     int na=s->axis_count, nr=s->rot_count, nc=s->circle_count;
     uint32_t masks[6]={(uint32_t)s->axis_lethal, (uint32_t)(s->axis_lethal>>32), (uint32_t)s->rot_lethal,
                        (uint32_t)(s->rot_lethal>>32), (uint32_t)s->rot_skew, (uint32_t)(s->rot_skew>>32)};
-    bopl4f_scene_put(out, &s->flags, 4);   /* flags and the counts */
-    bopl4f_scene_put(out+4, &s->x, 9);     /* x .. enemy_y */
-    bopl4f_scene_put(out+13, masks, 6);
+    bopl4f_scene_put(out, &s->flags, 4);        /* flags and the counts */
+    bopl4f_scene_put(out+4, &s->x, 9);          /* x .. enemy_y */
+    bopl4f_scene_put(out+13, &s->geo_scale, 5); /* geo_scale .. geo_meta */
+    bopl4f_scene_put(out+18, masks, 6);
     out+=BOPL4F_SCENE_HEAD;
     const float *axis[5]={s->axis_cx, s->axis_cy, s->axis_ex, s->axis_ey, s->axis_radius};
     const float *rot[9]={s->rot_cx, s->rot_cy, s->rot_rx, s->rot_ry, s->rot_ux, s->rot_uy, s->rot_ex, s->rot_ey, s->rot_radius};
@@ -298,6 +323,186 @@ static void bopl4f_scene_write(const Bopl4Scene *s, float *out) {
 BOPL4F_FN void bopl4f_anchor(const Bopl4Scene *s, Bopl4Anchor *a) {
     for (int k=0; k<s->axis_count; k++) a->axis[k]=bopl4f_axis_sdf(s, k, s->x, s->y);
     for (int k=0; k<s->rot_count; k++) a->rot[k]=bopl4f_rot_sdf(s, k, s->x, s->y);
+}
+
+/* Native v5 legal dead-reckoned present self kinematics + terrain + opponent ring-out geometry (24 floats).
+ * Shared bit-exact between CPU (bopl_puffer.h / gpu_eval.c / bopl_agent.c) and GPU (bopl_rays_v4.cu).
+ * Uses strictly delayed scene `s` + own known last 3 decisions `prev26` (BOPL4_OBS_PREVIOUS_OFFSET). */
+BOPL4F_FN float bopl4f_clamp(float v, float lo, float hi) { v=v<hi?v:hi; return v>lo?v:lo; }
+BOPL4F_FN void bopl4f_sdf_grad(const Bopl4Scene *s, Bopl4Mask m, float x, float y, float *out_sdf, float *out_nx, float *out_ny) {
+    if (!(m.axis|m.rot)) { *out_sdf=40.0f; *out_nx=0.0f; *out_ny=1.0f; return; }
+    float d=bopl4f_sdf(s, m, x, y);
+    float h=0.05f;
+    float gx=bopl4f_sdf(s, m, x+h, y)-bopl4f_sdf(s, m, x-h, y);
+    float gy=bopl4f_sdf(s, m, x, y+h)-bopl4f_sdf(s, m, x, y-h);
+    float len=bopl4f_sqrt(gx*gx+gy*gy);
+    *out_sdf=d;
+    if (len>1e-5f) { *out_nx=bopl4f_div(gx, len); *out_ny=bopl4f_div(gy, len); }
+    else { *out_nx=0.0f; *out_ny=1.0f; }
+}
+BOPL4F_FN float bopl4f_edge_dist(const Bopl4Scene *s, Bopl4Mask all, int walls, int water, float wt, float x, float y, float drop, int side) {
+    float step=side?1.5f:-1.5f;
+    int first_wall=9, first_drop=9;
+    if (walls) {
+        for (int k=1; k<=8; k++) if (bopl4f_sdf(s, all, x+step*(float)k, y)<0.3f) { first_wall=k; break; }
+    }
+    float threshold=drop+4.0f;
+    if (water && y>wt && !(y-wt>threshold)) {
+        /* water within threshold */
+    } else if (!walls) {
+        if (32.0f>threshold) first_drop=1;
+    } else {
+        float lim=bopl4f_next_up(threshold);
+        for (int k=1; k<first_wall; k++) {
+            float d=bopl4f_march(s, all, x+step*(float)k, y, 0.0f, -1.0f, 32.0f, lim, 0);
+            if (d>threshold) { first_drop=k; break; }
+        }
+    }
+    int k=first_wall<first_drop?first_wall:first_drop;
+    return bopl4f_div(k<=8?1.5f*(float)k:(float)BOPL4_DASH_LENGTH, (float)BOPL4_DASH_LENGTH);
+}
+BOPL4F_FN void bopl4f_geo_ext(const Bopl4Scene *s, const float *prev26, float *out) {
+    for (int i=0; i<BOPL4_GEO_EXT; i++) out[i]=0.0f;
+    const uint32_t meta=s->geo_meta;
+    const int n_ticks=(int)(meta&15u);
+    const int is_space=(meta&16u)!=0;
+    int grounded=(meta&32u)!=0;
+    const int in_ab=(meta&64u)!=0;
+    const int suppress=(meta&128u)!=0;
+    const int alive=(meta&256u)!=0;
+    const int walls=s->axis_count+s->rot_count;
+    const int water=(s->flags&BOPL4F_WATER)!=0;
+    const float wt=s->water_top;
+    const Bopl4Mask all=bopl4f_all(s);
+    const Bopl4Mask solid={all.axis&~s->axis_lethal, all.rot&~s->rot_lethal};
+    const Bopl4Mask lethal_walls={s->axis_lethal, s->rot_lethal};
+    const float rad=0.76f*(s->geo_scale>0.0f?s->geo_scale:1.0f);
+    const float ts=s->geo_ts;
+    const float sx=s->x, sy=s->y;
+    float px=sx, py=sy, vx=s->svx, vy=s->svy;
+    float nx=grounded?-s->geo_sin:0.0f, ny=grounded?s->geo_cos:1.0f;
+    int just_landed=0;
+
+    if (alive && n_ticks>0 && ts>0.05f && prev26) {
+        const float dt=bopl4f_div(ts, 60.0f);
+        /* Decision age mapping from previous[26]: age 0 -> prev26[0..6], age 1 -> prev26[12..18], age 2 -> prev26[19..25].
+         * Tick st in [0, n_ticks) is (n_ticks - 1 - st) ticks before now, so dec_age = (n_ticks - 1 - st) / 4. */
+        int prev_jump=0;
+        {
+            int pre_age=n_ticks/4;
+            if (pre_age>2) pre_age=2;
+            const float *ha=pre_age==0?prev26:(pre_age==1?prev26+12:prev26+19);
+            prev_jump=(ha[3]>0.5f);
+        }
+        for (int st=0; st<n_ticks; st++) {
+            int age=(n_ticks-1-st)/4;
+            if (age<0) age=0;
+            if (age>2) age=2;
+            const float *ha=age==0?prev26:(age==1?prev26+12:prev26+19);
+            float in_x=(ha[0]>0.5f)?0.0f:ha[1];
+            int jump_held=(ha[3]>0.5f);
+            int jump_edge=jump_held && !prev_jump;
+            prev_jump=jump_held;
+
+            if (grounded && !suppress) {
+                if (jump_edge && !in_ab) {
+                    float amt=bopl4f_clamp(0.5f*(ny+1.0f), 0.25f, 1.0f);
+                    float tx=ny, ty=-nx;
+                    float gs=vx*tx+vy*ty;
+                    vx=tx*gs+nx*(0.6f*45.0f);
+                    vy=ty*gs+amt*45.0f;
+                    px+=vx*0.01f; py+=vy*0.01f;
+                    grounded=0;
+                } else {
+                    float tx=ny, ty=-nx;
+                    float gs=vx*tx+vy*ty;
+                    float target=(!in_ab)?(in_x*19.0f):0.0f;
+                    float step_dv=180.0f*dt;
+                    float diff=target-gs;
+                    if (diff>step_dv) diff=step_dv;
+                    else if (diff<-step_dv) diff=-step_dv;
+                    gs+=diff;
+                    vx=tx*gs; vy=ty*gs;
+                    px+=vx*dt; py+=vy*dt;
+                    float sdf_c, cnx, cny;
+                    bopl4f_sdf_grad(s, solid, px, py, &sdf_c, &cnx, &cny);
+                    if (sdf_c<=rad+0.35f) {
+                        px+=cnx*(rad-sdf_c); py+=cny*(rad-sdf_c);
+                        nx=cnx; ny=cny;
+                    } else grounded=0;
+                }
+            } else {
+                float g=(is_space?0.85f:1.7f)*ts;
+                vy-=g+bopl4f_div(g, 45.0f)*vy;
+                if (!suppress && !in_ab) {
+                    float aa=3.0f*ts;
+                    vx+=in_x*aa-bopl4f_div(aa, 22.0f)*vx;
+                }
+                px+=vx*dt; py+=vy*dt;
+                float sdf_c, cnx, cny;
+                bopl4f_sdf_grad(s, solid, px, py, &sdf_c, &cnx, &cny);
+                if (sdf_c<=rad+0.05f && (vx*cnx+vy*cny)<=1.0f) {
+                    px+=cnx*(rad-sdf_c); py+=cny*(rad-sdf_c);
+                    nx=cnx; ny=cny;
+                    float tx=ny, ty=-nx;
+                    float gs=vx*tx+vy*ty;
+                    vx=tx*gs; vy=ty*gs;
+                    grounded=1; just_landed=1;
+                }
+            }
+        }
+    }
+
+    const float cap=(float)BOPL4_RAY_LENGTH;
+    float dr_right=walls?bopl4f_march(s, all, px, py,  1.0f,  0.0f, cap, cap, 0):cap;
+    float dr_up   =walls?bopl4f_march(s, all, px, py,  0.0f,  1.0f, cap, cap, 0):cap;
+    float dr_left =walls?bopl4f_march(s, all, px, py, -1.0f,  0.0f, cap, cap, 0):cap;
+    float dr_down =walls?bopl4f_march(s, all, px, py,  0.0f, -1.0f, cap, cap, 0):cap;
+    float dr_drop=dr_down;
+    if (water && py>wt && py-wt<dr_drop) dr_drop=py-wt;
+    float dr_edge_l=bopl4f_edge_dist(s, all, walls, water, wt, px, py, dr_drop, 0);
+    float dr_edge_r=bopl4f_edge_dist(s, all, walls, water, wt, px, py, dr_drop, 1);
+    float dr_water=water?bopl4f_clip(bopl4f_div(py-wt, 32.0f)):1.0f;
+    float dr_lethal=16.0f;
+    if (lethal_walls.axis|lethal_walls.rot) {
+        float d=bopl4f_sdf(s, lethal_walls, px, py);
+        if (d<dr_lethal) dr_lethal=d;
+    }
+    float dr_sdf, dr_nx, dr_ny;
+    bopl4f_sdf_grad(s, solid, px, py, &dr_sdf, &dr_nx, &dr_ny);
+
+    out[0] =bopl4f_clamp(bopl4f_div(px-sx, 16.0f), -2.0f, 2.0f);
+    out[1] =bopl4f_clamp(bopl4f_div(py-sy, 16.0f), -2.0f, 2.0f);
+    out[2] =bopl4f_clamp(vx*0.025f, -4.0f, 4.0f);
+    out[3] =bopl4f_clamp(vy*0.025f, -4.0f, 4.0f);
+    out[4] =(float)grounded;
+    out[5] =(float)just_landed;
+    out[6] =bopl4f_div(dr_drop, cap);
+    out[7] =dr_edge_l;
+    out[8] =dr_edge_r;
+    out[9] =dr_water;
+    out[10]=bopl4f_div(dr_lethal, 16.0f);
+    out[11]=bopl4f_clamp(bopl4f_div(dr_sdf, 16.0f), -2.0f, 2.5f);
+    out[12]=dr_nx;
+    out[13]=dr_ny;
+    out[14]=bopl4f_div(dr_left, cap);
+    out[15]=bopl4f_div(dr_right, cap);
+    int has_ground=(dr_down<25.0f) && (!water || (py-dr_down)>wt+0.1f);
+    out[16]=(float)has_ground;
+    out[17]=water?bopl4f_clamp(1.0f-bopl4f_div(py-wt, 12.0f), 0.0f, 1.0f):0.0f;
+    out[18]=bopl4f_div(dr_up, cap);
+    out[19]=(dr_drop>=20.0f || dr_lethal<4.0f)?1.0f:0.0f;
+
+    if (s->flags&BOPL4F_ENEMY) {
+        float ex=s->enemy_x, ey=s->enemy_y;
+        float opp_down=walls?bopl4f_march(s, all, ex, ey, 0.0f, -1.0f, cap, cap, 0):cap;
+        float opp_drop=opp_down;
+        if (water && ey>wt && ey-wt<opp_drop) opp_drop=ey-wt;
+        out[20]=bopl4f_div(opp_drop, cap);
+        out[21]=water?bopl4f_clip(bopl4f_div(ey-wt, 32.0f)):1.0f;
+        out[22]=bopl4f_edge_dist(s, all, walls, water, wt, ex, ey, opp_drop, 0);
+        out[23]=bopl4f_edge_dist(s, all, walls, water, wt, ex, ey, opp_drop, 1);
+    }
 }
 
 #ifndef __CUDACC__

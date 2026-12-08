@@ -19,7 +19,9 @@ struct V4Check {
     v4::EncActs* ea = nullptr; v4::DecActs* da = nullptr;
     Allocator params{}, activations{}, gradients{};
     PrecisionTensor obs{};
-    FloatTensor grad_logits{}, grad_value{}, none{};
+    FloatTensor grad_logits{}, grad_value{}, returns{}, none{};
+    float hl_vf_scale = 0.0f, belief_scale = 0.0f;
+    bool use_v5_targets = false;
     float* obs_tb = nullptr; int* idx = nullptr; long obs_tb_elems = 0; int gather_T = 0, gather_B = 0;
     int batch = 0, hidden = 0, od = 0;
     cudaStream_t stream = nullptr;
@@ -37,7 +39,9 @@ struct V4Check {
     }
     void pass() {
         forward();
+        if (use_v5_targets) bopl_v4_set_train_targets(returns.data, hl_vf_scale, belief_scale);
         PrecisionTensor g = v4::dec_backward(dw, da, grad_logits, none, grad_value, stream);
+        if (use_v5_targets) bopl_v4_set_train_targets(nullptr, 0.0f, 0.0f);
         v4::enc_backward(ew, ea, g, stream);
     }
     void reset_graph() {
@@ -65,6 +69,7 @@ extern "C" void* bopl_v4_check_create(int batch, int hidden, int od) {
         c->obs = {.shape = {batch, BOPL_OBS_STRIDE}}; alloc_register(&c->activations, &c->obs);
         c->grad_logits = {.shape = {batch, od}}; alloc_register(&c->activations, &c->grad_logits);
         c->grad_value = {.shape = {batch}}; alloc_register(&c->activations, &c->grad_value);
+        c->returns = {.shape = {batch}}; alloc_register(&c->activations, &c->returns);
         checked(alloc_create(&c->params)); checked(alloc_create(&c->activations)); checked(alloc_create(&c->gradients));
         checked(cudaDeviceSynchronize());
         if (c->params.total_bytes != c->gradients.total_bytes) throw std::runtime_error("Weight and gradient layout differ");
@@ -192,5 +197,22 @@ extern "C" int bopl_v4_check_profile(void* context, char* names, double* ms, int
         ms[n] = t; strncpy(names + 64 * n, v4::g_prof.name[i], 63); names[64 * n + 63] = 0;
     }
     return n;
+}
+extern "C" int bopl_v4_check_set_targets(void* context, const float* returns, float hl_vf_scale, float belief_scale) {
+    auto* c = (V4Check*)context;
+    try {
+        c->reset_graph();
+        if (returns) {
+            checked(cudaMemcpyAsync(c->returns.data, returns, numel(c->returns.shape) * sizeof(float), cudaMemcpyHostToDevice, c->stream));
+            c->hl_vf_scale = hl_vf_scale;
+            c->belief_scale = belief_scale;
+            c->use_v5_targets = true;
+        } else {
+            c->hl_vf_scale = 0.0f;
+            c->belief_scale = 0.0f;
+            c->use_v5_targets = false;
+        }
+        return 0;
+    } catch (const std::exception& e) { last_error = e.what(); return 1; }
 }
 extern "C" void bopl_v4_check_close(void* context) { delete (V4Check*)context; }

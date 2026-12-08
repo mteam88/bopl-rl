@@ -132,7 +132,9 @@ __device__ static void br4_scene_load(const float* __restrict__ slot, int at, Br
         s->flags = w[0]; s->axis_count = na; s->rot_count = nr; s->circle_count = nc;
         s->x = in[4]; s->y = in[5]; s->svx = in[6]; s->svy = in[7]; s->water_top = in[8];
         s->aim_dx = in[9]; s->aim_dy = in[10]; s->enemy_x = in[11]; s->enemy_y = in[12];
-        const uint32_t* m = (const uint32_t*)in + 13;
+        s->geo_scale = in[13]; s->geo_ts = in[14]; s->geo_sin = in[15]; s->geo_cos = in[16];
+        s->geo_meta = ((const uint32_t*)in)[17];
+        const uint32_t* m = (const uint32_t*)in + 18;
         s->axis_lethal = m[0] | (uint64_t)m[1] << 32; s->rot_lethal = m[2] | (uint64_t)m[3] << 32; s->rot_skew = m[4] | (uint64_t)m[5] << 32;
     }
     in += BOPL4F_SCENE_HEAD;
@@ -242,7 +244,7 @@ static_assert(sizeof(Br4Meta) % 8 == 0, "copied by words");
 struct Br4ERow : Br4Meta {
     const unsigned char* sectors;               // per entity
     Bopl4Scene* scene;
-    int E, S, P, time_stop, nan;
+    int E, S, P, time_stop, nan, delay_ticks;
     float aim_dx, aim_dy;
     const BoplRlSlime* bodies[BOPL4_PLAYERS];   // per player: bopl_controlling_slime
     Bopl4Enemy candidate[BOPL4_PLAYERS];        // per player: bopl4_enemy_candidate
@@ -297,7 +299,7 @@ __global__ void __launch_bounds__(BR4E_THREADS, 4) bopl4_encode_rows(const float
         if (valid) {
             const Bopl4StateHead* head = (const Bopl4StateHead*)slot;
             w.a = (int)head->player; w.ablation = (int)head->ablation; w.flags = (int)head->flags; w.max_ticks = (int)head->max_episode_ticks;
-            w.E = (int)head->entity_count; w.S = (int)head->slime_count;
+            w.E = (int)head->entity_count; w.S = (int)head->slime_count; w.delay_ticks = (int)head->delay_ticks;
             w.aim_dx = head->aim_dx; w.aim_dy = head->aim_dy; w.enemy_dx = head->enemy_dx; w.enemy_dy = head->enemy_dy;
             const BoplRlHeader* header = (const BoplRlHeader*)(slot + BOPL4_STATE_OFFSET);
             w.P = header->player_count < BOPL4_PLAYERS ? (int)header->player_count : BOPL4_PLAYERS;
@@ -498,6 +500,18 @@ __global__ void __launch_bounds__(BR4E_THREADS, 4) bopl4_encode_rows(const float
                         w.enemy = enemy; w.enemy_controller = enemy_controller;
                         w.slime_count = w.c.visible_slimes = __popc(vm);   // at most BOPL4_SLIMES
                         bopl4_scene_head(w.scene, w.ablation, self_x, self_y, w.vx, w.vy, (w.flags & BOPL4_STATE_AIMED) != 0, w.aim_dx, w.aim_dy, &w.enemy);
+                        float self_sin = 0.0f, self_cos = 0.0f;
+                        if (controller) {
+                            const int ci = (int)(controller - w.st.slimes);
+                            self_sin = w.trig[2 * ci]; self_cos = w.trig[2 * ci + 1];
+                        }
+                        const int geo_space = (w.flags & BOPL4_STATE_SPACE) != 0;
+                        const int geo_grounded = (controller != NULL) && controller->state != 2 && controller->state != 8 && controller->state != 10;
+                        const int geo_in_ab = (controller != NULL) && ((controller->flags & BOPL_SLIME_IN_ABILITY) != 0);
+                        const int geo_suppress = (controller != NULL) && ((controller->flags & BOPL_SLIME_SUPPRESS_INPUT) != 0);
+                        const int geo_alive = (controller != NULL) && self->alive_bodies > 0;
+                        bopl4_scene_set_geo(w.scene, (float)bopl_fix(self->scale), (float)bopl_fix(w.st.header.player_time_scale),
+                                            self_sin, self_cos, w.delay_ticks, geo_space, geo_grounded, geo_in_ab, geo_suppress, geo_alive);
                     }
                 } else {
                     // The slots of the slimes not hidden (or forced: a controlling body), in index order
@@ -1118,6 +1132,8 @@ __device__ static void br4_rays(const float* __restrict__ packed, float* __restr
     const Bopl4Scene& s = sh.s;
     if (!(s.flags & BOPL4F_FAN)) {
         for (int k = i; k < BOPL4_TERRAIN + BOPL4_RAYS * BOPL4_RAY_FEATURES; k += blockDim.x) region[k] = 0.0f;
+        if (i == 0) bopl4f_geo_ext(&sh.s, dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_PREVIOUS_OFFSET,
+                                   dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_GEO_OFFSET);
         if (!(s.flags & BOPL4F_AIM)) return;
         if (i >= BR4_MISC) br4_aim_rays(sh, i - BR4_MISC, sh.aim_out);
         __syncthreads();
@@ -1209,6 +1225,8 @@ __device__ static void br4_rays(const float* __restrict__ packed, float* __restr
         __syncwarp();
         if ((s.flags & BOPL4F_AIM) && gt < 2 * BOPL4_RAY_FEATURES)
             (gt < BOPL4_RAY_FEATURES ? aim : los)[gt % BOPL4_RAY_FEATURES] = sh.aim_out[gt / BOPL4_RAY_FEATURES][gt % BOPL4_RAY_FEATURES];
+        if (gt == 0) bopl4f_geo_ext(&sh.s, dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_PREVIOUS_OFFSET,
+                                    dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_GEO_OFFSET);
     }
 }
 

@@ -78,6 +78,9 @@ void my_init(Env *env, Dict *kwargs) {
         env->telemetry=(float*)(uintptr_t)telemetry->value+(size_t)index*env->players*BOPL_TELEMETRY_SIZE;
     }
     env->observation_delay=option(kwargs, "observation_delay", 9);
+    int learner_delay=option(kwargs, "learner_delay", env->observation_delay);
+    if (!bopl_delay_valid(learner_delay)) { fprintf(stderr, "Bopl RL: bad learner_delay %d\n", learner_delay); abort(); }
+    env->learner_delay=learner_delay+1;
     env->repeat=option(kwargs, "action_repeat", 4);
     env->random_maps=option(kwargs, "random_maps", 0);
     /* option() travels through a double. Four exact 31-bit chunks reconstruct
@@ -348,6 +351,13 @@ int bopl_bank_kits_install(int bank, const int *rows, int count) {
 int bopl_bank_ablate_install(int bank, int mask) {
     if (bank<0 || bank>=BOPL_MAX_BANKS || mask<-1 || (mask>=0 && !bopl4_ablation_valid(mask))) return -1;
     __atomic_store_n(&bopl_bank_ablate[bank], mask+1, __ATOMIC_RELAXED);
+    return 0;
+}
+/* Observation delay (0, 1, 5, 9 ticks, or -1 for env default) of the member
+ * loaded into frozen bank `bank` (bopl_bank_delay). Returns 0 or -1. */
+int bopl_bank_delay_install(int bank, int ticks) {
+    if (bank<0 || bank>=BOPL_MAX_BANKS || (ticks!=-1 && !bopl_delay_valid(ticks))) return -1;
+    __atomic_store_n(&bopl_bank_delay[bank], ticks<0?0:ticks+1, __ATOMIC_RELAXED);
     return 0;
 }
 /* The kit a scripted bot plays on a pinning bank (3 ids; 0 0 0 leaves the

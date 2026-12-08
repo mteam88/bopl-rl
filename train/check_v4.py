@@ -102,7 +102,7 @@ def from_checkpoint_grad(grad_ckpt, hidden):
     return out
 
 
-def oracle(obs, flat_trainer, hidden, grad_logits, grad_value, budget=None):
+def oracle(obs, flat_trainer, hidden, grad_logits, grad_value, budget=None, returns=None, hl_vf_scale=0.0, belief_scale=0.0):
     """(encoder out, decoder rows [logits, value], trainer-order weight gradient).
     `budget`: per-set rows per sample the packed buffers hold; rows past the
     capacity (in sample order) are dropped exactly as the CUDA path drops them,
@@ -131,18 +131,36 @@ def oracle(obs, flat_trainer, hidden, grad_logits, grad_value, budget=None):
     net = policy_v4.PolicyV4(weights, hidden, 1, 4, 0, **SHAPE)
     net.set_dtype = torch.bfloat16
     net.critic_dtype = torch.bfloat16
-    x = torch.from_numpy(obs[:, :layout.V4_OBS_SIZE])
-    flat = torch.relu(x[:, :layout.V4_FLAT] @ net.w["flat"].t())
-    pools = [net.encode_set(x, *spec) for spec in layout.V4_SETS]
-    u = policy_v4.layer_norm(torch.cat([flat, *pools], -1) @ net.w["fusion"].t())
+    x = torch.from_numpy(obs[:, :layout.V4_OBS_TOTAL])
+    u = net.encode_obs(x)
     y = u
     if SHAPE["ffn_dim"]:
         y = y + torch.relu(policy_v4.layer_norm(y) @ net.w["ffn_in"].t()) @ net.w["ffn_out"].t()
-    rows = y @ net.w["actor"].t()
+    logits = y @ net.w["actor"].t()
     if SHAPE["critic_dim"]:
-        rows = torch.cat([rows, net.value(y, x)], -1)
-    logits, value = rows[:, :-1], rows[:, -1:]
-    (logits * torch.from_numpy(grad_logits)).sum().add((value[:, 0] * torch.from_numpy(grad_value)).sum()).backward()
+        c_logits = net.critic_logits(y, x)
+        if SHAPE["critic_bins"]:
+            K = SHAPE["critic_bins"]
+            w = (layout.V4_CRITIC_VMAX - layout.V4_CRITIC_VMIN) / K
+            centers = torch.linspace(layout.V4_CRITIC_VMIN + 0.5 * w, layout.V4_CRITIC_VMAX - 0.5 * w, K, dtype=c_logits.dtype)
+            value = (torch.softmax(c_logits, dim=-1) * centers).sum(dim=-1, keepdim=True)
+        else:
+            value = c_logits
+        rows = torch.cat([logits, value], -1)
+    else:
+        rows = logits
+        logits, value = rows[:, :-1], rows[:, -1:]
+    loss = (logits * torch.from_numpy(grad_logits)).sum()
+    if SHAPE["critic_dim"] and SHAPE["critic_bins"] and returns is not None:
+        # hl_gauss_ce_grad scales per-row (p - q) by hl_vf_scale = vf_coef / B -> loss = (hl_vf_scale * B) * mean CE
+        loss = loss + (hl_vf_scale * len(obs)) * net.hl_gauss_loss(c_logits, torch.from_numpy(returns))
+    else:
+        loss = loss + (value[:, 0] * torch.from_numpy(grad_value)).sum()
+    if SHAPE["belief_aux"] and belief_scale > 0.0:
+        priv = x[:, layout.V4_PRIVILEGED_OFFSET:layout.V4_PRIVILEGED_OFFSET + layout.V4_PRIVILEGED]
+        # belief_mse_grad computes scale * (pred - priv) = d/dpred [0.5 * scale * sum((pred - priv)^2)]
+        loss = loss + 0.5 * belief_scale * ((net.belief_pred(y) - priv) ** 2).sum()
+    loss.backward()
     return u.detach().numpy(), rows.detach().numpy(), from_checkpoint_grad(weights.grad.numpy(), hidden)
 
 
@@ -163,6 +181,7 @@ def random_obs(rng, batch, density=0.5):
             rows[:, :, id_column][~present] = 0
         obs[:, offset:offset + count * width] = rows.reshape(batch, -1)
     obs[:, layout.V4_PRIVILEGED_OFFSET:layout.V4_OBS_SIZE] = rng.normal(size=(batch, layout.V4_PRIVILEGED)) * 0.5
+    obs[:, layout.V4_OBS_GEO_OFFSET:layout.V4_OBS_TOTAL] = rng.normal(size=(batch, layout.V4_GEO_EXT)) * 0.5
     return obs
 
 
@@ -197,10 +216,13 @@ class Check:
         assert library.bopl_v4_check_weight_count(self.context) == total, (library.bopl_v4_check_weight_count(self.context), total)
         shapes = np.zeros(2 * 64, np.int64)
         n = library.bopl_v4_check_param_shapes(self.context, shapes, 64)
-        expected = [tuple(s) for _, s in trainer_tensors(hidden)]
-        if SHAPE["critic_dim"]:
-            expected[-1] = (expected[-1][1], 1)   # critic_out is registered 1-D
-        assert [tuple(shapes[2 * i:2 * i + 2]) for i in range(n)] == expected, list(shapes[:2 * n])
+        expected = []
+        for name, (r, c) in trainer_tensors(hidden):
+            if name == "ent_q0" or (name == "critic_out" and not SHAPE["critic_bins"]):
+                expected.append((c, 1))   # 1-D vector in CUDA allocator
+            else:
+                expected.append((r, c))
+        assert [tuple(shapes[2 * i:2 * i + 2]) for i in range(n)] == expected, (list(shapes[:2 * n]), expected)
         self.width = library.bopl_v4_check_out_width(self.context)
 
     def run(self, weights, obs, grad_logits, grad_value, graph=False):
@@ -240,6 +262,11 @@ class Check:
         timer = self.lib.bopl_v4_check_time_prepass if prepass else self.lib.bopl_v4_check_time
         return timer(self.context, iterations, int(forward_only))
 
+    def set_targets(self, returns, hl_vf_scale=0.0, belief_scale=0.0):
+        arr = np.ascontiguousarray(returns, dtype=np.float32) if returns is not None else None
+        if self.lib.bopl_v4_check_set_targets(self.context, arr, float(hl_vf_scale), float(belief_scale)):
+            raise RuntimeError(self.lib.bopl_v4_check_error().decode())
+
     def close(self):
         self.lib.bopl_v4_check_close(self.context)
 
@@ -258,14 +285,19 @@ def relative_q99(actual, expected):
     return float(np.quantile(np.abs(actual - expected), 0.99) / scale)
 
 
-def compare(library, obs, hidden, rng, graph=False, budget=None, tol=(2e-2, 3e-2)):
+def compare(library, obs, hidden, rng, graph=False, budget=None, tol=(2e-2, 3e-2), v5_targets=False):
     batch = len(obs)
     weights = init_weights(rng, hidden)
     grad_logits = rng.normal(size=(batch, OD)).astype(np.float32)
     grad_value = rng.normal(size=batch).astype(np.float32)
-    enc_e, dec_e, grad_e = oracle(obs, weights, hidden, grad_logits, grad_value, budget)
+    returns = rng.uniform(-2.0, 2.0, size=batch).astype(np.float32) if v5_targets else None
+    hl_vf_scale = (0.5 / batch) if (v5_targets and SHAPE["critic_bins"]) else 0.0
+    belief_scale = (2.0 * 0.25 / (batch * layout.V4_PRIVILEGED)) if (v5_targets and SHAPE["belief_aux"]) else 0.0
+    enc_e, dec_e, grad_e = oracle(obs, weights, hidden, grad_logits, grad_value, budget, returns, hl_vf_scale, belief_scale)
     check = Check(library, batch, hidden)
     try:
+        if v5_targets:
+            check.set_targets(returns, hl_vf_scale, belief_scale)
         enc, dec, grad, overflow = check.run(weights, obs, grad_logits, grad_value)
         offsets, _ = trainer_offsets(hidden)
         per_tensor = {name: relative_q99(grad[o:o + r * c], grad_e[o:o + r * c]) for name, (o, r, c) in offsets.items()}
@@ -375,12 +407,13 @@ def cpu_case(rng, hidden=64, layers=2, steps=3, **shape):
     full = {**layout.V4_DEFAULTS, **shape}
     weights = policy_v4.init_weights(hidden, layers, aim_fourier=4, seed=int(rng.integers(1 << 30)), **full)
     ref = policy_v4.PolicyV4(weights, hidden, layers, 4, 0, **full)
-    policy = native_policy.NativePolicy(weights, layout.V4_OBS_SIZE, hidden, layers, architecture=layout.V4_ARCHITECTURE,
+    obs_w = layout.V4_OBS_TOTAL if full["geo_ext"] else layout.V4_OBS_SIZE
+    policy = native_policy.NativePolicy(weights, obs_w, hidden, layers, architecture=layout.V4_ARCHITECTURE,
                                         aim_fourier=4, v4_shape=full)
     state = torch.zeros(layers, 6, hidden)
     worst = dict(rows=0.0, state=0.0, logits=0.0, value=0.0)
     for _ in range(steps):
-        obs = torch.from_numpy(random_obs(rng, 6, 0.4)[:, :layout.V4_OBS_SIZE].copy())
+        obs = torch.from_numpy(random_obs(rng, 6, 0.4)[:, :obs_w].copy())
         rows_c, state_c = policy.step_raw(obs, state)
         rows_t, state_t = ref.step_raw(obs, state)
         logits_c, value_c = policy.game_logits(rows_c)
@@ -415,6 +448,9 @@ def load_library(library_path):
     library.bopl_v4_check_time.restype = ctypes.c_double
     library.bopl_v4_check_time_prepass.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
     library.bopl_v4_check_time_prepass.restype = ctypes.c_double
+    f32_opt = np.ctypeslib.ndpointer(dtype=np.float32, flags="C_CONTIGUOUS")
+    library.bopl_v4_check_set_targets.argtypes = [ctypes.c_void_p, f32_opt, ctypes.c_float, ctypes.c_float]
+    library.bopl_v4_check_set_targets.restype = ctypes.c_int
     library.bopl_v4_check_close.argtypes = [ctypes.c_void_p]
     return library
 
@@ -449,7 +485,9 @@ def main():
     if args.shape:
         env = dict(set_dim="BOPL4_SET_DIM", set_inner="BOPL4_SET_INNER", flat_dim="BOPL4_FLAT_DIM", ffn_dim="BOPL4_FFN_DIM",
                    critic_dim="BOPL4_CRITIC_DIM", critic_privileged="BOPL4_CRITIC_PRIVILEGED",
-                   critic_detach="BOPL4_CRITIC_DETACH", mean_pool="BOPL4_MEAN_POOL")
+                   critic_detach="BOPL4_CRITIC_DETACH", mean_pool="BOPL4_MEAN_POOL",
+                   ent_attn="BOPL4_ENT_ATTN", pre_ffn_dim="BOPL4_PRE_FFN_DIM",
+                   critic_bins="BOPL4_CRITIC_BINS", belief_aux="BOPL4_BELIEF_AUX", geo_ext="BOPL4_GEO_EXT_ON")
         for item in args.shape.split(","):
             key, value = item.split("=")
             SHAPE[key] = int(value)
@@ -470,6 +508,8 @@ def main():
     report["empty_sets"] = compare(library, random_obs(rng, 5, density=0.0), 64, rng)
     report["crowded"] = compare(library, crowded_fixture(args.output), 64, rng)
     report["graph"] = compare(library, random_obs(rng, 33), 128, rng, graph=True)
+    if SHAPE["critic_bins"] or SHAPE["belief_aux"]:
+        report["v5_train_targets"] = compare(library, random_obs(rng, 65, 0.5), 128, rng, graph=True, v5_targets=True)
     report["gather"] = gather_case(library, rng)
     report["overflow"] = overflow_case(library, rng)
     report["full_rows"] = full_rows_case(library, rng)
@@ -481,7 +521,8 @@ def main():
     names = [n for n, _ in layout.policy_v4_tensors(256, 1)]
     assert names.index("actor") < names.index("mingru0") and names[-1] == "mingru0", names
     report["cpu"] = [cpu_case(rng), cpu_case(rng, hidden=128, layers=1, set_inner=64, ffn_dim=0, critic_dim=384),
-                     cpu_case(rng, critic_privileged=0, mean_pool=0), cpu_case(rng, critic_dim=0)]
+                     cpu_case(rng, critic_privileged=0, mean_pool=0), cpu_case(rng, critic_dim=0),
+                     cpu_case(rng, hidden=128, layers=1, ent_attn=4, pre_ffn_dim=256, critic_bins=21, belief_aux=1, geo_ext=1)]
     if args.time:
         report["timing"] = timing(library, rng)
     (args.output / "result.json").write_text(json.dumps(report, indent=2) + "\n")

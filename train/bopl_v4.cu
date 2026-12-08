@@ -59,8 +59,11 @@ using bf16 = __nv_bfloat16;
 
 constexpr int STRIDE = BOPL_OBS_STRIDE;
 constexpr int FLAT = BOPL4_FLAT;
+constexpr int GEO_EXT = BOPL4_GEO_EXT;
+constexpr int GEO_OFF = BOPL4_OBS_GEO_OFFSET;
 constexpr int PRIV = BOPL4_PRIVILEGED;
 constexpr int PRIV_OFF = BOPL4_OBS_PRIVILEGED_OFFSET;
+constexpr int BELIEF_DIM = BOPL4_BELIEF_DIM;
 constexpr int IDS = BOPL_EMBEDDING_IDS;
 constexpr int SETS = 4;
 /* A set's packed row is [features | one-hot(id) (IDS, id sets only)] padded
@@ -192,16 +195,19 @@ __global__ void scatter_rows(const float* input, Gather g, int B, const int* off
         }
     }
 }
-/* The flat block and the privileged block of every row, as float4 copies. */
-static_assert(FLAT % 4 == 0 && PRIV % 4 == 0 && PRIV_OFF % 4 == 0 && STRIDE % 4 == 0, "pack_flat copies float4");
-__global__ void pack_flat(const float* input, Gather g, int B, float4* flat, float4* priv) {
-    constexpr int F4 = FLAT / 4, P4 = PRIV / 4;
+/* The flat block (+ optional 24-float geo_ext at offset 4812) and the privileged block, as float4 copies. */
+static_assert(FLAT % 4 == 0 && GEO_EXT % 4 == 0 && GEO_OFF % 4 == 0 && PRIV % 4 == 0 && PRIV_OFF % 4 == 0 && STRIDE % 4 == 0, "pack_flat copies float4");
+__global__ void pack_flat(const float* input, Gather g, int B, int geo_ext, float4* flat, float4* priv) {
+    constexpr int F4 = FLAT / 4, G4 = GEO_EXT / 4, P4 = PRIV / 4;
+    const int FI4 = F4 + (geo_ext ? G4 : 0);
+    const int tot = FI4 + P4;
     int i = blockIdx.x * blockDim.x + threadIdx.x;
-    if (i >= B * (F4 + P4)) return;
-    int b = i / (F4 + P4), c = i - b * (F4 + P4);
+    if (i >= B * tot) return;
+    int b = i / tot, c = i - b * tot;
     const float4* row = (const float4*)row_ptr(input, g, b);
-    if (c < F4) flat[(long)b * F4 + c] = row[c];
-    else priv[(long)b * P4 + c - F4] = row[PRIV_OFF / 4 + c - F4];
+    if (c < F4) flat[(long)b * FI4 + c] = row[c];
+    else if (c < FI4) flat[(long)b * FI4 + c] = row[GEO_OFF / 4 + (c - F4)];
+    else priv[(long)b * P4 + (c - FI4)] = row[PRIV_OFF / 4 + (c - FI4)];
 }
 __global__ void to_bf16(const float* src, bf16* dst, int n) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
@@ -346,7 +352,7 @@ static const LtPlan& lt_plan(cublasLtHandle_t lt, const LtKey& k, const void* A,
     cudaStreamIsCapturing(stream, &capturing);
     /* BOPL_V4_LT_TUNE=0: the heuristic's first candidate, not the fastest by timing (which a busy GPU can flip between
      * runs, moving results in the last bits): for bitwise A/B gates between builds. */
-    if (found > 1 && A && capturing == cudaStreamCaptureStatusNone && env_int("BOPL_V4_LT_TUNE", 1)) {   /* time the candidates once per shape (never under capture) */
+    if (found > 1 && A && C != D && capturing == cudaStreamCaptureStatusNone && env_int("BOPL_V4_LT_TUNE", 1)) {   /* time the candidates once per shape (never under capture or C==D) */
         float alpha = 1.0f, beta = C ? 1.0f : 0.0f;
         cudaEvent_t t0, t1; cudaEventCreate(&t0); cudaEventCreate(&t1);
         float best_ms = 1e30f;
@@ -957,6 +963,220 @@ __global__ void add_into(float* dst, const float* src, int n) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i < n) dst[i] += src[i];
 }
+/* ---- Native v5 kernels: SiLU, Entity Attention, HL-Gauss Critic, Belief Aux ---- */
+__global__ void silu_fwd(const float* __restrict__ pre, float* __restrict__ act, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    float x = pre[i];
+    act[i] = x / (1.0f + __expf(-x));
+}
+__global__ void silu_bwd_inplace(float* __restrict__ g, const float* __restrict__ pre, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    float x = pre[i];
+    float s = 1.0f / (1.0f + __expf(-x));
+    g[i] *= s * (1.0f + x * (1.0f - s));
+}
+__global__ void add_relu_grad_from(float* __restrict__ dst, const float* __restrict__ add, const float* __restrict__ act, int lda, int rows, int cols) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= rows * cols) return;
+    int r = i / cols, c = i - r * cols;
+    if (act[(long)r * lda + c] > 0.0f) dst[i] += add[i];
+}
+__global__ void add_masked_bf16(bf16* __restrict__ dh2, const bf16* __restrict__ dh2_attn, const bf16* __restrict__ h2, long n) {
+    long i = blockIdx.x * (long)blockDim.x + threadIdx.x;
+    if (i < n && bf(h2[i]) > 0.0f) dh2[i] = tobf(bf(dh2[i]) + bf(dh2_attn[i]));
+}
+__global__ void reduce_cols_sum(const float* __restrict__ x, float* __restrict__ out, int B, int D) {
+    int c = blockIdx.x;
+    if (c >= D) return;
+    float s = 0.0f;
+    for (int b = threadIdx.x; b < B; b += blockDim.x) s += x[(long)b * D + c];
+    for (int o = 16; o > 0; o >>= 1) s += __shfl_xor_sync(0xffffffffu, s, o);
+    __shared__ float sm[8];
+    int warp = threadIdx.x >> 5, lane = threadIdx.x & 31;
+    if (lane == 0) sm[warp] = s;
+    __syncthreads();
+    if (threadIdx.x == 0) {
+        float tot = 0.0f;
+        for (int w = 0; w < (int)(blockDim.x >> 5); w++) tot += sm[w];
+        out[c] = tot;
+    }
+}
+/* 4-head context-conditioned gated entity attention: one block per sample, one warp per head (d_head <= 32).
+ * kv: (cap, 2*D) bf16 [K (D) | V (D)]; q: (B, D) fp32 = flat_act @ W_q^T; q0: (D,) learned static query.
+ * Writes joined[b, col0 + h*dh + c] and saves softmax weights p[(off+r)*H_e + h]. */
+constexpr int ENT_ATTN_MAX_H = 8, ENT_ATTN_MAX_R = 64;
+__global__ void ent_attn_fwd(const bf16* __restrict__ kv, const float* __restrict__ q, const float* __restrict__ q0,
+                             const int* __restrict__ offsets, const int* __restrict__ counts, const int* __restrict__ totals,
+                             int total_index, int B, int D, int H_e, float* __restrict__ joined, int ldj, int col0,
+                             float* __restrict__ p_out) {
+    __shared__ float sc[ENT_ATTN_MAX_H][ENT_ATTN_MAX_R];
+    const int b = blockIdx.x, h = threadIdx.x >> 5, lane = threadIdx.x & 31;
+    if (b >= B || h >= H_e) return;
+    const int dh = D / H_e;
+    const int off = offsets[b];
+    int n = counts[b];
+    const int total = totals[total_index];
+    if (off + n > total) n = max(0, total - off);
+    if (n > ENT_ATTN_MAX_R) n = ENT_ATTN_MAX_R;
+    const int c_off = h * dh;
+    const float qv = lane < dh ? (q[(long)b * D + c_off + lane] + q0[c_off + lane]) : 0.0f;
+    const float scale = rsqrtf((float)dh);
+    float mx = -1e30f;
+    for (int r = 0; r < n; r++) {
+        float kv_k = lane < dh ? bf(kv[(long)(off + r) * (2 * D) + c_off + lane]) : 0.0f;
+        float dot = qv * kv_k;
+        #pragma unroll
+        for (int o = 16; o > 0; o >>= 1) dot += __shfl_xor_sync(0xffffffffu, dot, o);
+        dot *= scale;
+        if (lane == 0) sc[h][r] = dot;
+        if (dot > mx) mx = dot;
+    }
+    __syncwarp();
+    float denom = 0.0f;
+    for (int r = 0; r < n; r++) {
+        float sr = sc[h][r];
+        __syncwarp();
+        float e = __expf(sr - mx);
+        if (lane == 0) sc[h][r] = e;
+        denom += e;
+    }
+    __syncwarp();
+    float inv_d = (n > 0 && denom > 0.0f) ? (1.0f / denom) : 0.0f;
+    float out_c = 0.0f;
+    for (int r = 0; r < n; r++) {
+        float pr = sc[h][r] * inv_d;
+        if (lane == 0 && p_out) p_out[(long)(off + r) * H_e + h] = pr;
+        if (lane < dh) out_c += pr * bf(kv[(long)(off + r) * (2 * D) + D + c_off + lane]);
+    }
+    if (lane < dh) joined[(long)b * ldj + col0 + c_off + lane] = out_c;
+}
+__global__ void ent_attn_bwd(const bf16* __restrict__ kv, const float* __restrict__ q, const float* __restrict__ q0,
+                             const float* __restrict__ p_saved, const float* __restrict__ grad_joined, int ldj, int col0,
+                             const int* __restrict__ offsets, const int* __restrict__ counts, const int* __restrict__ totals,
+                             int total_index, int B, int D, int H_e, bf16* __restrict__ d_kv, float* __restrict__ d_q) {
+    __shared__ float dp[ENT_ATTN_MAX_H][ENT_ATTN_MAX_R];
+    const int b = blockIdx.x, h = threadIdx.x >> 5, lane = threadIdx.x & 31;
+    if (b >= B || h >= H_e) return;
+    const int dh = D / H_e;
+    const int off = offsets[b];
+    int n = counts[b];
+    const int total = totals[total_index];
+    if (off + n > total) n = max(0, total - off);
+    if (n > ENT_ATTN_MAX_R) n = ENT_ATTN_MAX_R;
+    const int c_off = h * dh;
+    const float qv = lane < dh ? (q[(long)b * D + c_off + lane] + q0[c_off + lane]) : 0.0f;
+    const float go = lane < dh ? grad_joined[(long)b * ldj + col0 + c_off + lane] : 0.0f;
+    const float scale = rsqrtf((float)dh);
+    float sum_p_dp = 0.0f;
+    for (int r = 0; r < n; r++) {
+        float pr = p_saved[(long)(off + r) * H_e + h];
+        float vr = lane < dh ? bf(kv[(long)(off + r) * (2 * D) + D + c_off + lane]) : 0.0f;
+        float dot = go * vr;
+        #pragma unroll
+        for (int o = 16; o > 0; o >>= 1) dot += __shfl_xor_sync(0xffffffffu, dot, o);
+        if (lane == 0) dp[h][r] = dot;
+        sum_p_dp += pr * dot;
+    }
+    __syncwarp();
+    float dq_acc = 0.0f;
+    for (int r = 0; r < n; r++) {
+        float pr = p_saved[(long)(off + r) * H_e + h];
+        float ds = pr * (dp[h][r] - sum_p_dp) * scale;
+        if (lane < dh) {
+            float kr = bf(kv[(long)(off + r) * (2 * D) + c_off + lane]);
+            dq_acc += ds * kr;
+            d_kv[(long)(off + r) * (2 * D) + c_off + lane] = tobf(ds * qv);
+            d_kv[(long)(off + r) * (2 * D) + D + c_off + lane] = tobf(pr * go);
+        }
+    }
+    if (lane < dh) d_q[(long)b * D + c_off + lane] = dq_acc;
+}
+/* HL-Gauss distributional critic (Farebrother et al. ICML 2024 / BoplFastPolicy): 1 warp per row, K <= 32 bins. */
+__global__ void hl_gauss_expected(const float* __restrict__ logits, float* __restrict__ values, float* __restrict__ dec_out,
+                                  int dec_ld, int vcol, int B, int K, float vmin, float vmax) {
+    const int row = blockIdx.x * (blockDim.x >> 5) + (threadIdx.x >> 5), lane = threadIdx.x & 31;
+    if (row >= B) return;
+    const float w = (vmax - vmin) / (float)K;
+    const float z = lane < K ? logits[(long)row * K + lane] : -1e30f;
+    float mx = z;
+    #pragma unroll
+    for (int o = 16; o > 0; o >>= 1) mx = fmaxf(mx, __shfl_xor_sync(0xffffffffu, mx, o));
+    float e = lane < K ? __expf(z - mx) : 0.0f;
+    float s = e;
+    #pragma unroll
+    for (int o = 16; o > 0; o >>= 1) s += __shfl_xor_sync(0xffffffffu, s, o);
+    float p = (lane < K && s > 0.0f) ? (e / s) : 0.0f;
+    float center = vmin + ((float)lane + 0.5f) * w;
+    float v = p * center;
+    #pragma unroll
+    for (int o = 16; o > 0; o >>= 1) v += __shfl_xor_sync(0xffffffffu, v, o);
+    if (lane == 0) {
+        values[row] = v;
+        if (dec_out) dec_out[(long)row * dec_ld + vcol] = v;
+    }
+}
+__global__ void hl_gauss_ce_grad(const float* __restrict__ logits, const float* __restrict__ returns,
+                                 float* __restrict__ g_logits, int B, int K, float vmin, float vmax, float vf_scale) {
+    const int row = blockIdx.x * (blockDim.x >> 5) + (threadIdx.x >> 5), lane = threadIdx.x & 31;
+    if (row >= B) return;
+    const float w = (vmax - vmin) / (float)K;
+    const float sigma = 0.75f * w;
+    const float inv_s2 = 1.0f / (1.4142135623730951f * sigma);
+    const float z = lane < K ? logits[(long)row * K + lane] : -1e30f;
+    float mx = z;
+    #pragma unroll
+    for (int o = 16; o > 0; o >>= 1) mx = fmaxf(mx, __shfl_xor_sync(0xffffffffu, mx, o));
+    float e = lane < K ? __expf(z - mx) : 0.0f;
+    float s = e;
+    #pragma unroll
+    for (int o = 16; o > 0; o >>= 1) s += __shfl_xor_sync(0xffffffffu, s, o);
+    float p = (lane < K && s > 0.0f) ? (e / s) : 0.0f;
+
+    float t = fminf(vmax, fmaxf(vmin, returns[row]));
+    float q_raw = 0.0f;
+    if (lane < K) {
+        float e0 = vmin + (float)lane * w;
+        float e1 = vmin + (float)(lane + 1) * w;
+        float c0 = 0.5f * (1.0f + erff((e0 - t) * inv_s2));
+        float c1 = 0.5f * (1.0f + erff((e1 - t) * inv_s2));
+        q_raw = fmaxf(1e-7f, c1 - c0);
+    }
+    float qs = q_raw;
+    #pragma unroll
+    for (int o = 16; o > 0; o >>= 1) qs += __shfl_xor_sync(0xffffffffu, qs, o);
+    if (lane < K) {
+        float q = q_raw / qs;
+        g_logits[(long)row * K + lane] = vf_scale * (p - q);
+    }
+}
+/* Exact Jacobian of expected value V = sum_k p_k c_k for parity harness (dL/dz_k = gv * p_k * (c_k - V)). */
+__global__ void hl_gauss_val_grad(const float* __restrict__ logits, const float* __restrict__ gv,
+                                  float* __restrict__ g_logits, int B, int K, float vmin, float vmax) {
+    const int row = blockIdx.x * (blockDim.x >> 5) + (threadIdx.x >> 5), lane = threadIdx.x & 31;
+    if (row >= B) return;
+    const float w = (vmax - vmin) / (float)K;
+    const float z = lane < K ? logits[(long)row * K + lane] : -1e30f;
+    float mx = z;
+    #pragma unroll
+    for (int o = 16; o > 0; o >>= 1) mx = fmaxf(mx, __shfl_xor_sync(0xffffffffu, mx, o));
+    float e = lane < K ? __expf(z - mx) : 0.0f;
+    float s = e;
+    #pragma unroll
+    for (int o = 16; o > 0; o >>= 1) s += __shfl_xor_sync(0xffffffffu, s, o);
+    float p = (lane < K && s > 0.0f) ? (e / s) : 0.0f;
+    float center = vmin + ((float)lane + 0.5f) * w;
+    float v = p * center;
+    #pragma unroll
+    for (int o = 16; o > 0; o >>= 1) v += __shfl_xor_sync(0xffffffffu, v, o);
+    if (lane < K) g_logits[(long)row * K + lane] = gv[row] * p * (center - v);
+}
+__global__ void belief_mse_grad(const float* __restrict__ pred, const float* __restrict__ target,
+                                float* __restrict__ g_out, int n, float scale) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) g_out[i] = scale * (pred[i] - target[i]);
+}
 /* ---- LayerNorm: one warp per row, LN_ROWS rows per block, the lanes striding
  * the columns (W <= LN_MAXW), the row held in registers, the
  * two moments by warp shuffles (the one-block-per-row form spent its time in
@@ -1112,7 +1332,12 @@ void bopl_v4_set_stage(SetStage stage) { g_set_stage = stage; }
 /* ---- encoder module -------------------------------------------------------- */
 struct EncWeights {
     PrecisionTensor w1[SETS], w2[SETS], embedding, flat, fusion;
+    /* Native v5 optional modules (all 0 by default -> bit-exact stock v4): */
+    PrecisionTensor ent_kv, ent_q, ent_q0;      /* ent_attn > 0: (2D, D), (D, flat_dim), (D,) */
+    PrecisionTensor pre_ffn_in, pre_ffn_out;    /* pre_ffn > 0: (pre_ffn, H), (H, pre_ffn) */
     int hidden, D, I, flat_dim, mean_pool;
+    int ent_attn, pre_ffn, geo_ext;
+    int flat_in, joined_w;
     int budget[SETS];
     int full_rows;        /* BOPL4_FULL_ROWS: training capacity = every row, or full_keep rows of each sample (see enc_reg_forward) */
     int full_keep[SETS];
@@ -1158,12 +1383,17 @@ struct EncActs {
     IntTensor counts, offsets, totals, overflow, ids[SETS], sample[SETS], winner[SETS];
     IntTensor w1b[SETS], w2b[SETS];                    /* bf16 weight copies ([W1 | E^T] per set, W2), 2 per int */
     IntTensor xpack[SETS], h1[SETS], h2[SETS];         /* bf16 packed rows, 2 per int */
+    /* Native v5 encoder activations */
+    IntTensor ent_kv_b, ent_kv_act, ent_dkv, ent_dh2_attn;  /* bf16: (2D, D), (cap2, 2D), (cap2, 2D), (cap2, D) */
+    PrecisionTensor ent_q_act, ent_dq, ent_p, grad_flat_attn;
+    PrecisionTensor u_ln, pre_f_pre, pre_f_act, g_u_ln, g_pre_f;
     /* training */
     PrecisionTensor grad_fused, grad_joined, grad_flat, acc;
     IntTensor dh2[SETS];
     IntTensor h2pos[SETS];       /* h2 > 0 as a bitmask (cap, D/32) for unpool_rows4 (pool_rows4); unset in rollout or when D % 128 != 0 */
     IntTensor relu_mask[SETS];   /* h1's ReLU bitmask (cap, I/32) for the DRELU epilogue; unset in rollout, at small caps, or when I % 128 != 0 */
     PrecisionTensor wgrad_w1[SETS], wgrad_w2[SETS], wgrad_embedding, wgrad_flat, wgrad_fusion;
+    PrecisionTensor wgrad_ent_kv, wgrad_ent_q, wgrad_ent_q0, wgrad_pre_ffn_in, wgrad_pre_ffn_out;
 };
 /* (B, PRIV) of the last encoder forward on this thread, for the decoder of the
  * same policy_forward. Thread-local: the buffer threads' rollout chains and the
@@ -1171,6 +1401,19 @@ struct EncActs {
  * privileged rows to another's decoder). */
 static thread_local const float* g_v4_privileged = nullptr;
 static thread_local int g_v4_privileged_rows = 0;
+/* Native v5 training-only targets (set by pufferlib.cu right before policy_backward, cleared right after):
+ * HL-Gauss distributional critic returns + vf scale, and DFBT belief aux MSE scale. */
+static thread_local const float* g_v4_hl_returns = nullptr;
+static thread_local float g_v4_hl_vf_scale = 0.0f;
+static thread_local float g_v4_belief_scale = 0.0f;
+static float bopl_v4_belief_coef() {
+    static float cached = -1.0f;
+    if (cached < 0.0f) {
+        const char* v = std::getenv("BOPL4_BELIEF_COEF");
+        cached = (v && *v) ? std::strtof(v, nullptr) : 0.25f;
+    }
+    return cached;
+}
 static IntTensor* g_v4_overflow = nullptr;        /* (2 SETS) rows past the budget, rows cut per sample, of the last training forward */
 static IntTensor* g_v4_totals = nullptr;          /* (SETS) packed rows (clamped to the capacity) of the same forward */
 static int g_v4_train_rows = 0;
@@ -1417,20 +1660,21 @@ static void launch_check(const char* what) {
 }
 static PrecisionTensor enc_forward(void* weights, void* activations, PrecisionTensor input, cudaStream_t stream) {
     auto* w = (EncWeights*)weights; auto* a = (EncActs*)activations;
-    int B = a->B, H = w->hidden, D = w->D, I = w->I, FD = w->flat_dim, LDJ = FD + SETS * 2 * D;
+    int B = a->B, H = w->hidden, D = w->D, I = w->I, FD = w->flat_dim, FI = w->flat_in, LDJ = w->joined_w;
     a->saved_input = input.data;
     /* bf16 weights */
     for (int s = 0; s < SETS; s++) {
         pack_w1<<<grid_size(I * SPEC[s].kpad), BLOCK_SIZE, 0, stream>>>(w->w1[s].data, SPEC[s].features, SPEC[s].id_col >= 0 ? w->embedding.data : nullptr, bfp(a->w1b[s]), I, SPEC[s].kpad);
         to_bf16<<<grid_size(D * I), BLOCK_SIZE, 0, stream>>>(w->w2[s].data, bfp(a->w2b[s]), D * I);
     }
-    /* flat block and privileged block */
+    if (w->ent_attn) to_bf16<<<grid_size(2 * D * D), BLOCK_SIZE, 0, stream>>>(w->ent_kv.data, bfp(a->ent_kv_b), 2 * D * D);
+    /* flat block (+ optional 24-float geo_ext) and privileged block */
     const RowCache& c = a->cache;
-    pack_flat<<<grid_size(B * (FLAT + PRIV) / 4), BLOCK_SIZE, 0, stream>>>(input.data, a->gather, B, (float4*)a->flat_input.data, (float4*)a->priv.data);
+    pack_flat<<<grid_size(B * (FI + PRIV) / 4), BLOCK_SIZE, 0, stream>>>(input.data, a->gather, B, w->geo_ext, (float4*)a->flat_input.data, (float4*)a->priv.data);
     g_v4_privileged = a->priv.data; g_v4_privileged_rows = B;
     prof_mark("enc.pack_flat", stream);
     /* joined[:, :FD] = ReLU(flat_input W_flat^T): the ReLU in the epilogue, written at the joined stride */
-    lt_gemm32(false, true, B, FD, FLAT, a->flat_input.data, FLAT, w->flat.data, FLAT, nullptr, a->joined.data, LDJ, CUBLASLT_EPILOGUE_RELU, stream);
+    lt_gemm32(false, true, B, FD, FI, a->flat_input.data, FI, w->flat.data, FI, nullptr, a->joined.data, LDJ, CUBLASLT_EPILOGUE_RELU, stream);
     prof_mark("enc.flat_gemm", stream);
     /* sets */
     if (!a->prepassed) { count_and_scan(a, input, stream); for (int s = 0; s < SETS; s++) a->act[s] = a->cap[s]; }
@@ -1450,10 +1694,11 @@ static PrecisionTensor enc_forward(void* weights, void* activations, PrecisionTe
     for (int s = 0; s < SETS; s++) {
         const int* total = a->totals.data + s;
         int K = SPEC[s].kpad, act = a->act[s];
+        const bool need_h2 = (s == 2 && w->ent_attn > 0);
         /* the backward's DRELU bitmask when registered (training) and the pass is wide enough for RELU_AUX to round like RELU */
         void* mask = act >= LT_AUX_MIN_ROWS ? a->relu_mask[s].data : nullptr;
-        /* h1, h2 and the pools in one kernel when training (h2pos registered, no stage hooks, no bitmask to write); X's and h1's tails zeroed */
-        if (a->h2pos[s].data && !mask && !g_set_stage.forward && !g_set_stage.backward && set_mlp_pool_ok(K, D, I, LDJ, FD + s * 2 * D)) {
+        /* h1, h2 and the pools in one kernel when training (h2pos registered, no stage hooks, no bitmask to write, h2 not needed for ent_attn) */
+        if (!need_h2 && a->h2pos[s].data && !mask && !g_set_stage.forward && !g_set_stage.backward && set_mlp_pool_ok(K, D, I, LDJ, FD + s * 2 * D)) {
             zero_tail<<<256, BLOCK_SIZE, 0, stream>>>(bfp(a->xpack[s]), K, bfp(a->h1[s]), I, a->totals.data, s, act);
             set_mlp_pool(K, bfp(a->xpack[s]), bfp(a->w1b[s]), bfp(a->w2b[s]), bfp(a->h1[s]), a->offsets.data + (long)s * B, a->counts.data + (long)s * B, s,
                          a->totals.data, a->joined.data, LDJ, FD + s * 2 * D, (signed char*)a->winner[s].data, w->mean_pool, B, (uint4*)a->h2pos[s].data, stream);
@@ -1475,10 +1720,27 @@ static PrecisionTensor enc_forward(void* weights, void* activations, PrecisionTe
         else
             pool_rows<<<B, D, 0, stream>>>(bfp(a->h2[s]), D, a->offsets.data + (long)s * B, a->counts.data + (long)s * B, a->cap[s], s,
                                            a->totals.data, a->joined.data, LDJ, FD + s * 2 * D, (signed char*)a->winner[s].data, w->mean_pool);
+        if (need_h2) {
+            /* 4-head context-conditioned gated entity attention into joined[:, FD + 8*D : FD + 9*D] */
+            zero_tail<<<256, BLOCK_SIZE, 0, stream>>>(bfp(a->h2[2]), D, nullptr, 0, a->totals.data, 2, act);
+            lt_gemm(false, true, act, 2 * D, D, bfp(a->h2[2]), D, bfp(a->ent_kv_b), D, nullptr, bfp(a->ent_kv_act), 2 * D, true, CUBLASLT_EPILOGUE_DEFAULT, stream);
+            lt_gemm32(false, true, B, D, FD, a->joined.data, LDJ, w->ent_q.data, FD, nullptr, a->ent_q_act.data, D, CUBLASLT_EPILOGUE_DEFAULT, stream);
+            ent_attn_fwd<<<B, w->ent_attn * 32, 0, stream>>>(bfp(a->ent_kv_act), a->ent_q_act.data, w->ent_q0.data,
+                a->offsets.data + 2L * B, a->counts.data + 2L * B, a->totals.data, 2, B, D, w->ent_attn,
+                a->joined.data, LDJ, FD + SETS * 2 * D, a->ent_p.data);
+        }
         prof_mark("enc.set_mlp_pool", stream);
     }
     puf_mm(&a->joined, &w->fusion, &a->fused, stream);
-    ln_fwd(a->fused.data, H, nullptr, 0, B, nullptr, a->out.data, nullptr, a->ln_mean.data, a->ln_rstd.data, stream);
+    if (w->pre_ffn) {
+        int PF = w->pre_ffn;
+        ln_fwd(a->fused.data, H, nullptr, 0, B, nullptr, a->u_ln.data, nullptr, a->ln_mean.data, a->ln_rstd.data, stream);
+        lt_gemm32(false, true, B, PF, H, a->u_ln.data, H, w->pre_ffn_in.data, H, nullptr, a->pre_f_pre.data, PF, CUBLASLT_EPILOGUE_DEFAULT, stream);
+        silu_fwd<<<grid_size(B * PF), BLOCK_SIZE, 0, stream>>>(a->pre_f_pre.data, a->pre_f_act.data, B * PF);
+        lt_gemm32(false, true, B, H, PF, a->pre_f_act.data, PF, w->pre_ffn_out.data, PF, a->u_ln.data, a->out.data, H, CUBLASLT_EPILOGUE_DEFAULT, stream);
+    } else {
+        ln_fwd(a->fused.data, H, nullptr, 0, B, nullptr, a->out.data, nullptr, a->ln_mean.data, a->ln_rstd.data, stream);
+    }
     prof_mark("enc.fusion_ln", stream);
     launch_check("encoder forward launch");
     return a->out;
@@ -1486,21 +1748,46 @@ static PrecisionTensor enc_forward(void* weights, void* activations, PrecisionTe
 
 static void enc_backward(void* weights, void* activations, PrecisionTensor grad, cudaStream_t stream) {
     auto* w = (EncWeights*)weights; auto* a = (EncActs*)activations;
-    int B = a->B, H = w->hidden, D = w->D, I = w->I, FD = w->flat_dim, LDJ = FD + SETS * 2 * D;
-    ln_bwd(grad.data, a->fused.data, a->ln_mean.data, a->ln_rstd.data, H, B, a->grad_fused.data, H, H, 0, nullptr, stream);
+    int B = a->B, H = w->hidden, D = w->D, I = w->I, FD = w->flat_dim, LDJ = w->joined_w;
+    if (w->pre_ffn) {
+        int PF = w->pre_ffn;
+        puf_mm_tn(&grad, &a->pre_f_act, &a->wgrad_pre_ffn_out, stream);
+        puf_mm_nn(&grad, &w->pre_ffn_out, &a->g_pre_f, stream);
+        silu_bwd_inplace<<<grid_size(B * PF), BLOCK_SIZE, 0, stream>>>(a->g_pre_f.data, a->pre_f_pre.data, B * PF);
+        puf_mm_tn(&a->g_pre_f, &a->u_ln, &a->wgrad_pre_ffn_in, stream);
+        lt_gemm32(false, false, B, H, PF, a->g_pre_f.data, PF, w->pre_ffn_in.data, H, grad.data, a->g_u_ln.data, H, CUBLASLT_EPILOGUE_DEFAULT, stream);
+        ln_bwd(a->g_u_ln.data, a->fused.data, a->ln_mean.data, a->ln_rstd.data, H, B, a->grad_fused.data, H, H, 0, nullptr, stream);
+    } else {
+        ln_bwd(grad.data, a->fused.data, a->ln_mean.data, a->ln_rstd.data, H, B, a->grad_fused.data, H, H, 0, nullptr, stream);
+    }
     puf_mm_tn(&a->grad_fused, &a->joined, &a->wgrad_fusion, stream);
     puf_mm_nn(&a->grad_fused, &w->fusion, &a->grad_joined, stream);
     if (ew4_ok(FD, LDJ, LDJ, a->grad_joined.data, a->joined.data, a->grad_flat.data))
         relu_grad_from4<<<grid_size(B * FD / 4), BLOCK_SIZE, 0, stream>>>(a->grad_joined.data, LDJ, a->joined.data, LDJ, a->grad_flat.data, B, FD);
     else relu_grad_from<<<grid_size(B * FD), BLOCK_SIZE, 0, stream>>>(a->grad_joined.data, LDJ, a->joined.data, LDJ, a->grad_flat.data, B, FD);
+    if (w->ent_attn) {
+        int act2 = a->act[2];
+        ent_attn_bwd<<<B, w->ent_attn * 32, 0, stream>>>(bfp(a->ent_kv_act), a->ent_q_act.data, w->ent_q0.data,
+            a->ent_p.data, a->grad_joined.data, LDJ, FD + SETS * 2 * D,
+            a->offsets.data + 2L * B, a->counts.data + 2L * B, a->totals.data, 2, B, D, w->ent_attn,
+            bfp(a->ent_dkv), a->ent_dq.data);
+        zero_tail<<<256, BLOCK_SIZE, 0, stream>>>(bfp(a->ent_dkv), 2 * D, nullptr, 0, a->totals.data, 2, act2);
+        lt_gemm(true, false, 2 * D, D, act2, bfp(a->ent_dkv), 2 * D, bfp(a->h2[2]), D, nullptr, a->wgrad_ent_kv.data, D, false, CUBLASLT_EPILOGUE_DEFAULT, stream);
+        lt_gemm(false, false, act2, D, 2 * D, bfp(a->ent_dkv), 2 * D, bfp(a->ent_kv_b), D, nullptr, bfp(a->ent_dh2_attn), D, true, CUBLASLT_EPILOGUE_DEFAULT, stream);
+        lt_gemm32(true, false, D, FD, B, a->ent_dq.data, D, a->joined.data, LDJ, nullptr, a->wgrad_ent_q.data, FD, CUBLASLT_EPILOGUE_DEFAULT, stream);
+        reduce_cols_sum<<<D, 256, 0, stream>>>(a->ent_dq.data, a->wgrad_ent_q0.data, B, D);
+        lt_gemm32(false, false, B, FD, D, a->ent_dq.data, D, w->ent_q.data, FD, nullptr, a->grad_flat_attn.data, FD, CUBLASLT_EPILOGUE_DEFAULT, stream);
+        add_relu_grad_from<<<grid_size(B * FD), BLOCK_SIZE, 0, stream>>>(a->grad_flat.data, a->grad_flat_attn.data, a->joined.data, LDJ, B, FD);
+    }
     puf_mm_tn(&a->grad_flat, &a->flat_input, &a->wgrad_flat, stream);
     prof_mark("bwd.enc.fusion_flat", stream);
     for (int s = SETS - 1; s >= 0; s--) {
         const int* total = a->totals.data + s;
         int K = SPEC[s].kpad, act = a->act[s];
+        const bool has_ent_attn = (s == 2 && w->ent_attn > 0);
         void* mask = act >= LT_AUX_MIN_ROWS ? a->relu_mask[s].data : nullptr;   /* as the forward decided */
         bf16* dh1 = bfp(a->h2[s]);   /* written over h2 (no longer needed) */
-        if (a->h2pos[s].data && !mask && !g_set_stage.forward && !g_set_stage.backward && h2_pool_ok(D, I, LDJ, FD + s * 2 * D)) {
+        if (!has_ent_attn && a->h2pos[s].data && !mask && !g_set_stage.forward && !g_set_stage.backward && h2_pool_ok(D, I, LDJ, FD + s * 2 * D)) {
             /* dh2 and dh1 = (dh2 W2) * ReLU'(h1) in one kernel, the tails zeroed; dW2 from dh2 below */
             unpool_dh1_rows<<<2 * stream_sms(stream), H2P_WARPS * 32, 0, stream>>>(a->grad_joined.data, LDJ, FD + s * 2 * D,
                 (const signed char*)a->winner[s].data, w->mean_pool, a->offsets.data + (long)s * B, a->counts.data + (long)s * B, s, a->totals.data,
@@ -1518,6 +1805,8 @@ static void enc_backward(void* weights, void* activations, PrecisionTensor grad,
                 unpool_rows<<<B, D, 0, stream>>>(bfp(a->h2[s]), bfp(a->dh2[s]), D, a->offsets.data + (long)s * B, a->counts.data + (long)s * B,
                                                  a->totals.data, s, a->grad_joined.data, LDJ, FD + s * 2 * D, (signed char*)a->winner[s].data, w->mean_pool);
             zero_tail<<<256, BLOCK_SIZE, 0, stream>>>(bfp(a->dh2[s]), D, nullptr, 0, a->totals.data, s, act);
+            if (has_ent_attn)
+                add_masked_bf16<<<grid_long((long)act * D), BLOCK_SIZE, 0, stream>>>(bfp(a->dh2[2]), bfp(a->ent_dh2_attn), bfp(a->h2[2]), (long)act * D);
             if (g_set_stage.backward)
                 g_set_stage.backward(s, bfp(a->h2[s]), bfp(a->dh2[s]), a->sample[s].data, a->offsets.data + (long)s * B, a->counts.data + (long)s * B, total, B, D, stream);
             prof_mark("bwd.enc.unpool", stream);
@@ -1548,7 +1837,16 @@ static void enc_init(void* weights, ulong* seed, cudaStream_t stream) {
     for (int s = 0; s < SETS; s++) { puf_kaiming_init(&w->w1[s], std::sqrt(2.0f), (*seed)++, stream); puf_kaiming_init(&w->w2[s], std::sqrt(2.0f), (*seed)++, stream); }
     puf_kaiming_init(&w->embedding, 1.0f, (*seed)++, stream);
     puf_kaiming_init(&w->flat, std::sqrt(2.0f), (*seed)++, stream);
+    if (w->ent_attn) {
+        puf_kaiming_init(&w->ent_kv, 1.0f, (*seed)++, stream);
+        puf_kaiming_init(&w->ent_q, 1.0f, (*seed)++, stream);
+        cudaMemsetAsync(w->ent_q0.data, 0, (size_t)w->D * sizeof(float), stream);
+    }
     puf_kaiming_init(&w->fusion, 1.0f, (*seed)++, stream);
+    if (w->pre_ffn) {
+        puf_kaiming_init(&w->pre_ffn_in, std::sqrt(2.0f), (*seed)++, stream);
+        puf_kaiming_init(&w->pre_ffn_out, 0.1f, (*seed)++, stream);
+    }
 }
 /* save_weights dumps the allocator's total_elems floats back to back while the
  * device offsets are 16-byte aligned: every tensor must be a multiple of 4
@@ -1564,24 +1862,31 @@ static void enc_reg_params(void* weights, Allocator* alloc) {
         w->w2[s] = {.shape = {D, I}}; reg_aligned(alloc, &w->w2[s]);
     }
     w->embedding = {.shape = {IDS, I}}; reg_aligned(alloc, &w->embedding);
-    w->flat = {.shape = {w->flat_dim, FLAT}}; reg_aligned(alloc, &w->flat);
-    w->fusion = {.shape = {H, w->flat_dim + SETS * 2 * D}}; reg_aligned(alloc, &w->fusion);
+    w->flat = {.shape = {w->flat_dim, w->flat_in}}; reg_aligned(alloc, &w->flat);
+    if (w->ent_attn) {
+        w->ent_kv = {.shape = {2 * D, D}}; reg_aligned(alloc, &w->ent_kv);
+        w->ent_q = {.shape = {D, w->flat_dim}}; reg_aligned(alloc, &w->ent_q);
+        w->ent_q0 = {.shape = {D}}; reg_aligned(alloc, &w->ent_q0);   /* 1-D vector */
+    }
+    w->fusion = {.shape = {H, w->joined_w}}; reg_aligned(alloc, &w->fusion);
+    if (w->pre_ffn) {
+        w->pre_ffn_in = {.shape = {w->pre_ffn, H}}; reg_aligned(alloc, &w->pre_ffn_in);
+        w->pre_ffn_out = {.shape = {H, w->pre_ffn}}; reg_aligned(alloc, &w->pre_ffn_out);
+    }
 }
-/* full: the training activations under BOPL4_FULL_ROWS. Every valid row of
- * every sample then fits (cap = B x the set's rows), so a sample's encoding
- * never depends on the rest of its minibatch and training sees the rows the
- * rollout (bopl_rollout_v4.cu, which drops none) acted on. The budget only
- * sizes the buckets (nominal); the extra capacity costs memory, and GEMM work
- * only on batches past the budget. */
 static void enc_reg_forward(EncWeights* w, EncActs* a, Allocator* alloc, int B, bool full) {
-    int H = w->hidden, D = w->D, I = w->I, FD = w->flat_dim;
+    int H = w->hidden, D = w->D, I = w->I, FD = w->flat_dim, FI = w->flat_in, JW = w->joined_w;
     a->B = B; a->gather = Gather{};
-    a->flat_input = {.shape = {B, FLAT}};
-    a->joined = {.shape = {B, FD + SETS * 2 * D}}; a->fused = {.shape = {B, H}}; a->out = {.shape = {B, H}};
+    a->flat_input = {.shape = {B, FI}};
+    a->joined = {.shape = {B, JW}}; a->fused = {.shape = {B, H}}; a->out = {.shape = {B, H}};
     a->priv = {.shape = {B, PRIV}};
     for (auto* t : {&a->flat_input, &a->joined, &a->fused, &a->out, &a->priv}) alloc_register(alloc, t);
     a->ln_mean = {.shape = {B}}; a->ln_rstd = {.shape = {B}};
     alloc_register(alloc, &a->ln_mean); alloc_register(alloc, &a->ln_rstd);
+    if (w->pre_ffn) {
+        a->u_ln = {.shape = {B, H}}; a->pre_f_pre = {.shape = {B, w->pre_ffn}}; a->pre_f_act = {.shape = {B, w->pre_ffn}};
+        for (auto* t : {&a->u_ln, &a->pre_f_pre, &a->pre_f_act}) alloc_register(alloc, t);
+    }
     a->counts = {.shape = {SETS, B}}; a->offsets = {.shape = {SETS, B}}; a->totals = {.shape = {SETS}}; a->overflow = {.shape = {2 * SETS}};
     for (auto* t : {&a->counts, &a->offsets, &a->totals, &a->overflow}) alloc_register(alloc, t);
     a->key_base = ACTIVE_BUCKETS + 1;
@@ -1602,6 +1907,15 @@ static void enc_reg_forward(EncWeights* w, EncActs* a, Allocator* alloc, int B, 
         for (auto* t : {&a->ids[s], &a->sample[s], &a->winner[s], &a->w1b[s], &a->w2b[s], &a->xpack[s], &a->h1[s], &a->h2[s]}) alloc_register(alloc, t);
         if (g_set_stage.reg) g_set_stage.reg(alloc, s, cap, D);
     }
+    if (w->ent_attn) {
+        int cap2 = a->cap[2];
+        a->ent_kv_b = {.shape = {2 * D, D / 2}};
+        a->ent_kv_act = {.shape = {cap2, D}};  /* bf16 (cap2, 2*D) */
+        a->ent_q_act = {.shape = {B, D}};
+        a->ent_p = {.shape = {cap2, w->ent_attn}};
+        alloc_register(alloc, &a->ent_kv_b); alloc_register(alloc, &a->ent_kv_act);
+        alloc_register(alloc, &a->ent_q_act); alloc_register(alloc, &a->ent_p);
+    }
 }
 /* BOPL_V4_MEMLOG=1: print what each registration adds to the activation allocator. */
 static void memlog(const char* what, int B, const Allocator* alloc, long before) {
@@ -1615,15 +1929,28 @@ static void enc_reg_rollout(void* weights, void* activations, Allocator* alloc, 
     memlog("encoder rollout activations", B, alloc, before);
 }
 static void enc_reg_train(void* weights, void* activations, Allocator* acts, Allocator* grads, int B) {
-    auto* w = (EncWeights*)weights; auto* a = (EncActs*)activations; int H = w->hidden, D = w->D, I = w->I, FD = w->flat_dim;
+    auto* w = (EncWeights*)weights; auto* a = (EncActs*)activations; int H = w->hidden, D = w->D, I = w->I, FD = w->flat_dim, FI = w->flat_in, JW = w->joined_w;
     long before = acts->total_elems;
     enc_reg_forward(w, a, acts, B, w->full_rows);
-    a->grad_fused = {.shape = {B, H}}; a->grad_joined = {.shape = {B, FD + SETS * 2 * D}}; a->grad_flat = {.shape = {B, FD}};
+    a->grad_fused = {.shape = {B, H}}; a->grad_joined = {.shape = {B, JW}}; a->grad_flat = {.shape = {B, FD}};
     for (auto* t : {&a->grad_fused, &a->grad_joined, &a->grad_flat}) alloc_register(acts, t);
+    if (w->ent_attn) {
+        int cap2 = a->cap[2];
+        a->ent_dkv = {.shape = {cap2, D}};        /* bf16 (cap2, 2*D) */
+        a->ent_dh2_attn = {.shape = {cap2, D / 2}}; /* bf16 (cap2, D) */
+        a->ent_dq = {.shape = {B, D}};
+        a->grad_flat_attn = {.shape = {B, FD}};
+        alloc_register(acts, &a->ent_dkv); alloc_register(acts, &a->ent_dh2_attn);
+        alloc_register(acts, &a->ent_dq); alloc_register(acts, &a->grad_flat_attn);
+    }
+    if (w->pre_ffn) {
+        a->g_u_ln = {.shape = {B, H}}; a->g_pre_f = {.shape = {B, w->pre_ffn}};
+        alloc_register(acts, &a->g_u_ln); alloc_register(acts, &a->g_pre_f);
+    }
     long acc = 0;   /* dW1's fp32 (I, kpad) */
     for (int s = 0; s < SETS; s++) {
         a->dh2[s] = {.shape = {a->cap[s], D / 2}}; alloc_register(acts, &a->dh2[s]);
-        if (D % 128 == 0 && pool4_ok(D, FD + SETS * 2 * D, FD + s * 2 * D)) { a->h2pos[s] = {.shape = {a->cap[s], D / 32}}; alloc_register(acts, &a->h2pos[s]); }
+        if (D % 128 == 0 && pool4_ok(D, JW, FD + s * 2 * D)) { a->h2pos[s] = {.shape = {a->cap[s], D / 32}}; alloc_register(acts, &a->h2pos[s]); }
         if (I % 128 == 0 && a->cap[s] >= LT_AUX_MIN_ROWS) {
             a->relu_mask[s] = {.shape = {a->cap[s], I / 32}}; alloc_register(acts, &a->relu_mask[s]);
         }
@@ -1636,8 +1963,17 @@ static void enc_reg_train(void* weights, void* activations, Allocator* acts, All
         a->wgrad_w2[s] = {.shape = {D, I}}; alloc_register(grads, &a->wgrad_w2[s]);
     }
     a->wgrad_embedding = {.shape = {IDS, I}}; alloc_register(grads, &a->wgrad_embedding);
-    a->wgrad_flat = {.shape = {FD, FLAT}}; alloc_register(grads, &a->wgrad_flat);
-    a->wgrad_fusion = {.shape = {H, FD + SETS * 2 * D}}; alloc_register(grads, &a->wgrad_fusion);
+    a->wgrad_flat = {.shape = {FD, FI}}; alloc_register(grads, &a->wgrad_flat);
+    if (w->ent_attn) {
+        a->wgrad_ent_kv = {.shape = {2 * D, D}}; alloc_register(grads, &a->wgrad_ent_kv);
+        a->wgrad_ent_q = {.shape = {D, FD}}; alloc_register(grads, &a->wgrad_ent_q);
+        a->wgrad_ent_q0 = {.shape = {D}}; alloc_register(grads, &a->wgrad_ent_q0);
+    }
+    a->wgrad_fusion = {.shape = {H, JW}}; alloc_register(grads, &a->wgrad_fusion);
+    if (w->pre_ffn) {
+        a->wgrad_pre_ffn_in = {.shape = {w->pre_ffn, H}}; alloc_register(grads, &a->wgrad_pre_ffn_in);
+        a->wgrad_pre_ffn_out = {.shape = {H, w->pre_ffn}}; alloc_register(grads, &a->wgrad_pre_ffn_out);
+    }
     g_v4_overflow = &a->overflow; g_v4_totals = &a->totals; g_v4_train_rows = B;
     memlog("encoder train activations", B, acts, before);
 }
@@ -1652,7 +1988,16 @@ static void* enc_create(void* self) {
     w->I = env_int("BOPL4_SET_INNER", BOPL4_SET_INNER);
     w->flat_dim = env_int("BOPL4_FLAT_DIM", BOPL4_FLAT_DIM);
     w->mean_pool = env_int("BOPL4_MEAN_POOL", 1);
+    w->ent_attn = env_int("BOPL4_ENT_ATTN", 0);
+    w->pre_ffn = env_int("BOPL4_PRE_FFN_DIM", 0);
+    w->geo_ext = env_int("BOPL4_GEO_EXT_ON", 0);
     if (w->D % 64 || w->I % 64 || w->D > 1024 || w->I > 1024) throw std::runtime_error("Bopl v4: set_dim and set_inner must be multiples of 64");
+    if (w->ent_attn < 0 || w->ent_attn > ENT_ATTN_MAX_H || (w->ent_attn > 0 && (w->D % w->ent_attn != 0 || w->D / w->ent_attn > 32)))
+        throw std::runtime_error("Bopl v4: ent_attn must be 0 or divide set_dim with head_dim <= 32");
+    if (w->pre_ffn < 0 || w->pre_ffn % 8 || w->pre_ffn > 1024) throw std::runtime_error("Bopl v4: pre_ffn_dim must be a multiple of 8 <= 1024");
+    if (w->geo_ext != 0 && w->geo_ext != 1) throw std::runtime_error("Bopl v4: geo_ext must be 0 or 1");
+    w->flat_in = FLAT + (w->geo_ext ? GEO_EXT : 0);
+    w->joined_w = w->flat_dim + SETS * 2 * w->D + (w->ent_attn ? w->D : 0);
     for (int s = 0; s < SETS; s++) w->budget[s] = DEFAULT_BUDGET[s];
     if (const char* b = std::getenv("BOPL4_ROW_BUDGET")) {
         int p, sl, e, l;
@@ -1686,14 +2031,17 @@ static void enc_bind_gather(void* activations, const precision_t* rollout_obs, c
 struct DecWeights {
     DecoderWeights base;       /* the trainer casts decoder weights to DecoderWeights to read .continuous */
     PrecisionTensor ffn_in, ffn_out, actor, critic_in, critic_b1, critic_b2, critic_out;
+    PrecisionTensor belief_b1, belief_b2;  /* belief_aux > 0: (BELIEF_DIM, H), (PRIV, BELIEF_DIM) */
     int hidden, od, ffn, cdim, privileged, detach;
+    int critic_bins, belief_aux;
     int arows;                 /* actor rows: od, or od + 1 when cdim == 0 (v3-style shared linear value, the v4-critic-shared ablation) */
 };
 struct DecActs {
     DecoderActivations base;   /* out, grad_out, saved_input, grad_input, ..., od1_pad: read by the trainer */
     int B, od1;
+    const float* saved_priv;
     PrecisionTensor actor_pad, wgrad_actor_pad;
-    PrecisionTensor ln1, f, y, zin, z, z2, ln3, value;   /* lnin, ln2 and bblk exist only as the bf16 GEMM operands below */
+    PrecisionTensor ln1, f, y, zin, z, z2, ln3, value, critic_logits;   /* lnin, ln2 and bblk exist only as the bf16 GEMM operands below */
     FloatTensor m1, r1, min_, rin, m2, r2, m3, r3;
     /* bf16 operands of the critic GEMMs (cublasLt, fp32 accumulation): the
      * weights, the forward inputs (reused by the weight gradients) and the
@@ -1708,8 +2056,10 @@ struct DecActs {
      * the FFN keeps the plain fused RELU forward and a kernel backward. */
     IntTensor b1_mask;
     /* training */
-    PrecisionTensor g_y, g_f, g_ln1, gv, g_ln3, g_b, g_ln2, g_z, g_lnin;
+    PrecisionTensor g_y, g_f, g_ln1, gv, g_critic_logits, g_ln3, g_b, g_ln2, g_z, g_lnin;
+    PrecisionTensor belief_h, belief_pred, g_belief_h, g_belief_pred, g_belief_y;
     PrecisionTensor wgrad_ffn_in, wgrad_ffn_out, wgrad_actor, wgrad_critic_in, wgrad_b1, wgrad_b2, wgrad_critic_out;
+    PrecisionTensor wgrad_belief_b1, wgrad_belief_b2;
 };
 __global__ void pad_rows(float* dst, const float* src, int rows, int rows_pad, int cols) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
@@ -1770,8 +2120,18 @@ static PrecisionTensor dec_forward(void* weights, void* activations, PrecisionTe
         lt_gemm(false, true, B, C, C, bfp(a->bblk_b), C, bfp(a->b2_b), C, a->z.data, a->z2.data, C, false, CUBLASLT_EPILOGUE_DEFAULT, stream);
         prof_mark("dec.critic_block", stream);
         ln_fwd(a->z2.data, C, nullptr, 0, B, nullptr, a->ln3.data, nullptr, a->m3.data, a->r3.data, stream);
-        puf_mm(&a->ln3, &vout, &a->value, stream);
-        write_column<<<grid_size(B), BLOCK_SIZE, 0, stream>>>(a->base.out.data, pad, w->od, a->value.data, B);
+        if (w->critic_bins) {
+            puf_mm(&a->ln3, &w->critic_out, &a->critic_logits, stream);
+            hl_gauss_expected<<<(B + 7) / 8, 256, 0, stream>>>(a->critic_logits.data, a->value.data, a->base.out.data, pad, w->od, B, w->critic_bins, BOPL4_CRITIC_VMIN, BOPL4_CRITIC_VMAX);
+        } else {
+            puf_mm(&a->ln3, &vout, &a->value, stream);
+            write_column<<<grid_size(B), BLOCK_SIZE, 0, stream>>>(a->base.out.data, pad, w->od, a->value.data, B);
+        }
+    }
+    a->saved_priv = g_v4_privileged;
+    if (w->belief_aux && a->belief_h.data) {
+        lt_gemm32(false, true, B, BELIEF_DIM, H, y->data, H, w->belief_b1.data, H, nullptr, a->belief_h.data, BELIEF_DIM, CUBLASLT_EPILOGUE_RELU, stream);
+        lt_gemm32(false, true, B, PRIV, BELIEF_DIM, a->belief_h.data, BELIEF_DIM, w->belief_b2.data, BELIEF_DIM, nullptr, a->belief_pred.data, PRIV, CUBLASLT_EPILOGUE_DEFAULT, stream);
     }
     prof_mark("dec.value", stream);
     return a->base.out;
@@ -1788,13 +2148,39 @@ static PrecisionTensor dec_backward(void* weights, void* activations, FloatTenso
     cudaMemcpyAsync(a->wgrad_actor.data, a->wgrad_actor_pad.data, (size_t)w->arows * H * sizeof(float), cudaMemcpyDeviceToDevice, stream);
     puf_mm_nn(&a->base.grad_out, &a->actor_pad, &a->g_y, stream);   /* rows >= arows of actor_pad are zero */
     prof_mark("bwd.dec.actor", stream);
+    /* DFBT direct present-state belief aux (training only): dense per-frame gradient into y & MinGRU */
+    if (w->belief_aux && a->belief_h.data) {
+        if (g_v4_belief_scale > 0.0f && a->saved_priv) {
+            belief_mse_grad<<<grid_size(B * PRIV), BLOCK_SIZE, 0, stream>>>(a->belief_pred.data, a->saved_priv, a->g_belief_pred.data, B * PRIV, g_v4_belief_scale);
+            puf_mm_tn(&a->g_belief_pred, &a->belief_h, &a->wgrad_belief_b2, stream);
+            puf_mm_nn(&a->g_belief_pred, &w->belief_b2, &a->g_belief_h, stream);
+            relu_grad_from4<<<grid_size(B * BELIEF_DIM / 4), BLOCK_SIZE, 0, stream>>>(a->g_belief_h.data, BELIEF_DIM, a->belief_h.data, BELIEF_DIM, a->g_belief_h.data, B, BELIEF_DIM);
+            puf_mm_tn(&a->g_belief_h, &a->y, &a->wgrad_belief_b1, stream);
+            puf_mm_nn(&a->g_belief_h, &w->belief_b1, &a->g_belief_y, stream);
+            add_into<<<grid_size(B * H), BLOCK_SIZE, 0, stream>>>(a->g_y.data, a->g_belief_y.data, B * H);
+        } else {
+            cudaMemsetAsync(a->wgrad_belief_b1.data, 0, (size_t)BELIEF_DIM * H * sizeof(float), stream);
+            cudaMemsetAsync(a->wgrad_belief_b2.data, 0, (size_t)PRIV * BELIEF_DIM * sizeof(float), stream);
+        }
+    }
     /* critic */
     if (w->cdim) {
         int C = w->cdim, P = w->privileged ? PRIV : 0, W = H + P;
-        read_column<<<grid_size(B), BLOCK_SIZE, 0, stream>>>(a->base.grad_out.data, pad, od, a->gv.data, B);
-        puf_mm_tn(&a->gv, &a->ln3, &a->wgrad_critic_out, stream);
-        PrecisionTensor vout = {.data = w->critic_out.data, .shape = {1, C}};
-        puf_mm_nn(&a->gv, &vout, &a->g_ln3, stream);
+        if (w->critic_bins) {
+            if (g_v4_hl_returns) {
+                hl_gauss_ce_grad<<<(B + 7) / 8, 256, 0, stream>>>(a->critic_logits.data, g_v4_hl_returns, a->g_critic_logits.data, B, w->critic_bins, BOPL4_CRITIC_VMIN, BOPL4_CRITIC_VMAX, g_v4_hl_vf_scale);
+            } else {
+                read_column<<<grid_size(B), BLOCK_SIZE, 0, stream>>>(a->base.grad_out.data, pad, od, a->gv.data, B);
+                hl_gauss_val_grad<<<(B + 7) / 8, 256, 0, stream>>>(a->critic_logits.data, a->gv.data, a->g_critic_logits.data, B, w->critic_bins, BOPL4_CRITIC_VMIN, BOPL4_CRITIC_VMAX);
+            }
+            puf_mm_tn(&a->g_critic_logits, &a->ln3, &a->wgrad_critic_out, stream);
+            puf_mm_nn(&a->g_critic_logits, &w->critic_out, &a->g_ln3, stream);
+        } else {
+            read_column<<<grid_size(B), BLOCK_SIZE, 0, stream>>>(a->base.grad_out.data, pad, od, a->gv.data, B);
+            puf_mm_tn(&a->gv, &a->ln3, &a->wgrad_critic_out, stream);
+            PrecisionTensor vout = {.data = w->critic_out.data, .shape = {1, C}};
+            puf_mm_nn(&a->gv, &vout, &a->g_ln3, stream);
+        }
         prof_mark("bwd.dec.value_gemms", stream);
         /* g_z2 = LN3 backward, into g_z (the residual: g_z = g_z2 + LN2 backward below) and its bf16 copy for the GEMMs */
         ln_bwd(a->g_ln3.data, a->z2.data, a->m3.data, a->r3.data, C, B, a->g_z.data, C, C, 0, bfp(a->g_z2_b), stream);
@@ -1846,8 +2232,16 @@ static void dec_init(void* weights, ulong* seed, cudaStream_t stream) {
         puf_kaiming_init(&w->critic_in, std::sqrt(2.0f), (*seed)++, stream);
         puf_kaiming_init(&w->critic_b1, std::sqrt(2.0f), (*seed)++, stream);
         puf_kaiming_init(&w->critic_b2, 0.1f, (*seed)++, stream);
-        PrecisionTensor v = {.data = w->critic_out.data, .shape = {1, w->cdim}};
-        puf_kaiming_init(&v, 1.0f, (*seed)++, stream);
+        if (w->critic_bins) {
+            cudaMemsetAsync(w->critic_out.data, 0, (size_t)w->critic_bins * w->cdim * sizeof(float), stream);
+        } else {
+            PrecisionTensor v = {.data = w->critic_out.data, .shape = {1, w->cdim}};
+            puf_kaiming_init(&v, 1.0f, (*seed)++, stream);
+        }
+    }
+    if (w->belief_aux) {
+        puf_kaiming_init(&w->belief_b1, std::sqrt(2.0f), (*seed)++, stream);
+        puf_kaiming_init(&w->belief_b2, 0.1f, (*seed)++, stream);
     }
 }
 static void dec_reg_params(void* weights, Allocator* alloc) {
@@ -1862,8 +2256,16 @@ static void dec_reg_params(void* weights, Allocator* alloc) {
         w->critic_in = {.shape = {w->cdim, H + (w->privileged ? PRIV : 0)}}; reg_aligned(alloc, &w->critic_in);
         w->critic_b1 = {.shape = {w->cdim, w->cdim}}; reg_aligned(alloc, &w->critic_b1);
         w->critic_b2 = {.shape = {w->cdim, w->cdim}}; reg_aligned(alloc, &w->critic_b2);
-        /* 1-D: Muon leaves vectors to momentum SGD; the CPU loader reads it as (1, cdim). */
-        w->critic_out = {.shape = {w->cdim}}; reg_aligned(alloc, &w->critic_out);
+        if (w->critic_bins) {
+            w->critic_out = {.shape = {w->critic_bins, w->cdim}}; reg_aligned(alloc, &w->critic_out);
+        } else {
+            /* 1-D: Muon leaves vectors to momentum SGD; the CPU loader reads it as (1, cdim). */
+            w->critic_out = {.shape = {w->cdim}}; reg_aligned(alloc, &w->critic_out);
+        }
+    }
+    if (w->belief_aux) {
+        w->belief_b1 = {.shape = {BELIEF_DIM, H}}; reg_aligned(alloc, &w->belief_b1);
+        w->belief_b2 = {.shape = {PRIV, BELIEF_DIM}}; reg_aligned(alloc, &w->belief_b2);
     }
 }
 static void dec_reg_forward(DecWeights* w, DecActs* a, Allocator* alloc, int B, int pad) {
@@ -1881,6 +2283,7 @@ static void dec_reg_forward(DecWeights* w, DecActs* a, Allocator* alloc, int B, 
     if (C) {
         a->zin = {.shape = {B, W}}; a->z = {.shape = {B, C}}; a->z2 = {.shape = {B, C}}; a->ln3 = {.shape = {B, C}}; a->value = {.shape = {B, 1}};
         for (auto* t : {&a->zin, &a->z, &a->z2, &a->ln3, &a->value}) alloc_register(alloc, t);
+        if (w->critic_bins) { a->critic_logits = {.shape = {B, w->critic_bins}}; alloc_register(alloc, &a->critic_logits); }
         for (auto* t : {&a->min_, &a->rin, &a->m2, &a->r2, &a->m3, &a->r3}) { *t = {.shape = {B}}; alloc_register(alloc, t); }
         if (W % 8 || C % 8) throw std::runtime_error("Bopl v4: the critic widths must be multiples of 8 (bf16 GEMM operands)");
         a->cin_b = {.shape = {C, W / 2}}; a->b1_b = {.shape = {C, C / 2}}; a->b2_b = {.shape = {C, C / 2}};
@@ -1913,9 +2316,16 @@ static void dec_reg_train(void* weights, void* activations, Allocator* acts, All
         a->gv = {.shape = {B, 1}}; a->g_ln3 = {.shape = {B, C}};
         a->g_ln2 = {.shape = {B, C}}; a->g_z = {.shape = {B, C}}; a->g_lnin = {.shape = {B, W}};
         for (auto* t : {&a->gv, &a->g_ln3, &a->g_ln2, &a->g_z, &a->g_lnin}) alloc_register(acts, t);
+        if (w->critic_bins) { a->g_critic_logits = {.shape = {B, w->critic_bins}}; alloc_register(acts, &a->g_critic_logits); }
         if (!a->b1_mask.data) { a->g_b = {.shape = {B, C}}; alloc_register(acts, &a->g_b); }   /* the fp32 ReLU-backward input when no DRELU */
         a->g_z_b = {.shape = {B, C / 2}}; a->g_b_b = {.shape = {B, C / 2}}; a->g_z2_b = {.shape = {B, C / 2}};
         for (auto* t : {&a->g_z_b, &a->g_b_b, &a->g_z2_b}) alloc_register(acts, t);
+    }
+    if (w->belief_aux) {
+        a->belief_h = {.shape = {B, BELIEF_DIM}}; a->belief_pred = {.shape = {B, PRIV}};
+        a->g_belief_h = {.shape = {B, BELIEF_DIM}}; a->g_belief_pred = {.shape = {B, PRIV}};
+        a->g_belief_y = {.shape = {B, H}};
+        for (auto* t : {&a->belief_h, &a->belief_pred, &a->g_belief_h, &a->g_belief_pred, &a->g_belief_y}) alloc_register(acts, t);
     }
     /* gradients in reg_params order */
     if (w->ffn) {
@@ -1927,7 +2337,11 @@ static void dec_reg_train(void* weights, void* activations, Allocator* acts, All
         a->wgrad_critic_in = {.shape = {C, W}}; alloc_register(grads, &a->wgrad_critic_in);
         a->wgrad_b1 = {.shape = {C, C}}; alloc_register(grads, &a->wgrad_b1);
         a->wgrad_b2 = {.shape = {C, C}}; alloc_register(grads, &a->wgrad_b2);
-        a->wgrad_critic_out = {.shape = {1, C}}; alloc_register(grads, &a->wgrad_critic_out);
+        a->wgrad_critic_out = {.shape = {w->critic_bins ? w->critic_bins : 1, C}}; alloc_register(grads, &a->wgrad_critic_out);
+    }
+    if (w->belief_aux) {
+        a->wgrad_belief_b1 = {.shape = {BELIEF_DIM, H}}; alloc_register(grads, &a->wgrad_belief_b1);
+        a->wgrad_belief_b2 = {.shape = {PRIV, BELIEF_DIM}}; alloc_register(grads, &a->wgrad_belief_b2);
     }
     memlog("decoder train activations", B, acts, before);
 }
@@ -1941,12 +2355,24 @@ static void* dec_create(void* self) {
     w->cdim = env_int("BOPL4_CRITIC_DIM", BOPL4_CRITIC_DIM);
     w->privileged = env_int("BOPL4_CRITIC_PRIVILEGED", 1);
     w->detach = env_int("BOPL4_CRITIC_DETACH", 0);
+    w->critic_bins = env_int("BOPL4_CRITIC_BINS", 0);
+    w->belief_aux = env_int("BOPL4_BELIEF_AUX", 0);
+    if (w->critic_bins < 0 || w->critic_bins > 32) throw std::runtime_error("Bopl v4: critic_bins must be in 0..32");
+    if (w->critic_bins > 0 && w->cdim == 0) throw std::runtime_error("Bopl v4: critic_bins requires critic_dim > 0");
+    if (w->belief_aux != 0 && w->belief_aux != 1) throw std::runtime_error("Bopl v4: belief_aux must be 0 or 1");
     if (d->continuous) throw std::runtime_error("Bopl v4 decoder is discrete");
     return w;
 }
 static void dec_free(void* v) { free(v); }
 
 } // namespace v4
+
+static void bopl_v4_set_train_targets(const float* returns, float hl_vf_scale, float belief_scale) {
+    v4::g_v4_hl_returns = returns;
+    v4::g_v4_hl_vf_scale = hl_vf_scale;
+    v4::g_v4_belief_scale = belief_scale;
+}
+static float bopl_v4_belief_coef_val() { return v4::bopl_v4_belief_coef(); }
 
 static void bopl_create_v4_encoder(Encoder* encoder) {
     *encoder = Encoder{

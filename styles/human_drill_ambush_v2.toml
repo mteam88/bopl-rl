@@ -1,0 +1,31 @@
+# Mined human strategy #5: Drill / Meteor Ambush v2 (Drill = #1 human kill source: 225 kills,
+# 110 vs bots, med_d=3.8u; Dash -> Drill 32, Grenade -> Drill 31 at 12.0s, Dash -> Meteor 18,
+# Poke ball -> Drill 7 at 12.3s; [2,3,26] is #1 human kit with 164 kills; [2,26,33] 77% 1v1 WR).
+# Designed for 5-tick low-delay exploiter (--learner-delay 5) with permanent offense_kill_20.
+name = "human_drill_ambush_v2"
+kits = [[2, 3, 26], [2, 26, 33], [2, 26, 30], [2, 2, 20]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+ug = "any(entities where owner == self and underground == 1)"
+cast_dash = "ready_count(self, ability.Dash) < prev(ready_count(self, ability.Dash))"
+cast_grenade = "ready_count(self, ability.Grenade) < prev(ready_count(self, ability.Grenade))"
+cast_poke = "ready_count(self, ability.Poke_ball) < prev(ready_count(self, ability.Poke_ball))"
+
+[[term]]
+name = "drill_meteor_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and (ev.source_ability == ability.Drill or ev.source_ability == ability.Meteor) and header.sudden_death == 0"
+value = "0.20"
+
+[[term]]
+name = "ambush_combo_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and (ev.source_ability == ability.Drill or ev.source_ability == ability.Meteor) and header.sudden_death == 0 and (count_over(180, cast_grenade) > 0 or count_over(180, cast_poke) > 0 or count_over(180, cast_dash) > 0 or count_over(180, ug) >= 6)"
+value = "0.25"
+
+[[term]]
+name = "form_unforced"
+on = "death"
+when = "ev.subject == self and (form_ability(self) == ability.Drill or form_ability(self) == ability.Meteor) and (ev.cause == death.RING_OUT or ev.cause == death.SELF)"
+value = "-0.08"

@@ -81,9 +81,9 @@ static void flush(char **names) {
     cudaEventDestroy(a); cudaEventDestroy(b);
     cuda_check(cudaMemcpy(batch_out, d_dense, (size_t)batch_n*BOPL_OBS_STRIDE*sizeof(float), cudaMemcpyDeviceToHost), "rows");
     for (int r=0; r<batch_n; r++) {
-        const uint32_t *got=(const uint32_t*)(batch_out+(size_t)r*BOPL_OBS_STRIDE), *want=(const uint32_t*)(batch_ref+(size_t)r*BOPL4_OBS_SIZE);
+        const uint32_t *got=(const uint32_t*)(batch_out+(size_t)r*BOPL_OBS_STRIDE), *want=(const uint32_t*)(batch_ref+(size_t)r*BOPL4_OBS_TOTAL);
         int bad=0;
-        for (int i=0; i<BOPL4_OBS_SIZE; i++) if (got[i]!=want[i]) {
+        for (int i=0; i<BOPL4_OBS_TOTAL; i++) if (got[i]!=want[i]) {
             if (rows_mismatched<5 && bad<6) {
                 float g, w; memcpy(&g, &got[i], 4); memcpy(&w, &want[i], 4);
                 fprintf(stderr, "mismatch %s decision %"PRIu64" ablation %d player %d: [%d] (%s) gpu %.9g (%08x) cpu %.9g (%08x)\n",
@@ -93,7 +93,7 @@ static void flush(char **names) {
             bad++; region_bad[region_index(i)]++; line_bad+=i>=LINE_SLOT && i<LINE_SLOT+BOPL4_RAY_FEATURES;
         }
         rows_checked++;
-        if (batch_info[r].ablation&BOPL4_ABLATE_LINE) line_count(batch_info[r].ablation, batch_ref+(size_t)r*BOPL4_OBS_SIZE);
+        if (batch_info[r].ablation&BOPL4_ABLATE_LINE) line_count(batch_info[r].ablation, batch_ref+(size_t)r*BOPL4_OBS_TOTAL);
         if (bad) { rows_mismatched++; floats_mismatched+=(uint64_t)bad; }
     }
     batch_n=0;
@@ -137,7 +137,7 @@ int main(int argc, char **argv) {
 
     int failures=0;
     batch_slots=malloc((size_t)BATCH*BOPL4_PACK_P*sizeof(float));
-    batch_ref=malloc((size_t)BATCH*BOPL4_OBS_SIZE*sizeof(float));
+    batch_ref=malloc((size_t)BATCH*BOPL4_OBS_TOTAL*sizeof(float));
     batch_out=malloc((size_t)BATCH*BOPL_OBS_STRIDE*sizeof(float));
     cuda_check(cudaMalloc((void**)&d_slots, (size_t)BATCH*BOPL4_PACK_P*sizeof(float)), "malloc");
     cuda_check(cudaMalloc((void**)&d_dense, (size_t)BATCH*BOPL_OBS_STRIDE*sizeof(float)), "malloc");
@@ -201,6 +201,7 @@ int main(int argc, char **argv) {
                         bopl_write_mask(env, i);
                     }
                     bopl_encode_privileged(env, state, actions);
+                    if (v==0) bopl4_finish_geo_ext(env);
                 }
                 bopl4_defer=0;
                 bopl_pack_rows(st[k]);
@@ -217,7 +218,7 @@ int main(int argc, char **argv) {
                     const float *slot=pack_st[k]+(size_t)a*BOPL4_PACK_P;
                     if (((const uint32_t*)slot)[0]!=BOPL4_PACK_MODE_STATE) { rows_fallback++; continue; }
                     memcpy(batch_slots+(size_t)batch_n*BOPL4_PACK_P, slot, BOPL4_PACK_P*sizeof(float));
-                    memcpy(batch_ref+(size_t)batch_n*BOPL4_OBS_SIZE, scratch_ref[k]+(size_t)a*BOPL_OBS_STRIDE, BOPL4_OBS_SIZE*sizeof(float));
+                    memcpy(batch_ref+(size_t)batch_n*BOPL4_OBS_TOTAL, scratch_ref[k]+(size_t)a*BOPL_OBS_STRIDE, BOPL4_OBS_TOTAL*sizeof(float));
                     batch_info[batch_n]=(RowInfo){g, ablations[k], a, decisions};
                     if (++batch_n==BATCH) {
                         if (launches==8) { time_launch(128); time_launch(256); time_launch(384); }

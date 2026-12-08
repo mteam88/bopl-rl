@@ -41,8 +41,8 @@ enum {
     BOPL4_PACK_MODE_STATE=4,                /* the row's delayed state; the GPU writes the row (bopl_rows_v4.h Bopl4StateHead) */
     BOPL4_PACK_HEADER=8,                    /* words: mode, 4 counts, 3 spare */
     BOPL4_PACK_STATE_WORDS=5,               /* mode 4: the head word holding the slot's used length (Bopl4StateHead.words) */
-    BOPL4_PACK_FIXED=BOPL4_FLAT+BOPL4_PRIVILEGED,             /* 540 */
-    BOPL4_PACK_ROWS_OFFSET=BOPL4_PACK_HEADER+BOPL4_PACK_FIXED, /* 548 */
+    BOPL4_PACK_FIXED=BOPL4_FLAT+BOPL4_PRIVILEGED+BOPL4_GEO_EXT, /* 564 */
+    BOPL4_PACK_ROWS_OFFSET=BOPL4_PACK_HEADER+BOPL4_PACK_FIXED,  /* 572 */
     BOPL4_PACK_P=3072,                      /* floats per slot: a state of up to BOPL4_STATE_ENTITIES entities (bopl_rows_v4.h), the prefixes and a scene (to ~420) */
     BOPL4_PACK_SCENE_FIXED=BOPL4_OBS_TERRAIN_OFFSET+BOPL4_PRIVILEGED,             /* 240 */
     BOPL4_PACK_SCENE_ROWS_OFFSET=BOPL4_PACK_HEADER+BOPL4_PACK_SCENE_FIXED         /* 248 */
@@ -72,6 +72,7 @@ static inline int bopl_pack_row(const float *obs, const int counts[4], float *sl
     hdr[5]=hdr[6]=hdr[7]=0;
     memcpy(slot+BOPL4_PACK_HEADER, obs, BOPL4_FLAT*sizeof(float));
     memcpy(slot+BOPL4_PACK_HEADER+BOPL4_FLAT, obs+BOPL4_OBS_PRIVILEGED_OFFSET, BOPL4_PRIVILEGED*sizeof(float));
+    memcpy(slot+BOPL4_PACK_HEADER+BOPL4_FLAT+BOPL4_PRIVILEGED, obs+BOPL4_OBS_GEO_OFFSET, BOPL4_GEO_EXT*sizeof(float));
     float *out=slot+BOPL4_PACK_ROWS_OFFSET;
     for (int s=0; s<BOPL4_PACK_SETS; s++) {
         size_t n=(size_t)counts[s]*sets[s].width;

@@ -1,0 +1,1364 @@
+{
+  "schema": 1,
+  "anchor": "random",
+  "members": [
+    {
+      "id": "7ec758b901c281dbda1151a8e96e45093bec6100a4628c91defea645e9773fcd",
+      "name": "k2-s912",
+      "kind": "main",
+      "parent": null,
+      "target": null,
+      "origin": null,
+      "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+      "reward": null,
+      "loadouts": null,
+      "added": null,
+      "path": "native/artifacts/rl/train_pool_v5_h512/k2-s912.bin",
+      "metadata_sha256": "d9f8baa0cf08c3c19e67c9727f4c8204f1cd8746aec17d99c0a40e30c8c2d787"
+    },
+    {
+      "id": "7ad118efd9f27b67ddd8bf3e9d71d5717754388a19724248019232f58751469a",
+      "name": "e10-main-67b",
+      "kind": "main",
+      "parent": null,
+      "target": null,
+      "origin": null,
+      "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+      "reward": null,
+      "loadouts": null,
+      "added": null,
+      "path": "native/artifacts/rl/train_pool_v5_h512/e10-main-67b.bin",
+      "metadata_sha256": "3d80501e4f8f04d5d063f9493579c6dca2d2a9e19739bf0ac91a398ff086da65"
+    },
+    {
+      "id": "1f27d39c0331822a62a02a866d179116fcf1607067399931c36761496107acf2",
+      "name": "dx-s621",
+      "kind": "main",
+      "parent": null,
+      "target": null,
+      "origin": null,
+      "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+      "reward": null,
+      "loadouts": null,
+      "added": null,
+      "path": "native/artifacts/rl/train_pool_v5_h512/dx-s621.bin",
+      "metadata_sha256": "7064900fe2b70008fe7568a106fe80e67fe443e1d5d0d77842cead5725477d26"
+    },
+    {
+      "id": "308de0e02e942feeaf8a56829b5c80fd08034b6744e2529b40f0c406603cfac8",
+      "name": "val-v42-diverse",
+      "kind": "main",
+      "parent": null,
+      "target": null,
+      "origin": null,
+      "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+      "reward": null,
+      "loadouts": null,
+      "added": null,
+      "path": "native/artifacts/rl/train_pool_v5_h512/val-v42-diverse.bin",
+      "metadata_sha256": "ae44dccd24dbb63ab80a6f494393f4e7b88b046c6f7161764ff8fe28e1d1618c"
+    },
+    {
+      "id": "65d41d5dc610ad19d12be3aa3bef46ae578a9ef3b55a7177d0df8f5af423b332",
+      "name": "l2-anneal-112002m-4b",
+      "kind": "main",
+      "parent": "l2-main-112002m",
+      "target": null,
+      "origin": {
+        "run": "native/artifacts/rl/sweeps/l2-anneal/run",
+        "step": null
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": -1.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": null,
+      "added": {
+        "date": "2026-10-18",
+        "rule": "manual"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-anneal-112002m-4b.bin",
+      "metadata_sha256": "65057a76a70b64647be52b1c49b1b46c4a50e3384086cb547039218164a81816"
+    },
+    {
+      "id": "5e73726394aa7e86db654b492c970b0c52e125aff6b9cfcf7db7be24de7bcb3e",
+      "name": "l2-main-136002m",
+      "kind": "main",
+      "parent": "final5-18666m",
+      "target": null,
+      "origin": {
+        "run": "native/artifacts/rl/league-loops/l2/main",
+        "step": 136002994176
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": -1.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": null,
+      "added": {
+        "date": "2026-10-18",
+        "rule": "league loop l2: main snapshot every 2B learner (AlphaStar adds main players every 2e9 steps)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-main-136002m.bin",
+      "metadata_sha256": "ff6cbafae0c75c14de53bb232b4ffdfdffb848ff2f0ef110ca9d95f0e2bce6b5"
+    },
+    {
+      "id": "08a437cc77e0871fc27d7a668d4adfdff687860151fc33dbe03d822debeedca0",
+      "name": "final5-18666m",
+      "kind": "main",
+      "parent": "anneal20-26666m",
+      "target": null,
+      "origin": {
+        "run": "native/artifacts/rl/sweeps/final-5/run",
+        "step": 18666684416
+      },
+      "sim": "beeffb708b95d95cbf473fa36c0b45e1ead43fdfe234c028f791fb8fd001041f",
+      "reward": {
+        "tag": "binding-2e002b95",
+        "binding_sha256": "2e002b959d541a6691aea48fd0cee1348395c7ab6e7ac8a1b40fa1a65df4df66",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": -1.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": null,
+      "added": {
+        "date": "2026-10-14",
+        "rule": "ladder-5: Elo 669 [654,683] tied best, weakest ability 636 best; 3 half-LR anneals from A20 (final-3/4/5)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/final5-18666m.bin",
+      "metadata_sha256": "3f72a0d913b296efbef3bb3401e00918a9ced3a3e9e466eeb5f1f792e34a5ae6"
+    },
+    {
+      "id": "05715567cdb85f61a0f8acc4c525d5597f32735cfc30c21062143509eba1b2dc",
+      "name": "l2-me30-missile-2000m",
+      "kind": "exploiter",
+      "parent": "l2-main-122669m",
+      "target": "l2-main-122669m",
+      "origin": {
+        "run": "native/artifacts/rl/league-loops/l2/me-30",
+        "step": 2000027648
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            10,
+            11,
+            14
+          ],
+          [
+            14,
+            2,
+            10
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-18",
+        "rule": "league loop l2: main exploiter, recipe missile: 0.815 vs l2-main-122669m on its kits, +0.185 [+0.126,+0.241] paired over l2-main-122669m's own weights (200 pairs)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-me30-missile-2000m.bin",
+      "metadata_sha256": "4c8a8babb89fd427831e802e8a1dc902b55e6cbd7fc7002a49e5dce8c6c24c82"
+    },
+    {
+      "id": "ded2aa417f4952501c7e6a5be6a9539521deda2bdc3a50dbab03a98665049ac6",
+      "name": "x2-missile-1500m",
+      "kind": "exploiter",
+      "parent": "final5-18666m",
+      "target": "final5-18666m",
+      "origin": {
+        "run": "native/artifacts/rl/sweeps/exploiters-2/missile/run",
+        "step": 1500053504
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-dea87471",
+        "binding_sha256": "dea874714bff4641dfe0c9a22716bf126fe2433abe10bea25868c77d015c6120",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            10,
+            11,
+            14
+          ],
+          [
+            14,
+            2,
+            10
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-15",
+        "rule": "2026-10-15: missile exploiter (Missile/Spike/Platform, Platform/Dash/Missile; learner-first kits vs f5 on mirror + Matthew's 16 + 48 random kits, timeout reward 0, shrink_safe_area style which almost never fired), f5 fine-tune 750M learner steps (still +0.01/100M). vs f5 on its kits 0.874 [0.839,0.906], +0.176 [+0.123,+0.230] paired over f5 on the same kits; vs team5b +0.273, vs A20 +0.165 on them; off its kits 0.398, -0.077 [-0.144,-0.010]. Forces main to handle missile pressure"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/x2-missile-1500m.bin",
+      "metadata_sha256": "51618d0f074414d7a17c17ebcc576721e9c0c0b66c0f186c14dca42e27a808b2"
+    },
+    {
+      "id": "93e89370dde0038286806dd8e1c2faacdc8656e74a7896105e18dbbd426dbb8c",
+      "name": "l2-me26-blink-platform-2000m",
+      "kind": "exploiter",
+      "parent": "l2-main-106669m",
+      "target": "l2-main-106669m",
+      "origin": {
+        "run": "native/artifacts/rl/league-loops/l2/me-26",
+        "step": 2000027648
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            6,
+            14,
+            2
+          ],
+          [
+            14,
+            6,
+            2
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-17",
+        "rule": "league loop l2: main exploiter, recipe blink-platform: 0.896 vs l2-main-106669m on its kits, +0.219 [+0.168,+0.274] paired over l2-main-106669m's own weights (200 pairs)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-me26-blink-platform-2000m.bin",
+      "metadata_sha256": "e5eb9f7e5528c7480adf3f7bd67479b0e33bd14b691afa49fc81246abb5292d9"
+    },
+    {
+      "id": "93d83239e2358b6a60e19e16eaab07ba1f08f21e7d57050ccbc0a2ae80a698b0",
+      "name": "x2-blinkplat-1500m",
+      "kind": "exploiter",
+      "parent": "final5-18666m",
+      "target": "final5-18666m",
+      "origin": {
+        "run": "native/artifacts/rl/sweeps/exploiters-2/blinkplat/run",
+        "step": 1500053504
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-dea87471",
+        "binding_sha256": "dea874714bff4641dfe0c9a22716bf126fe2433abe10bea25868c77d015c6120",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            6,
+            14,
+            2
+          ],
+          [
+            14,
+            6,
+            2
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-15",
+        "rule": "2026-10-15: Blink gun/Platform exploiter (Blink gun/Platform/Dash, Platform/Blink gun/Dash; learner-first vs f5 on mirror + Matthew's 16 + random kits, timeout reward 0, blink_ringout style), f5 fine-tune 750M learner steps, training 0.733 -> 0.853 (+0.01/100M at the end). Vs f5 0.840, +0.141 [+0.092,+0.191] paired over f5 on the same rows (400 games); per kit 6,14,2 +0.191 [+0.122,+0.260], 14,6,2 +0.095 [+0.025,+0.164]. Vs team5b 0.843 (+0.165 [+0.086,+0.244]), vs A20 0.880 (+0.138 [+0.077,+0.198]). Off its kits 0.370, -0.105 [-0.170,-0.040]"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/x2-blinkplat-1500m.bin",
+      "metadata_sha256": "0ac502dd6c1be2e58b0aa6948c1a6bb61d96d4d8c27701ef4a5259b02fe14ac8"
+    },
+    {
+      "id": "26d60a651a4cf2806f653f078f3bb5fdef52b566e396b7ad8923045291cad86f",
+      "name": "l2-me32-trap-2000m",
+      "kind": "exploiter",
+      "parent": "l2-main-130669m",
+      "target": "l2-main-130669m",
+      "origin": {
+        "run": "native/artifacts/rl/league-loops/l2/me-32",
+        "step": 2000027648
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            7,
+            24,
+            14
+          ],
+          [
+            11,
+            14,
+            3
+          ],
+          [
+            24,
+            11,
+            14
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-18",
+        "rule": "league loop l2: main exploiter, recipe trap: 0.715 vs l2-main-130669m on its kits, +0.065 [+0.007,+0.122] paired over l2-main-130669m's own weights (200 pairs)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-me32-trap-2000m.bin",
+      "metadata_sha256": "52eb13659021620417de6bab75e5b712e655a18ba855aa37340c39970ef55efc"
+    },
+    {
+      "id": "7a6d02ab37824c6c91a6f2b031739a65d311710b0bd630f7618957748a5009eb",
+      "name": "x2-trap-1500m",
+      "kind": "exploiter",
+      "parent": "final5-18666m",
+      "target": "final5-18666m",
+      "origin": {
+        "run": "native/artifacts/rl/sweeps/exploiters-2/trap/run",
+        "step": 1500053504
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-dea87471",
+        "binding_sha256": "dea874714bff4641dfe0c9a22716bf126fe2433abe10bea25868c77d015c6120",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            7,
+            24,
+            14
+          ],
+          [
+            11,
+            14,
+            3
+          ],
+          [
+            24,
+            11,
+            14
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-15",
+        "rule": "2026-10-15: trap-kit exploiter (Gust/Mine/Platform, Spike/Platform/Grenade, Mine/Spike/Platform; learner-first vs f5 on mirror + Matthew's 16 + 32 random kits, timeout reward 0, trap_kill style which barely fired), f5 fine-tune 750M learner steps, training score 0.637 -> 0.757 (+0.01/100M at the end). Vs f5 0.775, +0.155 [+0.100,+0.210] paired over f5 on the same rows (400 games); per kit 7,24,14 +0.098 [+0.011,+0.185], 11,14,3 +0.123 [+0.021,+0.225], 24,11,14 +0.239 [+0.146,+0.332]. Vs team5b 0.748 (+0.085 [-0.002,+0.172]), vs A20 0.812 (+0.188 [+0.114,+0.261]). Off its kits 0.440, -0.035 [-0.095,+0.025]"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/x2-trap-1500m.bin",
+      "metadata_sha256": "d6732044b0d0b35f4f97dafab0e20d63e33bcb1d54c671b0e8d16f788df03fbb"
+    },
+    {
+      "id": "9072c579d1d6ffae11b960734d24188edaac8b10c6abfdf048a526e4de2a9d5b",
+      "name": "train-exp-beam",
+      "kind": "exploiter",
+      "parent": null,
+      "target": null,
+      "origin": null,
+      "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+      "reward": null,
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            28,
+            3,
+            18
+          ],
+          [
+            3,
+            18,
+            28
+          ],
+          [
+            18,
+            28,
+            3
+          ]
+        ]
+      },
+      "added": null,
+      "path": "native/artifacts/rl/train_pool_v5_h512/train-exp-beam.bin",
+      "metadata_sha256": "5f1efc2c2d30f8825c431dae7460627f78103d09ad3ce2a9a1eabcf7691c3571"
+    },
+    {
+      "id": "117c5eb5d10ffe927711b2a7a7c1e4e17237d3c71b2fa615c7837f9e1d2f0ce0",
+      "name": "l2-me29-punisher-2000m",
+      "kind": "exploiter",
+      "parent": "l2-main-117335m",
+      "target": "l2-main-117335m",
+      "origin": {
+        "run": "native/artifacts/rl/league-loops/l2/me-29",
+        "step": 2000027648
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": -1.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            3,
+            28
+          ],
+          [
+            2,
+            4,
+            14
+          ],
+          [
+            2,
+            9,
+            36
+          ],
+          [
+            2,
+            20,
+            3
+          ],
+          [
+            2,
+            23,
+            36
+          ],
+          [
+            2,
+            24,
+            9
+          ],
+          [
+            2,
+            26,
+            3
+          ],
+          [
+            2,
+            26,
+            4
+          ],
+          [
+            2,
+            37,
+            11
+          ],
+          [
+            20,
+            28,
+            14
+          ],
+          [
+            25,
+            28,
+            3
+          ],
+          [
+            27,
+            10,
+            4
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-18",
+        "rule": "league loop l2: main exploiter, recipe punisher: 0.486 vs l2-main-117335m on its kits, +0.214 [+0.152,+0.273] paired over l2-main-117335m's own weights (200 pairs)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-me29-punisher-2000m.bin",
+      "metadata_sha256": "cf8420b3a6f32b1304ad00c8ba7508c992bf3da942a034e75d0b1dc2f0d534b2"
+    },
+    {
+      "id": "b44a4f91dce86dae35ca1db6868f41a8a40146f36e0fc7eee1ffd536afa6876a",
+      "name": "anticamp-punisher-4000m",
+      "kind": "exploiter",
+      "parent": "final5-18666m",
+      "target": "final5-18666m",
+      "origin": {
+        "run": "native/artifacts/rl/sweeps/anticamp/punisher-2/run",
+        "step": 4000055296
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-5bc13f76",
+        "binding_sha256": "5bc13f7647e5a07c6471beb8704c813d35a85d80cd2e63c1f2a8803f5fdfd6b9",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": -1.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            3,
+            28
+          ],
+          [
+            2,
+            4,
+            14
+          ],
+          [
+            2,
+            9,
+            36
+          ],
+          [
+            2,
+            20,
+            3
+          ],
+          [
+            2,
+            23,
+            36
+          ],
+          [
+            2,
+            24,
+            9
+          ],
+          [
+            2,
+            26,
+            3
+          ],
+          [
+            2,
+            26,
+            4
+          ],
+          [
+            2,
+            37,
+            11
+          ],
+          [
+            20,
+            28,
+            14
+          ],
+          [
+            25,
+            28,
+            3
+          ],
+          [
+            27,
+            10,
+            4
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-15",
+        "rule": "2026-10-15: aggressive punisher exploiter (12 offense kits: Bow, Grenade, Beam, Meteor, Drill, Rock, Freeze ray, Missile, Mjolnir, Spike, Mine, Tesla with Dash/Teleport/Grapple/Platform; learner-first kits) trained 2B learner steps from f5 against f5 on campy kits (2,4,14 mirror and the camper kits); pressure + punish_spent_mobility + arrow_hit styles, timeout reward -1. vs f5 on those kits 0.662 [0.602,0.718], +0.312 [+0.232,+0.387] paired over f5 on the same rows, games 48 s vs 89 s; vs f5 on random kits +0.098 [+0.028,+0.169]"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/anticamp-punisher-4000m.bin",
+      "metadata_sha256": "6575fab67a260715f9d425c02eb0293f409ea0e14ce1df92d550baba4053b3fc"
+    },
+    {
+      "id": "33c1b32188379ab555e541443f54e3376da2b26dc0a34ff3516b816b5555a60c",
+      "name": "train-exp-drill",
+      "kind": "exploiter",
+      "parent": null,
+      "target": null,
+      "origin": null,
+      "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+      "reward": null,
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            26,
+            2,
+            7
+          ],
+          [
+            2,
+            7,
+            26
+          ],
+          [
+            7,
+            26,
+            2
+          ]
+        ]
+      },
+      "added": null,
+      "path": "native/artifacts/rl/train_pool_v5_h512/train-exp-drill.bin",
+      "metadata_sha256": "8511aa76faadd9c9dbe6f8b219254154606823175e8481276938b9041317794b"
+    },
+    {
+      "id": "35be688bebc3f632aea7677058f080910854def4296e8feb8e1119a401c7d099",
+      "name": "R2-s7211",
+      "kind": "exploiter",
+      "parent": null,
+      "target": "l2-main-136002m",
+      "origin": {
+        "run": "native/artifacts/rl/research/drill-r2/R2-s7211/anneal",
+        "step": 666697728
+      },
+      "sim": "42c087e0d473c2f29b8485b45326bcbdf4066845c5e45a63e48b37dd4bfd416d",
+      "reward": {
+        "tag": "binding-3bcb380e",
+        "binding_sha256": "3bcb380e64aee35d52473ba0e8149b23ac711232a6f15da2da595d0e7c1089ef",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": -1.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            2,
+            26,
+            2
+          ],
+          [
+            26,
+            2,
+            2
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-11-01",
+        "rule": "drill round 2 (DRILL-R2-2026-10.md): styled v4.3 Drill/Dash/Dash specialist, annealed endpoint; main-r2 league mix (MAIN-R2-2026-11.md)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/R2-s7211.bin",
+      "metadata_sha256": "eaf92f657c2c1f51916ee1b04e7f44e0e14af1e959d21cc7020a563580ddfcb1"
+    },
+    {
+      "id": "07713c43053e430194c3b6eca1f9fc7cacc0fe9f3b56c8a9908952ef64e65466",
+      "name": "R2x2",
+      "kind": "exploiter",
+      "parent": null,
+      "target": "l2-main-136002m",
+      "origin": {
+        "run": "native/artifacts/rl/research/drill-r2/R2x2/anneal",
+        "step": 666697728
+      },
+      "sim": "42c087e0d473c2f29b8485b45326bcbdf4066845c5e45a63e48b37dd4bfd416d",
+      "reward": {
+        "tag": "binding-3bcb380e",
+        "binding_sha256": "3bcb380e64aee35d52473ba0e8149b23ac711232a6f15da2da595d0e7c1089ef",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": -1.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            2,
+            26,
+            2
+          ],
+          [
+            26,
+            2,
+            2
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-11-01",
+        "rule": "drill round 2 (DRILL-R2-2026-10.md): styled v4.3 Drill/Dash/Dash specialist, annealed endpoint; main-r2 league mix (MAIN-R2-2026-11.md)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/R2x2.bin",
+      "metadata_sha256": "8b5acbe0dd5fb4eb5c3aa7f966df285bceab6cfda75423c5a0740dad51794e37"
+    },
+    {
+      "id": "0bfe28ee41d422dbbcbc386263a436224c262806653870dc4c80f3bad9ad7577",
+      "name": "l2-me31-drill-grenade-2000m",
+      "kind": "exploiter",
+      "parent": "l2-main-125336m",
+      "target": "l2-main-125336m",
+      "origin": {
+        "run": "native/artifacts/rl/league-loops/l2/me-31",
+        "step": 2000027648
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            26,
+            3
+          ],
+          [
+            26,
+            3,
+            2
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-18",
+        "rule": "league loop l2: main exploiter, recipe drill-grenade: 0.738 vs l2-main-125336m on its kits, +0.216 [+0.152,+0.281] paired over l2-main-125336m's own weights (200 pairs)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-me31-drill-grenade-2000m.bin",
+      "metadata_sha256": "87aa3da87c5fb6629935a7b8fd8fbd27b64d4078ea7eaf42c6802a3eed04eabf"
+    },
+    {
+      "id": "58d7639932ce638f937c7910cd8a4c5ee696b67df9d0eebb01fe5c528a9bb612",
+      "name": "l2-me28-camper-2000m",
+      "kind": "exploiter",
+      "parent": "l2-main-114669m",
+      "target": "l2-main-114669m",
+      "origin": {
+        "run": "native/artifacts/rl/league-loops/l2/me-28",
+        "step": 2000027648
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            2,
+            14
+          ],
+          [
+            2,
+            20,
+            14
+          ],
+          [
+            2,
+            26,
+            14
+          ],
+          [
+            25,
+            2,
+            14
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-18",
+        "rule": "league loop l2: main exploiter, recipe camper: 0.794 vs l2-main-114669m on its kits, +0.080 [+0.028,+0.133] paired over l2-main-114669m's own weights (200 pairs)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-me28-camper-2000m.bin",
+      "metadata_sha256": "7d138adedca45f6ac39a84aa9ab98ef6fc3bcc57e51055fe4904e2151ff26e67"
+    },
+    {
+      "id": "a5502fef1720c5499044357378cf8cf3015e5b9fe588af31fb6e1008ff2e12bf",
+      "name": "anticamp-camper-1000m",
+      "kind": "exploiter",
+      "parent": "final5-18666m",
+      "target": "final5-18666m",
+      "origin": {
+        "run": "native/artifacts/rl/sweeps/anticamp/camper-1/run",
+        "step": 1000013824
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-efb3f419",
+        "binding_sha256": "efb3f41907578bd142c3173de6593ad72862211fa563789e18d67392286d5efa",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            2,
+            14
+          ],
+          [
+            2,
+            20,
+            14
+          ],
+          [
+            2,
+            26,
+            14
+          ],
+          [
+            25,
+            2,
+            14
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-15",
+        "rule": "2026-10-15: camper exploiter (Dash/Dash/Platform, Dash/Drill/Platform, Dash/Meteor/Platform, Teleport/Dash/Platform; learner-first kits, keep-away style, timeout reward 0), f5 fine-tune 500M learner steps, stopped at plateau. vs f5 on its kits 0.766 [0.721,0.811], +0.080 [+0.021,+0.136] paired over f5 on the same kits; off its kits 0.337. Forces main to kill an evader"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/anticamp-camper-1000m.bin",
+      "metadata_sha256": "e4c6ae59d49c72d3bb9349ff32836683520d4e553e3de50891f4d96987ffc695"
+    },
+    {
+      "id": "61b15f2aadd17e79be798e6f5d455ad97f172c1da7afd14affc729e86c3f8a58",
+      "name": "x2-gold-1500m",
+      "kind": "exploiter",
+      "parent": "final5-18666m",
+      "target": "final5-18666m",
+      "origin": {
+        "run": "native/artifacts/rl/sweeps/exploiters-2/gold/run",
+        "step": 1500053504
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-dea87471",
+        "binding_sha256": "dea874714bff4641dfe0c9a22716bf126fe2433abe10bea25868c77d015c6120",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            34,
+            2,
+            4
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-15",
+        "rule": "2026-10-15: Gold mushroom exploiter (trained on Gold mushroom/Dash/Bow, Gold mushroom/Grenade/Poke ball, Gold mushroom/Web swing/Freeze ray; learner-first vs f5 on mirror + Matthew's 16 + 32 random kits, timeout reward 0, punish_low_offense style), f5 fine-tune 750M learner steps, plateau from ~450M (training 0.80 -> 0.836). Over all three kits +0.045 [-0.004,+0.094] (400 games, n.s.); declared on Gold mushroom/Dash/Bow only: +0.090 [+0.024,+0.155] in the main eval, confirmed on fresh seeds (291001+) 0.897 vs f5's 0.785, +0.112 [+0.061,+0.163] (300 games). 34,3,33 -0.015, 34,32,36 +0.059 (n.s., not declared)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/x2-gold-1500m.bin",
+      "metadata_sha256": "f8439f326a1de6c26005eeb7db9a257fbb4345b904145a53c2853026bc04895d"
+    },
+    {
+      "id": "4fd4cd1fcefccbe274748ba8313bf0c8e60be979782b6d62a8a44d9c597f568b",
+      "name": "l2-me6-gold-dash-2000m",
+      "kind": "exploiter",
+      "parent": "l2-main-21333m",
+      "target": "l2-main-21333m",
+      "origin": {
+        "run": "native/artifacts/rl/league-loops/l2/me-6",
+        "step": 2000027648
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            34,
+            2,
+            4
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-16",
+        "rule": "league loop l2: main exploiter, recipe gold-dash: 0.877 vs l2-main-21333m on its kits, +0.056 [+0.009,+0.101] paired over l2-main-21333m's own weights (200 pairs)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-me6-gold-dash-2000m.bin",
+      "metadata_sha256": "bdaa0c4289b1daedf7680c3104d28fd80116103e040ab106a7c59cfeaa09596a"
+    },
+    {
+      "id": "73d0c3ab603016d18fb0a8cae38ff1e998dfbed95305adaad9234ded5bd09cf9",
+      "name": "l2-me27-blink-grenade-2000m",
+      "kind": "exploiter",
+      "parent": "l2-main-109335m",
+      "target": "l2-main-109335m",
+      "origin": {
+        "run": "native/artifacts/rl/league-loops/l2/me-27",
+        "step": 2000027648
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            6,
+            3,
+            2
+          ],
+          [
+            28,
+            18,
+            6
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-17",
+        "rule": "league loop l2: main exploiter, recipe blink-grenade: 0.664 vs l2-main-109335m on its kits, +0.107 [+0.040,+0.172] paired over l2-main-109335m's own weights (200 pairs)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-me27-blink-grenade-2000m.bin",
+      "metadata_sha256": "34fbc628b99d5b99a51a06a18f698143bbb360ddfd9684c6b5b3269d4a9086db"
+    },
+    {
+      "id": "cc9f4b6d6d5099e086296cb1c7d806e36ea22c431ff2a7206e9d9103ebe8f4a2",
+      "name": "x2-blink-3000m",
+      "kind": "exploiter",
+      "parent": "final5-18666m",
+      "target": "final5-18666m",
+      "origin": {
+        "run": "native/artifacts/rl/sweeps/exploiters-2/blink/run",
+        "step": 3000041472
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-dea87471",
+        "binding_sha256": "dea874714bff4641dfe0c9a22716bf126fe2433abe10bea25868c77d015c6120",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            6,
+            3,
+            2
+          ],
+          [
+            28,
+            18,
+            6
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-15",
+        "rule": "2026-10-15: Blink gun exploiter (Blink gun/Grenade/Dash, Beam/Black hole/Blink gun; learner-first vs f5 on mirror + Matthew's 16 + random kits, timeout reward 0, blink_ringout style), f5 fine-tune 1.5B learner steps (750M, then resumed), training 0.568 -> 0.696, still rising slowly. Vs f5 0.726, +0.123 [+0.063,+0.182] paired over f5 on the same rows (400 games); per kit 6,3,2 +0.159 [+0.077,+0.242], 28,18,6 +0.084 [-0.001,+0.170]; +0.046 [-0.009,+0.102] over its own 1500m checkpoint. Vs team5b 0.700 (+0.158 [+0.075,+0.240]), vs A20 0.745 (+0.105 [+0.022,+0.188]). Off its kits 0.370, -0.105 [-0.172,-0.038]"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/x2-blink-3000m.bin",
+      "metadata_sha256": "cf9730560599659d109caf2757a11141babd14ac9976d288f75ce3fc9f4a30c2"
+    },
+    {
+      "id": "dceb8af73729e20ccc51bd231918a492fea0ec2c383485460b7ff197fa87f3f5",
+      "name": "l2-me25-vertical-grenade-dash-2000m",
+      "kind": "exploiter",
+      "parent": "l2-main-101335m",
+      "target": "l2-main-101335m",
+      "origin": {
+        "run": "native/artifacts/rl/league-loops/l2/me-25",
+        "step": 2000027648
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-af87761e",
+        "binding_sha256": "af87761e446effd1585a77ce549e83f6024f428f3de3d52c5b0f3af810dc8810",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            3,
+            20
+          ],
+          [
+            3,
+            2,
+            4
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-17",
+        "rule": "league loop l2: main exploiter, recipe vertical-grenade-dash: 0.642 vs l2-main-101335m on its kits, +0.086 [+0.021,+0.149] paired over l2-main-101335m's own weights (200 pairs)"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/l2-me25-vertical-grenade-dash-2000m.bin",
+      "metadata_sha256": "e043f7c7136845b6a8ca937175a2d8f604093176c5bc0a6d5fff24f3c4acba07"
+    },
+    {
+      "id": "ed9e716bae45047da5103aa8e0adf3629232a2e69136fe49220c3543519fe1cb",
+      "name": "x2-vertical-1500m",
+      "kind": "exploiter",
+      "parent": "final5-18666m",
+      "target": "final5-18666m",
+      "origin": {
+        "run": "native/artifacts/rl/sweeps/exploiters-2/vertical/run",
+        "step": 1500053504
+      },
+      "sim": "a53b0345b698a7a4c9756225b567112240135e0f6a60e691e058d64181b5d071",
+      "reward": {
+        "tag": "binding-dea87471",
+        "binding_sha256": "dea874714bff4641dfe0c9a22716bf126fe2433abe10bea25868c77d015c6120",
+        "shaping": {
+          "win": 1,
+          "loss": -1,
+          "timeout": 0.0,
+          "kill": 0.2883693237829292,
+          "death": -0.2883693237829292,
+          "self_death": -0.0
+        }
+      },
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            3,
+            20
+          ],
+          [
+            3,
+            2,
+            4
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-10-15",
+        "rule": "2026-10-15: vertical exploiter (trained on Grenade/Dash/Bow, Dash/Grenade/Meteor, Meteor/Bow/Platform; learner-first vs f5 on mirror + Matthew's 16 + 32 random kits, timeout reward 0, vertical style: kills and arrow hits from above/below), f5 fine-tune 750M learner steps, plateau from ~600M (training 0.568 -> 0.647). Over all three kits +0.108 [+0.045,+0.171] (400 games). Declared on Grenade/Dash/Bow and Dash/Grenade/Meteor: vs f5 0.692, +0.155 [+0.083,+0.227] (268 games); per kit +0.149 [+0.057,+0.242], +0.160 [+0.049,+0.272]; vs team5b +0.044, vs A20 +0.054 (both n.s.). Meteor/Bow/Platform +0.011 (not declared). Off its kits 0.355, -0.120 [-0.194,-0.046]"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/x2-vertical-1500m.bin",
+      "metadata_sha256": "a22a613965441edfdf311a560f3c01d3b135a440b7659b9535fe39352ea86430"
+    },
+    {
+      "id": "rusher-hard",
+      "name": "rusher-hard",
+      "kind": "scripted",
+      "parent": null,
+      "target": null,
+      "origin": null,
+      "sim": null,
+      "reward": null,
+      "loadouts": {
+        "mode": "fixed",
+        "fixed": [
+          2,
+          4,
+          14
+        ]
+      },
+      "added": {
+        "date": "2026-10-15",
+        "rule": "aggressive scripted bot (bopl_bots_v2_play.h rusher): punishes camping, never backs off a ready bow"
+      }
+    },
+    {
+      "id": "mixed-v2-hard",
+      "name": "mixed-v2-hard",
+      "kind": "scripted",
+      "parent": null,
+      "target": null,
+      "origin": null,
+      "sim": null,
+      "reward": null,
+      "loadouts": {
+        "mode": "fixed",
+        "fixed": [
+          2,
+          4,
+          14
+        ]
+      },
+      "added": {
+        "date": "2026-09-23",
+        "rule": "seed: hand-coded roster (bopl_bots.h)"
+      }
+    },
+    {
+      "id": "evasive-v2-hard",
+      "name": "evasive-v2-hard",
+      "kind": "scripted",
+      "parent": null,
+      "target": null,
+      "origin": null,
+      "sim": null,
+      "reward": null,
+      "loadouts": {
+        "mode": "fixed",
+        "fixed": [
+          2,
+          4,
+          14
+        ]
+      },
+      "added": {
+        "date": "2026-09-23",
+        "rule": "seed: hand-coded roster (bopl_bots.h)"
+      }
+    },
+    {
+      "id": "5f12e51678beb080b99b98090eedf777aa383ac9b0aa8380f526e0fb508b1444",
+      "name": "human-dash-bow-rush-d5",
+      "kind": "exploiter",
+      "parent": "scratch-opt2-15b",
+      "target": "scratch-opt2-15b",
+      "origin": {
+        "style": "styles/human_dash_bow_rush.toml",
+        "delay_ticks": 5,
+        "wave": "exploiter_wave1_colab"
+      },
+      "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+      "reward": null,
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            4,
+            14
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            4,
+            7
+          ],
+          [
+            2,
+            3,
+            14
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-12-07",
+        "rule": "colab wave1 PASS: score=0.816, KH=2.15/m, SD=3.2%, d=5"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/human-dash-bow-rush-d5.bin",
+      "metadata_sha256": "d55a656f4858af8015f4ac91d5ffb1ba8def778eb132bbde46ca480a2cef44f8"
+    },
+    {
+      "id": "711c41ca688af561d3eab64fe0894b47397a15a705d091d666dea7542042333c",
+      "name": "human-blink-beam-ringout-d5",
+      "kind": "exploiter",
+      "parent": "scratch-opt2-15b",
+      "target": "scratch-opt2-15b",
+      "origin": {
+        "style": "styles/human_blink_beam_ringout.toml",
+        "delay_ticks": 5,
+        "wave": "exploiter_wave1_colab"
+      },
+      "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+      "reward": null,
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            6,
+            28
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            14,
+            26,
+            28
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-12-08",
+        "rule": "colab wave1 PASS: score=0.779, KH=0.90/m, SD=13.1%, d=5"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/human-blink-beam-ringout-d5.bin",
+      "metadata_sha256": "32b3cdae52669a1a011d94614fd9d4f5a249a75bad6149a932eb51a639318af2"
+    }
+  ],
+  "conditions": {},
+  "league_sha256": "1dab819c6c7f4da350a102f623f7f9ae8e88b7c3d72977ec79105e4e77751d0d"
+}

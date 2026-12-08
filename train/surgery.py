@@ -47,10 +47,14 @@ from native_checkpoint import write_checkpoint
 # 0.1 keeps a new residual branch near identity instead of shouting over the
 # trained trunk. Zeros would be a different, unmotivated choice: dead ReLU rows in
 # the set encoders and a permanently symmetric embedding.
-GAINS = {'embedding': 1.0, 'flat': math.sqrt(2.0), 'fusion': 1.0,
+GAINS = {'embedding': 1.0, 'flat': math.sqrt(2.0),
+         'ent_kv': 1.0, 'ent_q': 1.0, 'ent_q0': 0.0,
+         'fusion': 1.0,
+         'pre_ffn_in': math.sqrt(2.0), 'pre_ffn_out': 0.1,
          'ffn_in': math.sqrt(2.0), 'ffn_out': 0.1, 'actor': 1.0,
          'critic_in': math.sqrt(2.0), 'critic_b1': math.sqrt(2.0),
-         'critic_b2': 0.1, 'critic_out': 1.0}
+         'critic_b2': 0.1, 'critic_out': 1.0,
+         'belief_b1': math.sqrt(2.0), 'belief_b2': 0.1}
 ARCH_KEYS = ('hidden', 'num_layers', 'aim_fourier', 'aim_ar') + tuple(layout.V4_DEFAULTS)
 
 
@@ -94,13 +98,21 @@ def segments(name, arch):
     """
     rows = [('', None, 1.0)]
     cols = [('', None, 1.0)]
-    if name == 'fusion':                     # policy_v4.trunk: [flat, per-set max || mean]
+    if name == 'flat':                       # policy_v4.encode_obs: [base 492, optional geo_ext 24]
+        cols = [('base', layout.V4_FLAT, 1.0)]
+        if arch['geo_ext']:
+            cols.append(('geo_ext', layout.V4_GEO_EXT, 1.0))
+    elif name == 'fusion':                   # policy_v4.trunk: [flat, per-set max || mean, optional entity_attn]
         cols = [('flat', arch['flat_dim'], 1.0)]
         cols += [(f'{name}_{pool}', arch['set_dim'], 1.0) for name, *_ in layout.V4_SETS for pool in ('max', 'mean')]
+        if arch['ent_attn']:
+            cols.append(('entity_attn', arch['set_dim'], 1.0))
     elif name == 'critic_in':                # policy_v4.value: [trunk, privileged]
         cols = [('trunk', arch['hidden'], 1.0)]
         if arch['critic_privileged']:
             cols.append(('privileged', layout.V4_PRIVILEGED, 1.0))
+    elif name == 'critic_out':               # scalar (1, C) vs HL-Gauss (K, C) do not share row semantics
+        rows = [(f'bins_{arch["critic_bins"]}', arch['critic_bins'], 1.0)] if arch['critic_bins'] else [('scalar', 1, 1.0)]
     elif name.startswith('mingru'):          # policy_v4.mingru_step: combined.chunk(3, -1)
         rows = [(gate, arch['hidden'], 1.0) for gate in ('candidate', 'update', 'highway')]
     elif name == 'actor':                    # policy_v4.game_logits: aim block(s), buttons, hold
@@ -187,18 +199,26 @@ def initialise(arch, seed):
                                              **{k: v for k, v in arch.items() if k not in ('hidden', 'num_layers')}),
                     dtype='<f4')
     for name, (offset, (rows, cols)) in tensors(arch).items():
-        bound = gain(name) / math.sqrt(cols)
-        flat[offset:offset + rows * cols] = rng.uniform(-bound, bound, rows * cols)
+        g = 0.0 if (name == 'critic_out' and arch['critic_bins']) else gain(name)
+        if g == 0.0:
+            flat[offset:offset + rows * cols] = 0.0
+        else:
+            bound = g / math.sqrt(cols)
+            flat[offset:offset + rows * cols] = rng.uniform(-bound, bound, rows * cols)
     return flat
 
 
-def surgery(weights, source_arch, target_arch, seed=0, zero_ffn=False):
+def surgery(weights, source_arch, target_arch, seed=0, zero_ffn=False, zero_v5=False):
     """(flat target weights, report rows).
 
     A report row is (name, source shape or None, target shape or None, action,
     floats copied, floats in the target tensor). When `zero_ffn` is set, a
     newly created `ffn_out` is zeroed so the residual FFN starts as the exact
     identity (y = h) and stock ffn_dim=0 checkpoints embed with KL = 0.
+    When `zero_v5` is set, ALL new Native v5 actor-path projections are zeroed
+    (`ffn_out`, `pre_ffn_out`, `flat[:, 492:516]` geo_ext cols, and
+    `fusion[:, -set_dim:]` entity_attn cols) so any legacy v4 checkpoint embeds
+    into Native v5 with exact 0.000e+00 actor logit diff.
     """
     source_tensors, target_tensors = tensors(source_arch), tensors(target_arch)
     target = initialise(target_arch, seed)
@@ -206,7 +226,7 @@ def surgery(weights, source_arch, target_arch, seed=0, zero_ffn=False):
     for name, (offset, shape) in target_tensors.items():
         view = target[offset:offset + shape[0] * shape[1]].reshape(shape)
         if name not in source_tensors:
-            if zero_ffn and name == 'ffn_out':
+            if ((zero_ffn or zero_v5) and name == 'ffn_out') or (zero_v5 and name == 'pre_ffn_out'):
                 view.fill(0.0)
                 report.append((name, None, shape, 'zeroed', 0, view.size))
             else:
@@ -214,6 +234,10 @@ def surgery(weights, source_arch, target_arch, seed=0, zero_ffn=False):
             continue
         source_offset, source_shape = source_tensors[name]
         source_view = weights[source_offset:source_offset + source_shape[0] * source_shape[1]].reshape(source_shape)
+        if zero_v5 and name == 'flat' and not source_arch['geo_ext'] and target_arch['geo_ext']:
+            view[:, layout.V4_FLAT:] = 0.0
+        if zero_v5 and name == 'fusion' and not source_arch['ent_attn'] and target_arch['ent_attn']:
+            view[:, -target_arch['set_dim']:] = 0.0
         copied = graft(name, source_view, view, source_arch, target_arch)
         action = 'copied' if copied == view.size == source_view.size else 'resized'
         report.append((name, source_shape, shape, action, copied, view.size))
@@ -266,11 +290,11 @@ def widen(weights, source_arch, factor, noise=0.01, seed=0):
     for name, (offset, shape) in target_tensors.items():
         source_offset, source_shape = source_tensors[name]
         w = weights[source_offset:source_offset + source_shape[0] * source_shape[1]].reshape(source_shape)
-        if name == 'fusion' or name == 'ffn_out':
+        if name in ('fusion', 'pre_ffn_out', 'ffn_out'):
             out = tile_rows(w, 1)
         elif name.startswith('mingru'):
             out = tile_rows(tile_cols(w, hidden), 3)
-        elif name in ('ffn_in', 'actor', 'critic_in'):
+        elif name in ('pre_ffn_in', 'ffn_in', 'actor', 'critic_in', 'belief_b1'):
             out = tile_cols(w, hidden)
         else:
             out = w
@@ -348,8 +372,8 @@ def read_checkpoint(path):
     metadata = json.loads(Path(str(path) + '.json').read_text())
     if metadata.get('architecture') != layout.V4_ARCHITECTURE:
         raise ValueError(f"Surgery reads {layout.V4_ARCHITECTURE} checkpoints, not {metadata.get('architecture')!r}")
-    if metadata.get('obs_size') != layout.V4_OBS_SIZE:
-        raise ValueError(f"Checkpoint reads {metadata.get('obs_size')} observation floats, layout.py now writes {layout.V4_OBS_SIZE}")
+    if metadata.get('obs_size') not in (layout.V4_OBS_SIZE, layout.V4_OBS_TOTAL):
+        raise ValueError(f"Checkpoint reads {metadata.get('obs_size')} observation floats, layout.py expects {layout.V4_OBS_SIZE} or {layout.V4_OBS_TOTAL}")
     weights = np.fromfile(path, dtype='<f4')
     if hashlib.sha256(path.read_bytes()).hexdigest() != metadata.get('weights_sha256'):
         raise ValueError(f'Checkpoint weights differ from the sidecar hash: {path}')
@@ -388,6 +412,8 @@ def main(argv=None):
     parser.add_argument('--seed', type=int, default=0, help='seed for the weights that have to be initialised')
     parser.add_argument('--zero-ffn', action='store_true',
                         help='zero a newly created ffn_out so ffn_dim 0 -> N embeds as exact identity (KL = 0)')
+    parser.add_argument('--zero-v5', action='store_true',
+                        help='zero all newly added Native v5 actor-path connections (ffn_out, pre_ffn_out, flat geo_ext cols, fusion entity_attn cols) for exact 0.000e+00 actor embedding')
     parser.add_argument('--widen', type=int, help='instead: grow hidden this many times by duplicating units, '
                                                   'keeping the policy (see widen); no other change allowed')
     parser.add_argument('--widen-noise', type=float, default=0.01, help='symmetry-breaking noise on the copies, x tensor std')
@@ -406,7 +432,7 @@ def main(argv=None):
             target, target_arch, report = widen(weights, source_arch, args.widen, args.widen_noise, args.seed)
     else:
         target_arch = dict(source_arch, **{k: v for k, v in vars(args).items() if k in source_arch and v is not None})
-        target, report = surgery(weights, source_arch, target_arch, args.seed, zero_ffn=args.zero_ffn)
+        target, report = surgery(weights, source_arch, target_arch, args.seed, zero_ffn=args.zero_ffn, zero_v5=args.zero_v5)
     print(format_report(report, source_arch, target_arch, args.source))
 
     kept = sum(row[4] for row in report)
@@ -420,9 +446,12 @@ def main(argv=None):
                              kept_floats=kept, total_floats=int(target.size), seed=args.seed)
     if args.widen:
         config['surgery'].update(widen=args.widen, widen_init=args.widen_init, widen_noise=args.widen_noise)
+    elif args.zero_v5:
+        config['surgery']['zero_v5'] = True
     elif args.zero_ffn:
         config['surgery']['zero_ffn'] = True
-    written = write_checkpoint(args.target, target.tofile, obs_size=layout.V4_OBS_SIZE,
+    out_obs_size = layout.V4_OBS_TOTAL if target_arch['geo_ext'] else layout.V4_OBS_SIZE
+    written = write_checkpoint(args.target, target.tofile, obs_size=out_obs_size,
                                hidden=target_arch['hidden'], num_layers=target_arch['num_layers'],
                                architecture=layout.V4_ARCHITECTURE, game_steps=metadata['step'],
                                learner_steps=metadata['learner_steps'], config=config,

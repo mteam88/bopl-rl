@@ -1,0 +1,29 @@
+# Mined human strategy #4: Smoke/Spike Guided Missile (106 Spike + 59 Missile = 165 human kills;
+# Spike -> Missile 9 kills at 19.6s, Smoke -> Missile 7 kills with med_hold=93t steering,
+# Platform -> Spike 5 kills at 12.6s; dominated Nov 27 6p lobby vs k2).
+name = "human_missile_smoke_spike"
+kits = [[10, 11, 14], [2, 10, 13], [7, 10, 11], [6, 10, 11]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+has_smoke = "any(entities where owner == self and source_ability == ability.Smoke)"
+has_spike = "any(entities where owner == self and source_ability == ability.Spike)"
+cast_smoke = "ready_count(self, ability.Smoke) < prev(ready_count(self, ability.Smoke))"
+
+[[term]]
+name = "missile_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and ev.source_ability == ability.Missile and header.sudden_death == 0"
+value = "0.25"
+
+[[term]]
+name = "spike_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and ev.source_ability == ability.Spike and header.sudden_death == 0"
+value = "0.20"
+
+[[term]]
+name = "smoke_or_spike_missile"
+on = "death"
+when = "ev.actor == self and ev.subject != self and ev.source_ability == ability.Missile and header.sudden_death == 0 and (count_over(240, has_smoke or cast_smoke) > 0 or count_over(240, has_spike) > 0)"
+value = "0.25"

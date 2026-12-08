@@ -320,11 +320,11 @@ static void bopl_encode_v4_row(BoplPuffer *env, const BoplRlState *state, int a,
     }
 
     /* Self: the v3 player row about oneself, then the controlling body. */
-    float sin_r, cos_r;
+    float sin_r, cos_r, self_sin_r, self_cos_r;
     float *self_block=obs+BOPL4_OBS_SELF_OFFSET;
     bopl_player_features(self_block, state, self, self, self_x, self_y);
-    bopl4_sincos(controller, &sin_r, &cos_r);
-    bopl4_body(self_block+BOPL_PLAYER_FEATURES, controller, sin_r, cos_r);
+    bopl4_sincos(controller, &self_sin_r, &self_cos_r);
+    bopl4_body(self_block+BOPL_PLAYER_FEATURES, controller, self_sin_r, self_cos_r);
     /* Opponent: the primary enemy's player row and body, its relation to us. */
     bopl4_sincos(enemy.slime, &sin_r, &cos_r);
     bopl4_opponent_block(obs+BOPL4_OBS_OPPONENT_OFFSET, state, &enemy, self, self_x, self_y, self_vx, self_vy, sin_r, cos_r, ablation);
@@ -333,11 +333,24 @@ static void bopl_encode_v4_row(BoplPuffer *env, const BoplRlState *state, int a,
     /* Written here, or by the GPU from the scene (bopl_pack_rows). */
     {
         Bopl4Scene local, *scene=bopl4_defer?bopl4_pending_scene(obs):NULL;
-        bopl4_scene_fill(scene?scene:&local, state, nearest, count, nearby_slimes, slime_count, self, ablation,
+        Bopl4Scene *sc=scene?scene:&local;
+        bopl4_scene_fill(sc, state, nearest, count, nearby_slimes, slime_count, self, ablation,
                          self_x, self_y, self_vx, self_vy, env->applied[a], &enemy);
-        if (!scene) bopl4f_write(&local, bopl4_dirs(), obs+BOPL4_OBS_TERRAIN_OFFSET);
+        int geo_dt=(bopl4_now_tick>state->header.episode_ticks)?(int)(bopl4_now_tick-state->header.episode_ticks):0;
+        int geo_space=bopl_map_selected(BOPL_SPACE_MAPS, env->config.map);
+        int geo_grounded=(controller!=NULL) && controller->state!=2 && controller->state!=8 && controller->state!=10;
+        int geo_in_ab=(controller!=NULL) && ((controller->flags&BOPL_SLIME_IN_ABILITY)!=0);
+        int geo_suppress=(controller!=NULL) && ((controller->flags&BOPL_SLIME_SUPPRESS_INPUT)!=0);
+        int geo_alive=(controller!=NULL) && self->alive_bodies>0;
+        bopl4_scene_set_geo(sc, (float)bopl_fix(self->scale), (float)bopl_fix(state->header.player_time_scale),
+                            self_sin_r, self_cos_r, geo_dt, geo_space, geo_grounded, geo_in_ab, geo_suppress, geo_alive);
+        if (!scene) {
+            bopl4f_write(&local, bopl4_dirs(), obs+BOPL4_OBS_TERRAIN_OFFSET);
+            bopl4f_geo_ext(&local, obs+BOPL4_OBS_PREVIOUS_OFFSET, obs+BOPL4_OBS_GEO_OFFSET);
+            bopl4_geo_save(obs, &local);
+        }
 #ifdef BOPL4_SCENE_TAP
-        BOPL4_SCENE_TAP(env, a, scene?scene:&local, obs);   /* a debugging tool's look at the scene (never defined in a build that trains) */
+        BOPL4_SCENE_TAP(env, a, sc, obs);   /* a debugging tool's look at the scene (never defined in a build that trains) */
 #endif
     }
 

@@ -1,0 +1,30 @@
+# Mined human strategy #1: Rock Crush (83 human kills, 38 vs bots, med_t=14.1s, med_d=3.1u).
+# Combos: Dash -> Rock (17 kills, 13.8s), Freeze ray -> Rock (10 kills, 23.1s, 3.1u).
+# Zero current league exploiters train Rock or Freeze+Rock crush play.
+# Pair with styles/offense_kill_20.toml + styles/offense_sd_discount.toml (first arg) so
+# anti-passivity stays permanent and combo bonuses stay pre-SD kill-grounded.
+name = "human_rock_crush"
+kits = [[2, 9, 11], [9, 14, 36], [2, 9, 36], [2, 9, 26]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_dash = "ready_count(self, ability.Dash) < prev(ready_count(self, ability.Dash))"
+cast_freeze = "ready_count(self, ability.Freeze_ray) < prev(ready_count(self, ability.Freeze_ray))"
+
+[[term]]
+name = "rock_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and ev.source_ability == ability.Rock and header.sudden_death == 0"
+value = "0.25"
+
+[[term]]
+name = "combo_rock_crush"
+on = "death"
+when = "ev.actor == self and ev.subject != self and ev.source_ability == ability.Rock and header.sudden_death == 0 and (count_over(180, cast_dash) > 0 or count_over(240, cast_freeze) > 0)"
+value = "0.25"
+
+[[term]]
+name = "close_squish"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and ev.cause == death.SQUISHED"
+value = "0.15"

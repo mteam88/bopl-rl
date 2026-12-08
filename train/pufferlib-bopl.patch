@@ -1,6 +1,6 @@
 diff -ruN pristine-src/bindings.cu puffer-overlay/bindings.cu
---- pristine-src/bindings.cu	2026-10-18 20:45:05.198738941 -0400
-+++ puffer-overlay/bindings.cu	2026-10-18 20:47:51.470403926 -0400
+--- pristine-src/bindings.cu	2026-12-08 00:33:07.432703108 -0500
++++ puffer-overlay/bindings.cu	2026-12-08 00:33:07.435762085 -0500
 @@ -13,6 +13,8 @@
  // Wrapper functions for Python bindings
  pybind11::dict puf_log(pybind11::object pufferl_obj) {
@@ -460,8 +460,8 @@ diff -ruN pristine-src/bindings.cu puffer-overlay/bindings.cu
          .def("num_params", [](PuffeRL& self) -> int64_t {
              return numel(self.master_weights.shape);
 diff -ruN pristine-src/kernels.cu puffer-overlay/kernels.cu
---- pristine-src/kernels.cu	2026-10-18 20:45:05.198738941 -0400
-+++ puffer-overlay/kernels.cu	2026-10-18 20:45:05.246739579 -0400
+--- pristine-src/kernels.cu	2026-12-08 00:33:07.432810881 -0500
++++ puffer-overlay/kernels.cu	2026-12-08 00:33:07.435810165 -0500
 @@ -6,6 +6,8 @@
  #include <cstdio>
  #include <cstdint>
@@ -752,8 +752,8 @@ diff -ruN pristine-src/kernels.cu puffer-overlay/kernels.cu
      long offset = 0;
      for (int i = 0; i < alloc->num_regs; i++) {
 diff -ruN pristine-src/models.cu puffer-overlay/models.cu
---- pristine-src/models.cu	2026-10-18 20:45:05.198738941 -0400
-+++ puffer-overlay/models.cu	2026-10-18 20:45:05.249739619 -0400
+--- pristine-src/models.cu	2026-12-08 00:33:07.432856127 -0500
++++ puffer-overlay/models.cu	2026-12-08 00:33:07.435863035 -0500
 @@ -147,8 +147,16 @@
      PrecisionTensor out, next_state;
      PrecisionTensor grad_combined, grad_state;
@@ -1185,8 +1185,8 @@ diff -ruN pristine-src/models.cu puffer-overlay/models.cu
      }
      return grad;
 diff -ruN pristine-src/muon.cu puffer-overlay/muon.cu
---- pristine-src/muon.cu	2026-10-18 20:45:05.198738941 -0400
-+++ puffer-overlay/muon.cu	2026-10-18 20:45:05.251876327 -0400
+--- pristine-src/muon.cu	2026-12-08 00:33:07.432898076 -0500
++++ puffer-overlay/muon.cu	2026-12-08 00:33:07.435917037 -0500
 @@ -1,4 +1,5 @@
  #include <nccl.h>
 +#include <algorithm>
@@ -1896,8 +1896,8 @@ diff -ruN pristine-src/muon.cu puffer-overlay/muon.cu
 +    }
  }
 diff -ruN pristine-src/ocean.cu puffer-overlay/ocean.cu
---- pristine-src/ocean.cu	2026-10-18 20:45:05.198738941 -0400
-+++ puffer-overlay/ocean.cu	2026-10-18 20:45:05.253279537 -0400
+--- pristine-src/ocean.cu	2026-12-08 00:33:07.433033041 -0500
++++ puffer-overlay/ocean.cu	2026-12-08 00:33:07.435961782 -0500
 @@ -3,6 +3,9 @@
  
  #include "cudnn_conv2d.cu"
@@ -1934,8 +1934,8 @@ diff -ruN pristine-src/ocean.cu puffer-overlay/ocean.cu
 +    }
  }
 diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
---- pristine-src/pufferlib.cu	2026-10-18 20:45:05.217739194 -0400
-+++ puffer-overlay/pufferlib.cu	2026-10-18 20:47:51.468450477 -0400
+--- pristine-src/pufferlib.cu	2026-12-08 00:33:07.434232256 -0500
++++ puffer-overlay/pufferlib.cu	2026-12-08 00:33:07.436076238 -0500
 @@ -1,15 +1,73 @@
 +#include <cuda.h>
  #include <cuda_runtime.h>
@@ -3879,7 +3879,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
                          && "cudaStreamBeginCapture failed");
              }
  
-@@ -1683,11 +2988,18 @@
+@@ -1683,19 +2988,42 @@
                  p_logstd = dw_train->logstd;
              }
  
@@ -3899,8 +3899,17 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
  
              FloatTensor grad_logits_puf = pufferl.ppo_bufs_puf.grad_logits;
              FloatTensor grad_logstd_puf = pufferl.is_continuous ? pufferl.ppo_bufs_puf.grad_logstd : FloatTensor();
-@@ -1696,6 +3008,14 @@
+             FloatTensor grad_values_puf = pufferl.ppo_bufs_puf.grad_values;
++            if (bopl_is_v4_encoder(pufferl.policy.encoder)) {
++                int mb_rows = (int)numel(graph.mb_returns.shape);
++                bopl_v4_set_train_targets(graph.mb_returns.data,
++                    hypers.vf_coef / (float)mb_rows,
++                    2.0f * bopl_v4_belief_coef_val() / (float)(mb_rows * BOPL4_PRIVILEGED));
++            }
+             policy_backward(&pufferl.policy, pufferl.weights, pufferl.train_activations,
                  grad_logits_puf, grad_logstd_puf, grad_values_puf, stream);
++            if (bopl_is_v4_encoder(pufferl.policy.encoder))
++                bopl_v4_set_train_targets(nullptr, 0.0f, 0.0f);
  
              muon_step(&pufferl.muon, pufferl.master_weights, pufferl.grad_puf, hypers.max_grad_norm, stream);
 +            // Bopl: pre-clip gradient norm statistic (muon leaves sum of squares in grad_norm_ptr)
@@ -3914,7 +3923,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
              if (USE_BF16) {
                  int n = numel(pufferl.param_puf.shape);
                  cast<<<grid_size(n), BLOCK_SIZE, 0, stream>>>(
-@@ -1705,11 +3025,17 @@
+@@ -1705,11 +3033,17 @@
                  cudaGraph_t _graph;
                  assert(cudaStreamEndCapture(train_stream, &_graph) == cudaSuccess
                          && "cudaStreamEndCapture failed");
@@ -3933,7 +3942,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
              }
              pufferl.train_warmup++;
          }
-@@ -1720,22 +3046,31 @@
+@@ -1720,22 +3054,31 @@
          {
              int num_idx = numel(pufferl.prio_bufs.idx.shape);
              int row_bytes = (numel(graph.mb_ratio.shape) / graph.mb_ratio.shape[0]) * sizeof(precision_t);
@@ -3969,7 +3978,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
  
      if (total_minibatches > 0) {
          float ms;
-@@ -1819,7 +3154,7 @@
+@@ -1819,7 +3162,7 @@
      int* raw_act_sizes = get_act_sizes();
      int act_n = 0;
      for (int i = 0; i < num_action_heads; i++) act_n += raw_act_sizes[i];
@@ -3978,7 +3987,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      bank->policy = build_policy(pufferl->env_name.c_str(), input_size, hidden_size,
          num_layers, decoder_output_size, act_n, pufferl->is_continuous, pufferl->hypers.horizon);
      bank->hidden_size = hidden_size;
-@@ -1838,8 +3173,13 @@
+@@ -1838,8 +3181,13 @@
          alloc_register(acts, &bank->buffer_states[i]);
      }
  
@@ -3994,7 +4003,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
  
      bank->param_puf = {.data = (precision_t*)params->mem, .shape = {params->total_elems}};
      if (USE_BF16) {
-@@ -1889,14 +3229,15 @@
+@@ -1889,14 +3237,15 @@
      for (int b = 0; b < pufferl->num_frozen_banks; b++) {
          frozen_total += pufferl->frozen_banks[b].slice_size;
      }
@@ -4014,7 +4023,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      int cumul = pufferl->bank_layout[1];
      for (int b = 0; b < pufferl->num_frozen_banks; b++) {
          cumul += pufferl->frozen_banks[b].slice_size;
-@@ -1908,17 +3249,30 @@
+@@ -1908,17 +3257,30 @@
  // Load a frozen bank's weights from a file (same format as save_weights — flat fp32).
  // Safe to call between rollouts (in-place cudaMemcpy; cudagraphs hold the pointer,
  // not a copy of the data).
@@ -4047,7 +4056,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      }
      fseek(f, 0, SEEK_END);
      long file_size = ftell(f);
-@@ -1927,14 +3281,14 @@
+@@ -1927,14 +3289,14 @@
          fprintf(stderr, "pufferl_load_frozen_bank: size mismatch (expected %lld, got %ld)\n",
              (long long)nbytes, file_size);
          fclose(f);
@@ -4064,7 +4073,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      }
      cudaMemcpy(bank->master_weights.data, buf.data(), nbytes, cudaMemcpyHostToDevice);
      if (USE_BF16) {
-@@ -1943,6 +3297,7 @@
+@@ -1943,6 +3305,7 @@
              bank->param_puf.data, bank->master_weights.data, n);
      }
      cudaDeviceSynchronize();
@@ -4072,7 +4081,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
  }
  
  // Set the agent permutation. Validates that the perm respects buffer boundaries:
-@@ -1993,6 +3348,21 @@
+@@ -1993,6 +3356,21 @@
      pufferl->env_name = env_name;
  
      cudaSetDevice(hypers.gpu_id);
@@ -4094,7 +4103,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
  
      // Multi-GPU: initialize NCCL
      if (hypers.world_size > 1) {
-@@ -2050,7 +3420,7 @@
+@@ -2050,7 +3428,7 @@
      int hidden_size = hypers.hidden_size;
      int num_layers = hypers.num_layers;
      bool is_continuous = pufferl->is_continuous;
@@ -4103,7 +4112,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      int minibatch_segments = hypers.minibatch_size / hypers.horizon;
      int inf_batch = vec->total_agents / hypers.num_buffers;
      int B_TT = minibatch_segments * hypers.horizon;
-@@ -2081,13 +3451,27 @@
+@@ -2081,13 +3459,27 @@
          alloc_register(acts, &pufferl->buffer_states[i]);
      }
      int mask_size = pufferl->vec->action_mask_size;
@@ -4134,7 +4143,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      register_ppo_buffers(pufferl->ppo_bufs_puf,
          acts, minibatch_segments, hypers.horizon, decoder_output_size, is_continuous);
      register_prio_buffers(pufferl->prio_bufs,
-@@ -2106,9 +3490,19 @@
+@@ -2106,9 +3498,19 @@
      pufferl->advantages_puf = {.shape = {total_agents, horizon}};
      alloc_register(acts, &pufferl->advantages_puf);
  
@@ -4155,7 +4164,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
  
      // All buffers allocated here
      if (alloc_create(params) != cudaSuccess) {
-@@ -2122,6 +3516,80 @@
+@@ -2122,6 +3524,80 @@
      }
  
      pufferl->grad_puf = {.data = (precision_t*)grads->mem, .shape = {grads->total_elems}};
@@ -4236,7 +4245,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      pufferl->param_puf = {.data = (precision_t*)params->mem, .shape = {params->total_elems}};
  
      ulong init_seed = hypers.seed;
-@@ -2134,6 +3602,11 @@
+@@ -2134,6 +3610,11 @@
          cast<<<grid_size(n), BLOCK_SIZE, 0, pufferl->default_stream>>>(
              pufferl->master_weights.data, pufferl->param_puf.data, n);
      }
@@ -4248,7 +4257,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
  
      // Per-buffer persistent RNG states
      int agents_per_buf = total_agents / num_buffers;
-@@ -2159,6 +3632,8 @@
+@@ -2159,6 +3640,8 @@
      DictItem* fbp_item = dict_get_unsafe(vec_kwargs, "frozen_bank_pct");
      DictItem* fbh_item = dict_get_unsafe(vec_kwargs, "frozen_bank_hidden_size");
      DictItem* fbl_item = dict_get_unsafe(vec_kwargs, "frozen_bank_num_layers");
@@ -4257,7 +4266,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      int num_frozen = nb_item ? (int)nb_item->value : 0;
      float frozen_pct = fbp_item ? (float)fbp_item->value : 0.0f;
      int frozen_hidden = fbh_item ? (int)fbh_item->value : hidden_size;
-@@ -2167,10 +3642,11 @@
+@@ -2167,10 +3650,11 @@
          int agents_per_buffer = total_agents / num_buffers;
          int frozen_size = (int)((float)agents_per_buffer * frozen_pct);  // truncates = floor for positive
          int frozen_total = num_frozen * frozen_size;
@@ -4272,7 +4281,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
              return nullptr;
          }
          // add_frozen_bank auto-builds the sequential bank_layout.
-@@ -2178,10 +3654,36 @@
+@@ -2178,10 +3662,36 @@
              pufferl_add_frozen_bank(pufferl.get(), frozen_size, frozen_hidden, frozen_layers);
          }
      }
@@ -4310,7 +4319,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
          pufferl->train_warmup = 0;
  
          // Snapshot weights + optimizer state before init-time capture
-@@ -2193,51 +3695,56 @@
+@@ -2193,51 +3703,56 @@
          cudaMalloc(&saved_momentum, wb_bytes);
          cudaMemcpy(saved_momentum, pufferl->muon.mb_puf.data, wb_bytes, cudaMemcpyDeviceToDevice);
  
@@ -4358,12 +4367,12 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
 -        tl_stream = warmup_stream;
          for (int i = 0; i <= hypers.cudagraphs; i++) {
 +            pufferl->ready_slot = 0;
-             train_impl(*pufferl);
-         }
-+        for (int slot = 1; slot < num_slots; slot++) {
-+            pufferl->ready_slot = slot;  // captures this slot's train graph
 +            train_impl(*pufferl);
 +        }
++        for (int slot = 1; slot < num_slots; slot++) {
++            pufferl->ready_slot = slot;  // captures this slot's train graph
+             train_impl(*pufferl);
+         }
 +        pufferl->ready_slot = 0;
  
 -        cudaStreamSynchronize(warmup_stream);
@@ -4388,7 +4397,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
  
          // Re-init RNG states corrupted by warmup
          for (int i = 0; i < num_buffers; i++) {
-@@ -2250,15 +3757,6 @@
+@@ -2250,15 +3765,6 @@
          pufferl->global_step = 0;
      }
  
@@ -4404,7 +4413,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      create_static_threads(vec, hypers.num_threads, horizon, pufferl.get(),
          net_callback_wrapper, thread_init_wrapper);
      static_vec_reset(vec);
-@@ -2276,21 +3774,113 @@
+@@ -2276,21 +3782,113 @@
      return pufferl;
  }
  
@@ -4520,7 +4529,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      policy_activations_free(&pufferl.policy, pufferl.train_activations);
      for (int buf = 0; buf < pufferl.hypers.num_buffers; buf++) {
          policy_activations_free(&pufferl.policy, pufferl.buffer_activations[buf]);
-@@ -2304,6 +3894,7 @@
+@@ -2304,6 +3902,7 @@
      if (USE_BF16) {
          cudaFree(pufferl.master_weights.data);
      }
@@ -4528,7 +4537,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
  
      alloc_free(&pufferl.params_alloc);
      alloc_free(&pufferl.grads_alloc);
-@@ -2315,6 +3906,8 @@
+@@ -2315,6 +3914,8 @@
      for (int i = 0; i < NUM_TRAIN_EVENTS; i++) {
          cudaEventDestroy(pufferl.profile.events[i]);
      }
@@ -4537,7 +4546,7 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      nvmlShutdown();
  
      static_vec_close(pufferl.vec);
-@@ -2328,7 +3921,15 @@
+@@ -2328,7 +3929,15 @@
          weight_bank_destroy(&pufferl.frozen_banks[b], &pufferl);
      }
      free(pufferl.frozen_banks);
@@ -4554,8 +4563,8 @@ diff -ruN pristine-src/pufferlib.cu puffer-overlay/pufferlib.cu
      if (pufferl.nccl_comm != nullptr) {
          ncclCommDestroy(pufferl.nccl_comm);
 diff -ruN pristine-src/vecenv.h puffer-overlay/vecenv.h
---- pristine-src/vecenv.h	2026-10-18 23:52:09.937597872 -0400
-+++ puffer-overlay/vecenv.h	2026-10-18 23:52:34.434684985 -0400
+--- pristine-src/vecenv.h	2026-12-08 00:33:07.433247215 -0500
++++ puffer-overlay/vecenv.h	2026-12-08 00:33:07.436208648 -0500
 @@ -97,6 +97,52 @@
      // Optional permutation: agent_perm[slot] = physical agent index in global buffers.
      // NULL = identity (current behavior). Only valid when env defines MY_USES_PERM.

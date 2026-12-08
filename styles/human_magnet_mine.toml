@@ -1,0 +1,29 @@
+# Mined human strategy #2: Magnet / Gust Mine Pull (69 human Mine kills, med_d=30.2u;
+# Mine -> Magnet gun => Mine at med_d=34.8u, Magnet hold med=51t; Mine -> Gust => Mine at 34.0u;
+# [2,24,30] achieved 83% human 1v1 win rate). Zero current league exploiters play Magnet+Mine.
+name = "human_magnet_mine"
+kits = [[2, 24, 30], [4, 7, 24], [3, 6, 30], [7, 24, 30]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_magnet = "ready_count(self, ability.Magnet_gun) < prev(ready_count(self, ability.Magnet_gun))"
+magnet_ent = "any(entities where owner == self and source_ability == ability.Magnet_gun)"
+cast_gust = "ready_count(self, ability.Gust) < prev(ready_count(self, ability.Gust))"
+
+[[term]]
+name = "mine_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and ev.source_ability == ability.Mine and header.sudden_death == 0"
+value = "0.25"
+
+[[term]]
+name = "displacement_combo_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and (count_over(240, cast_magnet or magnet_ent) > 0 or count_over(180, cast_gust) > 0)"
+value = "0.30"
+
+[[term]]
+name = "long_mine_trap"
+on = "death"
+when = "ev.actor == self and ev.subject != self and ev.source_ability == ability.Mine and header.sudden_death == 0 and hypot(self.x - ev.x, self.y - ev.y) > 15"
+value = "0.15"

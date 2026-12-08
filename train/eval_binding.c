@@ -37,7 +37,10 @@ static void research_reencode(BoplPuffer *env, int player) {
      * in-game shim's first row, which check_agent_fidelity.py compares to this). */
     float *previous=row+bopl_previous_offset(env, player);
     previous[0]=1;
-    if (layout==BOPL4_LAYOUT_VERSION) for (int h=0; h<BOPL4_HISTORY; h++) previous[BOPL_PREVIOUS_FEATURES+BOPL4_HISTORY_FEATURES*h]=1;
+    if (layout==BOPL4_LAYOUT_VERSION) {
+        for (int h=0; h<BOPL4_HISTORY; h++) previous[BOPL_PREVIOUS_FEATURES+BOPL4_HISTORY_FEATURES*h]=1;
+        bopl4_finish_geo_ext(env);
+    }
     bopl_encode_privileged(env, now, NULL);
 }
 int research_set_layout(BoplPuffer *env, int player, int layout) {

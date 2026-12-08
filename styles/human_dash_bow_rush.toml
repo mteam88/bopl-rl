@@ -1,0 +1,33 @@
+# Mined human strategy #3: Dash+Bow High-Ground Rush (Bow = #1 human kill source vs bots:
+# 154 kills vs bots, 220 total, med_t=11.7s fastest primary weapon, med_hold=53.5t;
+# Dash -> Bow 28 kills at 13.5s, 36.1% human kills from high ground dy>+3u).
+# Designed for 5-tick low-delay exploiter (--learner-delay 5) with permanent offense_kill_20.
+name = "human_dash_bow_rush"
+kits = [[2, 4, 14], [2, 3, 4], [2, 4, 7], [2, 3, 14]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_dash = "ready_count(self, ability.Dash) < prev(ready_count(self, ability.Dash))"
+
+[[term]]
+name = "bow_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and ev.source_ability == ability.Bow and header.sudden_death == 0"
+value = "0.25"
+
+[[term]]
+name = "dash_projectile_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and (ev.source_ability == ability.Bow or ev.source_ability == ability.Grenade) and count_over(180, cast_dash) > 0"
+value = "0.25"
+
+[[term]]
+name = "high_ground_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and (self.y - ev.y) > 3"
+value = "0.15"
+
+[[term]]
+name = "arrow_hit"
+when = "header.sudden_death == 0 and self.arrow_hits > prev(self.arrow_hits)"
+value = "0.04 * (self.arrow_hits - prev(self.arrow_hits))"

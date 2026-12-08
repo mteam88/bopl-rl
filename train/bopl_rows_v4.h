@@ -36,8 +36,13 @@
 /* n floats of a row zeroed, and copied: as float stores (the device lowers
  * a plain memset or memcpy of a float pointer to byte stores, one store per
  * byte, a quarter of a writer's instructions). */
+#ifdef __CUDA_ARCH__
+#define BOPL4_ZERO(p, n) do { float *_bopl4_z=(p); for (int _bopl4_i=0; _bopl4_i<(int)(n); _bopl4_i++) _bopl4_z[_bopl4_i]=0.0f; } while (0)
+#define BOPL4_COPY(d, s, n) do { float *_bopl4_d=(d); const float *_bopl4_s=(s); for (int _bopl4_i=0; _bopl4_i<(int)(n); _bopl4_i++) _bopl4_d[_bopl4_i]=_bopl4_s[_bopl4_i]; } while (0)
+#else
 #define BOPL4_ZERO(p, n) memset(__builtin_assume_aligned((p), 4), 0, (size_t)(n)*sizeof(float))
 #define BOPL4_COPY(d, s, n) memcpy(__builtin_assume_aligned((d), 4), __builtin_assume_aligned((s), 4), (size_t)(n)*sizeof(float))
+#endif
 
 /* Writer ablations (bopl_obs_v4.h). AIM, OBSFIX, DRILL and LINE are layout
  * revisions, not ablations: v4.1 the aim and line-of-sight rays, v4.2 the
@@ -853,7 +858,8 @@ BOPL4D_FN float bopl4_stale_enemy(double d, float delayed) { return bopl_clip(d/
 typedef struct {
     uint32_t mode, player, ablation, flags;   /* flags: BOPL4_STATE_* */
     uint32_t max_episode_ticks, words, entity_count, slime_count;   /* words: the slot's used length */
-    float aim_dx, aim_dy, pad[2];
+    float aim_dx, aim_dy;
+    uint32_t delay_ticks, pad0;               /* exact dead-reckoning tick count for bopl4f_geo_ext */
     double enemy_dx, enemy_dy;   /* privileged[43, 44] before the delayed view is taken off (bopl4_privileged) */
 } Bopl4StateHead;
 enum { BOPL4_STATE_SPACE=1, BOPL4_STATE_AIMED=2, BOPL4_STATE_ENEMY=4 };

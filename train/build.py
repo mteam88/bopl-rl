@@ -19,7 +19,9 @@ REVISION = "42f70d6932c30ac977736f861006809c50168ba9"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
 parser.add_argument("--binding-only", action="store_true", help="Reuse the existing CUDA object when only environment code changed")
-parser.add_argument("--cuda-host-compiler", default="g++-15")
+parser.add_argument("--cuda-host-compiler", default=shutil.which("g++-15") or shutil.which("g++") or "g++")
+parser.add_argument("--cuda-arch", default="native", help="nvcc -arch target (default: native; e.g. sm_120, sm_90, sm_89, sm_80)")
+parser.add_argument("--cpu-arch", default="native", help="clang -march target for binding.c (default: native)")
 parser.add_argument("--puffer", type=Path, default=HERE.parent / "native/artifacts/rl/dependencies" / f"PufferLib-{REVISION}")
 args = parser.parse_args()
 source = args.puffer.resolve()
@@ -51,7 +53,8 @@ subprocess.run(["patch", "-p1", "-i", str(HERE / "pufferlib-bopl.patch")], cwd=o
 # -fopenmp: clang's OpenMP needs libomp, the extension links gcc's libgomp, and
 # the one parallel loop left (the single-buffer cpu_step/gpu_step fallback,
 # not the trainer's env pool) runs serially to the same result.
-subprocess.run(["clang", "-O3", "-march=znver4", "-ffp-contract=off", "-fPIC", "-DPRECISION_FLOAT",
+binding_cc = shutil.which("clang") or shutil.which("cc") or "cc"
+subprocess.run([binding_cc, "-O3", f"-march={args.cpu_arch}", "-ffp-contract=off", "-fPIC", "-DPRECISION_FLOAT",
                 "-I" + str(overlay), "-I" + str(ABI), "-c", str(HERE / "binding.c"), "-o", str(out / "bopl_binding.o")],
                check=True)
 subprocess.run(["cc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-c",
@@ -71,10 +74,27 @@ def link(command, output):
 
 if args.device == "cuda":
     import numpy
-    nvidia = Path(sysconfig.get_path("purelib")) / "nvidia"
-    cuda = nvidia / "cu13"
-    includes = [overlay, source / "src", HERE, Path(sysconfig.get_path("include")), Path(pybind11.get_include()),
-                Path(numpy.get_include()), cuda / "include", nvidia / "cudnn/include", nvidia / "nccl/include"]
+    purelib = Path(sysconfig.get_path("purelib"))
+    nvidia = purelib / "nvidia"
+    nvcc_candidates = [
+        nvidia / "cu13/bin/nvcc",
+        nvidia / "cu12/bin/nvcc",
+        nvidia / "cuda_nvcc/bin/nvcc",
+        Path("/usr/local/cuda/bin/nvcc"),
+    ]
+    if shutil.which("nvcc"):
+        nvcc_candidates.append(Path(shutil.which("nvcc")))
+    nvcc = next((p for p in nvcc_candidates if p.exists()), None)
+    if nvcc is None:
+        raise SystemExit("nvcc not found in venv nvidia/* or /usr/local/cuda")
+    cuda = nvcc.parent.parent
+    inc_candidates = [
+        overlay, source / "src", HERE, Path(sysconfig.get_path("include")), Path(pybind11.get_include()),
+        Path(numpy.get_include()), cuda / "include", Path("/usr/local/cuda/include"),
+    ]
+    if nvidia.exists():
+        inc_candidates += sorted(nvidia.glob("*/include"))
+    includes = list(dict.fromkeys(p for p in inc_candidates if p.exists()))
     if args.binding_only:
         # The CUDA object compiles bindings.cu -> pufferlib.cu -> bopl_aim.h, bopl_rollout.cu,
         # ocean.cu -> bopl_set_encoder.cu, plus the two overlay patches. Refuse to relink a
@@ -88,25 +108,45 @@ if args.device == "cuda":
         if newer:
             raise SystemExit(f"--binding-only: {cuda_object} is older than {newer}; run a full build")
     else:
-        subprocess.run([str(cuda / "bin/nvcc"), "-O3", "-std=c++17", "-arch=sm_120", "-ccbin", args.cuda_host_compiler,
+        subprocess.run([str(nvcc), "-O3", "-std=c++17", f"-arch={args.cuda_arch}", "-ccbin", args.cuda_host_compiler,
                         "-Xcompiler=-fPIC,-fopenmp", "-DPRECISION_FLOAT", "-DENV_NAME=bopl",
                         "-DOBS_TENSOR_T=FloatTensor", *["-I" + str(path) for path in includes],
                         "-c", str(overlay / "bindings.cu"), "-o", str(out / "puffer_cuda.o")], check=True)
 
-    libraries = [cuda / "lib", nvidia / "cudnn/lib", nvidia / "nccl/lib"]
-    names = ["libcudart.so.13", "libcublas.so.13", "libcublasLt.so.13", "libcusolver.so.12", "libcurand.so.10",
-             "libcudnn.so.9", "libnccl.so.2"]
+    lib_candidates = [cuda / "lib", cuda / "lib64", Path("/usr/local/cuda/lib64"), Path("/usr/lib64-nvidia"), Path("/usr/lib/x86_64-linux-gnu")]
+    if nvidia.exists():
+        lib_candidates = [cuda / "lib", nvidia / "cudnn/lib", nvidia / "nccl/lib"] + sorted(nvidia.glob("*/lib")) + lib_candidates
+    libraries = list(dict.fromkeys(p for p in lib_candidates if p.exists()))
+    preferred = [
+        ("libcudart.so.13", "libcudart.so.*"),
+        ("libcublas.so.13", "libcublas.so.*"),
+        ("libcublasLt.so.13", "libcublasLt.so.*"),
+        ("libcusolver.so.12", "libcusolver.so.*"),
+        ("libcurand.so.10", "libcurand.so.*"),
+        ("libcudnn.so.9", "libcudnn.so.*"),
+        ("libnccl.so.2", "libnccl.so.*"),
+    ]
     links = []
-    for name in names:
-        links.append(str(next(path / name for path in libraries if (path / name).exists())))
+    for exact, glob_pat in preferred:
+        found = next((p / exact for p in libraries if (p / exact).exists()), None)
+        if found is None:
+            for p in libraries:
+                matches = sorted(m for m in p.glob(glob_pat) if m.is_file() or m.is_symlink())
+                if matches:
+                    found = matches[0]
+                    break
+        if found is None:
+            raise SystemExit(f"Could not locate {exact} (or {glob_pat}) in {libraries}")
+        links.append(str(found))
     # The GPU writer of the v4 terrain and rays (bopl_rays_v4.cu): its own object
     # so -fmad=false (no FMA contraction, as in the CPU writer it matches bit
     # for bit) leaves the policy's kernels alone. Rebuilt every time (seconds).
-    subprocess.run([str(cuda / "bin/nvcc"), "-O3", "-std=c++17", "-arch=sm_120", "-fmad=false", "-ccbin", args.cuda_host_compiler,
+    subprocess.run([str(nvcc), "-O3", "-std=c++17", f"-arch={args.cuda_arch}", "-fmad=false", "-ccbin", args.cuda_host_compiler,
                     "-Xcompiler=-fPIC", "-I" + str(HERE), "-I" + str(ABI), "-I" + str(cuda / "include"),
                     "-c", str(HERE / "bopl_rays_v4.cu"), "-o", str(out / "bopl_rays.o")], check=True)
     link(["c++", "-shared", "-fPIC", "-fopenmp", str(out / "puffer_cuda.o"), str(out / "bopl_rays.o"),
           str(out / "bopl_binding.o"), str(out / "bopl_rl.o"), *links,
+          *["-L" + str(path) for path in libraries],
           *["-Wl,-rpath," + str(path) for path in libraries], "-l:libnvidia-ml.so.1",
           # Driver API: the trainer partitions the GPU between rollout and
           # training streams with green contexts (pufferlib.cu bopl_gpu_split_init).

@@ -108,10 +108,16 @@ V4_ENTITY_OFFSET = V4_SLOT_OFFSET + V4_SLOTS * V4_SLOT_FEATURES
 V4_SLIME_OFFSET = V4_ENTITY_OFFSET + V4_ENTITIES * V4_ENTITY_FEATURES
 V4_PRIVILEGED_OFFSET = V4_SLIME_OFFSET + V4_SLIMES * V4_SLIME_FEATURES
 V4_OBS_SIZE = V4_PRIVILEGED_OFFSET + V4_PRIVILEGED   # 4812
+V4_GEO_EXT = 24
+V4_OBS_GEO_OFFSET = V4_OBS_SIZE                      # 4812
+V4_OBS_TOTAL = V4_OBS_GEO_OFFSET + V4_GEO_EXT        # 4836
+V4_BELIEF_DIM = 128
+V4_CRITIC_VMIN = -2.5
+V4_CRITIC_VMAX = 2.5
 V4_SLOT_ABILITY_ID = V4_SLOT_FEATURES - 1
 V4_ENTITY_ABILITY_ID = V4_ENTITY_FEATURES - 1
-OBS_STRIDE = max(OBS_SIZE, V4_OBS_SIZE)
-assert V4_OBS_SIZE == 4812
+OBS_STRIDE = max(OBS_SIZE, V4_OBS_TOTAL)
+assert V4_OBS_SIZE == 4812 and V4_OBS_TOTAL == 4836
 V4_LAYOUT_FIELDS = (V4_OBS_SIZE, V4_GLOBAL, V4_SELF, V4_OPPONENT, V4_PREVIOUS, V4_TERRAIN, V4_RAYS, V4_RAY_FEATURES,
                     V4_FLAT, V4_PLAYERS, V4_PLAYER_FEATURES, V4_SLOTS, V4_SLOT_FEATURES,
                     V4_ENTITIES, V4_ENTITY_FEATURES, V4_SLIMES, V4_SLIME_FEATURES, V4_PRIVILEGED,
@@ -125,6 +131,7 @@ V4_SETS = (("player", V4_PLAYER_OFFSET, V4_PLAYERS, V4_PLAYER_FEATURES, None),
            ("slime", V4_SLIME_OFFSET, V4_SLIMES, V4_SLIME_FEATURES, None))
 V4_DEFAULTS = dict(set_dim=128, set_inner=128, flat_dim=256, ffn_dim=512, critic_dim=512,
                    critic_privileged=1, critic_detach=0, mean_pool=1,
+                   ent_attn=0, pre_ffn_dim=0, critic_bins=0, belief_aux=0, geo_ext=0,
                    ablate=0)   # writer bitmask (bopl_obs_v4.h): 1 relational, 2 terrain + rays, 4 rays16 (ablations), 8 layout v4.1 aim / line-of-sight rays, 16 layout v4.2 observation fixes, 32 layout v4.3 drill body + rays from inside, 64 layout v4.4 line to the enemy (not with 8)
 V4_WRITER_BITS = 127   # every v4 writer bit (train/bopl_rows_v4.h BOPL4_ABLATE_BITS)
 
@@ -142,8 +149,10 @@ def check_writer_bits(bits):
     return bits
 
 
-def obs_size_of(layout_version):
-    return V4_OBS_SIZE if layout_version == V4_LAYOUT_VERSION else OBS_SIZE
+def obs_size_of(layout_version, v4_shape=None):
+    if layout_version != V4_LAYOUT_VERSION:
+        return OBS_SIZE
+    return V4_OBS_TOTAL if (v4_shape or {}).get("geo_ext") else V4_OBS_SIZE
 
 
 def layout_of(architecture):
@@ -162,8 +171,9 @@ def aligned(count):
 
 
 def policy_v4_tensors(hidden, num_layers, aim_fourier=4, aim_ar=0, set_dim=128, set_inner=128,
-                      flat_dim=256, ffn_dim=512, critic_dim=512, critic_privileged=1, **_):
-    """(name, shape) of every v4 tensor in flat-buffer order: the trainer's dump is
+                      flat_dim=256, ffn_dim=512, critic_dim=512, critic_privileged=1,
+                      ent_attn=0, pre_ffn_dim=0, critic_bins=0, belief_aux=0, geo_ext=0, **_):
+    """(name, shape) of every v4/v5 tensor in flat-buffer order: the trainer's dump is
     encoder, decoder, then the recurrent core (models.cu create_params registers
     encoder.reg_params, decoder.reg_params, network.reg_params), the same order
     the v3 evaluator reads (policy_eval.c). check_v4.py's cpu_case and
@@ -171,15 +181,26 @@ def policy_v4_tensors(hidden, num_layers, aim_fourier=4, aim_ar=0, set_dim=128, 
 
     Row MLPs: W1 (inner, features_without_id) then W2 (set_dim, inner) per set; the
     embedding (ids, inner) is added before the first ReLU. Pooled width per set is
-    2*set_dim (max || mean). ffn_dim 0 drops the FFN block; critic_dim 0 the critic.
+    2*set_dim (max || mean). Native v5 optional modules (all 0 by default -> exact v4):
+    geo_ext appends 24 dead-reckoned geometry floats to flat; ent_attn adds H-head
+    context-conditioned entity attention (ent_kv, ent_q, ent_q0) into fusion;
+    pre_ffn_dim adds a pre-MinGRU SiLU residual FFN; critic_bins switches critic_out
+    to a K-bin HL-Gauss distributional head; belief_aux adds a train-only DFBT
+    present-state auxiliary predictor (belief_b1, belief_b2).
     """
     tensors = []
     for name, _, _, width, id_column in V4_SETS:
         features = width - (1 if id_column is not None else 0)
         tensors += [(f"{name}_w1", (set_inner, features)), (f"{name}_w2", (set_dim, set_inner))]
     tensors += [("embedding", (EMBEDDING_IDS, set_inner)),
-                ("flat", (flat_dim, V4_FLAT)),
-                ("fusion", (hidden, flat_dim + 4 * 2 * set_dim))]
+                ("flat", (flat_dim, V4_FLAT + (V4_GEO_EXT if geo_ext else 0)))]
+    if ent_attn:
+        tensors += [("ent_kv", (2 * set_dim, set_dim)),
+                    ("ent_q", (set_dim, flat_dim)),
+                    ("ent_q0", (1, set_dim))]
+    tensors.append(("fusion", (hidden, flat_dim + (4 * 2 + (1 if ent_attn else 0)) * set_dim)))
+    if pre_ffn_dim:
+        tensors += [("pre_ffn_in", (pre_ffn_dim, hidden)), ("pre_ffn_out", (hidden, pre_ffn_dim))]
     if ffn_dim:
         tensors += [("ffn_in", (ffn_dim, hidden)), ("ffn_out", (hidden, ffn_dim))]
     # critic_dim 0: v3-style shared value, one extra actor row (the v4-critic-shared ablation)
@@ -187,7 +208,10 @@ def policy_v4_tensors(hidden, num_layers, aim_fourier=4, aim_ar=0, set_dim=128, 
     if critic_dim:
         tensors += [("critic_in", (critic_dim, hidden + (V4_PRIVILEGED if critic_privileged else 0))),
                     ("critic_b1", (critic_dim, critic_dim)), ("critic_b2", (critic_dim, critic_dim)),
-                    ("critic_out", (1, critic_dim))]
+                    ("critic_out", (critic_bins if critic_bins else 1, critic_dim))]
+    if belief_aux:
+        tensors += [("belief_b1", (V4_BELIEF_DIM, hidden)),
+                    ("belief_b2", (V4_PRIVILEGED, V4_BELIEF_DIM))]
     for layer in range(num_layers):
         tensors.append((f"mingru{layer}", (3 * hidden, hidden)))
     return tensors

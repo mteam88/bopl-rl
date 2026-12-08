@@ -158,6 +158,10 @@ uint8_t bopl_bot_kit[3];
  * member (bopl_bank_ablate_install, binding.c), so a v4.1 member keeps
  * writing v4.1 rows against a v4.2 learner (bopl_ablate_of). */
 int bopl_bank_ablate[BOPL_MAX_BANKS];
+/* Per-bank observation delay in ticks (0, 1, 5, 9), stored as ticks+1 (0:
+ * env->observation_delay). Installed by train.py when a bank loads a low-delay
+ * exploiter (bopl_bank_delay_install, binding.c). */
+int bopl_bank_delay[BOPL_MAX_BANKS];
 unsigned long bopl_bank_kit_redraws;
 typedef struct { int valid, bot, gen, src; uint8_t base[6]; } BoplPin;
 /* The style program (bopl_style.h) every environment created after
@@ -359,6 +363,11 @@ typedef struct {
      * (research_set_ablation, the in-game shim), so checkpoints of different
      * writer families share a game. bopl_ablate_of / bopl_set_ablate_of. */
     int ablate[BOPL_MAX_PLAYERS];
+    /* Per-player observation delay in ticks (0, 1, 5, 9), stored as ticks+1:
+     * 0 = inherit (learner_delay for learner seat, bopl_bank_delay for frozen
+     * bank seat, else env->observation_delay). Used directly by gpu_eval. */
+    int seat_delay[BOPL_MAX_PLAYERS];
+    int learner_delay;
     float returns[6];
     /* Optional host buffer, separate from every tensor visible to the policy. */
     float *telemetry;
@@ -452,6 +461,21 @@ static int bopl_ablate_of(const BoplPuffer *env, int player) {   /* -1: the proc
     return env->ablate[player]-1;
 }
 static void bopl_set_ablate_of(BoplPuffer *env, int player, int mask) { env->ablate[player]=mask<0?0:mask+1; }
+static int bopl_delay_valid(int ticks) { return ticks==0 || ticks==1 || ticks==5 || ticks==9; }
+static int bopl_delay_of(const BoplPuffer *env, int player) {
+    if (!env->observation_delay) return 0;
+    if (env->seat_delay[player]) return env->seat_delay[player]-1;
+    if (env->banks && player!=env->side) {
+        int b=__atomic_load_n(&bopl_bank_delay[env->active_bank], __ATOMIC_RELAXED);
+        return b?b-1:env->observation_delay;
+    }
+    if (env->learner_delay) return env->learner_delay-1;
+    return env->observation_delay;
+}
+static void bopl_set_delay_of(BoplPuffer *env, int player, int ticks) {
+    if (ticks>=0 && !bopl_delay_valid(ticks)) { fprintf(stderr, "Bopl RL: bad seat delay %d\n", ticks); abort(); }
+    env->seat_delay[player]=ticks<0?0:ticks+1;
+}
 static int bopl_obs_size_of(const BoplPuffer *env, int player) { return bopl_layout_of(env, player)==4?BOPL4_OBS_SIZE:BOPL_OBS_SIZE; }
 static int bopl_previous_offset(const BoplPuffer *env, int player) {
     return bopl_layout_of(env, player)==4?BOPL4_OBS_PREVIOUS_OFFSET:BOPL_OBS_PREVIOUS_OFFSET;
@@ -559,7 +583,24 @@ static void bopl_written_zeroed(BoplPuffer *env, float *row) {
  * BOPL_RAYS_CHECK=1 (train.py --dump-rows) writes every row on the CPU as
  * well, so the transport check compares the GPU's. */
 static __thread int bopl4_defer, bopl4_pending_count, bopl4_state_count;
-static __thread struct { const float *row; Bopl4Scene scene; } bopl4_pending[BOPL_MAX_PLAYERS];
+static __thread uint32_t bopl4_now_tick;
+static __thread int bopl4_geo_count;
+static __thread struct { const float *row; Bopl4Scene scene; } bopl4_pending[BOPL_MAX_PLAYERS], bopl4_geo_scenes[BOPL_MAX_PLAYERS];
+static void bopl4_geo_save(const float *row, const Bopl4Scene *scene) {
+    for (int i=0; i<bopl4_geo_count; i++) if (bopl4_geo_scenes[i].row==row) { bopl4_geo_scenes[i].scene=*scene; return; }
+    if (bopl4_geo_count<BOPL_MAX_PLAYERS) { bopl4_geo_scenes[bopl4_geo_count].row=row; bopl4_geo_scenes[bopl4_geo_count].scene=*scene; bopl4_geo_count++; }
+}
+static void bopl4_finish_geo_ext(BoplPuffer *env) {
+    for (int a=0; a<env->players; a++) {
+        if (bopl_layout_of(env, a)!=4) continue;
+        float *obs=bopl_obs_row(env, a);
+        for (int i=0; i<bopl4_geo_count; i++) if (bopl4_geo_scenes[i].row==obs) {
+            bopl4f_geo_ext(&bopl4_geo_scenes[i].scene, obs+BOPL4_OBS_PREVIOUS_OFFSET, obs+BOPL4_OBS_GEO_OFFSET);
+            break;
+        }
+    }
+    bopl4_geo_count=0;
+}
 /* The rows shipped as state this step: the row, its slot, and the critic
  * block's undelayed enemy offsets (bopl4_privileged; enemy 0 = none). */
 static __thread struct { const float *row; float *slot; int enemy; double enemy_dx, enemy_dy; } bopl4_state_rows[BOPL_MAX_PLAYERS];
@@ -617,7 +658,10 @@ static void bopl_pack_rows(BoplPuffer *env) {
         for (int i=0; i<bopl4_pending_count; i++) if (bopl4_pending[i].row==obs) { scene=&bopl4_pending[i].scene; break; }
         float *slot=bopl4_pack_slot(env, obs);
         if (!slot) {
-            if (scene) bopl4f_write(scene, bopl4_dirs(), obs+BOPL4_OBS_TERRAIN_OFFSET);
+            if (scene) {
+                bopl4f_write(scene, bopl4_dirs(), obs+BOPL4_OBS_TERRAIN_OFFSET);
+                bopl4f_geo_ext(scene, obs+BOPL4_OBS_PREVIOUS_OFFSET, obs+BOPL4_OBS_GEO_OFFSET);
+            }
             continue;
         }
         int counts[4]={-1, -1, -1, -1};
@@ -627,7 +671,10 @@ static void bopl_pack_rows(BoplPuffer *env) {
                 counts[2]=env->written[i].entities; counts[3]=env->written[i].slimes; break;
             }
         if (scene) {
-            if (check) bopl4f_write(scene, bopl4_dirs(), obs+BOPL4_OBS_TERRAIN_OFFSET);
+            if (check) {
+                bopl4f_write(scene, bopl4_dirs(), obs+BOPL4_OBS_TERRAIN_OFFSET);
+                bopl4f_geo_ext(scene, obs+BOPL4_OBS_PREVIOUS_OFFSET, obs+BOPL4_OBS_GEO_OFFSET);
+            }
             if (!bopl_pack_row_scene(obs, counts, scene, slot)) bopl_pack_row_dense_scene(scene, slot);
             continue;
         }
@@ -1076,6 +1123,8 @@ static int bopl4_encode_state(BoplPuffer *env, const BoplRlState *state, int a, 
     }
     head->max_episode_ticks=env->config.max_episode_ticks;
     head->words=(uint32_t)bopl4_state_words(entities, slimes); head->entity_count=entities; head->slime_count=slimes;
+    uint32_t geo_dt=(bopl4_now_tick>state->header.episode_ticks)?(bopl4_now_tick-state->header.episode_ticks):0u;
+    head->delay_ticks=geo_dt>15u?15u:geo_dt; head->pad0=0u;
     char *out=(char*)(slot+BOPL4_STATE_OFFSET);
     const BoplRlEntity *shipped=(const BoplRlEntity*)(out+BOPL_COPY_HEAD);
     /* The shipped slimes and their trig: after the header, players and entities either way. */
@@ -1144,16 +1193,17 @@ static int bopl4_encode_state(BoplPuffer *env, const BoplRlState *state, int a, 
     bopl4_state_rows[k].row=obs; bopl4_state_rows[k].slot=slot; bopl4_state_rows[k].enemy=0;
     return 1;
 }
+static void bopl_encode_one(BoplPuffer *env, const BoplRlState *state, int a, int count_overflow, Bopl4Shared *shared) {
+    if (!state) {
+        float *obs=bopl_obs_row(env, a);
+        memset(obs, 0, BOPL_OBS_STRIDE*sizeof(float)); bopl_written_zeroed(env, obs);
+    } else if (bopl_layout_of(env, a)==4) {
+        if (!bopl4_encode_state(env, state, a, count_overflow, shared)) bopl_encode_v4_row(env, state, a, count_overflow);
+    } else bopl_encode_v3_row(env, state, a, count_overflow);
+}
 static void bopl_encode_shared(BoplPuffer *env, const BoplRlState *state, int count_overflow, Bopl4Shared *shared) {
     bopl4_relations_open(state);   /* the CPU rows of this state share their entity relations */
-    for (int a=0; a<env->players; a++) {
-        if (!state) {
-            float *obs=bopl_obs_row(env, a);
-            memset(obs, 0, bopl_obs_size_of(env, a)*sizeof(float)); bopl_written_zeroed(env, obs);
-        } else if (bopl_layout_of(env, a)==4) {
-            if (!bopl4_encode_state(env, state, a, count_overflow, shared)) bopl_encode_v4_row(env, state, a, count_overflow);
-        } else bopl_encode_v3_row(env, state, a, count_overflow);
-    }
+    for (int a=0; a<env->players; a++) bopl_encode_one(env, state, a, count_overflow, shared);
     bopl4_relations_close();
 }
 static void bopl_encode(BoplPuffer *env, const BoplRlState *state, int count_overflow) {
@@ -1165,6 +1215,29 @@ static void bopl_encode(BoplPuffer *env, const BoplRlState *state, int count_ove
 static void bopl_encode_copy(BoplPuffer *env, const BoplStateCopy *copy, int count_overflow) {
     Bopl4Shared shared; shared.state=NULL; shared.copy=copy; shared.image=NULL;
     bopl_encode_shared(env, bopl_state_copy_get(copy), count_overflow, &shared);
+}
+/* Per-seat delayed encoding (0, 1, 5, or 9 ticks): reuses the states already
+ * maintained by the 9-tick delay ring with zero extra simulator work. */
+static void bopl_encode_delayed_per_seat(BoplPuffer *env, const BoplRlState *live,
+                                         const BoplStateCopy *d9, const BoplStateCopy *d5,
+                                         const BoplStateCopy *d1, int count_d9) {
+    static const int levels[4]={9, 5, 1, 0};
+    int d9_counted=0;
+    for (int l=0; l<4; l++) {
+        int d=levels[l], any=0;
+        for (int a=0; a<env->players; a++) if (bopl_delay_of(env, a)==d) { any=1; break; }
+        if (!any) continue;
+        const BoplStateCopy *copy=d==9?d9:(d==5?d5:(d==1?d1:NULL));
+        const BoplRlState *s=copy?bopl_state_copy_get(copy):live;
+        int co=(d==9 && count_d9);
+        Bopl4Shared shared; shared.state=NULL; shared.copy=copy; shared.image=NULL;
+        bopl4_relations_open(s);
+        for (int a=0; a<env->players; a++) if (bopl_delay_of(env, a)==d)
+            bopl_encode_one(env, s, a, co, &shared);
+        bopl4_relations_close();
+        if (co) d9_counted=1;
+    }
+    if (count_d9 && !d9_counted) bopl_count_overflow(env, bopl_state_copy_get(d9));
 }
 /* The critic-only block of every v4 row from the undelayed state `now`
  * (bopl4_privileged); `actions` may be NULL (episode start). */
@@ -1518,6 +1591,8 @@ static int bopl_loadouts_valid(const BoplPuffer *env) {
  * own-action tail and the masks. Shared with the agent shim (bopl_agent.c),
  * which is fed states from a running game instead of a world it steps. */
 static void bopl_reset_observations(BoplPuffer *env, const BoplRlState *state) {
+    bopl4_now_tick=state?state->header.episode_ticks:0u;
+    bopl4_geo_count=0;
     memset(env->applied, 0, sizeof(env->applied));   /* before the rows: no aim ray at the episode start */
     compute_observations_from(env, state);
     /* The first two delayed decisions observe this same first state. */
@@ -1531,6 +1606,7 @@ static void bopl_reset_observations(BoplPuffer *env, const BoplRlState *state) {
         if (bopl_layout_of(env, i)==4) for (int h=0; h<BOPL4_HISTORY; h++) previous[BOPL_PREVIOUS_FEATURES+BOPL4_HISTORY_FEATURES*h]=1;
         bopl_write_mask(env, i);
     }
+    bopl4_finish_geo_ext(env);
     bopl_encode_privileged(env, state, NULL);
 }
 /* Weighted roster draw from the bot stream. Same LCG as the share coin-flip
@@ -2002,13 +2078,18 @@ static void bopl_step_finish_with(BoplPuffer *env, const BoplStepPhase *phase, c
     if (terminal) { env->counters.matches++; if (env->config.map<BOPL_COUNTER_MAPS) env->counters.map_matches[env->config.map]++; }
     if (terminal && env->observation_delay) bopl_count_unpublished(env);
     if (terminal && !env->no_autoreset) { c_reset(env); return; }
+    bopl4_now_tick=state?state->header.episode_ticks:0u;
+    bopl4_geo_count=0;
     if (env->observation_delay) {
         /* Publish the state sampled two decisions ago (counted for overflow
          * as it is encoded), then keep this decision's sample in its place:
          * the buffers swap, nothing is copied. */
         int cursor=env->delay_cursor;
         BoplStateCopy *old=&env->delayed[cursor];
-        bopl_encode_copy(env, old, !env->delayed_counted[cursor]);
+        int any_custom=0;
+        for (int i=0; i<env->players; i++) any_custom|=bopl_delay_of(env, i)!=9;
+        if (!any_custom) bopl_encode_copy(env, old, !env->delayed_counted[cursor]);
+        else bopl_encode_delayed_per_seat(env, state, old, &env->delayed[1-cursor], &env->sample_copy, !env->delayed_counted[cursor]);
         BoplStateCopy published=*old; *old=env->sample_copy; env->sample_copy=published;
         env->delayed_counted[cursor]=env->sample_counted; env->sample_counted=1;
         env->delay_cursor=(env->delay_cursor+1)%2;
@@ -2022,6 +2103,7 @@ static void bopl_step_finish_with(BoplPuffer *env, const BoplStepPhase *phase, c
         if (bopl_layout_of(env, i)==4) bopl4_previous_history(previous, env->action_history[i], actions[i]);
         bopl_write_mask_bodies(env, i, world?bodies:NULL);
     }
+    bopl4_finish_geo_ext(env);
     /* The critic's privileged block sees the world as it is now, not as the
      * actor's delayed rows do. */
     bopl_encode_privileged_bodies(env, state, actions, bodies);

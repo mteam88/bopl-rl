@@ -71,20 +71,27 @@ void *bopl_policy_eval_create_aim(const float *data, size_t count, int batch, in
     return eval;
 }
 
-/* Policy v4 (bopl_v4_eval.h): observations are BOPL4_OBS_SIZE wide; shape is
- * the checkpoint sidecar's v4_shape as [set_dim, set_inner, flat_dim, ffn_dim,
- * critic_dim, critic_privileged, critic_detach, mean_pool]. */
-void *bopl_policy_eval_create_v4(const float *data, size_t count, int batch, int hidden, int layers,
-                                 int aim_fourier, int aim_ar, const int *shape) {
-    if (!data || batch < 1 || hidden < 8 || hidden % 8 || layers < 1 || !shape) return NULL;
+/* Policy v4 / Native v5 (bopl_v4_eval.h): observations are obs_stride wide
+ * (BOPL4_OBS_SIZE or BOPL4_OBS_TOTAL); shape holds 8 (v4) or 13 (v5) ints:
+ * [set_dim, set_inner, flat_dim, ffn_dim, critic_dim, critic_privileged,
+ * critic_detach, mean_pool, ent_attn, pre_ffn_dim, critic_bins, belief_aux, geo_ext]. */
+void *bopl_policy_eval_create_v4_ext(const float *data, size_t count, int batch, int hidden, int layers,
+                                     int aim_fourier, int aim_ar, const int *shape, int n_shape, int obs_stride) {
+    if (!data || batch < 1 || hidden < 8 || hidden % 8 || layers < 1 || !shape || (n_shape != 8 && n_shape != 13)) return NULL;
     if (aim_fourier < 0 || aim_fourier > BOPL_AIM_MAX_HARMONICS || aim_ar < 0 || aim_ar > 1) return NULL;
-    BoplV4Shape v4_shape = {shape[0], shape[1], shape[2], shape[3], shape[4], shape[5], shape[6], shape[7]};
+    BoplV4Shape v4_shape = {
+        shape[0], shape[1], shape[2], shape[3], shape[4], shape[5], shape[6], shape[7],
+        n_shape >= 13 ? shape[8] : 0, n_shape >= 13 ? shape[9] : 0, n_shape >= 13 ? shape[10] : 0,
+        n_shape >= 13 ? shape[11] : 0, n_shape >= 13 ? shape[12] : 0
+    };
     if (!bopl_v4_shape_valid(&v4_shape)) return NULL;
+    int min_stride = v4_shape.geo_ext ? BOPL4_OBS_TOTAL : BOPL4_OBS_SIZE;
+    if (obs_stride < min_stride) return NULL;
     int width = bopl_decoder_logits(aim_fourier, aim_ar);
     size_t expected = bopl_v4_weight_count(&v4_shape, hidden, width) + (size_t)layers * 3 * hidden * hidden;
     size_t states = (size_t)layers * batch * hidden;
     if (count != expected || count > INT_MAX - 7 || states > INT_MAX / 3
-        || (size_t)batch * BOPL4_OBS_SIZE > INT_MAX || (size_t)batch * (width + 1) > INT_MAX)
+        || (size_t)batch * obs_stride > INT_MAX || (size_t)batch * (width + 1) > INT_MAX)
         return NULL;
     for (size_t i = 0; i < count; i++) if (!isfinite(data[i])) return NULL;
     BoplPolicyEval *eval = calloc(1, sizeof(*eval));
@@ -98,12 +105,17 @@ void *bopl_policy_eval_create_v4(const float *data, size_t count, int batch, int
     eval->net = calloc(1, sizeof(PufferNet));
     eval->v4 = bopl_v4_create(eval->weights, batch, hidden, width, &v4_shape);
     if (!eval->net || !eval->v4) { bopl_v4_free(eval->v4); free(eval->net); free(eval->weights); free(eval); return NULL; }
+    eval->v4->obs_stride = obs_stride;
     eval->net->num_agents = batch;
     bopl_v4_read_decoder(eval->v4, eval->weights);
     eval->net->mingru = make_mingru(eval->weights, batch, hidden, layers);   /* the dump is encoder, decoder, recurrent core, as for v3 */
     if (eval->weights->idx != (int)count) { bopl_policy_eval_close(eval); return NULL; }
     eval->state_size = states;
     return eval;
+}
+void *bopl_policy_eval_create_v4(const float *data, size_t count, int batch, int hidden, int layers,
+                                 int aim_fourier, int aim_ar, const int *shape) {
+    return bopl_policy_eval_create_v4_ext(data, count, batch, hidden, layers, aim_fourier, aim_ar, shape, 8, BOPL4_OBS_SIZE);
 }
 int bopl_policy_eval_is_v4(void *handle) { return handle && ((BoplPolicyEval *)handle)->v4 != NULL; }
 

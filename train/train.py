@@ -325,14 +325,17 @@ RESUME_HYPERS = ('workers', 'buffers', 'banks', 'seed', 'encoder', 'hidden', 'la
 # The entropy schedule is a pure function of these and the learner step,
 # recomputed every update, so a resume may change it; the change is recorded.
 RESUME_SCHEDULE = ('entropy', 'entropy_floor', 'entropy_half_life')
-# --optimizer muon-adamw: the v4 tensors AdamW updates (embedding and output heads).
-ADAMW_TENSORS = ('embedding', 'actor', 'critic_out')
-# Policy v4 (train/bopl_v4.cu) network shape: flag name -> (env var the
+# --optimizer muon-adamw: the v4/v5 tensors AdamW updates (embedding, 1-D vectors, and linear output heads).
+ADAMW_TENSORS = ('embedding', 'actor', 'critic_out', 'ent_q0', 'belief_b2')
+# Policy v4 / Native v5 (train/bopl_v4.cu) network shape: flag name -> (env var the
 # CUDA module reads, layout.V4_DEFAULTS key). Recorded in config.json / the checkpoint sidecar.
 V4_SHAPE = dict(set_dim=('BOPL4_SET_DIM', 'set_dim'), set_inner=('BOPL4_SET_INNER', 'set_inner'),
                 flat_dim=('BOPL4_FLAT_DIM', 'flat_dim'), ffn_dim=('BOPL4_FFN_DIM', 'ffn_dim'),
                 critic_dim=('BOPL4_CRITIC_DIM', 'critic_dim'), critic_privileged=('BOPL4_CRITIC_PRIVILEGED', 'critic_privileged'),
                 critic_detach=('BOPL4_CRITIC_DETACH', 'critic_detach'), mean_pool=('BOPL4_MEAN_POOL', 'mean_pool'),
+                ent_attn=('BOPL4_ENT_ATTN', 'ent_attn'), pre_ffn_dim=('BOPL4_PRE_FFN_DIM', 'pre_ffn_dim'),
+                critic_bins=('BOPL4_CRITIC_BINS', 'critic_bins'), belief_aux=('BOPL4_BELIEF_AUX', 'belief_aux'),
+                geo_ext=('BOPL4_GEO_EXT_ON', 'geo_ext'),
                 ablate=('BOPL4_ABLATE', 'ablate'))   # writer bitmask: 1 relational, 2 terrain + rays, 4 rays16 (ablations), 8 layout v4.1 aim / line-of-sight rays, 16 layout v4.2 observation fixes + Missile/Spike kill credit, 32 layout v4.3 drill body + rays from inside the ground, 64 layout v4.4 line to the enemy (not with 8; layout.check_writer_bits)
 COUNTER_KEYS = ('learner_steps', 'game_steps', 'matches', 'opponent_game_decisions', 'kills')
 # Heads the environment masks while a latch is in force (bopl_write_mask):
@@ -657,6 +660,9 @@ def arguments():
     p.add_argument('--style-fade-steps', type=int,
                    help="learner steps the style fade is measured over (default --steps); the league loop sets "
                         "the exploiter's timeout so the fade stays monotonic as --resume grows --steps")
+    p.add_argument('--learner-delay', type=int, choices=(0, 1, 5, 9), default=9,
+                   help='learner observation delay in ticks (0, 1, 5, or 9; default 9 = human delay; '
+                        'use 5 for faster-reflex exploiters while frozen opponents stay at their own trained delay)')
     a = p.parse_args()
     a.style = [Path(x) for part in a.style for x in part.split(',') if x]
     a.style_program = a.style_sha256 = None
@@ -1046,7 +1052,7 @@ def main():
     pool_mask=sum(1 << ability for ability in a.loadouts['pool'])
     args['env'].update(players=2, banks=a.banks, historical_every=a.historical_every, seed=a.seed,
                        **(dict(team_every=a.team_every) if a.team_every else {}),
-                       action_repeat=4, observation_delay=9, map=a.training_maps[0],
+                       action_repeat=4, observation_delay=9, learner_delay=a.learner_delay, map=a.training_maps[0],
                        # Four 31-bit chunks: binding options travel as doubles.
                        training_map_mask=map_chunks[0], training_map_mask_hi=map_chunks[1],
                        training_map_mask_2=map_chunks[2], training_map_mask_3=map_chunks[3],
@@ -1079,7 +1085,7 @@ def main():
                     **({'opponents_file': str(a.opponents_file.resolve())} if a.opponents_file else {}),
                     native_steps_per_learner_decision=native_per_learner, mid_match_swaps='counted in neither bank statistic')
     obs_layout_version = layout.V4_LAYOUT_VERSION if a.encoder == 'v4' else 3
-    obs_size = layout.obs_size_of(obs_layout_version)
+    obs_size = layout.obs_size_of(obs_layout_version, v4_shape)
     architecture = {'set': layout.ARCHITECTURE, 'v4': layout.V4_ARCHITECTURE}.get(a.encoder, 'puffernet-mingru')
     config = dict(schema=1, algorithm='recurrent PPO', backend='pufferlib-native', map_catalogue='identity-124',
                   step_unit='physical_player_decisions', steps=target_physical, learner_steps=a.steps,
@@ -1095,7 +1101,7 @@ def main():
                   training_maps=a.training_maps, evaluation_maps=a.evaluation_maps,
                   heldout_maps=a.heldout_maps, episode_ticks=a.episode_ticks, stocks=a.stocks,
                   loadouts=a.loadouts,
-                  observation_delay_ticks=9, telemetry_schema=1,
+                  observation_delay_ticks=9, learner_delay_ticks=a.learner_delay, telemetry_schema=1,
                   reward=dict(win=1, loss=-1, timeout=a.reward_timeout, kill=a.reward_kill, death=-a.reward_kill,
                               self_death=-a.reward_self_death),
                   entropy=a.entropy, entropy_floor=a.entropy_floor, entropy_head_scale=a.head_scale,
@@ -1254,6 +1260,8 @@ def main():
         if v4_shape is not None:
             # Each frozen member writes its own rows (a v4.1 member in a v4.2 run).
             backend = bank_kits.WriterBackend(backend, kit_lib or bank_kits.library(_C), v4_shape['ablate'])
+        # Low-delay exploiters play at their recorded trained delay when loaded into a frozen bank.
+        backend = bank_kits.DelayBackend(backend, kit_lib or bank_kits.library(_C), run_delay=9)
         # A failed native bank load or snapshot write raises instead of training on (its size is set from
         # the initial checkpoint below).
         backend = native_selfplay.CheckedBackend(backend)
