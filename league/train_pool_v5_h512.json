@@ -1357,8 +1357,98 @@
       },
       "path": "native/artifacts/rl/train_pool_v5_h512/human-blink-beam-ringout-d5.bin",
       "metadata_sha256": "32b3cdae52669a1a011d94614fd9d4f5a249a75bad6149a932eb51a639318af2"
+    },
+    {
+      "id": "b18ba1dab99197921fef4f3b43f7530deec94ca151b13c68b7149e6d87fe8b68",
+      "name": "human-drill-ambush-v2-d5",
+      "kind": "exploiter",
+      "parent": "scratch-opt2-15b",
+      "target": "scratch-opt2-15b",
+      "origin": {
+        "style": "styles/human_drill_ambush_v2.toml",
+        "delay_ticks": 5,
+        "wave": "exploiter_wave1_colab"
+      },
+      "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+      "reward": null,
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            3,
+            26
+          ],
+          [
+            2,
+            26,
+            33
+          ],
+          [
+            2,
+            26,
+            30
+          ],
+          [
+            2,
+            2,
+            20
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-12-08",
+        "rule": "colab wave1 PASS: score=0.802, KH=3.20/m, SD=1.6%, d=5"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/human-drill-ambush-v2-d5.bin",
+      "metadata_sha256": "23dc97f4aaf4a3a841c5b49ec3819d08ed561ca4a7180a258e56d4d9c9743c4b"
+    },
+    {
+      "id": "9aadc963e82b1e9556c599f6dc292b7b631110a3221effe4ac9b9f42cb85aef8",
+      "name": "human-rock-crush-d9",
+      "kind": "exploiter",
+      "parent": "scratch-opt2-15b",
+      "target": "scratch-opt2-15b",
+      "origin": {
+        "style": "styles/human_rock_crush.toml",
+        "delay_ticks": 9,
+        "wave": "exploiter_wave1_colab"
+      },
+      "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+      "reward": null,
+      "loadouts": {
+        "mode": "set",
+        "kits": [
+          [
+            2,
+            9,
+            11
+          ],
+          [
+            9,
+            14,
+            36
+          ],
+          [
+            2,
+            9,
+            36
+          ],
+          [
+            2,
+            9,
+            26
+          ]
+        ]
+      },
+      "added": {
+        "date": "2026-12-08",
+        "rule": "colab wave1 PASS: score=0.813, KH=4.68/m, SD=1.3%, d=9"
+      },
+      "path": "native/artifacts/rl/train_pool_v5_h512/human-rock-crush-d9.bin",
+      "metadata_sha256": "9258718c687306dfc07b23fa90b0a7d8d4a9d7d7327f99c9a548a6dd166802b8"
     }
   ],
   "conditions": {},
-  "league_sha256": "1dab819c6c7f4da350a102f623f7f9ae8e88b7c3d72977ec79105e4e77751d0d"
+  "league_sha256": "ee557a481bfe29a51c3e48331f310c0bd213590955c6492baa85d398a493b83b"
 }
