@@ -518,6 +518,10 @@ def arguments():
     p.add_argument('--prio-alpha', type=float, default=None,
                    help='Prioritized replay exponent on |advantage| (0 = uniform sampling); default keeps the '
                         'PufferLib config value (0.8)')
+    p.add_argument('--vf-coef', type=float, default=None,
+                   help='Value-function loss coefficient (default keeps PufferLib config 2.0; use 0.5 for HL-Gauss critic_bins)')
+    p.add_argument('--max-grad-norm', type=float, default=None,
+                   help='Global gradient-norm clip threshold (default keeps PufferLib config 1.5)')
     p.add_argument('--entropy', type=float, default=.01)
     p.add_argument('--entropy-floor', type=float, default=.0005)
     p.add_argument('--entropy-half-life', type=int, default=30_000_000,
@@ -1025,6 +1029,10 @@ def main():
         args['train'].update(gamma=a.gamma)
     if a.prio_alpha is not None:
         args['train'].update(prio_alpha=a.prio_alpha)
+    if a.vf_coef is not None:
+        args['train'].update(vf_coef=a.vf_coef)
+    if a.max_grad_norm is not None:
+        args['train'].update(max_grad_norm=a.max_grad_norm)
     # Scripted banks are the LAST ones. When share_min < 1 some of their matches
     # fall to frozen weights, so the pool manages every bank (bot matches stay
     # out of hist_*_bank). At share_min = share_max = 1 the leftover never
