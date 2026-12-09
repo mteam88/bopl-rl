@@ -1492,7 +1492,7 @@
     "rule": "colab w2 v5 PASS: d5=0.896 / fair9v9=0.740 (KH=2.12/m, SD=3.0%); pool delay calibrated 5->9 on 2026-12-09 to stay inside pfsp.BAND=(0.15,0.85)"
    },
    "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-shrink-eat-w2-d5.bin",
-   "metadata_sha256": "4326b6e3731683d3d551d3764ca8bcaa6423695f257e551b280bc6854ec0219a"
+   "metadata_sha256": "659da3a3644906e71700c7387d45a5417b5735317a22209aced84067f67f588b"
   },
   {
    "id": "5d5bcf3d90dac664c35deb8aaa9743cd1458db5756dbad1091c61d9bcc3f95a1",
@@ -1637,7 +1637,7 @@
    "target": "v5_h512_s2-policy-16418930688-ema",
    "origin": {
     "style": "styles/v5_exp_drill_pin.toml",
-    "delay_ticks": 9,
+    "delay_ticks": 5,
     "wave": "exploiter_w2_v5_colab",
     "trained_delay_ticks": 5
    },
@@ -1670,12 +1670,12 @@
    },
    "added": {
     "date": "2026-12-09",
-    "rule": "colab w2 v5 PASS: d5=0.894 / fair9v9=0.720 (KH=3.13/m, SD=1.1%, med=5.6s); pool delay calibrated 5->9 on 2026-12-09 to stay inside pfsp.BAND=(0.15,0.85)"
+    "rule": "colab w2 v5 PASS: d5=0.894 / fair9v9=0.720 (KH=5.35/m, SD=1.1%, med=5.6s); plays at native d=5 (523k games @ 0.322 in 30B cooldown)"
    },
    "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-drill-pin-w2-d5.bin",
    "metadata_sha256": "acc6d55708846b74a899670f3cf467ce7582c2e4f18c00de383ff9223a32038d"
   }
  ],
  "conditions": {},
- "league_sha256": "8afa4694f1028ec066dd911a54af863f2707bc5e6a9a9474c648d6e35125bb70"
+ "league_sha256": "275df566e7bc12fe61397235fd206f6176eca4f8f1a3404c3ece6fbff05c111a"
 }
