@@ -1,0 +1,21 @@
+# Wave-3 Native v5 Exploiter: Close-Quarters Rock/Meteor Brawler (fair d=9).
+# Film-validated 2026-12-09: targets v5 25.5B's 82.3% NONE close-range freeze (d<5u)
+# against Rock/Meteor/Mjolnir without brittle d=5 reaction handicap or sky-Beam cheese.
+name = "v5_exp_close_brawl"
+kits = [[9, 20, 2], [20, 6, 2], [9, 37, 2], [20, 11, 2]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_brawl = "ready_count(self, ability.Rock) < prev(ready_count(self, ability.Rock)) or ready_count(self, ability.Meteor) < prev(ready_count(self, ability.Meteor)) or ready_count(self, ability.Mjolnir) < prev(ready_count(self, ability.Mjolnir))"
+
+[[term]]
+name = "close_brawl_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and count_over(180, cast_brawl) > 0"
+value = "0.35"
+
+[[term]]
+name = "brawl_finisher"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and (ev.source_ability == ability.Rock or ev.source_ability == ability.Meteor or ev.source_ability == ability.Mjolnir or ev.source_ability == ability.Spike)"
+value = "0.15"

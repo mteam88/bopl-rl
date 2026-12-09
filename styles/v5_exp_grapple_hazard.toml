@@ -1,0 +1,22 @@
+# Wave-3 Native v5 Exploiter: Grapple + Hazard Tether Assassin (fair d=9).
+# Film-validated 2026-12-09 (vs k2 Strip 1): targets v5 25.5B riding Grapple ropes
+# idle for 2.1s straight into Black hole / Mine / Spike with all 3 cooldowns ready.
+name = "v5_exp_grapple_hazard"
+kits = [[27, 18, 2], [27, 24, 2], [27, 11, 14], [27, 18, 14]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_grapple = "ready_count(self, ability.Grappling_hook) < prev(ready_count(self, ability.Grappling_hook))"
+grapple_ent = "any(entities where owner == self and source_ability == ability.Grappling_hook)"
+
+[[term]]
+name = "grapple_tether_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and count_over(240, cast_grapple or grapple_ent) > 0"
+value = "0.35"
+
+[[term]]
+name = "hazard_finisher"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and (ev.source_ability == ability.Black_hole or ev.source_ability == ability.Mine or ev.source_ability == ability.Spike or ev.cause == death.RING_OUT)"
+value = "0.15"

@@ -1456,8 +1456,9 @@
    "target": "v5_h512_s2-policy-16418930688-ema",
    "origin": {
     "style": "styles/v5_exp_shrink_eat.toml",
-    "delay_ticks": 5,
-    "wave": "exploiter_w2_v5_colab"
+    "delay_ticks": 9,
+    "wave": "exploiter_w2_v5_colab",
+    "trained_delay_ticks": 5
    },
    "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
    "reward": null,
@@ -1488,7 +1489,7 @@
    },
    "added": {
     "date": "2026-12-09",
-    "rule": "colab w2 v5 PASS: score=0.896, KH=3.67/m, SD=3.0%, d=5"
+    "rule": "colab w2 v5 PASS: d5=0.896 / fair9v9=0.740 (KH=2.12/m, SD=3.0%); pool delay calibrated 5->9 on 2026-12-09 to stay inside pfsp.BAND=(0.15,0.85)"
    },
    "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-shrink-eat-w2-d5.bin",
    "metadata_sha256": "4326b6e3731683d3d551d3764ca8bcaa6423695f257e551b280bc6854ec0219a"
@@ -1630,5 +1631,5 @@
   }
  ],
  "conditions": {},
- "league_sha256": "1424c0be8811f030ae6755184197c717f81cdc9fa4812c24936947eada4b69bc"
+ "league_sha256": "6621d79ec42de8010d48bc3b62116f6a2a31bddb069d214608afd2e7fa6ee51c"
 }
