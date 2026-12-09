@@ -1537,8 +1537,98 @@
    },
    "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-magnet-pull-w2-d5.bin",
    "metadata_sha256": "90b8cf9570b6bc46ca1abe541423c58854865a2b412bc52faa20afb338eed9ea"
+  },
+  {
+   "id": "892770fef4c0738d73db87aa44caab348a3ee2238810e6be41e83e396c9ed635",
+   "name": "v5-exp-rewind-beam-w2-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s2-policy-16418930688-ema",
+   "target": "v5_h512_s2-policy-16418930688-ema",
+   "origin": {
+    "style": "styles/v5_exp_rewind_beam.toml",
+    "delay_ticks": 9,
+    "wave": "exploiter_w2_v5_colab"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      31,
+      28,
+      14
+     ],
+     [
+      31,
+      8,
+      2
+     ],
+     [
+      31,
+      26,
+      28
+     ],
+     [
+      31,
+      14,
+      17
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-09",
+    "rule": "colab w2 v5 PASS: score=0.759, KH=0.53/m, SD=22.6%, d=9"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-rewind-beam-w2-d9.bin",
+   "metadata_sha256": "2f5d459d911f52de08818f750897b8eed27187bf9ed990bc1fe3e59a4bd9ea21"
+  },
+  {
+   "id": "4fba2a119e255291f5ff8107a38e4e8ab45185b1538c31109443aba5d36c278b",
+   "name": "v5-exp-kickoff-blitz-w2-d5",
+   "kind": "exploiter",
+   "parent": "v5_h512_s2-policy-16418930688-ema",
+   "target": "v5_h512_s2-policy-16418930688-ema",
+   "origin": {
+    "style": "styles/v5_exp_kickoff_blitz.toml",
+    "delay_ticks": 5,
+    "wave": "exploiter_w2_v5_colab"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      37,
+      2,
+      28
+     ],
+     [
+      9,
+      2,
+      20
+     ],
+     [
+      20,
+      28,
+      14
+     ],
+     [
+      37,
+      9,
+      14
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-09",
+    "rule": "colab w2 v5 PASS: score=0.911, KH=5.67/m, SD=1.0%, d=5"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-kickoff-blitz-w2-d5.bin",
+   "metadata_sha256": "d89893fb6cc9464328ddcecf433a57b7b1e137d75e06ff5fbd1afe545f7cca35"
   }
  ],
  "conditions": {},
- "league_sha256": "78f1f33c47ab078cde509f6c7b2ecf481269a2174ced2035c957c12a22689f10"
+ "league_sha256": "1424c0be8811f030ae6755184197c717f81cdc9fa4812c24936947eada4b69bc"
 }
