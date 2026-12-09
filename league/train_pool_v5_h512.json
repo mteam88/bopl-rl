@@ -1628,8 +1628,54 @@
    },
    "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-kickoff-blitz-w2-d5.bin",
    "metadata_sha256": "d89893fb6cc9464328ddcecf433a57b7b1e137d75e06ff5fbd1afe545f7cca35"
+  },
+  {
+   "id": "656461e5e9383314fea78f44170eb6565ce579d15a526d7983a94245962f6ae6",
+   "name": "v5-exp-drill-pin-w2-d5",
+   "kind": "exploiter",
+   "parent": "v5_h512_s2-policy-16418930688-ema",
+   "target": "v5_h512_s2-policy-16418930688-ema",
+   "origin": {
+    "style": "styles/v5_exp_drill_pin.toml",
+    "delay_ticks": 9,
+    "wave": "exploiter_w2_v5_colab",
+    "trained_delay_ticks": 5
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      26,
+      2,
+      2
+     ],
+     [
+      26,
+      14,
+      28
+     ],
+     [
+      26,
+      30,
+      3
+     ],
+     [
+      26,
+      2,
+      9
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-09",
+    "rule": "colab w2 v5 PASS: d5=0.894 / fair9v9=0.720 (KH=3.13/m, SD=1.1%, med=5.6s); pool delay calibrated 5->9 on 2026-12-09 to stay inside pfsp.BAND=(0.15,0.85)"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-drill-pin-w2-d5.bin",
+   "metadata_sha256": "acc6d55708846b74a899670f3cf467ce7582c2e4f18c00de383ff9223a32038d"
   }
  ],
  "conditions": {},
- "league_sha256": "6621d79ec42de8010d48bc3b62116f6a2a31bddb069d214608afd2e7fa6ee51c"
+ "league_sha256": "8afa4694f1028ec066dd911a54af863f2707bc5e6a9a9474c648d6e35125bb70"
 }
