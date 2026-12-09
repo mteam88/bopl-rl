@@ -1,0 +1,21 @@
+# Wave-2 Native v5 Exploiter #6: Growth Ray + Blink + Invisibility (targets Growth -9.6, Invis -8.3, Blink -7.5).
+name = "v5_exp_growth_blink"
+kits = [[8, 6, 19], [8, 2, 14], [6, 19, 28], [8, 17, 6]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_growth = "ready_count(self, ability.Growth_ray) < prev(ready_count(self, ability.Growth_ray))"
+cast_blink = "ready_count(self, ability.Blink_gun) < prev(ready_count(self, ability.Blink_gun))"
+cast_invis = "ready_count(self, ability.Invisibility) < prev(ready_count(self, ability.Invisibility))"
+
+[[term]]
+name = "blink_ringout"
+on = "death"
+when = "ev.related_actor == self and ev.subject != self and ev.flags & death_flag.RELATED_BLINKED and ev.cause == death.RING_OUT and header.sudden_death == 0"
+value = "0.35"
+
+[[term]]
+name = "growth_invis_combo"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and (count_over(240, cast_growth) > 0 or count_over(240, cast_invis) > 0 or count_over(180, cast_blink) > 0)"
+value = "0.25"

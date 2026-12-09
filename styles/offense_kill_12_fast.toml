@@ -1,0 +1,13 @@
+# Offense: fast kickoff kill premium at 1.2 decaying linearly to 0 at 60 s (tick 3600).
+# Fits cleanly inside HL-Gauss critic support [-2.5, +2.5]:
+#   win (+1.0) + reward_kill (+0.288) + kickoff bonus (+1.2) = +2.488 <= 2.50 (zero clamping).
+# Gradient toward early (<15s) kills is 2.32x steeper than offense_kill_10.toml (1.2/3600 vs 1.0/6960)
+# without any Sudden Death penalty/hiding backfire.
+name = "offense_kill_12_fast"
+fade = { start = 0.999, end = 1.0 }
+
+[[term]]
+name = "early_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self"
+value = "1.2 * max(0, 1 - now / 3600)"

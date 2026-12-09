@@ -1,0 +1,17 @@
+# Wave-2 Native v5 Exploiter #3: Opening <7s Kickoff Blitz (targets 49.3% of v5's entire deficit vs k2!).
+# High-tempo opening killers (Mjolnir, Rock, Meteor, Beam, Dash, Platform) rewarded for <10s kills.
+name = "v5_exp_kickoff_blitz"
+kits = [[37, 2, 28], [9, 2, 20], [20, 28, 14], [37, 9, 14]]
+fade = { start = 0.0, end = 0.7 }
+
+[[term]]
+name = "blitz_under_10s"
+on = "death"
+when = "ev.actor == self and ev.subject != self and now < 600"
+value = "0.40"
+
+[[term]]
+name = "blitz_heavy_opener"
+on = "death"
+when = "ev.actor == self and ev.subject != self and now < 1200 and (ev.source_ability == ability.Mjolnir or ev.source_ability == ability.Rock or ev.source_ability == ability.Meteor or ev.source_ability == ability.Beam)"
+value = "0.20"

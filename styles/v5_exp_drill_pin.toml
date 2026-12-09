@@ -1,0 +1,21 @@
+# Wave-2 Native v5 Exploiter #5: Drill Pin Specialist (targets r2-drill-pin -20.2pt gap vs k2).
+# Includes R2's exact [26,2,2] signature kit plus Drill+Platform+Beam / Drill+Magnet+Grenade / Drill+Dash+Rock.
+name = "v5_exp_drill_pin"
+kits = [[26, 2, 2], [26, 14, 28], [26, 30, 3], [26, 2, 9]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+in_drill = "form_ability(self) == ability.Drill"
+cast_drill = "ready_count(self, ability.Drill) < prev(ready_count(self, ability.Drill))"
+
+[[term]]
+name = "drill_ambush_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and count_over(180, in_drill or cast_drill) > 0"
+value = "0.35"
+
+[[term]]
+name = "drill_self_penalty"
+on = "death"
+when = "ev.subject == self and form_ability(self) == ability.Drill and (ev.cause == death.RING_OUT or ev.cause == death.SELF)"
+value = "-0.15"

@@ -1,0 +1,20 @@
+# Wave-2 Native v5 Exploiter #2: Shrink Ray & Eat (targets v5 -10.5 Shrink gap and 7x excess eaten deaths).
+# Pairs Shrink ray (17) with high-mobility chase / lockdown tools (Dash, Teleport, Grapple, Invis, Magnet, Freeze).
+name = "v5_exp_shrink_eat"
+kits = [[17, 2, 25], [17, 27, 19], [17, 30, 2], [17, 36, 2]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_shrink = "ready_count(self, ability.Shrink_ray) < prev(ready_count(self, ability.Shrink_ray))"
+
+[[term]]
+name = "eaten_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and ev.cause == death.EATEN"
+value = "0.40"
+
+[[term]]
+name = "shrink_followup_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and count_over(300, cast_shrink) > 0"
+value = "0.25"

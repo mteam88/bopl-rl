@@ -1,0 +1,21 @@
+# Wave-2 Native v5 Exploiter #4: Rewind + Platform/Beam Counter-Killer (targets Rewind -11.6 & Platform gaps).
+# Rewards aggressive Rewind resets into Beam / Growth / Drill / Shrink pre-SD kills.
+name = "v5_exp_rewind_beam"
+kits = [[31, 28, 14], [31, 8, 2], [31, 26, 28], [31, 14, 17]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_rewind = "ready_count(self, ability.Rewind) < prev(ready_count(self, ability.Rewind))"
+cast_plat = "ready_count(self, ability.Platform) < prev(ready_count(self, ability.Platform))"
+
+[[term]]
+name = "rewind_counter_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and count_over(240, cast_rewind) > 0"
+value = "0.30"
+
+[[term]]
+name = "beam_or_plat_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and header.sudden_death == 0 and (ev.source_ability == ability.Beam or count_over(180, cast_plat) > 0)"
+value = "0.20"
