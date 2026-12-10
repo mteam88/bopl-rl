@@ -89,10 +89,15 @@ def check_sim(args):
                 # (bopl_v4_eval.h feeds it to the value head only), so compare the actor's
                 # input, the row up to that offset; the logits check covers the rest.
                 width = layout.V4_PRIVILEGED_OFFSET if env.layout_of(1) == layout.V4_LAYOUT_VERSION else layout.OBS_SIZE
-                row = lambda: env.obs_row(1)[:width]
-                if agent.observation.shape[0] != env.obs_row(1).shape[0]:
+                obs_len = agent.observation.shape[0]
+                full_env = lambda: env._rows[1, :obs_len]
+                geo_ext = obs_len > layout.V4_OBS_SIZE
+                row = lambda: (np.concatenate([full_env()[:width], full_env()[layout.V4_OBS_SIZE:obs_len]])
+                               if geo_ext else full_env()[:width])
+                if obs_len not in (env.obs_row(1).shape[0], layout.V4_OBS_TOTAL):
                     raise RuntimeError(f'shim row {agent.observation.shape} vs environment row {env.obs_row(1).shape} for {spec}')
-                actor = lambda: agent.observation[:width]
+                actor = lambda: (np.concatenate([agent.observation[:width], agent.observation[layout.V4_OBS_SIZE:obs_len]])
+                                 if geo_ext else agent.observation[:width])
                 obs_ok = np.array_equal(actor(), row()); mask_ok = np.array_equal(agent.mask, env.mask[1])
                 if not (obs_ok and mask_ok): mismatches.append(('reset', obs_ok, mask_ok))
                 logits_checked = 0
@@ -101,7 +106,7 @@ def check_sim(args):
                     state = policy.initial(1)
                 while not env.ended and ticks < limit + 8:
                     if policy is not None:
-                        rows, state = policy.step_raw(torch.from_numpy(env.obs_row(1)[None].copy()), state)
+                        rows, state = policy.step_raw(torch.from_numpy(full_env()[None].copy()), state)
                         # The shim's logits are the game logits of the button combo it sampled (aim_ar).
                         logits, value = policy.game_logits(rows, np.array([agent.decision[1]], dtype=np.int32))
                         if not np.allclose(logits.numpy()[0], agent.logits[:layout.LOGITS], rtol=0, atol=LOGIT_ATOL):

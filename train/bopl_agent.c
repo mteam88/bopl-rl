@@ -17,6 +17,8 @@ void *bopl_policy_eval_create_aim(const float *data, size_t count, int batch, in
                                   int use_set, int aim_fourier, int aim_ar);
 void *bopl_policy_eval_create_v4(const float *data, size_t count, int batch, int hidden, int layers,
                                  int aim_fourier, int aim_ar, const int *shape);
+void *bopl_policy_eval_create_v4_ext(const float *data, size_t count, int batch, int hidden, int layers,
+                                     int aim_fourier, int aim_ar, const int *shape, int n_shape, int obs_stride);
 int bopl_policy_eval_width(void *handle);
 void bopl_policy_eval_step_raw(void *handle, float *observations, const float *state, float *rows, float *next_state);
 void bopl_policy_eval_game_logits(void *handle, const float *rows, const int *buttons, float *out);
@@ -52,7 +54,7 @@ struct BoplAgent {
     BoplAgent **members; double *weights; char **specs; int count, current;
     char *log_path;
     /* decision-time search (bopl_agent_search): the v4 checkpoint kept for it */
-    float *checkpoint; size_t checkpoint_count; int shape[8];
+    float *checkpoint; size_t checkpoint_count; int shape[13];
     BoplSearch *search; BoplShadow *shadow;
     int search_live;                 /* searching this round; 0 after a fallback */
     char search_note[320];           /* why this round fell back ("" while searching) */
@@ -71,7 +73,7 @@ uint32_t bopl_agent_abi_version(void) { return BOPL_AGENT_ABI; }
 int bopl_agent_obs_size(void) { return BOPL_OBS_SIZE; }
 int bopl_agent_observation_size(const BoplAgent *a) {
     while (a && a->members) a=a->members[a->current];
-    return !a?-1:a->layout==BOPL4_LAYOUT_VERSION?BOPL4_OBS_SIZE:BOPL_OBS_SIZE;
+    return !a?-1:a->layout==BOPL4_LAYOUT_VERSION?(a->shape[12]?BOPL4_OBS_TOTAL:BOPL4_OBS_SIZE):BOPL_OBS_SIZE;
 }
 int bopl_agent_logits_size(void) { return BOPL_LOGITS; }
 
@@ -214,21 +216,25 @@ static int bopl_agent_open_policy(BoplAgent *a, const char *path, char *error, s
     int set=!strcmp(architecture, BOPL_ARCHITECTURE), linear=!strcmp(architecture, "puffernet-mingru"),
         v4=!strcmp(architecture, BOPL4_ARCHITECTURE);
     if (!set && !linear && !v4) { free(data); free(json); bopl_agent_error(error, capacity, "unknown architecture %s", architecture); return -1; }
+    /* Policy v4 / Native v5 encoder shape (bopl_v4_eval.h): 8 required v4 keys + 5 optional v5 keys. */
+    static const char *shape_keys[8]={"set_dim", "set_inner", "flat_dim", "ffn_dim", "critic_dim", "critic_privileged", "critic_detach", "mean_pool"};
+    static const char *v5_keys[5]={"ent_attn", "pre_ffn_dim", "critic_bins", "belief_aux", "geo_ext"};
+    int shape[13]={0};
+    if (v4) {
+        for (int k=0; k<8; k++) {
+            if (!bopl_json_int(j, shape_keys[k], &value)) { free(data); free(json); bopl_agent_error(error, capacity, "sidecar %s lacks v4_shape.%s", sidecar, shape_keys[k]); return -1; }
+            shape[k]=(int)value;
+        }
+        for (int k=0; k<5; k++)
+            if (bopl_json_int(j, v5_keys[k], &value)) shape[8+k]=(int)value;
+    }
     a->layout=v4?BOPL4_LAYOUT_VERSION:3;
-    long obs_expected=v4?BOPL4_OBS_SIZE:BOPL_OBS_SIZE;
+    long obs_expected=v4?(shape[12]?BOPL4_OBS_TOTAL:BOPL4_OBS_SIZE):BOPL_OBS_SIZE;
     if (obs!=obs_expected || sizes[0]!=BOPL_ACT_AIM || sizes[1]!=BOPL_ACT_BUTTONS || sizes[2]!=BOPL_ACT_HOLD) {
         free(data); free(json);
         bopl_agent_error(error, capacity, "checkpoint layout obs %ld heads %ld/%ld/%ld; this library is obs %ld heads %d/%d/%d for %s",
                          obs, sizes[0], sizes[1], sizes[2], obs_expected, BOPL_ACT_AIM, BOPL_ACT_BUTTONS, BOPL_ACT_HOLD, architecture);
         return -1;
-    }
-    /* Policy v4's encoder shape (bopl_v4_eval.h), the sidecar's v4_shape object in
-     * bopl_policy_eval_create_v4's order; its keys are unique in the sidecar. */
-    static const char *shape_keys[8]={"set_dim", "set_inner", "flat_dim", "ffn_dim", "critic_dim", "critic_privileged", "critic_detach", "mean_pool"};
-    int shape[8]={0};
-    if (v4) for (int k=0; k<8; k++) {
-        if (!bopl_json_int(j, shape_keys[k], &value)) { free(data); free(json); bopl_agent_error(error, capacity, "sidecar %s lacks v4_shape.%s", sidecar, shape_keys[k]); return -1; }
-        shape[k]=(int)value;
     }
     /* The writer bits the checkpoint trained under (v4_shape.ablate: the
      * ablations and layout v4.1's aim rays), applied to this agent's row only
@@ -253,7 +259,7 @@ static int bopl_agent_open_policy(BoplAgent *a, const char *path, char *error, s
         free(data); bopl_agent_error(error, capacity, "unsupported aim_fourier %d / aim_ar %d", a->aim_fourier, a->aim_ar); return -1;
     }
     if (a->delay!=0 && (a->delay!=9 || a->repeat!=4)) { free(data); bopl_agent_error(error, capacity, "unsupported observation delay %d / repeat %d", a->delay, a->repeat); return -1; }
-    a->policy=v4?bopl_policy_eval_create_v4((const float*)data, length/sizeof(float), 1, (int)hidden, (int)layers, a->aim_fourier, a->aim_ar, shape)
+    a->policy=v4?bopl_policy_eval_create_v4_ext((const float*)data, length/sizeof(float), 1, (int)hidden, (int)layers, a->aim_fourier, a->aim_ar, shape, 13, BOPL_OBS_STRIDE)
                 :bopl_policy_eval_create_aim((const float*)data, length/sizeof(float), 1, BOPL_OBS_SIZE, (int)hidden, (int)layers, set, a->aim_fourier, a->aim_ar);
     /* A v4 checkpoint stays loaded for bopl_agent_search (its own batch-N evaluator). */
     if (v4 && a->policy) { a->checkpoint=(float*)data; a->checkpoint_count=length/sizeof(float); memcpy(a->shape, shape, sizeof(a->shape)); }
@@ -748,7 +754,7 @@ static int bopl_agent_search_one(BoplAgent *a, BoplShadow *shadow, const char *b
     BoplPuffer *env=&a->env;
     for (int i=0; i<a->players; i++) { env->layout[i]=a->layout; bopl_set_ablate_of(env, i, a->ablate); }
     bopl_search_close(a->search);
-    a->search=bopl_search_open(env, a->checkpoint, a->checkpoint_count, a->hidden, a->layers, a->aim_fourier, a->aim_ar, a->shape, k*n, 1);
+    a->search=bopl_search_open_ext(env, a->checkpoint, a->checkpoint_count, a->hidden, a->layers, a->aim_fourier, a->aim_ar, a->shape, 13, k*n, 1);
     if (!a->search) { bopl_agent_error(error, capacity, "cannot open the search (%d players, %d rollouts)", a->players, k*n); return -1; }
     /* Training's reward scale, so returns match the value head (eval/search_policy.py). */
     if (bopl_search_configure(a->search, k, n, depth, halving, latched, 0.995f, 0.2883693f, -1.0f, mix, scale)) {

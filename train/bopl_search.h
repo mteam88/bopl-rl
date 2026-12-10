@@ -40,6 +40,8 @@
 /* train/policy_eval.c, linked into the research library (Makefile). */
 void *bopl_policy_eval_create_v4(const float *data, size_t count, int batch, int hidden, int layers,
                                  int aim_fourier, int aim_ar, const int *shape);
+void *bopl_policy_eval_create_v4_ext(const float *data, size_t count, int batch, int hidden, int layers,
+                                     int aim_fourier, int aim_ar, const int *shape, int n_shape, int obs_stride);
 void bopl_policy_eval_step_raw(void *handle, float *observations, const float *state, float *rows, float *next_state);
 void bopl_policy_eval_game_logits(void *handle, const float *rows, const int *buttons, float *out);
 void bopl_policy_eval_close(void *handle);
@@ -57,7 +59,7 @@ typedef struct {
 
 typedef struct {
     BoplPuffer *env;                /* the live research environment (not owned) */
-    float *weights; size_t weight_count; int hidden, layers, aim_fourier, aim_ar, shape[8];
+    float *weights; size_t weight_count; int hidden, layers, aim_fourier, aim_ar, shape[13];
     int players;                    /* env->players at open: one evaluator row per player */
     void *policy;                   /* batch-`players` evaluator: row p is player p */
     int width, state_floats;        /* decoder width; layers*players*hidden recurrent floats */
@@ -201,17 +203,18 @@ static void bopl_search_close(BoplSearch *s) {
     if (s->policy) bopl_policy_eval_close(s->policy);
     free(s);
 }
-static BoplSearch *bopl_search_open(BoplPuffer *env, const float *weights, size_t count, int hidden, int layers,
-                                    int aim_fourier, int aim_ar, const int *shape, int rollouts, uint64_t seed) {
-    if (!env || !weights || rollouts<1 || hidden<1 || layers<1 || env->players<2 || env->players>BOPL_MAX_PLAYERS) return NULL;
+static BoplSearch *bopl_search_open_ext(BoplPuffer *env, const float *weights, size_t count, int hidden, int layers,
+                                        int aim_fourier, int aim_ar, const int *shape, int n_shape, int rollouts, uint64_t seed) {
+    if (!env || !weights || !shape || (n_shape!=8 && n_shape!=13) || rollouts<1 || hidden<1 || layers<1 || env->players<2 || env->players>BOPL_MAX_PLAYERS) return NULL;
     BoplSearch *s=calloc(1, sizeof(*s)); if (!s) return NULL;
     int P=env->players;
     s->env=env; s->players=P; s->rollouts=rollouts; s->hidden=hidden; s->layers=layers; s->aim_fourier=aim_fourier; s->aim_ar=aim_ar;
-    memcpy(s->shape, shape, sizeof(s->shape));
+    memset(s->shape, 0, sizeof(s->shape));
+    memcpy(s->shape, shape, (size_t)n_shape*sizeof(int));
     s->weights=malloc(count*sizeof(float)); s->weight_count=count;
     if (!s->weights) { bopl_search_close(s); return NULL; }
     memcpy(s->weights, weights, count*sizeof(float));
-    s->policy=bopl_policy_eval_create_v4(s->weights, count, P, hidden, layers, aim_fourier, aim_ar, shape);
+    s->policy=bopl_policy_eval_create_v4_ext(s->weights, count, P, hidden, layers, aim_fourier, aim_ar, s->shape, 13, BOPL_OBS_STRIDE);
     if (!s->policy) { bopl_search_close(s); return NULL; }
     s->width=bopl_policy_eval_width(s->policy); s->state_floats=layers*P*hidden;
     s->shadow=calloc((size_t)rollouts, sizeof(BoplPuffer));
@@ -227,6 +230,10 @@ static BoplSearch *bopl_search_open(BoplPuffer *env, const float *weights, size_
     s->gamma=0.995f; s->kill=0.2883693f; s->timeout=-1.0f; s->prior_mix=0; s->value_scale=1;
     s->rng=seed?seed:0x5EEDull;
     return s;
+}
+static BoplSearch *bopl_search_open(BoplPuffer *env, const float *weights, size_t count, int hidden, int layers,
+                                    int aim_fourier, int aim_ar, const int *shape, int rollouts, uint64_t seed) {
+    return bopl_search_open_ext(env, weights, count, hidden, layers, aim_fourier, aim_ar, shape, 8, rollouts, seed);
 }
 /* A new game: the recurrent states restart, the counters too. */
 static void bopl_search_reset(BoplSearch *s, uint64_t seed) {
