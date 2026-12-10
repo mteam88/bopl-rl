@@ -386,7 +386,7 @@ def read_checkpoint(path):
     return arch, metadata, weights
 
 
-def revive_buttons(weights, arch, chord_scale=0.35, hold2_mix=0.86, hold4_mix=0.76, noise=0.02, seed=0):
+def revive_buttons(weights, arch, chord_scale=0.35, hold2_mix=0.93, hold4_mix=0.86, noise=0.02, seed=0):
     """(flat target weights, report rows): revive single-slot buttons and short holds.
 
     Muon on the 165-row actor matrix can collapse casting into multi-slot chords
@@ -499,6 +499,8 @@ def main(argv=None):
     parser.add_argument('--revive-buttons', action='store_true',
                         help='transplant trained chord-cast button & aim_ar heads into dead single-slot buttons (1,2,3,J+1,J+2,J+3), damp multi-slot chords, and lift dead short holds (h=2,h=4)')
     parser.add_argument('--chord-scale', type=float, default=0.35, help='multi-slot chord weight damping for --revive-buttons (default 0.35)')
+    parser.add_argument('--hold2-mix', type=float, default=0.93, help='h=2 weight scale relative to h=1 for --revive-buttons (default 0.93)')
+    parser.add_argument('--hold4-mix', type=float, default=0.86, help='h=4 weight scale relative to h=1 for --revive-buttons (default 0.86)')
     parser.add_argument('--widen', type=int, help='instead: grow hidden this many times by duplicating units, '
                                                   'keeping the policy (see widen); no other change allowed')
     parser.add_argument('--widen-noise', type=float, default=0.01, help='symmetry-breaking noise on the copies, x tensor std')
@@ -519,7 +521,8 @@ def main(argv=None):
         target_arch = dict(source_arch, **{k: v for k, v in vars(args).items() if k in source_arch and v is not None})
         target, report = surgery(weights, source_arch, target_arch, args.seed, zero_ffn=args.zero_ffn, zero_v5=args.zero_v5)
         if args.revive_buttons:
-            target, report = revive_buttons(target, target_arch, chord_scale=args.chord_scale, seed=args.seed)
+            target, report = revive_buttons(target, target_arch, chord_scale=args.chord_scale,
+                                            hold2_mix=args.hold2_mix, hold4_mix=args.hold4_mix, seed=args.seed)
     print(format_report(report, source_arch, target_arch, args.source))
 
     kept = sum(row[4] for row in report)

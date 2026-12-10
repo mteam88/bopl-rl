@@ -254,7 +254,7 @@ class ArchitectureChangeTests(unittest.TestCase):
             for c in (14, 15):
                 np.testing.assert_allclose(W2[btn_off + c], 0.35 * W[btn_off + c], rtol=1e-5)
             # h=2 revived near h=1
-            np.testing.assert_allclose(W2[hold_off + 1], 0.86 * W[hold_off + 0], rtol=1e-5)
+            np.testing.assert_allclose(W2[hold_off + 1], 0.93 * W[hold_off + 0], rtol=1e-5)
 
     def test_a_v3_checkpoint_is_refused_rather_than_guessed(self):
         with tempfile.TemporaryDirectory() as directory:
