@@ -1812,8 +1812,100 @@
    },
    "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-close-brawl-w3-d9.bin",
    "metadata_sha256": "161d208d3e464284f02724c0505093a740bc58d27c1f6589924b392b5343ca4d"
+  },
+  {
+   "id": "0aa27ab5a3a3f63284eee40c480a34728857475e72f5f44d9e5f9db2548c10ee",
+   "name": "v5-exp-close-brawl-w4-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s3-policy-4000055296-ema",
+   "target": "v5_h512_s3-policy-4000055296-ema",
+   "origin": {
+    "style": "styles/v5_exp_close_brawl.toml",
+    "delay_ticks": 9,
+    "trained_delay_ticks": 9,
+    "wave": "exploiter_w4_v5_colab"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      9,
+      20,
+      2
+     ],
+     [
+      20,
+      6,
+      2
+     ],
+     [
+      9,
+      37,
+      2
+     ],
+     [
+      20,
+      11,
+      2
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-10",
+    "rule": "colab w4 v5 PASS: score=0.832 (d=9), KH=5.03/m, SD=1.5%, pool_d=9"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-close-brawl-w4-d9.bin",
+   "metadata_sha256": "0d66f6d1268b5d8f48221e168b3561e19cd899801caff3cc76c6868e79fa7f97"
+  },
+  {
+   "id": "2578dbed5d2206c2ad5fb65594848c9bfc2eb1687b80ca60cc3b6cc52c2c7f38",
+   "name": "v5-exp-missile-curve-w4-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s3-policy-4000055296-ema",
+   "target": "v5_h512_s3-policy-4000055296-ema",
+   "origin": {
+    "style": "styles/v5_exp_missile_curve.toml",
+    "delay_ticks": 9,
+    "trained_delay_ticks": 9,
+    "wave": "exploiter_w4_v5_colab"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      10,
+      4,
+      2
+     ],
+     [
+      10,
+      14,
+      2
+     ],
+     [
+      10,
+      11,
+      14
+     ],
+     [
+      10,
+      6,
+      31
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-10",
+    "rule": "colab w4 v5 active-missile admit: score=0.655 (preSD=0.626, d=9v9 vs 41B 0.545), ckpm=0.48/m vs 0.16/m (2.9x), KH=0.44/m, SD=26.4%, dist=21.7u"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-missile-curve-w4-d9.bin",
+   "metadata_sha256": "ec53632a52274c071391720952a0233e04287b0ea73c7be9d16c6e35313ad78a"
   }
  ],
  "conditions": {},
- "league_sha256": "53a66344d21970d51eb2f3cfdc264edda42211b4c242f22316dec1ad926caa05"
+ "league_sha256": "a383c604ea44ffaba2e5404230ae562f4d80b12686d0e1ed27fbad1845888372"
 }
