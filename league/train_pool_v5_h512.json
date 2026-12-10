@@ -1904,8 +1904,54 @@
    },
    "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-missile-curve-w4-d9.bin",
    "metadata_sha256": "ec53632a52274c071391720952a0233e04287b0ea73c7be9d16c6e35313ad78a"
+  },
+  {
+   "id": "c18f28040d4f253510851e37ec0b80c3abd631f06da868c321f4fbfa86a49ad9",
+   "name": "v5-exp-magnet-pull-w4-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s3-policy-4000055296-ema",
+   "target": "v5_h512_s3-policy-4000055296-ema",
+   "origin": {
+    "style": "styles/v5_exp_magnet_pull.toml",
+    "delay_ticks": 9,
+    "trained_delay_ticks": 9,
+    "wave": "exploiter_w4_v5_colab"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      30,
+      9,
+      2
+     ],
+     [
+      30,
+      17,
+      3
+     ],
+     [
+      30,
+      11,
+      2
+     ],
+     [
+      30,
+      28,
+      14
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-10",
+    "rule": "colab w4 v5 PASS: score=0.805 (d=9), KH=1.04/m, SD=8.2%, pool_d=9"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-magnet-pull-w4-d9.bin",
+   "metadata_sha256": "78cde7369dc74d4d3668d7fb8c020e95ccaec0f8f48dadb7f3265265223a5c76"
   }
  ],
  "conditions": {},
- "league_sha256": "a383c604ea44ffaba2e5404230ae562f4d80b12686d0e1ed27fbad1845888372"
+ "league_sha256": "60a68d88ec2416ca455b185be6ecb6cee95df002eec1a0f886e6c36bc4999be1"
 }

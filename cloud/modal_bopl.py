@@ -493,7 +493,7 @@ def bench_gpu(gpu_label: str, cpus: float, mem_gib: float = 48.0) -> dict[str, A
 # 2. Controlled Ablation Arms (A: Single-Slot+No-Idle-Hold, B: v5-XL, C: Control)
 # ---------------------------------------------------------------------------
 
-@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=21600, memory=49152)
+@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=54000, memory=49152)
 def run_ablation_arm(
     arm: str,
     gpu_label: str,
@@ -542,8 +542,8 @@ def run_ablation_arm(
         arm_init = str(rev_init)
         extra_body = ["--single-slot-only", "1", "--no-idle-hold", "1"]
         extra_anneal = ["--single-slot-only", "1", "--no-idle-hold", "1"]
-        head_scale_body = "0.015,1.8,0.40"
-        head_scale_anneal = "0.015,1.4,0.30"
+        head_scale_body = "0.015,1.8,0.25"
+        head_scale_anneal = "0.015,1.4,0.20"
     elif arm == "arm_b_v5_xl":
         hidden, pre_ffn, ffn, critic = xl_hidden, xl_ffn, xl_ffn, xl_ffn
         arm_init, pool_file = _ensure_xl_pool(
@@ -718,7 +718,7 @@ WAVE5_SPECS = [
 ]
 
 
-@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=7200, memory=32768)
+@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=14400, memory=32768)
 def run_exploiter(
     spec: tuple[str, str, str, int, int, float, float],
     gpu_label: str,
@@ -902,6 +902,34 @@ def main(
                 else:
                     print(f"  {c['case']:14s} | FAILED")
         out_local = ROOT / "native/artifacts/rl/modal_bench.json"
+        out_local.write_text(json.dumps(results, indent=2) + "\n")
+        print(f"\nSaved local bench report -> {out_local}", flush=True)
+
+    elif mode == "bench-ada":
+        configs = [
+            ("L4", 12.0, 32.0),
+            ("L4", 16.0, 32.0),
+            ("L40S", 24.0, 48.0),
+        ]
+        print(f"Launching 3-way Ada (sm_89 cached!) bench in parallel: {configs}", flush=True)
+        calls = [
+            bench_gpu.with_options(gpu=g, cpu=c, memory=int(m * 1024)).spawn(g, c, m)
+            for g, c, m in configs
+        ]
+        results = [call.get() for call in calls]
+        print("\n================ MODAL ADA (L4 vs L40S-24c) BENCHMARK ================", flush=True)
+        for r in results:
+            print(f"\n{r['gpu_label']} ({r['gpu_name']}, {r['sm_arch']}, {r['cpus']}c, ${r['hr_cost']:.2f}/hr, build {r['build_s']}s):")
+            for c in r["cases"]:
+                if c.get("ok"):
+                    print(
+                        f"  {c['case']:14s} | {c['steady_sps']/1e3:6.1f}k sps "
+                        f"(roll={c.get('rollout_ms',0):4.0f}ms tr={c.get('train_ms',0):4.0f}ms) | "
+                        f"${c['usd_per_1b']:5.2f}/1B | {c['hrs_per_10b']:4.2f}h/10B"
+                    )
+                else:
+                    print(f"  {c['case']:14s} | FAILED")
+        out_local = ROOT / "native/artifacts/rl/modal_bench_ada.json"
         out_local.write_text(json.dumps(results, indent=2) + "\n")
         print(f"\nSaved local bench report -> {out_local}", flush=True)
 
