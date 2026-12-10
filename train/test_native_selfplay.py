@@ -172,6 +172,25 @@ class Retirement(PoolHarness):
         self.assertIsNotNone(self.pool['banks'][0]['pending_opp_path'])
         self.assertEqual(len(self.pool['pool']), 1, 'losing 3-57 is not a curriculum rung')
 
+    def test_curriculum_keeps_hard_learnable_exploiter_and_still_retires_shutout(self):
+        # 28/280 = 10% winrate (e.g. fair Missile/close-brawl exploiter): Wilson CI [0.070, 0.141]
+        # lies below legacy BAND[0]=0.15 but above curriculum floor 0.04, so bank 0 keeps playing.
+        # 0/120 = 0% shutout: Wilson upper bound 0.031 < 0.04, so bank 1 still retires.
+        self.pool['pfsp_f'] = 'curriculum'
+        self.trainer.global_step = 100
+        self.step(logs(4, **{'0': (280, 28, 0), '1': (120, 0, 0)}), 0)
+        self.assertIsNone(self.pool['banks'][0]['pending_opp_path'],
+                          'curriculum must not insta-evict a 10% fair exploiter')
+        self.assertIsNotNone(self.pool['banks'][1]['pending_opp_path'],
+                             'curriculum still retires a 0-120 hopeless shutout')
+
+    def test_explicit_retire_low_overrides_mode_default(self):
+        self.pool['pfsp_f'] = 'curriculum'
+        self.pool['retire_low'] = 0.15
+        self.trainer.global_step = 100
+        self.step(logs(4, **{'0': (280, 28, 0)}), 0)
+        self.assertIsNotNone(self.pool['banks'][0]['pending_opp_path'])
+
     def test_the_games_floor_holds_a_shutout_open(self):
         self.pool['min_games'] = 100
         self.trainer.global_step = 100

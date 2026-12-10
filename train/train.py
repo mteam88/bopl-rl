@@ -582,6 +582,9 @@ def arguments():
                         '100-0 shutouts while keeping a re-probe floor. May change on --resume')
     p.add_argument('--pfsp-window', type=int, default=0,
                    help='Sliding game window for PFSP opponent scores (0 = lifetime counts). May change on --resume')
+    p.add_argument('--pfsp-retire-low', type=float, default=None,
+                   help='Lower Wilson-CI retirement floor for early bank swaps (default: 0.04 under --pfsp-f curriculum, '
+                        '0.15 otherwise). May change on --resume')
     p.add_argument('--min-games', type=int, default=256, help='Completed games per bank before the band gate can retire the opponent')
     p.add_argument('--snapshot-interval', type=int, default=10_000_000, help='Learner decisions between pool snapshots taken regardless of win rate')
     p.add_argument('--opponent-timeout', type=int, default=50_000_000, help='Learner decisions a bank keeps one opponent before a forced swap')
@@ -1401,6 +1404,7 @@ def main():
             ledger = native_selfplay.members(str(initial), league_opponents)
         pool['pfsp_f'] = a.pfsp_f
         pool['window'] = a.pfsp_window
+        pool['retire_low'] = a.pfsp_retire_low
         if roster_entries:
             sync_scripted()
         style.scale(counts['learner_steps'], a.style_fade_steps or a.steps)

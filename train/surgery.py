@@ -386,6 +386,88 @@ def read_checkpoint(path):
     return arch, metadata, weights
 
 
+def revive_buttons(weights, arch, chord_scale=0.35, hold2_mix=0.86, hold4_mix=0.76, noise=0.02, seed=0):
+    """(flat target weights, report rows): revive single-slot buttons and short holds.
+
+    Muon on the 165-row actor matrix can collapse casting into multi-slot chords
+    (1+2+3, ALL, J+2+3) while pushing single-slot buttons (1, 2, 3, J+1, J+2, J+3)
+    and short holds (h=2, h=4) 25-40 nats below active logits (p < 1e-12), where
+    Shannon entropy gradients vanish (~1e-16) and aim_ar blocks for single-slot
+    buttons stay untrained.
+
+    This preserves idle/jump timing and exact v4/v5 binary compatibility by:
+      1. Transplanting the trained ground-cast (14: 1+2+3) and jump-cast (15: ALL,
+         13: J+2+3) button vectors into single-slot buttons (2,4,8 and 3,5,9) at
+         0.96x scale with small symmetry-breaking noise.
+      2. Cloning the donor aim_ar blocks into the single-slot aim blocks so step-0
+         single-slot casts keep trained aim accuracy.
+      3. Damping multi-slot chords (6,7,10,11,12,13,14,15) by `chord_scale` so
+         single-slot presses own initial casts (without masking chords out).
+      4. Lifting dead hold bins (h=2, h=4) to `hold2_mix`/`hold4_mix` of h=1 so
+         short holds re-enter the active PPO gradient window (~2-5% exploration).
+    """
+    out = np.array(weights, dtype='<f4', copy=True)
+    ts = tensors(arch)
+    off, (rows, cols) = ts['actor']
+    W = out[off:off + rows * cols].reshape(rows, cols)
+    rng = np.random.default_rng(seed)
+
+    rsegs, _ = segments('actor', arch)
+    btn_off = hold_off = None
+    aim_offs = {}
+    cur = 0
+    for lbl, sz, _ in rsegs:
+        if lbl == 'buttons':
+            btn_off = cur
+        elif lbl == 'hold':
+            hold_off = cur
+        elif lbl.startswith('aim') and (lbl.endswith('.constant') or lbl.endswith('.logits')):
+            aim_offs[int(lbl[3:lbl.index('.')])] = cur
+        cur += sz
+    if btn_off is None or hold_off is None:
+        raise ValueError('revive_buttons requires actor buttons and hold segments')
+    aim_span = 1 + 2 * arch['aim_fourier'] if arch['aim_fourier'] else layout.ACT_AIM
+
+    B = W[btn_off:btn_off + layout.ACT_BUTTONS].copy()
+    H = W[hold_off:hold_off + layout.ACT_HOLD].copy()
+    A = {b: W[aim_offs[b]:aim_offs[b] + aim_span].copy() for b in aim_offs}
+
+    w_g14 = B[14]
+    w_j15, w_j13 = B[15], B[13]
+    use_j13 = float(np.linalg.norm(w_j13)) >= 0.85 * float(np.linalg.norm(w_j15))
+    std_b = float(B.std()) or 1e-3
+
+    def noisy(vec, scale=1.0, std=std_b):
+        return (scale * vec + rng.normal(0.0, noise * std, vec.shape)).astype(np.float32)
+
+    # Ground single-slots (1, 2, 3) all inherit trained ground-cast trigger (1+2+3).
+    for b in (2, 4, 8):
+        W[btn_off + b] = noisy(w_g14, 0.96)
+    # Jump single-slots: J+1, J+3 inherit ALL; J+2 inherits J+2+3 when strong (Bow-latched cast).
+    W[btn_off + 3] = noisy(w_j15, 0.96)
+    W[btn_off + 5] = noisy(w_j13 if use_j13 else w_j15, 0.96)
+    W[btn_off + 9] = noisy(w_j15, 0.96)
+
+    for c in (6, 7, 10, 11, 12, 13, 14, 15):
+        W[btn_off + c] = (chord_scale * B[c]).astype(np.float32)
+
+    if len(A) == layout.ACT_BUTTONS:
+        donors = ((2, 14), (4, 14), (8, 14),
+                  (3, 15), (5, 13 if use_j13 else 15), (9, 15))
+        for b, donor in donors:
+            W[aim_offs[b]:aim_offs[b] + aim_span] = A[donor]
+
+    std_h = float(H.std()) or 1e-3
+    W[hold_off + 1] = noisy(H[0], hold2_mix, std_h)
+    W[hold_off + 2] = noisy(H[0], hold4_mix, std_h)
+
+    report = []
+    for name, (_, shape) in ts.items():
+        sz = shape[0] * shape[1]
+        report.append((name, shape, shape, 'revived' if name == 'actor' else 'copied', sz, sz))
+    return out, report
+
+
 def format_report(report, source_arch, target_arch, source):
     changed = {k: (source_arch[k], target_arch[k]) for k in ARCH_KEYS if source_arch[k] != target_arch[k]}
     lines = [f'surgery {source}',
@@ -414,6 +496,9 @@ def main(argv=None):
                         help='zero a newly created ffn_out so ffn_dim 0 -> N embeds as exact identity (KL = 0)')
     parser.add_argument('--zero-v5', action='store_true',
                         help='zero all newly added Native v5 actor-path connections (ffn_out, pre_ffn_out, flat geo_ext cols, fusion entity_attn cols) for exact 0.000e+00 actor embedding')
+    parser.add_argument('--revive-buttons', action='store_true',
+                        help='transplant trained chord-cast button & aim_ar heads into dead single-slot buttons (1,2,3,J+1,J+2,J+3), damp multi-slot chords, and lift dead short holds (h=2,h=4)')
+    parser.add_argument('--chord-scale', type=float, default=0.35, help='multi-slot chord weight damping for --revive-buttons (default 0.35)')
     parser.add_argument('--widen', type=int, help='instead: grow hidden this many times by duplicating units, '
                                                   'keeping the policy (see widen); no other change allowed')
     parser.add_argument('--widen-noise', type=float, default=0.01, help='symmetry-breaking noise on the copies, x tensor std')
@@ -433,6 +518,8 @@ def main(argv=None):
     else:
         target_arch = dict(source_arch, **{k: v for k, v in vars(args).items() if k in source_arch and v is not None})
         target, report = surgery(weights, source_arch, target_arch, args.seed, zero_ffn=args.zero_ffn, zero_v5=args.zero_v5)
+        if args.revive_buttons:
+            target, report = revive_buttons(target, target_arch, chord_scale=args.chord_scale, seed=args.seed)
     print(format_report(report, source_arch, target_arch, args.source))
 
     kept = sum(row[4] for row in report)
@@ -450,6 +537,8 @@ def main(argv=None):
         config['surgery']['zero_v5'] = True
     elif args.zero_ffn:
         config['surgery']['zero_ffn'] = True
+    if args.revive_buttons:
+        config['surgery'].update(revive_buttons=True, chord_scale=args.chord_scale)
     out_obs_size = layout.V4_OBS_TOTAL if target_arch['geo_ext'] else layout.V4_OBS_SIZE
     written = write_checkpoint(args.target, target.tofile, obs_size=out_obs_size,
                                hidden=target_arch['hidden'], num_layers=target_arch['num_layers'],

@@ -217,6 +217,45 @@ class ArchitectureChangeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 surgery.widen_zero(surgery.read_checkpoint(source)[2], ffn_arch, 2)
 
+    def test_revive_buttons_wakes_single_slots_and_holds_with_aim_cloned(self):
+        with tempfile.TemporaryDirectory() as directory:
+            arch = surgery.architecture(32, 1, 4, 1)
+            weights = policy_v4.init_weights(arch['hidden'], arch['num_layers'], arch['aim_fourier'], arch['aim_ar'],
+                                             seed=7, **surgery.v4_shape(arch))
+            source = published(directory, 'collapsed.bin', weights, arch)
+            _, _, weights = surgery.read_checkpoint(source)
+            ts = surgery.tensors(arch)
+            off, (rows, cols) = ts['actor']
+            W = weights[off:off + rows * cols].reshape(rows, cols).copy()
+            btn_off = rows - layout.ACT_BUTTONS - layout.ACT_HOLD
+            hold_off = rows - layout.ACT_HOLD
+            # Simulate a chord-collapsed policy: 1+2+3 (14) and ALL (15) strong, single-slots tiny
+            rng = np.random.default_rng(11)
+            W[btn_off:btn_off + 16] = 0.05 * rng.normal(size=(16, cols)).astype(np.float32)
+            W[btn_off + 0] = 3.0 * rng.normal(size=(cols,)).astype(np.float32)
+            W[btn_off + 1] = 2.5 * rng.normal(size=(cols,)).astype(np.float32)
+            W[btn_off + 14] = 3.0 * rng.normal(size=(cols,)).astype(np.float32)
+            W[btn_off + 15] = 3.2 * rng.normal(size=(cols,)).astype(np.float32)
+            W[hold_off + 0] = 3.0 * rng.normal(size=(cols,)).astype(np.float32)
+            W[hold_off + 1] = -2.0 * W[hold_off + 0]
+            weights_mod = weights.copy()
+            weights_mod[off:off + rows * cols] = W.ravel()
+
+            rev, report = surgery.revive_buttons(weights_mod, arch, chord_scale=0.35, noise=0.0, seed=1)
+            W2 = rev[off:off + rows * cols].reshape(rows, cols)
+            self.assertTrue(any(r[0] == 'actor' and r[3] == 'revived' for r in report))
+            # idle & J untouched
+            np.testing.assert_allclose(W2[btn_off + 0], W[btn_off + 0])
+            np.testing.assert_allclose(W2[btn_off + 1], W[btn_off + 1])
+            # single-slots revived above damped chords
+            for b in (2, 4, 8):
+                np.testing.assert_allclose(W2[btn_off + b], 0.96 * W[btn_off + 14], rtol=1e-5)
+                np.testing.assert_allclose(W2[b * 9:(b + 1) * 9], W[14 * 9:15 * 9])
+            for c in (14, 15):
+                np.testing.assert_allclose(W2[btn_off + c], 0.35 * W[btn_off + c], rtol=1e-5)
+            # h=2 revived near h=1
+            np.testing.assert_allclose(W2[hold_off + 1], 0.86 * W[hold_off + 0], rtol=1e-5)
+
     def test_a_v3_checkpoint_is_refused_rather_than_guessed(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'v3.bin'

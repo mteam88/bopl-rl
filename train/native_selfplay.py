@@ -47,6 +47,21 @@ from pufferlib.selfplay import evict
 # matchup we learn nothing from, so the draw chases coin-flips instead.
 HOPELESS = 0.3
 
+# Under --pfsp-f curriculum, f_curriculum already downweights 0% shutouts while
+# prioritizing hard 8-15% fair exploiters (Missile, close-brawl, Magnet). Using
+# BAND[0]=0.15 for early bank retirement kicked out every <15% opponent after
+# ~min_games (~280 games), starving them to <1% share. Lowering the curriculum
+# lower retirement floor to 0.04 still evicts true 0-1% walls while giving
+# learnable 8-15% exploiters full bank time.
+CURRICULUM_RETIRE_LOW = 0.04
+
+
+def _retire_band(pool):
+    low = pool.get('retire_low')
+    if low is None:
+        low = CURRICULUM_RETIRE_LOW if pool.get('pfsp_f') == 'curriculum' else pfsp.BAND[0]
+    return (float(low), pfsp.BAND[1])
+
 _NEW = dict(step=None, learner_steps=None, games=0, wins=0, draws=0, name='?')
 # A run snapshot's candidate name. League members bring their own.
 SELF = 'self@%d'
@@ -396,8 +411,9 @@ def step(trainer, backend, pool, ledger, epoch):
                 bank['last_epochs_to_align'] = epoch - bank['epoch_armed']
             continue
 
+        retire_band = _retire_band(pool)
         wins, losses, draws = _wld(bank['hist_n'], bank['hist_wins'], bank['hist_draws'])
-        settled = bank['hist_n'] >= pool['min_games'] and not pfsp.informative(wins, losses, draws)
+        settled = bank['hist_n'] >= pool['min_games'] and not pfsp.informative(wins, losses, draws, band=retire_band)
         timed_out = (pool['opp_timeout_steps'] > 0
                      and global_step - bank['opp_started_step'] >= pool['opp_timeout_steps'])
         # Not (or no longer) one of the bank's candidates: the bootstrap in a
@@ -415,7 +431,7 @@ def step(trainer, backend, pool, ledger, epoch):
         # The pool grows when the learner OUTGREW a matchup -- the whole
         # interval is above the band -- because that is a new curriculum rung.
         # Settling the other way, or merely timing out, is not progress.
-        if settled and pfsp.score_interval(wins, losses, draws)[0] > pfsp.BAND[1]:
+        if settled and pfsp.score_interval(wins, losses, draws)[0] > retire_band[1]:
             _snapshot(trainer, backend, pool)
             table = scores(pool, ledger)
             drawable = {entry['path']: table[entry['path']] for entry in candidates(pool, bank.get('group', 'all'), table)}

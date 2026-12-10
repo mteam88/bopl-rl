@@ -1,0 +1,25 @@
+# Wave-4 Native v5 Exploiter: Guided Missile & Ranged Zoning (fair d=9).
+# Targets v5's #3 atlas asymmetry (Missile -0.102, p=0.016) and patient-spacing freeze
+# across 4 diverse ranged/utility kits without overfitting to a single human loadout.
+# Note: Missile blasts & cast Spikes emit ev.actor == 0 (creator-only credit in bopl_puffer.h),
+# so we match both ev.actor == self and ev.actor == 0 with a recent cast window.
+name = "v5_exp_missile_curve"
+kits = [[10, 4, 2], [10, 14, 2], [10, 11, 14], [10, 6, 31]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_missile = "ready_count(self, ability.Missile) < prev(ready_count(self, ability.Missile))"
+cast_spike = "ready_count(self, ability.Spike) < prev(ready_count(self, ability.Spike))"
+ranged_dist = "hypot(self.x - ev.x, self.y - ev.y) > 12"
+
+[[term]]
+name = "missile_blast_kill"
+on = "death"
+when = "ev.subject != self and self.alive and header.sudden_death == 0 and ev.source_ability == ability.Missile and (ev.actor == self or (ev.actor == 0 and count_over(600, cast_missile) > 0))"
+value = "0.40"
+
+[[term]]
+name = "ranged_zoning_kill"
+on = "death"
+when = "ev.subject != self and self.alive and header.sudden_death == 0 and ((ev.actor == self and (ev.source_ability == ability.Bow or ranged_dist)) or (ev.actor == 0 and ev.source_ability == ability.Spike and count_over(360, cast_spike) > 0))"
+value = "0.18"
