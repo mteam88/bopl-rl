@@ -162,6 +162,14 @@ int bopl_bank_ablate[BOPL_MAX_BANKS];
  * env->observation_delay). Installed by train.py when a bank loads a low-delay
  * exploiter (bopl_bank_delay_install, binding.c). */
 int bopl_bank_delay[BOPL_MAX_BANKS];
+/* Per-seat action constraints (bitmask, stored as flags+1; 0 = inherit run's
+ * learner_actflags):
+ *   1 (SINGLE_SLOT): mask out multi-ability button chords (popcount(b & 14) > 1),
+ *       leaving the 8 single-slot actions {idle, J, s1, J+s1, s2, J+s2, s3, J+s3}.
+ *   2 (NO_IDLE_HOLD): ignore hold > 0 when no ability bit is pressed (idle / J),
+ *       so latching only engages on real ability casts and never locks out idle/J. */
+enum { BOPL_ACTFLAG_SINGLE_SLOT=1, BOPL_ACTFLAG_NO_IDLE_HOLD=2, BOPL_ACTFLAG_MASK=3 };
+int bopl_bank_actflags[BOPL_MAX_BANKS];
 unsigned long bopl_bank_kit_redraws;
 typedef struct { int valid, bot, gen, src; uint8_t base[6]; } BoplPin;
 /* The style program (bopl_style.h) every environment created after
@@ -368,6 +376,11 @@ typedef struct {
      * bank seat, else env->observation_delay). Used directly by gpu_eval. */
     int seat_delay[BOPL_MAX_PLAYERS];
     int learner_delay;
+    /* Per-player action constraints (BOPL_ACTFLAG_* bitmask), stored as flags+1:
+     * 0 = inherit (learner_actflags for learner seat, bopl_bank_actflags for frozen
+     * bank seat, falling back to learner_actflags for sidecar-less snapshots). */
+    int seat_actflags[BOPL_MAX_PLAYERS];
+    int learner_actflags;
     float returns[6];
     /* Optional host buffer, separate from every tensor visible to the policy. */
     float *telemetry;
@@ -475,6 +488,20 @@ static int bopl_delay_of(const BoplPuffer *env, int player) {
 static void bopl_set_delay_of(BoplPuffer *env, int player, int ticks) {
     if (ticks>=0 && !bopl_delay_valid(ticks)) { fprintf(stderr, "Bopl RL: bad seat delay %d\n", ticks); abort(); }
     env->seat_delay[player]=ticks<0?0:ticks+1;
+}
+static int bopl_actflags_valid(int flags) { return (flags&~BOPL_ACTFLAG_MASK)==0; }
+static int bopl_actflags_of(const BoplPuffer *env, int player) {
+    if (env->seat_actflags[player]) return env->seat_actflags[player]-1;
+    if (env->banks && player!=env->side) {
+        int b=__atomic_load_n(&bopl_bank_actflags[env->active_bank], __ATOMIC_RELAXED);
+        if (b) return b-1;
+        return env->learner_actflags?env->learner_actflags-1:0;
+    }
+    return env->learner_actflags?env->learner_actflags-1:0;
+}
+static void bopl_set_actflags_of(BoplPuffer *env, int player, int flags) {
+    if (flags>=0 && !bopl_actflags_valid(flags)) { fprintf(stderr, "Bopl RL: bad seat actflags %d\n", flags); abort(); }
+    env->seat_actflags[player]=flags<0?0:flags+1;
 }
 static int bopl_obs_size_of(const BoplPuffer *env, int player) { return bopl_layout_of(env, player)==4?BOPL4_OBS_SIZE:BOPL_OBS_SIZE; }
 static int bopl_previous_offset(const BoplPuffer *env, int player) {
@@ -1268,7 +1295,12 @@ static void bopl_encode_privileged(BoplPuffer *env, const BoplRlState *now, cons
  * the button head. Returns the buttons to send; updates latch bookkeeping. */
 static uint16_t bopl_latch(BoplPuffer *env, int player, uint16_t buttons, int hold, int *fresh) {
     if (env->hold_left[player]>0) { env->hold_left[player]--; *fresh=0; }
-    else { env->held[player]=buttons; env->hold_left[player]=BOPL_HOLD_LENGTHS[hold]-1; *fresh=1; }
+    else {
+        env->held[player]=buttons;
+        int eff_hold=((bopl_actflags_of(env, player)&BOPL_ACTFLAG_NO_IDLE_HOLD) && !(buttons&14u))?0:hold;
+        env->hold_left[player]=BOPL_HOLD_LENGTHS[eff_hold]-1;
+        *fresh=1;
+    }
     uint16_t applied=env->held[player];
     for (int bit=0; bit<4; bit++) env->hold_run[player][bit]=(applied&(1<<bit))?env->hold_run[player][bit]+1:0;
     return applied;
@@ -1305,6 +1337,11 @@ static void bopl_write_mask_bodies(BoplPuffer *env, int player, const BoplRlSlim
         if (latched)
             for (int b=0; b<BOPL_ACT_BUTTONS; b++)
                 if (b&latched) mask[BOPL_ACT_AIM+b]=0;
+        if (bopl_actflags_of(env, player)&BOPL_ACTFLAG_SINGLE_SLOT)
+            for (int b=0; b<BOPL_ACT_BUTTONS; b++) {
+                int ab=b&14;
+                if (ab&(ab-1)) mask[BOPL_ACT_AIM+b]=0;
+            }
     }
 }
 static void bopl_write_mask(BoplPuffer *env, int player) { bopl_write_mask_bodies(env, player, NULL); }
@@ -1894,9 +1931,10 @@ static void bopl_step_begin_from(BoplPuffer *env, BoplStepPhase *phase, const Bo
             || hold<0 || hold>BOPL_ACT_HOLD-1 || floorf(angle)!=angle || floorf(buttons)!=buttons || floorf(hold)!=hold) {
             fprintf(stderr, "Invalid PufferLib action\n"); BOPL_RECOVER(); abort();
         }
-        holds[i]=(int)hold;
+        int raw_hold=(int)hold;
+        holds[i]=((bopl_actflags_of(env, i)&BOPL_ACTFLAG_NO_IDLE_HOLD) && !(((uint16_t)buttons)&14u))?0:raw_hold;
         actions[i].angle=(uint8_t)angle;
-        actions[i].buttons=bopl_latch(env, i, (uint16_t)buttons, holds[i], &fresh[i]);
+        actions[i].buttons=bopl_latch(env, i, (uint16_t)buttons, raw_hold, &fresh[i]);
         if (!env->banks || i==env->side) {
             const BoplRlPlayer *player=&before->players[i];
             const BoplRlSlime *controller=bopl_controlling_slime(before,player->id,bopl_fix(player->x),bopl_fix(player->y));

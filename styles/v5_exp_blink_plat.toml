@@ -1,0 +1,21 @@
+# Wave-5 Native v5 Exploiter: Blink Gun + Platform/Beam Space-Control Assassin (fair d=9).
+# Targets v5's Blink/Platform/Beam control matchups across 4 diverse mobility + zoning kits.
+name = "v5_exp_blink_plat"
+kits = [[6, 14, 2], [6, 14, 28], [6, 14, 31], [6, 28, 2]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_blink = "ready_count(self, ability.Blink_gun) < prev(ready_count(self, ability.Blink_gun))"
+cast_plat = "ready_count(self, ability.Platform) < prev(ready_count(self, ability.Platform))"
+
+[[term]]
+name = "blink_setup_kill"
+on = "death"
+when = "ev.subject != self and self.alive and header.sudden_death == 0 and (ev.actor == self or ev.actor == 0) and count_over(300, cast_blink) > 0"
+value = "0.35"
+
+[[term]]
+name = "plat_or_beam_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and self.alive and header.sudden_death == 0 and (ev.source_ability == ability.Beam or count_over(240, cast_plat) > 0)"
+value = "0.22"

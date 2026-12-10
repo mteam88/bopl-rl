@@ -1,0 +1,21 @@
+# Wave-5 Native v5 Exploiter: Human-Style Bow Sniping & Mid-Range Zoning (fair d=9).
+# Targets patient ranged Bow pressure with Dash/Platform/Spike/Smoke/Blink spacing kits.
+name = "v5_exp_bow_zoning"
+kits = [[4, 2, 14], [4, 2, 11], [4, 13, 2], [4, 6, 14]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_spike = "ready_count(self, ability.Spike) < prev(ready_count(self, ability.Spike))"
+ranged_dist = "hypot(self.x - ev.x, self.y - ev.y) > 12"
+
+[[term]]
+name = "bow_snipe_kill"
+on = "death"
+when = "ev.actor == self and ev.subject != self and self.alive and header.sudden_death == 0 and ev.source_ability == ability.Bow"
+value = "0.35"
+
+[[term]]
+name = "ranged_zoning_kill"
+on = "death"
+when = "ev.subject != self and self.alive and header.sudden_death == 0 and ((ev.actor == self and ranged_dist) or (ev.actor == 0 and ev.source_ability == ability.Spike and count_over(360, cast_spike) > 0))"
+value = "0.20"

@@ -40,6 +40,7 @@ struct BoplAgent {
     void *policy; int hidden, layers, is_policy, aim_fourier, aim_ar;
     int layout;              /* the policy's observation layout, 3 or BOPL4_LAYOUT_VERSION (bopl_layout_v4.h) */
     int ablate;              /* the checkpoint's v4 writer bits, -1 = process default (v3, scripted) */
+    int actflags;            /* the checkpoint's BOPL_ACTFLAG_* bitmask (single_slot_only | no_idle_hold) */
     float *rstate, *rnext, *decoder, *row;  /* decoder: BOPL_LOGITS game logits + value; row: the raw decoder row */
     uint64_t rng;
     int decision[3], decisions;
@@ -182,6 +183,7 @@ static int bopl_agent_env_alloc(BoplAgent *a) {
      * encoded in its checkpoint's layout, every other row stays v3 (unread). */
     env->layout[a->player]=a->layout;
     bopl_set_ablate_of(env, a->player, a->ablate);
+    bopl_set_actflags_of(env, a->player, a->actflags);
     env->observations=calloc((size_t)n*BOPL_OBS_STRIDE, sizeof(float));
     env->actions=calloc((size_t)n*BOPL_NUM_ATNS, sizeof(float));
     env->rewards=calloc((size_t)n, sizeof(float)); env->terminals=calloc((size_t)n, sizeof(float));
@@ -254,6 +256,9 @@ static int bopl_agent_open_policy(BoplAgent *a, const char *path, char *error, s
     /* Aim head parameterisation (bopl_aim.h); absent in checkpoints from before 2026-09-12 = plain. */
     if (bopl_json_int(j, "aim_fourier", &value)) a->aim_fourier=(int)value;
     if (bopl_json_int(j, "aim_ar", &value)) a->aim_ar=(int)value;
+    a->actflags=0;
+    if (bopl_json_int(j, "single_slot_only", &value) && value) a->actflags|=BOPL_ACTFLAG_SINGLE_SLOT;
+    if (bopl_json_int(j, "no_idle_hold", &value) && value) a->actflags|=BOPL_ACTFLAG_NO_IDLE_HOLD;
     free(json);
     if (a->aim_fourier<0 || a->aim_fourier>BOPL_AIM_MAX_HARMONICS || a->aim_ar<0 || a->aim_ar>1) {
         free(data); bopl_agent_error(error, capacity, "unsupported aim_fourier %d / aim_ar %d", a->aim_fourier, a->aim_ar); return -1;
@@ -464,6 +469,11 @@ static void bopl_agent_write_mask(BoplAgent *a, const BoplRlState *state) {
         mask[BOPL_ACT_AIM+BOPL_ACT_BUTTONS]=1;
         return;
     }
+    if (bopl_actflags_of(env, player)&BOPL_ACTFLAG_SINGLE_SLOT)
+        for (int b=0; b<BOPL_ACT_BUTTONS; b++) {
+            int ab=b&14;
+            if (ab&(ab-1)) mask[BOPL_ACT_AIM+b]=0;
+        }
     if (!state || player>=(int)state->header.player_count) return;
     const BoplRlPlayer *self=&state->players[player];
     const BoplRlSlime *controller=bopl_controlling_slime(state, self->id, bopl_fix(self->x), bopl_fix(self->y));

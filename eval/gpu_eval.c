@@ -24,7 +24,8 @@ typedef struct {
     uint8_t bot_kind[2];
     uint8_t bot_level[2];
     uint8_t delay[2];
-    uint8_t pad[3];
+    uint8_t actflags[2];
+    uint8_t pad;
     int32_t ablate[2];
 } GpuEvalTask;
 
@@ -211,6 +212,7 @@ static void slot_start_task(GpuEvalPool *pool, int s, int task_idx) {
         env->layout[p] = BOPL4_LAYOUT_VERSION;
         bopl_set_ablate_of(env, p, t->ablate[p]);
         bopl_set_delay_of(env, p, (int)t->delay[p]);
+        bopl_set_actflags_of(env, p, (int)t->actflags[p]);
         env->bot_select[p] = t->bot_kind[p];
         env->bot_select_level[p] = t->bot_level[p];
     }

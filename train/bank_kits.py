@@ -29,6 +29,8 @@ def library(module):
     lib.bopl_bank_ablate_install.restype = ctypes.c_int
     lib.bopl_bank_delay_install.argtypes = [ctypes.c_int, ctypes.c_int]
     lib.bopl_bank_delay_install.restype = ctypes.c_int
+    lib.bopl_bank_actflags_install.argtypes = [ctypes.c_int, ctypes.c_int]
+    lib.bopl_bank_actflags_install.restype = ctypes.c_int
     for name in ('bopl_vec_layout', 'bopl_vec_kits', 'bopl_vec_pins'):
         fn = getattr(lib, name)
         fn.argtypes, fn.restype = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int), ctypes.c_int], ctypes.c_int
@@ -127,6 +129,28 @@ class DelayBackend:
         install_val = -1 if delay is None or delay == self.run_delay else int(delay)
         if self.lib.bopl_bank_delay_install(bank, install_val):
             raise ValueError(f'bank {bank}: bad delay {delay} for {path}')
+        return self.module.load_frozen_bank(trainer, bank, path)
+
+    def __getattr__(self, name):
+        return getattr(self.module, name)
+
+
+class ActionFlagsBackend:
+    """Install each frozen member's trained action constraints (single_slot_only / no_idle_hold).
+
+    Members with a sidecar pass their exact bitmask (0 for legacy 16-button bots,
+    1/2/3 for constrained bots); sidecar-less snapshots from the current run pass
+    -1 so the bank inherits the current run's learner_actflags.
+    """
+    def __init__(self, module, lib):
+        self.module, self.lib = module, lib
+
+    def load_frozen_bank(self, trainer, bank, path):
+        from league import registry
+        flags = registry.action_flags(path)
+        install_val = -1 if flags is None else int(flags)
+        if self.lib.bopl_bank_actflags_install(bank, install_val):
+            raise ValueError(f'bank {bank}: bad actflags {flags} for {path}')
         return self.module.load_frozen_bank(trainer, bank, path)
 
     def __getattr__(self, name):

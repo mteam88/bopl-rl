@@ -1,0 +1,25 @@
+# Wave-5 Native v5 Exploiter: Mine + Tesla Coil + Gust/Black Hole Trap Control (fair d=9).
+# Rewards pre-SD area denial & trap kills (matching creator-only ev.actor == 0 via recent casts).
+name = "v5_exp_trap_control"
+kits = [[24, 23, 14], [24, 7, 14], [23, 11, 2], [24, 18, 2]]
+fade = { start = 0.0, end = 0.7 }
+
+[let]
+cast_mine = "ready_count(self, ability.Mine) < prev(ready_count(self, ability.Mine))"
+cast_tesla = "ready_count(self, ability.Tesla_coil) < prev(ready_count(self, ability.Tesla_coil))"
+cast_spike = "ready_count(self, ability.Spike) < prev(ready_count(self, ability.Spike))"
+cast_bh = "ready_count(self, ability.Black_hole) < prev(ready_count(self, ability.Black_hole))"
+cast_gust = "ready_count(self, ability.Gust) < prev(ready_count(self, ability.Gust))"
+cast_trap = "cast_mine or cast_tesla or cast_spike or cast_bh"
+
+[[term]]
+name = "trap_hazard_kill"
+on = "death"
+when = "ev.subject != self and self.alive and header.sudden_death == 0 and (ev.source_ability == ability.Mine or ev.source_ability == ability.Tesla_coil or ev.source_ability == ability.Spike or ev.source_ability == ability.Black_hole) and (ev.actor == self or (ev.actor == 0 and count_over(600, cast_trap) > 0))"
+value = "0.38"
+
+[[term]]
+name = "gust_or_control_kill"
+on = "death"
+when = "ev.subject != self and self.alive and header.sudden_death == 0 and (ev.actor == self or (ev.actor == 0 and count_over(240, cast_gust) > 0))"
+value = "0.18"

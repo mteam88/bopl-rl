@@ -386,6 +386,111 @@ def read_checkpoint(path):
     return arch, metadata, weights
 
 
+def grow_xl(weights, source_arch, target_arch, noise=0.0, seed=0):
+    """(flat target weights, report rows): function-preserving width scaling for v5-XL.
+
+    Supports growing `hidden` (fractional or integer Net2WiderNet via norm-stratified
+    duplication), `pre_ffn_dim` & `ffn_dim` (exact zero-col extension on *_out so new
+    SiLU/ReLU neurons contribute 0.0 at step 0), and integer-multiple `critic_dim`
+    (exact Net2WiderNet duplication preserving all three critic LayerNorms).
+    For frozen pool opponents pass noise=0.0; for the learner pass noise=0.005.
+    """
+    H0, H1 = source_arch['hidden'], target_arch['hidden']
+    C0, C1 = source_arch['critic_dim'], target_arch['critic_dim']
+    PF0, PF1 = source_arch['pre_ffn_dim'], target_arch['pre_ffn_dim']
+    F0, F1 = source_arch['ffn_dim'], target_arch['ffn_dim']
+    if H1 < H0 or PF1 < PF0 or F1 < F0 or (C0 and (C1 < C0 or C1 % C0 != 0)):
+        raise ValueError(f'grow_xl requires non-shrinking widths and integer critic_dim multiple: '
+                         f'H {H0}->{H1}, PF {PF0}->{PF1}, F {F0}->{F1}, C {C0}->{C1}')
+    rng = np.random.default_rng(seed)
+    s_ts, t_ts = tensors(source_arch), tensors(target_arch)
+    target = initialise(target_arch, seed)
+
+    # Norm-stratified duplication indices for hidden (preserves LayerNorm mean/var closely)
+    extra_h = H1 - H0
+    if extra_h > 0:
+        foff, fshape = s_ts['fusion']
+        fus = weights[foff:foff + fshape[0] * fshape[1]].reshape(fshape)
+        order = np.argsort(np.linalg.norm(fus, axis=1))
+        dup_h = order[np.linspace(0, H0 - 1, extra_h, dtype=int)]
+        h_mult = np.ones(H0, dtype=np.float32)
+        for j in dup_h:
+            h_mult[j] += 1.0
+    else:
+        dup_h = np.array([], dtype=int)
+        h_mult = np.ones(H0, dtype=np.float32)
+    c_fac = (C1 // C0) if C0 else 1
+
+    def grow_h_rows(w, blocks=1):
+        if extra_h == 0:
+            return w.copy()
+        parts = []
+        for blk in np.split(w, blocks):
+            extra = blk[dup_h].copy()
+            if noise > 0:
+                extra += rng.normal(0.0, noise * float(blk.std()), extra.shape).astype(np.float32)
+            parts.append(np.concatenate([blk, extra], axis=0))
+        return np.concatenate(parts, axis=0)
+
+    def grow_h_cols(w, span=None):
+        span = H0 if span is None else span
+        if extra_h == 0:
+            return w.copy()
+        base = w[:, :span] / h_mult[None, :]
+        extra = base[:, dup_h]
+        return np.concatenate([base, extra, w[:, span:]], axis=1)
+
+    report = []
+    for name, (toff, tshape) in t_ts.items():
+        if name not in s_ts:
+            report.append((name, None, tshape, 'initialised', 0, tshape[0] * tshape[1]))
+            continue
+        soff, sshape = s_ts[name]
+        w = weights[soff:soff + sshape[0] * sshape[1]].reshape(sshape)
+        view = target[toff:toff + tshape[0] * tshape[1]].reshape(tshape)
+        if name == 'fusion':
+            view[:] = grow_h_rows(w, 1)
+        elif name.startswith('mingru'):
+            view[:] = grow_h_rows(grow_h_cols(w, H0), 3)
+        elif name in ('pre_ffn_in', 'ffn_in'):
+            w2 = grow_h_cols(w, H0)
+            view[:w2.shape[0], :] = w2
+        elif name in ('pre_ffn_out', 'ffn_out'):
+            w2 = grow_h_rows(w, 1)
+            view[:, :w2.shape[1]] = w2
+            view[:, w2.shape[1]:] = 0.0
+        elif name in ('actor', 'belief_b1'):
+            view[:] = grow_h_cols(w, H0)
+        elif name == 'critic_in':
+            w2 = grow_h_cols(w, H0)
+            parts = [w2]
+            for _ in range(1, c_fac):
+                cp = w2.copy()
+                if noise > 0:
+                    cp += rng.normal(0.0, noise * float(w2.std()), cp.shape).astype(np.float32)
+                parts.append(cp)
+            view[:] = np.concatenate(parts, axis=0)
+        elif name in ('critic_b1', 'critic_b2'):
+            w_c = np.tile(w, (1, c_fac)) / np.float32(c_fac)
+            parts = [w_c]
+            for _ in range(1, c_fac):
+                cp = w_c.copy()
+                if noise > 0:
+                    cp += rng.normal(0.0, noise * float(w_c.std()), cp.shape).astype(np.float32)
+                parts.append(cp)
+            view[:] = np.concatenate(parts, axis=0)
+        elif name == 'critic_out':
+            view[:] = np.tile(w, (1, c_fac)) / np.float32(c_fac)
+        else:
+            copied = graft(name, w, view, source_arch, target_arch)
+            action = 'copied' if copied == view.size == w.size else 'resized'
+            report.append((name, sshape, tshape, action, copied, view.size))
+            continue
+        action = 'copied' if sshape == tshape else 'grow_xl'
+        report.append((name, sshape, tshape, action, w.size, view.size))
+    return target, report
+
+
 def revive_buttons(weights, arch, chord_scale=0.35, hold2_mix=0.93, hold4_mix=0.86, noise=0.02, seed=0):
     """(flat target weights, report rows): revive single-slot buttons and short holds.
 
@@ -496,6 +601,10 @@ def main(argv=None):
                         help='zero a newly created ffn_out so ffn_dim 0 -> N embeds as exact identity (KL = 0)')
     parser.add_argument('--zero-v5', action='store_true',
                         help='zero all newly added Native v5 actor-path connections (ffn_out, pre_ffn_out, flat geo_ext cols, fusion entity_attn cols) for exact 0.000e+00 actor embedding')
+    parser.add_argument('--grow-xl', action='store_true',
+                        help='function-preserving XL scaling: norm-stratified Net2WiderNet on hidden, zero-col extension on pre_ffn_out/ffn_out, and exact Net2WiderNet on critic_dim')
+    parser.add_argument('--grow-noise', type=float, default=0.0,
+                        help='symmetry-breaking noise on duplicated units for --grow-xl (0.0 for frozen opponents, 0.005 for learner)')
     parser.add_argument('--revive-buttons', action='store_true',
                         help='transplant trained chord-cast button & aim_ar heads into dead single-slot buttons (1,2,3,J+1,J+2,J+3), damp multi-slot chords, and lift dead short holds (h=2,h=4)')
     parser.add_argument('--chord-scale', type=float, default=0.35, help='multi-slot chord weight damping for --revive-buttons (default 0.35)')
@@ -519,7 +628,10 @@ def main(argv=None):
             target, target_arch, report = widen(weights, source_arch, args.widen, args.widen_noise, args.seed)
     else:
         target_arch = dict(source_arch, **{k: v for k, v in vars(args).items() if k in source_arch and v is not None})
-        target, report = surgery(weights, source_arch, target_arch, args.seed, zero_ffn=args.zero_ffn, zero_v5=args.zero_v5)
+        if args.grow_xl:
+            target, report = grow_xl(weights, source_arch, target_arch, noise=args.grow_noise, seed=args.seed)
+        else:
+            target, report = surgery(weights, source_arch, target_arch, args.seed, zero_ffn=args.zero_ffn, zero_v5=args.zero_v5)
         if args.revive_buttons:
             target, report = revive_buttons(target, target_arch, chord_scale=args.chord_scale,
                                             hold2_mix=args.hold2_mix, hold4_mix=args.hold4_mix, seed=args.seed)
@@ -536,6 +648,8 @@ def main(argv=None):
                              kept_floats=kept, total_floats=int(target.size), seed=args.seed)
     if args.widen:
         config['surgery'].update(widen=args.widen, widen_init=args.widen_init, widen_noise=args.widen_noise)
+    elif args.grow_xl:
+        config['surgery'].update(grow_xl=True, grow_noise=args.grow_noise)
     elif args.zero_v5:
         config['surgery']['zero_v5'] = True
     elif args.zero_ffn:

@@ -81,6 +81,9 @@ void my_init(Env *env, Dict *kwargs) {
     int learner_delay=option(kwargs, "learner_delay", env->observation_delay);
     if (!bopl_delay_valid(learner_delay)) { fprintf(stderr, "Bopl RL: bad learner_delay %d\n", learner_delay); abort(); }
     env->learner_delay=learner_delay+1;
+    int learner_actflags=(option(kwargs, "single_slot_only", 0)?BOPL_ACTFLAG_SINGLE_SLOT:0)
+                        |(option(kwargs, "no_idle_hold", 0)?BOPL_ACTFLAG_NO_IDLE_HOLD:0);
+    env->learner_actflags=learner_actflags+1;
     env->repeat=option(kwargs, "action_repeat", 4);
     env->random_maps=option(kwargs, "random_maps", 0);
     /* option() travels through a double. Four exact 31-bit chunks reconstruct
@@ -358,6 +361,13 @@ int bopl_bank_ablate_install(int bank, int mask) {
 int bopl_bank_delay_install(int bank, int ticks) {
     if (bank<0 || bank>=BOPL_MAX_BANKS || (ticks!=-1 && !bopl_delay_valid(ticks))) return -1;
     __atomic_store_n(&bopl_bank_delay[bank], ticks<0?0:ticks+1, __ATOMIC_RELAXED);
+    return 0;
+}
+/* Action constraints (BOPL_ACTFLAG_* bitmask, or -1 to inherit run's
+ * learner_actflags for sidecar-less snapshots) of frozen bank `bank`. */
+int bopl_bank_actflags_install(int bank, int flags) {
+    if (bank<0 || bank>=BOPL_MAX_BANKS || (flags!=-1 && !bopl_actflags_valid(flags))) return -1;
+    __atomic_store_n(&bopl_bank_actflags[bank], flags<0?0:flags+1, __ATOMIC_RELAXED);
     return 0;
 }
 /* The kit a scripted bot plays on a pinning bank (3 ids; 0 0 0 leaves the

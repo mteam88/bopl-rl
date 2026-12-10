@@ -256,6 +256,62 @@ class ArchitectureChangeTests(unittest.TestCase):
             # h=2 revived near h=1
             np.testing.assert_allclose(W2[hold_off + 1], 0.93 * W[hold_off + 0], rtol=1e-5)
 
+    def test_grow_xl_exact_for_ffn_critic_and_low_kl_for_hidden(self):
+        with tempfile.TemporaryDirectory() as directory:
+            arch = surgery.architecture(32, 1, 4, 1, dict(pre_ffn_dim=32, ffn_dim=32, critic_dim=32, ent_attn=4, geo_ext=1))
+            weights = policy_v4.init_weights(arch['hidden'], arch['num_layers'], arch['aim_fourier'], arch['aim_ar'],
+                                             seed=5, **surgery.v4_shape(arch))
+            obs = torch.from_numpy(np.random.default_rng(13).normal(size=(8, layout.V4_OBS_TOTAL)).astype(np.float32))
+            p0 = policy_v4.PolicyV4(weights, **arch)
+            r0, _ = p0.step_raw(obs, p0.initial(8))
+            # Exact embedding when hidden unchanged and pre_ffn/ffn/critic doubled
+            t_arch1 = dict(arch, pre_ffn_dim=64, ffn_dim=64, critic_dim=64)
+            w1, _ = surgery.grow_xl(weights, arch, t_arch1, noise=0.0, seed=1)
+            p1 = policy_v4.PolicyV4(w1, **t_arch1)
+            r1, _ = p1.step_raw(obs, p1.initial(8))
+            torch.testing.assert_close(r1, r0, atol=1e-5, rtol=1e-5)
+            # Fractional hidden 32 -> 48 + doubled ffn/critic keeps logits close
+            t_arch2 = dict(arch, hidden=48, pre_ffn_dim=64, ffn_dim=64, critic_dim=64)
+            w2, _ = surgery.grow_xl(weights, arch, t_arch2, noise=0.0, seed=1)
+            p2 = policy_v4.PolicyV4(w2, **t_arch2)
+            r2, _ = p2.step_raw(obs, p2.initial(8))
+            self.assertLess(float((r2[:, :-1] - r0[:, :-1]).abs().mean()), 0.15)
+
+    def test_action_flags_registry_and_backend(self):
+        import json as _json
+        import bank_kits
+        from league import registry
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            # Sidecar-less snapshot -> None -> installs -1 (inherit run's flags)
+            snap = d / 'snap.bin'
+            snap.write_bytes(b'\x00')
+            self.assertIsNone(registry.action_flags(snap))
+            # Legacy sidecar -> 0
+            leg = d / 'leg.bin'
+            leg.write_bytes(b'\x00')
+            (d / 'leg.bin.json').write_text(_json.dumps(dict(config={})))
+            self.assertEqual(registry.action_flags(leg), 0)
+            # Constrained sidecar -> 3
+            arm_a = d / 'arma.bin'
+            arm_a.write_bytes(b'\x00')
+            (d / 'arma.bin.json').write_text(_json.dumps(dict(config=dict(single_slot_only=1, no_idle_hold=1))))
+            self.assertEqual(registry.action_flags(arm_a), 3)
+            # ActionFlagsBackend passes expected install values
+            seen = []
+            class FakeLib:
+                def bopl_bank_actflags_install(self, bank, val):
+                    seen.append((bank, val))
+                    return 0
+            class FakeMod:
+                def load_frozen_bank(self, trainer, bank, path):
+                    return (bank, str(path))
+            bk = bank_kits.ActionFlagsBackend(FakeMod(), FakeLib())
+            bk.load_frozen_bank(None, 0, snap)
+            bk.load_frozen_bank(None, 1, leg)
+            bk.load_frozen_bank(None, 2, arm_a)
+            self.assertEqual(seen, [(0, -1), (1, 0), (2, 3)])
+
     def test_a_v3_checkpoint_is_refused_rather_than_guessed(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'v3.bin'

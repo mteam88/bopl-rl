@@ -66,7 +66,8 @@ class GpuEvalTask(C.Structure):
         ("bot_kind", C.c_uint8 * 2),
         ("bot_level", C.c_uint8 * 2),
         ("delay", C.c_uint8 * 2),
-        ("pad", C.c_uint8 * 3),
+        ("actflags", C.c_uint8 * 2),
+        ("pad", C.c_uint8),
         ("ablate", C.c_int32 * 2),
     ]
 
@@ -167,6 +168,8 @@ class FastV4Actor:
         self.name = self.path.parent.name if self.path.name.startswith("policy-") else self.path.stem
         v4_shape = dict(meta.get("v4_shape") or {})
         self.ablate = int(v4_shape.get("ablate", 0))
+        cfg = dict(meta.get("config") or {})
+        self.actflags = (1 if cfg.get("single_slot_only") else 0) | (2 if cfg.get("no_idle_hold") else 0)
         self.device = torch.device(device)
         self.use_bf16 = bool(use_bf16 and self.device.type == "cuda")
 
@@ -345,7 +348,7 @@ def parse_participant(spec: str, device: str = "cuda", use_bf16: bool = True) ->
         spec = "uniform-hard"
     bot = scripted_opponent(spec)
     if bot is not None:
-        return {"kind": "bot", "name": spec, "bot_kind": int(bot[0]), "bot_level": int(bot[1]), "ablate": 0}
+        return {"kind": "bot", "name": spec, "bot_kind": int(bot[0]), "bot_level": int(bot[1]), "ablate": 0, "actflags": 0}
     p = Path(spec)
     if not p.exists():
         # Convenience aliases for local benchmarks
@@ -362,7 +365,7 @@ def parse_participant(spec: str, device: str = "cuda", use_bf16: bool = True) ->
     actor = FastV4Actor(p, device=device, use_bf16=use_bf16)
     if actor.ablate & 32:
         os.environ["BOPL_RL_FORM_BODY"] = "1"
-    return {"kind": "model", "name": actor.name, "path": str(p.resolve()), "actor": actor, "ablate": actor.ablate}
+    return {"kind": "model", "name": actor.name, "path": str(p.resolve()), "actor": actor, "ablate": actor.ablate, "actflags": actor.actflags}
 
 
 def build_schedule(
@@ -415,6 +418,8 @@ def build_schedule(
             t.ablate[sb] = pb["ablate"] if pb else 0
             t.delay[sa] = int(delay_a)
             t.delay[sb] = int(delay_b)
+            t.actflags[sa] = int(pa.get("actflags", 0)) if pa else 0
+            t.actflags[sb] = int(pb.get("actflags", 0)) if pb else 0
             t.bot_kind[sa] = pa["bot_kind"] if (pa and pa["kind"] == "bot") else 0
             t.bot_level[sa] = pa["bot_level"] if (pa and pa["kind"] == "bot") else 0
             t.bot_kind[sb] = pb["bot_kind"] if (pb and pb["kind"] == "bot") else 0

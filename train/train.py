@@ -321,7 +321,8 @@ RESUME_HYPERS = ('workers', 'buffers', 'banks', 'seed', 'encoder', 'hidden', 'la
                  'opponent_timeout', 'pool_seed', 'head_scale', 'entropy_free_rows',
                  'scripted_bots', 'scripted_level', 'scripted_roster', 'scripted_share_min',
                  'scripted_share_max', 'n_scripted', 'aim_fourier', 'aim_ar', 'v4_shape', 'loadouts',
-                 'historical_every', 'team_every', 'style_sha256', 'optimizer', 'weight_decay', 'adam_lr')
+                 'historical_every', 'team_every', 'style_sha256', 'optimizer', 'weight_decay', 'adam_lr',
+                 'single_slot_only', 'no_idle_hold')
 # The entropy schedule is a pure function of these and the learner step,
 # recomputed every update, so a resume may change it; the change is recorded.
 RESUME_SCHEDULE = ('entropy', 'entropy_floor', 'entropy_half_life')
@@ -381,7 +382,9 @@ def recorded_hypers(config):
                 v4_shape=config.get('v4_shape'), loadouts=config.get('loadouts',resolve_loadouts()),
                 historical_every=env.get('historical_every', 2), team_every=env.get('team_every', 0),
                 style_sha256=(config.get('style') or {}).get('sha256'), optimizer=config.get('optimizer', 'muon'),
-                weight_decay=config.get('weight_decay', 0.), adam_lr=config.get('adam_lr'))
+                weight_decay=config.get('weight_decay', 0.), adam_lr=config.get('adam_lr'),
+                single_slot_only=int(config.get('single_slot_only', 0)),
+                no_idle_hold=int(config.get('no_idle_hold', 0)))
 
 
 def offset_counters(counts, base):
@@ -670,6 +673,12 @@ def arguments():
     p.add_argument('--learner-delay', type=int, choices=(0, 1, 5, 9), default=9,
                    help='learner observation delay in ticks (0, 1, 5, or 9; default 9 = human delay; '
                         'use 5 for faster-reflex exploiters while frozen opponents stay at their own trained delay)')
+    p.add_argument('--single-slot-only', type=int, choices=(0, 1), default=0,
+                   help='mask out multi-ability button chords (popcount(b & 14) > 1) for the learner seat, '
+                        'leaving the 8 single-slot actions {idle, J, s1, J+s1, s2, J+s2, s3, J+s3}')
+    p.add_argument('--no-idle-hold', type=int, choices=(0, 1), default=0,
+                   help='ignore hold > 0 when no ability bit is pressed (idle / J) for the learner seat, '
+                        'so latching only engages on real ability casts and never locks out idle/jump')
     a = p.parse_args()
     a.style = [Path(x) for part in a.style for x in part.split(',') if x]
     a.style_program = a.style_sha256 = None
@@ -1064,6 +1073,8 @@ def main():
     args['env'].update(players=2, banks=a.banks, historical_every=a.historical_every, seed=a.seed,
                        **(dict(team_every=a.team_every) if a.team_every else {}),
                        action_repeat=4, observation_delay=9, learner_delay=a.learner_delay, map=a.training_maps[0],
+                       **(dict(single_slot_only=1) if a.single_slot_only else {}),
+                       **(dict(no_idle_hold=1) if a.no_idle_hold else {}),
                        # Four 31-bit chunks: binding options travel as doubles.
                        training_map_mask=map_chunks[0], training_map_mask_hi=map_chunks[1],
                        training_map_mask_2=map_chunks[2], training_map_mask_3=map_chunks[3],
@@ -1113,6 +1124,8 @@ def main():
                   heldout_maps=a.heldout_maps, episode_ticks=a.episode_ticks, stocks=a.stocks,
                   loadouts=a.loadouts,
                   observation_delay_ticks=9, learner_delay_ticks=a.learner_delay, telemetry_schema=1,
+                  **(dict(single_slot_only=1) if a.single_slot_only else {}),
+                  **(dict(no_idle_hold=1) if a.no_idle_hold else {}),
                   reward=dict(win=1, loss=-1, timeout=a.reward_timeout, kill=a.reward_kill, death=-a.reward_kill,
                               self_death=-a.reward_self_death),
                   entropy=a.entropy, entropy_floor=a.entropy_floor, entropy_head_scale=a.head_scale,
@@ -1273,6 +1286,8 @@ def main():
             backend = bank_kits.WriterBackend(backend, kit_lib or bank_kits.library(_C), v4_shape['ablate'])
         # Low-delay exploiters play at their recorded trained delay when loaded into a frozen bank.
         backend = bank_kits.DelayBackend(backend, kit_lib or bank_kits.library(_C), run_delay=9)
+        # Members trained with single_slot_only / no_idle_hold keep their action rules in frozen banks.
+        backend = bank_kits.ActionFlagsBackend(backend, kit_lib or bank_kits.library(_C))
         # A failed native bank load or snapshot write raises instead of training on (its size is set from
         # the initial checkpoint below).
         backend = native_selfplay.CheckedBackend(backend)
