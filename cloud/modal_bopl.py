@@ -292,8 +292,8 @@ def _setup_container(cpus: float) -> dict[str, Any]:
             "BOPL_RL_BACKEND": "rust",
             "BOPL_RL_FORM_BODY": "1",
             "BOPL_RL_NO_RECORD": "1",
-            "BOPL_ROLLOUT_BF16": os.environ.get("BOPL_ROLLOUT_BF16", "1"),
-            "BOPL_TRAIN_BF16": os.environ.get("BOPL_TRAIN_BF16", "1"),
+            "BOPL_ROLLOUT_BF16": os.environ.get("BOPL_ROLLOUT_BF16", "0"),
+            "BOPL_TRAIN_BF16": os.environ.get("BOPL_TRAIN_BF16", "0"),
             "BOPL_QUIET_OVERFLOW": os.environ.get("BOPL_QUIET_OVERFLOW", "1"),
             "BOPL_RL_GAME": str(rl_dir / "libbopl_sim.so"),
             "BOPL_RL_BOOTSTRAP": str(app_root / "native/fixtures/movement.rep"),
@@ -1895,8 +1895,8 @@ def elastic_worker(
     reserve = 4 if (rank == 0 and coord_addr_q is not None) else 2
     env["BOPL_ENV_THREADS"] = str(min(info["env_threads"], max(4, avail_vcpus - reserve)))
     env["BOPL_QUIET_OVERFLOW"] = "1"
-    env["BOPL_ROLLOUT_BF16"] = "1"
-    env["BOPL_TRAIN_BF16"] = "1"
+    env["BOPL_ROLLOUT_BF16"] = "0"
+    env["BOPL_TRAIN_BF16"] = "0"
     env["BOPL_SYNC_TOKEN"] = token
     env.pop("BOPL_GPU_SPLIT", None)
 
@@ -2050,7 +2050,8 @@ def run_ablation_arm(
     shutil.rmtree(work_dir, ignore_errors=True)
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    mb_div = 2 if workers <= 256 else 4
+    # Keep mb_div=2 so PPO takes 2 minibatches/rollout (mb_div=4 causes 2.2x KL & 4.5x entropy collapse).
+    mb_div = 2
     hidden, pre_ffn, ffn, critic = 512, 512, 512, 512
     pool_file = "/app/league/train_pool_v5_h512.json"
     arm_init = init_ckpt
@@ -2328,7 +2329,7 @@ def run_exploiter(
     row = registry.checkpoint_member("target-main", "main", local_target, loadouts=None)
     registry.write([row], {}, path=target_pool)
 
-    mb_div = 2 if workers <= 256 else 4
+    mb_div = 2
     run_dir = work_dir / "run"
     print(f"[SWARM {member}] Training {steps/1e9:.2f}B fair d={delay}v9 on {info['gpu_name']} (w={workers})", flush=True)
     cmd = [
@@ -2721,8 +2722,8 @@ def elastic_train_worker(
     env = info["env"].copy()
     env["BOPL_ENV_THREADS"] = str(min(info["env_threads"], max(4, avail_vcpus - 2)))
     env["BOPL_QUIET_OVERFLOW"] = "1"
-    env["BOPL_ROLLOUT_BF16"] = "1"
-    env["BOPL_TRAIN_BF16"] = "1"
+    env["BOPL_ROLLOUT_BF16"] = "0"
+    env["BOPL_TRAIN_BF16"] = "0"
     env["BOPL_SYNC_TOKEN"] = token
     env.pop("BOPL_GPU_SPLIT", None)
 
@@ -2795,6 +2796,125 @@ def elastic_train_worker(
     return dict(rank=rank, ok=True, wall_s=round(wall_s, 1), stall_ms=stall_ms, net_ms=net_ms, sha256=sha, **m)
 
 
+@app.function(
+    image=bopl_image,
+    volumes={"/vol": vol},
+    timeout=3600,
+    memory=65536,
+)
+def diag_precision_arm(
+    *,
+    name: str,
+    workers: int,
+    mb_div: int,
+    rollout_bf16: int,
+    train_bf16: int,
+    steps: int = 300_000_000,
+    cpus: float = 32.0,
+    init_ckpt: str = "/vol/checkpoints/v5_54b_s4_ema.bin",
+    hidden: int = 512,
+    ffn: int = 512,
+) -> dict[str, Any]:
+    """Fast precision/minibatch diagnostic: zero-LR KL parity + 300M-step learning stability & SPS."""
+    info = _setup_container(cpus)
+    env = info["env"].copy()
+    env["BOPL_ROLLOUT_BF16"] = str(rollout_bf16)
+    env["BOPL_TRAIN_BF16"] = str(train_bf16)
+    env["BOPL_QUIET_OVERFLOW"] = "1"
+
+    ckpt_p = init_ckpt
+    pool_p = "/app/league/train_pool_v5_h512.json"
+    if hidden != 512 or ffn != 512:
+        ckpt_p, pool_p = _ensure_xl_pool(
+            hidden=hidden, pre_ffn_dim=ffn, ffn_dim=ffn, critic_dim=ffn,
+            init_ckpt=init_ckpt, env=env,
+        )
+
+    common = _common_v5_args(
+        workers=workers, buffers=4, hidden=hidden,
+        pre_ffn_dim=ffn, ffn_dim=ffn, critic_dim=ffn,
+        pool_file=pool_p, minibatch_div=mb_div,
+    )
+
+    # 1. Zero-LR rollout-vs-train KL parity check (10M steps at lr=1e-12)
+    z_dir = Path(f"/tmp/diag_{name}_zlr")
+    shutil.rmtree(z_dir, ignore_errors=True)
+    z_cmd = [
+        sys.executable, "/app/train/train.py",
+        "--output", str(z_dir), "--init-weights", ckpt_p,
+        "--steps", "1000000", "--seed", "221",
+        *common,
+        "--ema-decay", "0.99995",
+        "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+        "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+        "--checkpoint-every", "500000000", "--metrics-every", "1",
+    ]
+    z_cmd[z_cmd.index("--learning-rate") + 1] = "1e-12"
+    z_cmd[z_cmd.index("--adam-lr") + 1] = "1e-12"
+    z_cmd[z_cmd.index("--weight-decay") + 1] = "0"
+    subprocess.run(z_cmd, cwd="/app", env=env, check=True)
+    z_rows = [json.loads(l) for l in (z_dir / "metrics.jsonl").read_text().splitlines() if l.strip()]
+    z_kl = sum(r["kl"] for r in z_rows[1:5]) / max(1, len(z_rows[1:5]))
+    z_clip = sum(r["clip_fraction"] for r in z_rows[1:5]) / max(1, len(z_rows[1:5]))
+
+    # 2. Real training stability + SPS probe
+    run_dir = Path(f"/tmp/diag_{name}_run")
+    shutil.rmtree(run_dir, ignore_errors=True)
+    cmd = [
+        sys.executable, "/app/train/train.py",
+        "--output", str(run_dir), "--init-weights", ckpt_p,
+        "--steps", str(steps), "--schedule-steps", "5000000000", "--seed", "221",
+        *common,
+        "--ema-decay", "0.99995",
+        "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+        "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+        "--checkpoint-every", "5000000000", "--metrics-every", "25000000",
+    ]
+    t0 = time.perf_counter()
+    subprocess.run(cmd, cwd="/app", env=env, check=True)
+    wall_s = time.perf_counter() - t0
+    rows = [json.loads(l) for l in (run_dir / "metrics.jsonl").read_text().splitlines() if l.strip()]
+    r0, rlast = rows[0], rows[-1]
+    tail = rows[1:]
+    mean_kl = sum(r["kl"] for r in tail) / max(1, len(tail))
+    mean_clip = sum(r["clip_fraction"] for r in tail) / max(1, len(tail))
+    mean_ev = sum(r["explained_variance"] for r in tail) / max(1, len(tail))
+    steady_sps = sorted(r["learner_sps"] for r in tail)[len(tail) // 2] if tail else 0.0
+    roll_s = sum(r.get("rollout_seconds", 0.0) for r in tail) / max(1, len(tail))
+    tr_s = sum(r.get("train_seconds", 0.0) for r in tail) / max(1, len(tail))
+    res = {
+        "name": name,
+        "workers": workers,
+        "mb_div": mb_div,
+        "r_bf16": rollout_bf16,
+        "t_bf16": train_bf16,
+        "hidden": hidden,
+        "zlr_kl": round(z_kl, 6),
+        "zlr_clip": round(z_clip, 5),
+        "ent_start": round(r0["entropy"], 4),
+        "ent_end": round(rlast["entropy"], 4),
+        "ent_delta": round(rlast["entropy"] - r0["entropy"], 4),
+        "aim_end": round(rlast["entropy_aim"], 4),
+        "btn_end": round(rlast["entropy_buttons"], 4),
+        "kl_mean": round(mean_kl, 5),
+        "clip_mean": round(mean_clip, 4),
+        "ev_mean": round(mean_ev, 4),
+        "steady_sps": round(steady_sps, 1),
+        "roll_s": round(roll_s, 3),
+        "train_s": round(tr_s, 3),
+        "wall_s": round(wall_s, 1),
+        "ent_curve": [round(r["entropy"], 3) for r in rows],
+    }
+    print(
+        f"[DIAG {name:18s}] zlr_kl={z_kl:.6f} zlr_clip={z_clip:.4f} | "
+        f"ent={r0['entropy']:.3f}->{rlast['entropy']:.3f} (Δ={rlast['entropy']-r0['entropy']:+.3f}) | "
+        f"kl={mean_kl:.5f} clip={mean_clip:.4f} ev={mean_ev:.3f} | "
+        f"sps={steady_sps/1e3:.1f}k (roll={roll_s:.2f}s tr={tr_s:.2f}s)",
+        flush=True,
+    )
+    return res
+
+
 # ---------------------------------------------------------------------------
 # Local CLI entrypoint (`modal run cloud/modal_bopl.py --mode ...`)
 # ---------------------------------------------------------------------------
@@ -2818,8 +2938,8 @@ def main(
     world: int = 8,
     hidden: int = 512,
     ffn: int = 512,
-    mb_div: int = 4,
-    sync_every: int = 32,
+    mb_div: int = 2,
+    sync_every: int = 16,
     sync_dtype: str = "int8s",
     sync_mode: str = "pipelined",
     outer_lr: float = 1.0,
@@ -3232,7 +3352,7 @@ def main(
             body_ema = 0.5 ** (steps_per_global_round / body_hl)
             body_res = _run_elastic_phase(
                 "body", cur_ckpt, body_steps,
-                anneal=0, min_lr=1.0, ent=0.0008, ent_floor=0.00035, ent_hl=4_000_000_000,
+                anneal=0, min_lr=1.0, ent=0.0012, ent_floor=0.0004, ent_hl=4_000_000_000,
                 h_scale=head_scale_body, ema_d=body_ema, seed_base=4101,
             )
             out_summary["body"] = body_res
@@ -3242,12 +3362,45 @@ def main(
             anneal_ema = 0.5 ** (steps_per_global_round / anneal_hl)
             anneal_res = _run_elastic_phase(
                 "anneal", cur_ckpt, anneal_steps,
-                anneal=1, min_lr=0.05, ent=0.0004, ent_floor=0.00018, ent_hl=3_000_000_000,
+                anneal=1, min_lr=0.05, ent=0.0005, ent_floor=0.0002, ent_hl=2_000_000_000,
                 h_scale=head_scale_anneal, ema_d=anneal_ema, seed_base=4201,
             )
             out_summary["anneal"] = anneal_res
         out_local = ROOT / f"native/artifacts/rl/modal_elastic_{run_tag}.json"
         out_local.write_text(json.dumps(out_summary, indent=2) + "\n")
         print(f"\nELASTIC SCALE RUN {run_tag} COMPLETE! Saved -> {out_local}", flush=True)
+    elif mode == "diag-precision":
+        specs = [
+            ("tf32_w256_mb2",      256, 2, 0, 0, 512, 512),
+            ("tf32_w512_mb2",      512, 2, 0, 0, 512, 512),
+            ("tf32_w512_mb4",      512, 4, 0, 0, 512, 512),
+            ("bf16r_w512_mb2",     512, 2, 1, 0, 512, 512),
+            ("bf16t_w512_mb2",     512, 2, 0, 1, 512, 512),
+            ("bf16both_w512_mb2",  512, 2, 1, 1, 512, 512),
+            ("bf16both_w512_mb4",  512, 4, 1, 1, 512, 512),
+            ("tf32_xl_w512_mb2",   512, 2, 0, 0, 768, 1024),
+        ]
+        print(f"Launching {len(specs)} parallel precision/minibatch diag arms ({steps/1e6:.0f}M each) on {gpu} (cpu={cpu})...", flush=True)
+        fn = diag_precision_arm.with_options(gpu=gpu, cpu=cpu, memory=65536)
+        calls = [
+            fn.spawn(
+                name=nm, workers=w, mb_div=mb, rollout_bf16=rb, train_bf16=tb,
+                steps=steps, cpus=cpu, init_ckpt=init_ckpt, hidden=h, ffn=f,
+            )
+            for (nm, w, mb, rb, tb, h, f) in specs
+        ]
+        results = [c.get() for c in calls]
+        print("\n=== PRECISION / MINIBATCH FACTORIAL SUMMARY ===", flush=True)
+        print(f"{'name':18s} {'zlr_kl':>9s} {'zlr_clp':>8s} {'ent0->end':>15s} {'Δent':>7s} {'kl':>8s} {'clip':>7s} {'ev':>6s} {'sps_k':>7s}", flush=True)
+        for r in results:
+            print(
+                f"{r['name']:18s} {r['zlr_kl']:9.6f} {r['zlr_clip']:8.4f} "
+                f"{r['ent_start']:.3f}->{r['ent_end']:.3f}  {r['ent_delta']:+7.3f} "
+                f"{r['kl_mean']:8.5f} {r['clip_mean']:7.4f} {r['ev_mean']:6.3f} {r['steady_sps']/1e3:7.1f}",
+                flush=True,
+            )
+        out_p = ROOT / "native/artifacts/rl/modal_diag_precision.json"
+        out_p.write_text(json.dumps(results, indent=2) + "\n")
+        print(f"Saved -> {out_p}", flush=True)
     else:
-        raise SystemExit(f"Unknown --mode {mode!r}; expected bench|arms|swarm|eval-ckpt|train-elastic")
+        raise SystemExit(f"Unknown --mode {mode!r}; expected bench|arms|swarm|eval-ckpt|train-elastic|diag-precision")
