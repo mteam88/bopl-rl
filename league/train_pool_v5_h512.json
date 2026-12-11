@@ -2226,8 +2226,54 @@
    },
    "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-shrink-eat-w5-d9.bin",
    "metadata_sha256": "aeef5c43d6199f7910504544486cb937edcf4919ea50078e2c5e5c8dcaef7359"
+  },
+  {
+   "id": "ed8f2f683c4f8a2c118c17c197e57938c5a088afa7502db75b97fdf5e43172e4",
+   "name": "v5-exp-bow-zoning-w5-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s4_clean-policy-4000055296-ema",
+   "target": "v5_h512_s4_clean-policy-4000055296-ema",
+   "origin": {
+    "style": "styles/v5_exp_bow_zoning.toml",
+    "delay_ticks": 9,
+    "trained_delay_ticks": 9,
+    "wave": "exploiter_w5_v5_modal"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      4,
+      2,
+      14
+     ],
+     [
+      4,
+      2,
+      11
+     ],
+     [
+      4,
+      13,
+      2
+     ],
+     [
+      4,
+      6,
+      14
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-11",
+    "rule": "modal w5 v5 PASS vs 54B: score=0.731 (d=9), preSD=0.697, KH=0.60/m, SD=26.0%, med=23.5s"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-bow-zoning-w5-d9.bin",
+   "metadata_sha256": "ad5cc7b78333004dad5aa749c3d04870773d70387d53ee2e8b5f092433147da9"
   }
  ],
  "conditions": {},
- "league_sha256": "40e70647ac09b989650d732f3a130352d41fba27012bfe752a98ff1852aad4d7"
+ "league_sha256": "41f8a7e19783727d7665b54eeff0db200582b00b0e54c92d3e89f435e62b461d"
 }
