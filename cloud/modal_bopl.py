@@ -2518,6 +2518,7 @@ def eval_checkpoint(
     neural_panel = (hl.get("neural_panel") or {}).get("score")
     scripted_sc = (hl.get("scripted") or {}).get("score")
     vs_init = (extras.get(f"vs_{Path(init_ckpt).stem}") or {}).get("score")
+    vs_54b = (extras.get("vs_v5_54b_s4_ema") or {}).get("score")
 
     rec = {
         "tag": tag,
@@ -2531,6 +2532,7 @@ def eval_checkpoint(
         "neural_panel": neural_panel,
         "scripted": scripted_sc,
         "vs_init": vs_init,
+        "vs_54b": vs_54b,
         "elapsed_s": round(elapsed_s, 1),
         "est_usd": round(est_cost, 3),
         "scorecard": sc_summary,
@@ -2540,7 +2542,7 @@ def eval_checkpoint(
     vol.commit()
     print(
         f"[EVAL {tag} @ {global_steps/1e9:5.1f}B] k2={k2} (ho={k2_ho} sp={k2_sp}) R2={r2} "
-        f"all={all_cells} neural={neural_panel} scripted={scripted_sc} vs_init={vs_init} "
+        f"all={all_cells} neural={neural_panel} scripted={scripted_sc} vs_init={vs_init} vs_54b={vs_54b} "
         f"({elapsed_s:.0f}s, ~${est_cost:.2f})",
         flush=True,
     )
@@ -2767,9 +2769,13 @@ def elastic_train_worker(
         "--sync-dtype", sync_dtype,
         "--sync-mode", sync_mode,
     ]
-    # Override LR / Adam LR from _common_v5_args
+    # Override LR / Adam LR from _common_v5_args and keep self-play snapshot window ~1.5B global on multi-GPU
     cmd[cmd.index("--learning-rate") + 1] = str(lr)
     cmd[cmd.index("--adam-lr") + 1] = str(adam_lr)
+    if world_size >= 4:
+        snap_mult = max(1, world_size // 2)
+        cmd[cmd.index("--snapshot-interval") + 1] = str(15_000_000 * snap_mult)
+        cmd[cmd.index("--opponent-timeout") + 1] = str(25_000_000 * snap_mult)
     if single_slot_only:
         cmd += ["--single-slot-only", "1"]
     if no_idle_hold:
@@ -2951,7 +2957,7 @@ def main(
     ckpt_every: int = 5_000_000_000,
     eval_every: int = 20_000_000_000,
     coord_cloud: str = "",
-    coord_region: str = "",
+    coord_region: str = "us-west",
 ):
     if mode == "bench":
         configs = [
@@ -3312,8 +3318,6 @@ def main(
                 w_opts: dict[str, Any] = dict(gpu=gpu, cpu=cpu, memory=65536)
                 if coord_cloud:
                     w_opts["cloud"] = coord_cloud
-                if coord_region:
-                    w_opts["region"] = coord_region
                 w_fn = elastic_train_worker.with_options(**w_opts)
                 w_calls = [
                     w_fn.spawn(
