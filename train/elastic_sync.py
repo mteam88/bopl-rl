@@ -376,8 +376,21 @@ class SyncServer:
             if old < rid - 4:
                 del self.round_reply[old]
         if self._round_first_t is not None:
-            self.round_times_ms.append((time.perf_counter() - self._round_first_t) * 1000.0)
+            r_ms = (time.perf_counter() - self._round_first_t) * 1000.0
+            self.round_times_ms.append(r_ms)
             self._round_first_t = None
+        else:
+            r_ms = 0.0
+
+        if self.rounds_completed in (1, 5) or (self.rounds_completed % 20 == 0):
+            dt = max(time.perf_counter() - self._start_t, 1e-3)
+            sps_m = (self.global_steps / dt) / 1e6 if self.global_steps > 0 else 0.0
+            tgt = f"/{self.target_rounds}" if self.target_rounds > 0 else ""
+            print(
+                f"[SyncServer] round={self.rounds_completed}{tgt} active={len(self.active_ranks)}/{self.world_size} "
+                f"steps={self.global_steps/1e9:.2f}B avg_sps={sps_m:.2f}M barrier={r_ms:.0f}ms",
+                flush=True,
+            )
 
         if reached_target:
             self._maybe_schedule_checkpoint_locked(force_tag="final")
@@ -416,6 +429,7 @@ class SyncServer:
                         self._hello_first_t = time.perf_counter()
                     if not self._hello_released and len(self.seen_ranks) >= self.world_size:
                         self._hello_released = True
+                        self._start_t = time.perf_counter()
                         self._cond.notify_all()
                     elif not self._hello_released:
                         deadline = self._hello_first_t + self.hello_timeout_s

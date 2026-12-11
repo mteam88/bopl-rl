@@ -2551,6 +2551,7 @@ def eval_checkpoint(
     volumes={"/vol": vol},
     cpu=8.0,
     memory=16384,
+    nonpreemptible=True,
     timeout=36000,
 )
 def elastic_train_coordinator(
@@ -2653,9 +2654,10 @@ def elastic_train_coordinator(
     with modal.forward(29500, unencrypted=True) as tunnel:
         host, port = tunnel.tcp_socket
         print(
-            f"[ELASTIC COORD {run_tag}/{phase}] world={world_size} target={target_global_steps/1e9:.1f}B "
+            f"[ELASTIC COORD {run_tag}/{phase}] cloud={os.environ.get('MODAL_CLOUD_PROVIDER','?')} "
+            f"region={os.environ.get('MODAL_REGION','?')} world={world_size} target={target_global_steps/1e9:.1f}B "
             f"({target_rounds} rounds @ {steps_per_global_round/1e6:.2f}M/round, ckpt every {ckpt_every_rounds} rounds) "
-            f"outer=({outer_lr},{outer_mom}) ema={ema_decay} dtype={dtype} listening on {host}:{port}",
+            f"outer=({outer_lr},{outer_mom}) ema={ema_decay:.6f} dtype={dtype} listening on {host}:{port}",
             flush=True,
         )
         addr_q.put((host, port))
@@ -2829,6 +2831,7 @@ def main(
     no_idle_hold: int = 0,
     ckpt_every: int = 5_000_000_000,
     eval_every: int = 20_000_000_000,
+    coord_region: str = "us-west",
 ):
     if mode == "bench":
         configs = [
@@ -3168,7 +3171,8 @@ def main(
                 flush=True,
             )
             with modal.Queue.ephemeral() as addr_q:
-                coord_call = elastic_train_coordinator.spawn(
+                coord_fn = elastic_train_coordinator.with_options(region=coord_region) if coord_region else elastic_train_coordinator
+                coord_call = coord_fn.spawn(
                     run_tag=run_tag, phase=phase_name, world_size=world, token=token,
                     init_ckpt=phase_init, target_global_steps=total_steps,
                     workers_per_gpu=workers, sync_every=sync_every, dtype=sync_dtype,
