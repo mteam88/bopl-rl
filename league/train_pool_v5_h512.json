@@ -1950,8 +1950,284 @@
    },
    "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-magnet-pull-w4-d9.bin",
    "metadata_sha256": "78cde7369dc74d4d3668d7fb8c020e95ccaec0f8f48dadb7f3265265223a5c76"
+  },
+  {
+   "id": "7616ca788ea56d0cb220899caae87322a417f2af0fa4b4fa93b1e2741675208f",
+   "name": "v5-exp-blink-plat-w5-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s3-policy-4000055296-ema",
+   "target": "v5_h512_s3-policy-4000055296-ema",
+   "origin": {
+    "style": "styles/v5_exp_blink_plat.toml",
+    "delay_ticks": 9,
+    "trained_delay_ticks": 9,
+    "wave": "exploiter_w5_v5_modal"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      6,
+      14,
+      2
+     ],
+     [
+      6,
+      14,
+      28
+     ],
+     [
+      6,
+      14,
+      31
+     ],
+     [
+      6,
+      28,
+      2
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-10",
+    "rule": "modal w5 v5 PASS: score=0.854 (d=9), KH=0.46/m, SD=23.1%"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-blink-plat-w5-d9.bin",
+   "metadata_sha256": "7e3e1cfba92cf8a8fa3096df502f4d22ef597a18e73d5786e6b76e6cb9c01e5e"
+  },
+  {
+   "id": "2f7f28e95318a0bf6736e4294c867c3e9678a63869c6feca12405148b0f5e992",
+   "name": "v5-exp-close-brawl-w5-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s3-policy-4000055296-ema",
+   "target": "v5_h512_s3-policy-4000055296-ema",
+   "origin": {
+    "style": "styles/v5_exp_close_brawl.toml",
+    "delay_ticks": 9,
+    "trained_delay_ticks": 9,
+    "wave": "exploiter_w5_v5_modal"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      9,
+      20,
+      2
+     ],
+     [
+      20,
+      6,
+      2
+     ],
+     [
+      9,
+      37,
+      2
+     ],
+     [
+      20,
+      11,
+      2
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-10",
+    "rule": "modal w5 v5 PASS: score=0.842 (d=9), KH=5.94/m, SD=0.5%"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-close-brawl-w5-d9.bin",
+   "metadata_sha256": "656025db9c70e6446ef5986ad69d9b8d9ef3077972c6a0e3decb2708efe38d89"
+  },
+  {
+   "id": "07ce228e8b8570e152def0a8bb198e55ace0cb36087f4b0e1d1929e8741764b1",
+   "name": "v5-exp-drill-pin-w5-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s3-policy-4000055296-ema",
+   "target": "v5_h512_s3-policy-4000055296-ema",
+   "origin": {
+    "style": "styles/v5_exp_drill_pin.toml",
+    "delay_ticks": 9,
+    "trained_delay_ticks": 9,
+    "wave": "exploiter_w5_v5_modal"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      26,
+      2,
+      2
+     ],
+     [
+      26,
+      14,
+      28
+     ],
+     [
+      26,
+      30,
+      3
+     ],
+     [
+      26,
+      2,
+      9
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-10",
+    "rule": "modal w5 v5 PASS: score=0.771 (d=9), KH=2.12/m, SD=5.1%"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-drill-pin-w5-d9.bin",
+   "metadata_sha256": "db40105a13468c9c129225619265f93084fe8ef6f9efc27a746715e167f6cf5d"
+  },
+  {
+   "id": "ffe968c42c21e372d341e37407cb71bd09888c35f50e11f104a2730b19a3047f",
+   "name": "v5-exp-kickoff-blitz-w5-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s3-policy-4000055296-ema",
+   "target": "v5_h512_s3-policy-4000055296-ema",
+   "origin": {
+    "style": "styles/v5_exp_kickoff_blitz.toml",
+    "delay_ticks": 9,
+    "trained_delay_ticks": 9,
+    "wave": "exploiter_w5_v5_modal"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      37,
+      2,
+      28
+     ],
+     [
+      9,
+      2,
+      20
+     ],
+     [
+      20,
+      28,
+      14
+     ],
+     [
+      37,
+      9,
+      14
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-10",
+    "rule": "modal w5 v5 PASS: score=0.824 (d=9), KH=2.31/m, SD=2.9%"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-kickoff-blitz-w5-d9.bin",
+   "metadata_sha256": "e505bd53300f66fb2a31a188a3314576b4b02878622d403e0743ad74f93219a2"
+  },
+  {
+   "id": "dfe27215c6fd546f932f769a500e4c0789ca432971bb4ed455433d0b1f3ccac5",
+   "name": "v5-exp-magnet-pull-w5-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s3-policy-4000055296-ema",
+   "target": "v5_h512_s3-policy-4000055296-ema",
+   "origin": {
+    "style": "styles/v5_exp_magnet_pull.toml",
+    "delay_ticks": 9,
+    "trained_delay_ticks": 9,
+    "wave": "exploiter_w5_v5_modal"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      30,
+      9,
+      2
+     ],
+     [
+      30,
+      17,
+      3
+     ],
+     [
+      30,
+      11,
+      2
+     ],
+     [
+      30,
+      28,
+      14
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-10",
+    "rule": "modal w5 v5 PASS: score=0.784 (d=9), KH=0.99/m, SD=9.6%"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-magnet-pull-w5-d9.bin",
+   "metadata_sha256": "fbaeed87047f112b5a2fd7bd92272df512437a47843e8ad113c82ac5d07eaab5"
+  },
+  {
+   "id": "9d6cd9afb268f3491408f3df4b4fa41c34a5f8d06e6caeab3e163f225680ff37",
+   "name": "v5-exp-shrink-eat-w5-d9",
+   "kind": "exploiter",
+   "parent": "v5_h512_s3-policy-4000055296-ema",
+   "target": "v5_h512_s3-policy-4000055296-ema",
+   "origin": {
+    "style": "styles/v5_exp_shrink_eat.toml",
+    "delay_ticks": 9,
+    "trained_delay_ticks": 9,
+    "wave": "exploiter_w5_v5_modal"
+   },
+   "sim": "eb4415c4314c925e56dbcdbb672185f17108f57fd08c198e1b8ebbdaa41b0979",
+   "reward": null,
+   "loadouts": {
+    "mode": "set",
+    "kits": [
+     [
+      17,
+      2,
+      25
+     ],
+     [
+      17,
+      27,
+      19
+     ],
+     [
+      17,
+      30,
+      2
+     ],
+     [
+      17,
+      36,
+      2
+     ]
+    ]
+   },
+   "added": {
+    "date": "2026-12-10",
+    "rule": "modal w5 v5 PASS: score=0.780 (d=9), KH=1.65/m, SD=5.5%"
+   },
+   "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-shrink-eat-w5-d9.bin",
+   "metadata_sha256": "aeef5c43d6199f7910504544486cb937edcf4919ea50078e2c5e5c8dcaef7359"
   }
  ],
  "conditions": {},
- "league_sha256": "60a68d88ec2416ca455b185be6ecb6cee95df002eec1a0f886e6c36bc4999be1"
+ "league_sha256": "40e70647ac09b989650d732f3a130352d41fba27012bfe752a98ff1852aad4d7"
 }
