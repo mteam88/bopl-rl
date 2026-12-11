@@ -1,28 +1,34 @@
 """Elastic multi-container weight synchronization (DiLoCo / Streaming DiLoCo / Local-SGD).
 
 Bypasses single-container CPU limits (e.g. Modal's 64-core cap) by allowing N independent
-GPU containers (each with 32-64 dedicated physical CPU cores) to train one unified Bopl RL
+GPU containers (each with 24-32 dedicated physical CPU cores) to train one unified Bopl RL
 policy over persistent TCP connections (e.g. Modal `modal.forward(port, unencrypted=True)`).
 
-Supports two synchronization modes (both guarantee bit-exact sha256 identity across all ranks):
-  - sync      : exact zero-staleness K-step barrier (FedAvg or DiLoCo Nesterov outer momentum)
-  - pipelined : 1-round overlapped Streaming DiLoCo (sends round r delta on a background thread
-                while the GPU trains round r+1 updates, hiding TCP & barrier latency completely
-                with zero gradient double-counting)
+Production features:
+  - sync / pipelined (1-round overlapped Streaming DiLoCo) modes, both bit-exact sha256 across ranks
+  - Elastic preemption survival: once all initial workers connect, dropping a preempted worker
+    releases barriers immediately (zero stall) and Modal-retried workers rejoin via MSG_HELLO with
+    the exact latest w_global + cur_round.
+  - Global target_rounds + MSG_DONE: every active & rejoined worker exits cleanly at the exact
+    same global round with identical weights.
+  - Periodic atomic coordinator checkpointing (live + FP64 EMA + sidecar JSON + resumable
+    coord_state.npz with outer Nesterov momentum buffer) + optional on_checkpoint callback.
 
 Wire protocol (little-endian):
   Auth handshake: 4B magic b"BPLC" + 32B shared token
   Frame header:   4B magic b"BPLC" + 4B msg_type + 4B rank + 4B round_id + 4B dtype + 4B scale_f32 + 8B n_bytes (32 bytes total)
   Messages:
     MSG_HELLO (1): worker -> server (rank, initial fp32 weights);
-                   server -> worker (exact initial w_global fp32; optionally waits at hello barrier so all ranks start together)
+                   server -> worker (exact current w_global fp32 + cur_round)
     MSG_SYNC  (2): worker -> server (round_id, delta in fp32 / dynamic-scaled fp16s / block-scaled int8s);
-                   server -> worker (round_id, quantized outer_step applied identically on server & every worker -> bit-exact sha256)
-    MSG_BYE   (3): worker -> server (clean exit; removes rank from future barriers)
+                   server -> worker (round_id, quantized outer_step applied identically -> bit-exact sha256)
+    MSG_BYE   (3): worker -> server (clean exit)
+    MSG_DONE  (4): server -> worker (target_rounds reached; payload = exact final w_global fp32)
 """
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import socket
 import struct
@@ -30,7 +36,7 @@ import threading
 import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 import numpy as np
 
@@ -41,6 +47,7 @@ HDR_SIZE = struct.calcsize(HDR_FMT)  # 32 bytes
 MSG_HELLO = 1
 MSG_SYNC = 2
 MSG_BYE = 3
+MSG_DONE = 4
 
 DTYPE_FP32 = 0
 DTYPE_FP16S = 1   # dynamic-scaled float16: val = fp16 * scale (full 10-bit float mantissa, 2x smaller)
@@ -114,8 +121,6 @@ def _encode_delta(delta: np.ndarray, dtype_code: int) -> tuple[int, float, bytes
         peak = float(np.max(np.abs(delta)))
         if peak == 0.0:
             return DTYPE_FP16S, 1.0, np.zeros(n, dtype=np.float16).tobytes()
-        # Scale peak to 32768.0 (safely below fp16 max 65504) while preserving full 10-bit
-        # floating-point mantissa across 5+ orders of magnitude with zero integer rounding.
         scale = peak / 32768.0
         q = (delta * np.float32(1.0 / scale)).astype(np.float16)
         return DTYPE_FP16S, scale, q.tobytes()
@@ -151,8 +156,27 @@ def _decode_delta(payload: bytes, dtype_code: int, scale: float) -> np.ndarray:
     return np.frombuffer(payload, dtype=np.float32).copy()
 
 
+def _write_atomic_bytes(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    tmp.write_bytes(data)
+    tmp.replace(path)
+
+
+def _write_sidecar(bin_path: Path, template: dict, *, learner_steps: int, weights_kind: str) -> None:
+    meta = json.loads(json.dumps(template))
+    meta["learner_steps"] = int(learner_steps)
+    meta["game_steps"] = int(round(learner_steps * 4 / 3))
+    meta["sha256"] = hashlib.sha256(bin_path.read_bytes()).hexdigest()
+    meta["weights_bytes"] = bin_path.stat().st_size
+    if isinstance(meta.get("config"), dict):
+        meta["config"]["weights"] = weights_kind
+    sidecar = Path(str(bin_path) + ".json")
+    _write_atomic_bytes(sidecar, (json.dumps(meta, indent=2) + "\n").encode())
+
+
 class SyncServer:
-    """Multi-container barrier & DiLoCo/FedAvg aggregator with in-place FP32 accumulation."""
+    """Multi-container barrier & DiLoCo/FedAvg aggregator with preemption-proof rejoin & checkpointing."""
 
     def __init__(
         self,
@@ -165,9 +189,17 @@ class SyncServer:
         outer_lr: float = 1.0,
         outer_mom: float = 0.0,
         ema_decay: float = 0.9995,
-        barrier_timeout_s: float = 120.0,
+        barrier_timeout_s: float = 90.0,
         hello_barrier: bool = True,
         hello_timeout_s: float = 300.0,
+        target_rounds: int = 0,
+        steps_per_worker_round: int = 0,
+        checkpoint_dir: Optional[str | Path] = None,
+        checkpoint_every_rounds: int = 0,
+        sidecar_template: Optional[dict] = None,
+        init_weights_path: Optional[str | Path] = None,
+        resume_state_path: Optional[str | Path] = None,
+        on_checkpoint: Optional[Callable[[dict], None]] = None,
     ) -> None:
         self.host = host
         self.port = port
@@ -180,10 +212,17 @@ class SyncServer:
         self.barrier_timeout_s = float(barrier_timeout_s)
         self.hello_barrier = bool(hello_barrier)
         self.hello_timeout_s = float(hello_timeout_s)
+        self.target_rounds = int(target_rounds)
+        self.steps_per_worker_round = int(steps_per_worker_round)
+        self.checkpoint_dir = Path(checkpoint_dir) if checkpoint_dir else None
+        self.checkpoint_every_rounds = int(checkpoint_every_rounds)
+        self.sidecar_template = sidecar_template
+        self.on_checkpoint = on_checkpoint
 
         self._lock = threading.Lock()
         self._cond = threading.Condition(self._lock)
         self._stop = False
+        self._done_all = False
 
         self.w_global: Optional[np.ndarray] = None
         self.w_ema: Optional[np.ndarray] = None
@@ -196,19 +235,106 @@ class SyncServer:
         self.done_ranks: set[int] = set()
         self._hello_released = not self.hello_barrier or self.world_size <= 1
         self._hello_first_t: Optional[float] = None
+        self._started_all = self.world_size <= 1
 
-        # Per-round barrier state
         self.cur_round = 1
-        self.round_reply: dict[int, tuple[int, float, bytes]] = {}
+        self.round_reply: dict[int, tuple[int, int, float, bytes]] = {}
         self.rounds_completed = 0
+        self.global_steps = 0
         self.round_times_ms: list[float] = []
         self._round_first_t: Optional[float] = None
+        self._ckpt_exec = ThreadPoolExecutor(max_workers=1) if self.checkpoint_dir else None
+        self._ckpt_futs: list[Future] = []
+        self.saved_checkpoints: list[dict] = []
+        self._start_t = time.perf_counter()
+
+        # Optional pre-load from resume_state_path or init_weights_path
+        if resume_state_path and Path(resume_state_path).is_file():
+            z = np.load(str(resume_state_path), allow_pickle=False)
+            self.w_global = z["w_global"].astype(np.float32).copy()
+            self.w_ema = z["w_ema"].astype(np.float64).copy()
+            if "outer_buf" in z and z["outer_buf"].size == self.w_global.size:
+                self.outer_buf = z["outer_buf"].astype(np.float32).copy()
+            self._round_sum = np.zeros_like(self.w_global, dtype=np.float32)
+            self.rounds_completed = int(z["rounds_completed"])
+            self.cur_round = self.rounds_completed + 1
+            self.global_steps = int(z["global_steps"])
+            if self.target_rounds > 0 and self.rounds_completed >= self.target_rounds:
+                self._done_all = True
+        elif init_weights_path and Path(init_weights_path).is_file():
+            w0 = np.fromfile(str(init_weights_path), dtype=np.float32).copy()
+            self.w_global = w0
+            self.w_ema = w0.astype(np.float64)
+            self._round_sum = np.zeros_like(w0, dtype=np.float32)
 
         self._srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self._srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self._srv.bind((self.host, self.port))
         self._srv.listen(max(64, world_size * 4))
         self.bound_port = self._srv.getsockname()[1]
+
+    def _save_checkpoint_bg(
+        self,
+        w_live: np.ndarray,
+        w_ema: np.ndarray,
+        outer_buf: Optional[np.ndarray],
+        rounds_done: int,
+        g_steps: int,
+        tag: str,
+    ) -> None:
+        if self.checkpoint_dir is None:
+            return
+        self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+        live_p = self.checkpoint_dir / f"policy-{tag}.bin"
+        ema_p = self.checkpoint_dir / f"policy-{tag}-ema.bin"
+        _write_atomic_bytes(live_p, w_live.astype(np.float32).tobytes())
+        _write_atomic_bytes(ema_p, w_ema.astype(np.float32).tobytes())
+        if self.sidecar_template is not None:
+            _write_sidecar(live_p, self.sidecar_template, learner_steps=g_steps, weights_kind="live")
+            _write_sidecar(ema_p, self.sidecar_template, learner_steps=g_steps, weights_kind="ema")
+        state_tmp = self.checkpoint_dir / f".coord_state.tmp.{os.getpid()}.npz"
+        state_dst = self.checkpoint_dir / "coord_state.npz"
+        np.savez(
+            str(state_tmp),
+            w_global=w_live.astype(np.float32),
+            w_ema=w_ema.astype(np.float64),
+            outer_buf=(outer_buf.astype(np.float32) if outer_buf is not None else np.empty(0, dtype=np.float32)),
+            rounds_completed=np.int64(rounds_done),
+            global_steps=np.int64(g_steps),
+        )
+        state_tmp.replace(state_dst)
+        rec = {
+            "tag": tag,
+            "rounds_completed": rounds_done,
+            "global_steps": g_steps,
+            "live_path": str(live_p),
+            "ema_path": str(ema_p),
+            "state_path": str(state_dst),
+            "sha256": hashlib.sha256(w_live.astype(np.float32).tobytes()).hexdigest()[:16],
+            "elapsed_s": round(time.perf_counter() - self._start_t, 1),
+        }
+        with self._lock:
+            self.saved_checkpoints.append(rec)
+        if self.on_checkpoint is not None:
+            try:
+                self.on_checkpoint(rec)
+            except Exception as exc:
+                print(f"[SyncServer] on_checkpoint error: {exc}", flush=True)
+
+    def _maybe_schedule_checkpoint_locked(self, force_tag: Optional[str] = None) -> None:
+        if self.checkpoint_dir is None or self._ckpt_exec is None or self.w_global is None:
+            return
+        if force_tag is None:
+            if self.checkpoint_every_rounds <= 0 or (self.rounds_completed % self.checkpoint_every_rounds) != 0:
+                return
+            tag = f"r{self.rounds_completed:05d}-{self.global_steps:012d}"
+        else:
+            tag = force_tag
+        w_live = self.w_global.copy()
+        w_ema = self.w_ema.copy() if self.w_ema is not None else self.w_global.astype(np.float64)
+        ob = self.outer_buf.copy() if self.outer_buf is not None else None
+        fut = self._ckpt_exec.submit(self._save_checkpoint_bg, w_live, w_ema, ob, self.rounds_completed, self.global_steps, tag)
+        self._ckpt_futs.append(fut)
 
     def _finish_round_locked(self, rid: int) -> None:
         n_arrived = len(self._round_ranks)
@@ -234,16 +360,29 @@ class SyncServer:
             self.w_ema *= self.ema_decay
             self.w_ema += (1.0 - self.ema_decay) * self.w_global.astype(np.float64)
 
-        self.round_reply[rid] = (out_dtype, out_scale, out_bytes)
+        self.rounds_completed += 1
+        self.global_steps += n_arrived * self.steps_per_worker_round
+        self._round_ranks.clear()
+        self.cur_round = rid + 1
+
+        reached_target = self.target_rounds > 0 and self.rounds_completed >= self.target_rounds
+        if reached_target:
+            self._done_all = True
+            self.round_reply[rid] = (MSG_DONE, DTYPE_FP32, 1.0, self.w_global.tobytes())
+        else:
+            self.round_reply[rid] = (MSG_SYNC, out_dtype, out_scale, out_bytes)
+
         for old in list(self.round_reply.keys()):
             if old < rid - 4:
                 del self.round_reply[old]
-        self._round_ranks.clear()
-        self.cur_round = rid + 1
-        self.rounds_completed += 1
         if self._round_first_t is not None:
             self.round_times_ms.append((time.perf_counter() - self._round_first_t) * 1000.0)
             self._round_first_t = None
+
+        if reached_target:
+            self._maybe_schedule_checkpoint_locked(force_tag="final")
+        else:
+            self._maybe_schedule_checkpoint_locked()
         self._cond.notify_all()
 
     def _handle_client(self, conn: socket.socket) -> None:
@@ -262,25 +401,38 @@ class SyncServer:
                     self.w_global = init_w
                     self.w_ema = init_w.astype(np.float64)
                     self._round_sum = np.zeros_like(init_w, dtype=np.float32)
-                self.active_ranks.add(rank)
-                self.seen_ranks.add(rank)
-                if self._hello_first_t is None:
-                    self._hello_first_t = time.perf_counter()
-                if not self._hello_released and len(self.seen_ranks) >= self.world_size:
-                    self._hello_released = True
+                if self._done_all:
+                    w_snap = self.w_global.tobytes()
+                    cur_r = self.cur_round
+                    self.done_ranks.add(rank)
+                    _done_now = True
+                else:
+                    _done_now = False
+                    self.active_ranks.add(rank)
+                    self.seen_ranks.add(rank)
+                    if len(self.seen_ranks) >= self.world_size:
+                        self._started_all = True
+                    if self._hello_first_t is None:
+                        self._hello_first_t = time.perf_counter()
+                    if not self._hello_released and len(self.seen_ranks) >= self.world_size:
+                        self._hello_released = True
+                        self._cond.notify_all()
+                    elif not self._hello_released:
+                        deadline = self._hello_first_t + self.hello_timeout_s
+                        while not self._hello_released and not self._stop:
+                            rem = deadline - time.perf_counter()
+                            if rem <= 0:
+                                self._hello_released = True
+                                self._started_all = True
+                                self._cond.notify_all()
+                                break
+                            self._cond.wait(timeout=min(rem, 1.0))
+                    w_snap = self.w_global.tobytes()
+                    cur_r = self.cur_round
                     self._cond.notify_all()
-                elif not self._hello_released:
-                    deadline = self._hello_first_t + self.hello_timeout_s
-                    while not self._hello_released and not self._stop:
-                        rem = deadline - time.perf_counter()
-                        if rem <= 0:
-                            self._hello_released = True
-                            self._cond.notify_all()
-                            break
-                        self._cond.wait(timeout=min(rem, 1.0))
-                w_snap = self.w_global.tobytes()
-                cur_r = self.cur_round
-                self._cond.notify_all()
+            if _done_now:
+                _send_frame(conn, MSG_DONE, rank, cur_r, DTYPE_FP32, 1.0, w_snap)
+                return
             _send_frame(conn, MSG_HELLO, rank, cur_r, DTYPE_FP32, 1.0, w_snap)
 
             while not self._stop:
@@ -296,41 +448,61 @@ class SyncServer:
                 if msg_type != MSG_SYNC:
                     continue
                 delta = _decode_delta(payload, dtype, scale)
-                catchup_snap = None
-                catchup_r = 0
+                catchup_msg = None
+                reply = None
                 with self._cond:
-                    while rid > self.cur_round and not self._stop:
-                        self._cond.wait(timeout=0.5)
-                    if rid < self.cur_round:
-                        catchup_snap = self.w_global.tobytes()
-                        catchup_r = self.cur_round
+                    if self._done_all:
+                        catchup_msg = (MSG_DONE, self.cur_round, self.w_global.tobytes())
                     else:
-                        if self._round_first_t is None:
-                            self._round_first_t = time.perf_counter()
-                        if rank not in self._round_ranks:
-                            if not self._round_ranks:
-                                self._round_sum.fill(0.0)
-                            self._round_sum += delta
-                            self._round_ranks.add(rank)
-                        expected = max(1, len(self.active_ranks))
-                        need = self.world_size if not self.done_ranks else expected
-                        if len(self._round_ranks) >= need:
-                            self._finish_round_locked(rid)
+                        while rid > self.cur_round and not self._stop and not self._done_all:
+                            self._cond.wait(timeout=0.5)
+                        if self._done_all:
+                            catchup_msg = (MSG_DONE, self.cur_round, self.w_global.tobytes())
+                        elif rid < self.cur_round:
+                            catchup_msg = (MSG_HELLO, self.cur_round, self.w_global.tobytes())
                         else:
-                            deadline = time.perf_counter() + self.barrier_timeout_s
-                            while rid not in self.round_reply and not self._stop:
-                                rem = deadline - time.perf_counter()
-                                if rem <= 0:
-                                    if rid == self.cur_round and self._round_ranks:
-                                        self._finish_round_locked(rid)
-                                    break
-                                self._cond.wait(timeout=min(rem, 1.0))
-                        reply = self.round_reply.get(rid)
-                if catchup_snap is not None:
-                    _send_frame(conn, MSG_HELLO, rank, catchup_r, DTYPE_FP32, 1.0, catchup_snap)
+                            if self._round_first_t is None:
+                                self._round_first_t = time.perf_counter()
+                            if rank not in self._round_ranks:
+                                if not self._round_ranks:
+                                    self._round_sum.fill(0.0)
+                                self._round_sum += delta
+                                self._round_ranks.add(rank)
+                            expected = max(1, len(self.active_ranks))
+                            # Once initial hello barrier passed, never stall on preempted/missing ranks!
+                            need = expected if (self._started_all or self.done_ranks) else self.world_size
+                            if len(self._round_ranks) >= need:
+                                self._finish_round_locked(rid)
+                            else:
+                                deadline = time.perf_counter() + self.barrier_timeout_s
+                                while rid not in self.round_reply and not self._stop and not self._done_all:
+                                    rem = deadline - time.perf_counter()
+                                    if rem <= 0:
+                                        if rid == self.cur_round and self._round_ranks:
+                                            self._finish_round_locked(rid)
+                                        break
+                                    self._cond.wait(timeout=min(rem, 1.0))
+                            reply = self.round_reply.get(rid)
+                            if reply is None and self._done_all:
+                                catchup_msg = (MSG_DONE, self.cur_round, self.w_global.tobytes())
+                if catchup_msg is not None:
+                    c_type, c_r, c_bytes = catchup_msg
+                    _send_frame(conn, c_type, rank, c_r, DTYPE_FP32, 1.0, c_bytes)
+                    if c_type == MSG_DONE:
+                        with self._cond:
+                            self.active_ranks.discard(rank)
+                            self.done_ranks.add(rank)
+                            self._cond.notify_all()
+                        return
                 elif reply is not None:
-                    out_dtype, out_scale, out_bytes = reply
-                    _send_frame(conn, MSG_SYNC, rank, rid, out_dtype, out_scale, out_bytes)
+                    r_type, out_dtype, out_scale, out_bytes = reply
+                    _send_frame(conn, r_type, rank, rid, out_dtype, out_scale, out_bytes)
+                    if r_type == MSG_DONE:
+                        with self._cond:
+                            self.active_ranks.discard(rank)
+                            self.done_ranks.add(rank)
+                            self._cond.notify_all()
+                        return
         except (ConnectionError, OSError, ValueError):
             with self._cond:
                 if rank >= 0:
@@ -347,13 +519,21 @@ class SyncServer:
     def serve_forever(self) -> None:
         self._srv.settimeout(1.0)
         threads: list[threading.Thread] = []
+        done_since: Optional[float] = None
         try:
             while not self._stop:
                 try:
                     conn, _ = self._srv.accept()
                 except socket.timeout:
                     with self._lock:
-                        if len(self.done_ranks) >= self.world_size and not self.active_ranks:
+                        if self._done_all:
+                            if not self.active_ranks:
+                                break
+                            if done_since is None:
+                                done_since = time.perf_counter()
+                            elif time.perf_counter() - done_since > 30.0:
+                                break
+                        elif len(self.done_ranks) >= self.world_size and not self.active_ranks:
                             break
                     continue
                 except OSError:
@@ -368,7 +548,19 @@ class SyncServer:
             except OSError:
                 pass
             for t in threads:
-                t.join(timeout=2.0)
+                t.join(timeout=5.0)
+            # Ensure final checkpoint is flushed before returning
+            if self.checkpoint_dir is not None and self.w_global is not None:
+                if not any(c["tag"] == "final" for c in self.saved_checkpoints):
+                    with self._lock:
+                        self._maybe_schedule_checkpoint_locked(force_tag="final")
+            for fut in self._ckpt_futs:
+                try:
+                    fut.result(timeout=120.0)
+                except Exception as exc:
+                    print(f"[SyncServer] checkpoint flush error: {exc}", flush=True)
+            if self._ckpt_exec is not None:
+                self._ckpt_exec.shutdown(wait=True)
 
     def stop(self) -> None:
         with self._cond:
@@ -387,12 +579,14 @@ class SyncServer:
             p50_ms = float(np.median(self.round_times_ms)) if self.round_times_ms else 0.0
             return {
                 "rounds_completed": self.rounds_completed,
+                "global_steps": self.global_steps,
                 "done_ranks": len(self.done_ranks),
                 "seen_ranks": len(self.seen_ranks),
                 "avg_barrier_ms": round(avg_ms, 2),
                 "p50_barrier_ms": round(p50_ms, 2),
                 "sha256": sha,
                 "l2": round(l2, 6),
+                "checkpoints": list(self.saved_checkpoints),
             }
 
 
@@ -421,6 +615,7 @@ class SyncClient:
         self.w_global: Optional[np.ndarray] = None
         self.w_snap: Optional[np.ndarray] = None
         self.next_round = 1
+        self.done = False
         self.sync_times_ms: list[float] = []
         self.net_times_ms: list[float] = []
 
@@ -444,18 +639,23 @@ class SyncClient:
                 time.sleep(0.5)
         raise RuntimeError(f"SyncClient rank {self.rank} failed to connect to {self.host}:{self.port}: {last_err}")
 
-    def handshake(self, save_fn, load_fn) -> None:
+    def handshake(self, save_fn, load_fn) -> bool:
+        """Returns False if server already reached target_rounds (MSG_DONE)."""
         save_fn(str(self.shm_path))
         init_w = np.fromfile(self.shm_path, dtype=np.float32)
         _send_frame(self._sock, MSG_HELLO, self.rank, 0, DTYPE_FP32, 1.0, init_w.tobytes())
         msg_type, _, cur_r, _, _, payload = _recv_frame(self._sock)
-        if msg_type != MSG_HELLO:
+        if msg_type not in (MSG_HELLO, MSG_DONE):
             raise RuntimeError(f"unexpected handshake reply {msg_type}")
         self.w_global = np.frombuffer(payload, dtype=np.float32).copy()
         self.w_snap = self.w_global.copy()
         self.next_round = int(cur_r)
         self.w_global.tofile(self.shm_path)
         load_fn(str(self.shm_path))
+        if msg_type == MSG_DONE:
+            self.done = True
+            return False
+        return True
 
     def _roundtrip(self, rid: int, delta: np.ndarray) -> tuple[int, int, int, float, bytes, float]:
         t0 = time.perf_counter()
@@ -468,7 +668,11 @@ class SyncClient:
     def _apply_reply(self, reply: tuple[int, int, int, float, bytes, float], expected_rid: int) -> None:
         msg_type, reply_rid, r_dtype, r_scale, r_payload, net_ms = reply
         self.net_times_ms.append(net_ms)
-        if msg_type == MSG_HELLO:
+        if msg_type == MSG_DONE:
+            self.w_global = np.frombuffer(r_payload, dtype=np.float32).copy()
+            self.next_round = int(reply_rid)
+            self.done = True
+        elif msg_type == MSG_HELLO:
             self.w_global = np.frombuffer(r_payload, dtype=np.float32).copy()
             self.next_round = int(reply_rid)
         elif msg_type == MSG_SYNC:
@@ -479,6 +683,8 @@ class SyncClient:
             raise RuntimeError(f"unexpected sync reply {msg_type}")
 
     def sync(self, save_fn, load_fn) -> float:
+        if self.done:
+            return 0.0
         t0 = time.perf_counter()
         save_fn(str(self.shm_path))
         w_local = np.fromfile(self.shm_path, dtype=np.float32)
@@ -495,13 +701,18 @@ class SyncClient:
             self.sync_times_ms.append(dt_ms)
             return dt_ms
 
-        # 1-round pipelined Streaming DiLoCo:
-        # delta_new contains ONLY local updates since w_snap (zero double-counting!)
         delta_new = w_local - self.w_snap
         if self._inflight is not None:
             reply = self._inflight.result()
             self._apply_reply(reply, self._inflight_rid)
             self._inflight = None
+            if self.done:
+                self.w_global.tofile(self.shm_path)
+                load_fn(str(self.shm_path))
+                self.w_snap = self.w_global.copy()
+                dt_ms = (time.perf_counter() - t0) * 1000.0
+                self.sync_times_ms.append(dt_ms)
+                return dt_ms
             w_merged = self.w_global + delta_new
             w_merged.tofile(self.shm_path)
             load_fn(str(self.shm_path))
@@ -523,7 +734,7 @@ class SyncClient:
             reply = self._inflight.result()
             self._apply_reply(reply, self._inflight_rid)
             self._inflight = None
-        if has_unsynced_updates:
+        if has_unsynced_updates and not self.done:
             save_fn(str(self.shm_path))
             w_local = np.fromfile(self.shm_path, dtype=np.float32)
             delta_tail = w_local - self.w_snap
@@ -544,10 +755,11 @@ class SyncClient:
             self._inflight = None
         if self._bg_exec is not None:
             self._bg_exec.shutdown(wait=False)
-        try:
-            _send_frame(self._sock, MSG_BYE, self.rank, self.next_round, DTYPE_FP32, 1.0, b"")
-        except OSError:
-            pass
+        if not self.done:
+            try:
+                _send_frame(self._sock, MSG_BYE, self.rank, self.next_round, DTYPE_FP32, 1.0, b"")
+            except OSError:
+                pass
         try:
             self._sock.close()
         except OSError:
@@ -567,14 +779,15 @@ class SyncClient:
         mode = "pipelined" if self.pipelined else "sync"
         return (
             f"[ELASTIC_CHECK] rank={self.rank} mode={mode} rounds={len(self.net_times_ms)} "
-            f"avg_stall_ms={avg_stall:.2f} avg_net_ms={avg_net:.2f} sha256={sha} l2={l2:.6f}"
+            f"done={int(self.done)} avg_stall_ms={avg_stall:.2f} avg_net_ms={avg_net:.2f} sha256={sha} l2={l2:.6f}"
         )
 
 
 def _selftest() -> None:
-    """Verify bit-exact sha256 identity across 4 concurrent workers for sync & pipelined modes."""
+    """Verify bit-exact sha256 across sync/pipelined, preemption+rejoin, target_rounds, and checkpoint resume."""
     import tempfile
 
+    # 1. Basic 4-worker parity across modes and dtypes
     for mode in ("sync", "pipelined"):
         for dtype in ("fp32", "fp16s", "int8s"):
             pipelined = (mode == "pipelined")
@@ -584,32 +797,25 @@ def _selftest() -> None:
             )
             t_srv = threading.Thread(target=srv.serve_forever, daemon=True)
             t_srv.start()
-            rng_init = np.random.default_rng(42).standard_normal(4_100_000).astype(np.float32)
+            rng_init = np.random.default_rng(42).standard_normal(500_000).astype(np.float32)
 
             def run_worker(rank: int) -> tuple[str, float, float]:
                 rng = np.random.default_rng(100 + rank)
                 w = rng_init.copy() if rank == 0 else np.zeros_like(rng_init)
                 with tempfile.TemporaryDirectory() as td:
                     shm = os.path.join(td, f"w{rank}.bin")
-
-                    def save_fn(p: str) -> None:
-                        w.tofile(p)
-
+                    def save_fn(p: str) -> None: w.tofile(p)
                     def load_fn(p: str) -> None:
                         nonlocal w
                         w = np.fromfile(p, dtype=np.float32)
-
                     cli = SyncClient(
                         host="127.0.0.1", port=srv.bound_port, rank=rank,
                         token="testtoken1234", dtype=dtype, shm_path=shm, pipelined=pipelined,
                     )
                     cli.handshake(save_fn, load_fn)
-                    for step in range(4):
+                    for _ in range(4):
                         w = w + rng.standard_normal(w.size).astype(np.float32) * 1e-3
-                        if pipelined:
-                            time.sleep(0.08)  # simulate GPU compute overlapping background TCP
                         cli.sync(save_fn, load_fn)
-                    # Add partial tail update and verify finalize flushes cleanly
                     w = w + rng.standard_normal(w.size).astype(np.float32) * 1e-3
                     cli.finalize(save_fn, load_fn, has_unsynced_updates=True)
                     sha = hashlib.sha256(w.tobytes()).hexdigest()[:16]
@@ -625,10 +831,72 @@ def _selftest() -> None:
             st = srv.stats()
             assert len(shas) == 1 and next(iter(shas)) == st["sha256"], f"SHA mismatch {shas} vs {st}"
             assert st["rounds_completed"] == 5, f"expected 5 rounds, got {st}"
-            print(
-                f"SELFTEST {mode:9s} {dtype:5s} PASS: 4 workers bit-exact sha256={st['sha256']} "
-                f"stall={outs[0][1]:.1f}ms net={outs[0][2]:.1f}ms barrier={st['avg_barrier_ms']:.1f}ms"
-            )
+            print(f"SELFTEST {mode:9s} {dtype:5s} PASS: sha256={st['sha256']} rounds={st['rounds_completed']}")
+
+    # 2. Preemption + Rejoin + target_rounds + Coordinator checkpoint save/resume
+    with tempfile.TemporaryDirectory() as ckpt_td:
+        ckpt_dir = Path(ckpt_td) / "ckpts"
+        rng_init = np.random.default_rng(99).standard_normal(250_000).astype(np.float32)
+        srv = SyncServer(
+            host="127.0.0.1", port=0, world_size=4, token="preempttok",
+            dtype="fp16s", outer_lr=0.7, outer_mom=0.85, hello_barrier=True,
+            target_rounds=6, steps_per_worker_round=1_000_000,
+            checkpoint_dir=ckpt_dir, checkpoint_every_rounds=3,
+            sidecar_template={"schema": 1, "config": {"weights": "live"}},
+        )
+        t_srv = threading.Thread(target=srv.serve_forever, daemon=True)
+        t_srv.start()
+
+        def run_with_preempt(rank: int) -> str:
+            rng = np.random.default_rng(200 + rank)
+            w = rng_init.copy()
+            with tempfile.TemporaryDirectory() as td:
+                shm = os.path.join(td, f"w{rank}.bin")
+                def save_fn(p: str) -> None: w.tofile(p)
+                def load_fn(p: str) -> None:
+                    nonlocal w
+                    w = np.fromfile(p, dtype=np.float32)
+                cli = SyncClient(
+                    host="127.0.0.1", port=srv.bound_port, rank=rank,
+                    token="preempttok", dtype="fp16s", shm_path=shm, pipelined=True,
+                )
+                cli.handshake(save_fn, load_fn)
+                for step in range(20):
+                    if cli.done:
+                        break
+                    # Simulate rank 2 getting abruptly preempted after round 2, then rejoining!
+                    if rank == 2 and step == 2:
+                        cli._sock.close()
+                        time.sleep(0.15)
+                        cli = SyncClient(
+                            host="127.0.0.1", port=srv.bound_port, rank=rank,
+                            token="preempttok", dtype="fp16s", shm_path=shm, pipelined=True,
+                        )
+                        if not cli.handshake(save_fn, load_fn):
+                            break
+                    w = w + rng.standard_normal(w.size).astype(np.float32) * 1e-3
+                    time.sleep(0.02)
+                    cli.sync(save_fn, load_fn)
+                cli.finalize(save_fn, load_fn, has_unsynced_updates=False)
+                sha = hashlib.sha256(w.tobytes()).hexdigest()[:16]
+                cli.close()
+                return sha
+
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            shas = set(ex.map(run_with_preempt, range(4)))
+        t_srv.join(timeout=10.0)
+        st = srv.stats()
+        assert len(shas) == 1 and next(iter(shas)) == st["sha256"], f"Preempt SHA mismatch {shas} vs {st}"
+        assert st["rounds_completed"] == 6, f"expected 6 rounds, got {st}"
+        assert (ckpt_dir / "policy-final-ema.bin").is_file() and (ckpt_dir / "coord_state.npz").is_file()
+        # Verify resume restores exact weights & round count
+        srv2 = SyncServer(
+            host="127.0.0.1", port=0, world_size=4, token="preempttok",
+            resume_state_path=ckpt_dir / "coord_state.npz", target_rounds=10,
+        )
+        assert srv2.rounds_completed == 6 and srv2.stats()["sha256"] == st["sha256"]
+        srv2.stop()
+        print(f"SELFTEST preemption+rejoin+ckpt+resume PASS: sha256={st['sha256']} rounds={st['rounds_completed']} ckpts={len(st['checkpoints'])}")
 
 
 if __name__ == "__main__":

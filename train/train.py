@@ -1561,10 +1561,11 @@ def main():
             backend.nbytes = initial.stat().st_size
             _C.load_weights(trainer, resume['checkpoint'])  # also restarts the EMA at these weights
             if elastic_client is not None:
-                elastic_client.handshake(
+                if not elastic_client.handshake(
                     lambda p: _C.save_weights(trainer, p),
                     lambda p: _C.load_weights(trainer, p),
-                )
+                ):
+                    stop = True
             # Runs saved before momentum was persisted resume with it cold.
             momentum = resume.get('momentum')
             if momentum and Path(momentum).is_file():
@@ -1620,10 +1621,11 @@ def main():
             if a.init_weights:
                 _C.load_weights(trainer, str(a.init_weights.resolve()))
             if elastic_client is not None:
-                elastic_client.handshake(
+                if not elastic_client.handshake(
                     lambda p: _C.save_weights(trainer, p),
                     lambda p: _C.load_weights(trainer, p),
-                )
+                ):
+                    stop = True
             if is_master:
                 initial = save()
             else:
@@ -1635,10 +1637,11 @@ def main():
             for bank in range(a.banks):
                 backend.load_frozen_bank(trainer, bank, str(initial))
             rank_pool_dir.mkdir(parents=True, exist_ok=True)
+            eff_world = ddp_world_size * max(1, a.sync_world)
             pool = native_selfplay.state(rank_pool_dir, str(initial), policy_banks, vector.historical_per_bank, trainer.global_step,
                                          max_size=a.pool_size, min_games=a.min_games,
-                                         snapshot_interval=max(1, round(a.snapshot_interval*native_per_learner/ddp_world_size)),
-                                         opp_timeout_steps=max(1, round(a.opponent_timeout*native_per_learner/ddp_world_size)),
+                                         snapshot_interval=max(1, round(a.snapshot_interval*native_per_learner/eff_world)),
+                                         opp_timeout_steps=max(1, round(a.opponent_timeout*native_per_learner/eff_world)),
                                          pfsp_p=a.pfsp_p, seed=a.pool_seed + effective_rank * 1009, league=league_opponents,
                                          bank_groups=bank_groups, window=a.pfsp_window)
             ledger = native_selfplay.members(str(initial), league_opponents)
@@ -1966,6 +1969,8 @@ def main():
                         lambda p: _C.save_weights(trainer, p),
                         lambda p: _C.load_weights(trainer, p),
                     )
+                    if elastic_client.done:
+                        stop = True
                 elapsed = elapsed_before + time.monotonic()-training_started
                 # Snapshots, PFSP draws and bank retirements from this rollout's finished games.
                 before_pool = native_selfplay.summary(pool, ledger, saturation=False)  # feeds events() only
@@ -2024,7 +2029,7 @@ def main():
                 elastic_client.finalize(
                     lambda p: _C.save_weights(trainer, p),
                     lambda p: _C.load_weights(trainer, p),
-                    has_unsynced_updates=(update_index % a.sync_every != 0),
+                    has_unsynced_updates=(not elastic_client.done and update_index % a.sync_every != 0),
                 )
                 print(elastic_client.check_summary(), flush=True)
             final = save()

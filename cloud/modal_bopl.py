@@ -406,9 +406,20 @@ def _ensure_xl_pool(
             "--grow-xl", "--grow-noise", "0.005", "--seed", "77",
         ])
 
-    if not xl_pool_json.exists():
-        print(f"[XL] Converting 45-member h512 pool -> {tag} (noise=0.0)...", flush=True)
-        src_league = json.loads(Path("/app/league/train_pool_v5_h512.json").read_text())
+    src_league = json.loads(Path("/app/league/train_pool_v5_h512.json").read_text())
+    need_pool_rebuild = not xl_pool_json.exists()
+    if not need_pool_rebuild:
+        try:
+            cur_xl = json.loads(xl_pool_json.read_text())
+            cur_names = [m.get("name") for m in cur_xl.get("members", [])]
+            src_names = [m.get("name") for m in src_league.get("members", [])]
+            if cur_names != src_names:
+                need_pool_rebuild = True
+        except Exception:
+            need_pool_rebuild = True
+
+    if need_pool_rebuild:
+        print(f"[XL] Syncing {len(src_league['members'])}-member h512 pool -> {tag} (noise=0.0)...", flush=True)
         new_members = []
         for row in src_league["members"]:
             if not row.get("path"):
@@ -2195,11 +2206,14 @@ def run_ablation_arm(
 
     pa = gpu_eval.parse_participant(str(final_ema_vol), device="cuda", use_bf16=True)
     extras = {}
-    for ename, opp, pairs, b_kits in (
-        ("vs_init_41b", init_ckpt, 500, None),
+    extra_matchups = [
+        (f"vs_{Path(init_ckpt).stem}", init_ckpt, 500, None),
         ("vs_l2_me30_missile", "/vol/pool_bins/l2-me30-missile.bin", 250, [[10, 4, 2]]),
         ("vs_w4_missile_curve", "/vol/pool_bins/v5-exp-missile-curve-w4-d9.bin", 250, [[10, 4, 2], [10, 14, 2], [10, 11, 14], [10, 6, 31]]),
-    ):
+    ]
+    if init_ckpt != "/vol/checkpoints/v5_41b_s3_ema.bin":
+        extra_matchups.insert(1, ("vs_v5_41b_s3_ema", "/vol/checkpoints/v5_41b_s3_ema.bin", 300, None))
+    for ename, opp, pairs, b_kits in extra_matchups:
         if not Path(opp).exists():
             continue
         extras[ename] = gpu_eval.evaluate_matchup(
@@ -2217,17 +2231,17 @@ def run_ablation_arm(
             flush=True,
         )
 
-    # Copy scorecard summary + atlas (skip bulky per-game jsonl on volume unless needed; keep summary + atlas!)
+    # Copy scorecard.json + atlas (skip bulky per-game jsonl on volume unless needed)
     sc_vol = arm_vol / "scorecard"
     sc_vol.mkdir(parents=True, exist_ok=True)
-    for fname in ("summary.json", "atlas.md", "atlas.json"):
+    for fname in ("scorecard.json", "atlas.md", "atlas.json"):
         p = sc_dir / fname
         if p.exists():
             shutil.copy2(p, sc_vol / fname)
 
     elapsed_s = time.perf_counter() - t_all
-    est_cost = (elapsed_s / 3600.0) * _hourly_cost(gpu_label, cpus, 48.0)
-    sc_summary = json.loads((sc_dir / "summary.json").read_text()) if (sc_dir / "summary.json").exists() else {}
+    est_cost = (elapsed_s / 3600.0) * _hourly_cost(gpu_label, cpus, 64.0)
+    sc_summary = json.loads((sc_dir / "scorecard.json").read_text()) if (sc_dir / "scorecard.json").exists() else {}
     summary = {
         "arm": arm,
         "run_tag": run_tag,
@@ -2384,7 +2398,7 @@ def run_exploiter(
     }
     passed = all(checks.values())
     elapsed_s = time.perf_counter() - t0
-    est_cost = (elapsed_s / 3600.0) * _hourly_cost(gpu_label, cpus, 32.0)
+    est_cost = (elapsed_s / 3600.0) * _hourly_cost(gpu_label, cpus, 48.0)
 
     dst_bin = out_vol / f"{member}.bin"
     shutil.copy2(ema, dst_bin)
@@ -2416,6 +2430,371 @@ def run_exploiter(
 
 
 # ---------------------------------------------------------------------------
+# 4. Production Multi-Container Elastic Streaming DiLoCo Trainer & Live Eval
+# ---------------------------------------------------------------------------
+
+@app.function(
+    image=bopl_image,
+    volumes={"/vol": vol},
+    timeout=3600,
+    memory=49152,
+    retries=modal.Retries(max_retries=3, initial_delay=3.0),
+)
+def eval_checkpoint(
+    ckpt_path: str,
+    init_ckpt: str,
+    out_vol_dir: str,
+    gpu_label: str = "RTX-PRO-6000",
+    cpus: float = 16.0,
+    tag: str = "eval",
+    global_steps: int = 0,
+) -> dict[str, Any]:
+    """Run full 5,500-game held-out scorecard + targeted H2H matchups for any checkpoint on /vol."""
+    info = _setup_container(cpus)
+    env = info["env"].copy()
+    env["BOPL_QUIET_OVERFLOW"] = "1"
+    t0 = time.perf_counter()
+
+    work_dir = Path(f"/tmp/eval_{tag}_{os.getpid()}")
+    shutil.rmtree(work_dir, ignore_errors=True)
+    sc_dir = work_dir / "scorecard"
+    eval_threads = max(8, int(round(cpus * 1.5)))
+
+    subprocess.run(
+        [
+            sys.executable, "/app/eval/scorecard.py", "run",
+            "--candidate", ckpt_path,
+            "--out", str(sc_dir),
+            "--slots", "256",
+            "--threads", str(eval_threads),
+            "--no-search",
+        ],
+        cwd="/app", env=env, check=True,
+    )
+
+    sys.path[:0] = ["/app/eval", "/app/league", "/app/native/tools"]
+    import gpu_eval
+
+    pa = gpu_eval.parse_participant(ckpt_path, device="cuda", use_bf16=True)
+    extras: dict[str, Any] = {}
+    matchups = [
+        (f"vs_{Path(init_ckpt).stem}", init_ckpt, 400, None),
+        ("vs_v5_54b_s4_ema", "/vol/checkpoints/v5_54b_s4_ema.bin", 400, None),
+        ("vs_l2_me30_missile", "/vol/pool_bins/l2-me30-missile.bin", 250, [[10, 4, 2]]),
+        ("vs_w4_missile_curve", "/vol/pool_bins/v5-exp-missile-curve-w4-d9.bin", 250, [[10, 4, 2], [10, 14, 2], [10, 11, 14], [10, 6, 31]]),
+    ]
+    seen_opps: set[str] = set()
+    for ename, opp, pairs, b_kits in matchups:
+        if not Path(opp).exists() or opp in seen_opps:
+            continue
+        seen_opps.add(opp)
+        extras[ename] = gpu_eval.evaluate_matchup(
+            ckpt_path, opp,
+            pairs=pairs, seed_base=710001,
+            swap_kits=(b_kits is None), b_kits=b_kits,
+            n_slots=256, n_threads=eval_threads,
+            pa_loaded=pa,
+        )
+
+    sc_summary = json.loads((sc_dir / "scorecard.json").read_text()) if (sc_dir / "scorecard.json").exists() else {}
+    out_dir = Path(out_vol_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for fname in ("scorecard.json", "atlas.md", "atlas.json"):
+        p = sc_dir / fname
+        if p.exists():
+            shutil.copy2(p, out_dir / fname)
+
+    elapsed_s = time.perf_counter() - t0
+    est_cost = (elapsed_s / 3600.0) * _hourly_cost(gpu_label, cpus, 48.0)
+
+    hl = sc_summary.get("headlines") or {}
+    cells = sc_summary.get("cells") or {}
+    k2 = (cells.get("k2-all") or {}).get("score")
+    k2_ho = (cells.get("k2-heldout") or {}).get("score")
+    k2_sp = (cells.get("k2-space") or {}).get("score")
+    r2 = (cells.get("r2-all") or {}).get("score")
+    all_cells = (hl.get("all_cells") or {}).get("score")
+    neural_panel = (hl.get("neural_panel") or {}).get("score")
+    scripted_sc = (hl.get("scripted") or {}).get("score")
+    vs_init = (extras.get(f"vs_{Path(init_ckpt).stem}") or {}).get("score")
+
+    rec = {
+        "tag": tag,
+        "global_steps": global_steps,
+        "ckpt_path": ckpt_path,
+        "vs_k2": k2,
+        "vs_k2_heldout": k2_ho,
+        "vs_k2_space": k2_sp,
+        "vs_r2": r2,
+        "all_cells": all_cells,
+        "neural_panel": neural_panel,
+        "scripted": scripted_sc,
+        "vs_init": vs_init,
+        "elapsed_s": round(elapsed_s, 1),
+        "est_usd": round(est_cost, 3),
+        "scorecard": sc_summary,
+        "extras": extras,
+    }
+    (out_dir / "eval_summary.json").write_text(json.dumps(rec, indent=2) + "\n")
+    vol.commit()
+    print(
+        f"[EVAL {tag} @ {global_steps/1e9:5.1f}B] k2={k2} (ho={k2_ho} sp={k2_sp}) R2={r2} "
+        f"all={all_cells} neural={neural_panel} scripted={scripted_sc} vs_init={vs_init} "
+        f"({elapsed_s:.0f}s, ~${est_cost:.2f})",
+        flush=True,
+    )
+    return rec
+
+
+@app.function(
+    image=bopl_image,
+    volumes={"/vol": vol},
+    cpu=8.0,
+    memory=16384,
+    timeout=36000,
+)
+def elastic_train_coordinator(
+    *,
+    run_tag: str,
+    phase: str,
+    world_size: int,
+    token: str,
+    init_ckpt: str,
+    target_global_steps: int,
+    workers_per_gpu: int,
+    sync_every: int,
+    dtype: str,
+    outer_lr: float,
+    outer_mom: float,
+    ema_decay: float,
+    ckpt_every_steps: int,
+    eval_every_steps: int,
+    eval_gpu: str,
+    single_slot_only: int,
+    no_idle_hold: int,
+    addr_q: modal.Queue,
+) -> dict[str, Any]:
+    """Preemption-resilient CPU coordinator for large-scale Elastic Streaming DiLoCo training."""
+    vol.reload()
+    sys.path.insert(0, "/app/train")
+    import elastic_sync
+
+    # Learner decisions per worker per update (historical_every=2 -> 1.5 * workers * 128)
+    learner_batch_per_worker = (workers_per_gpu * 3 // 2) * 128
+    steps_per_worker_round = sync_every * learner_batch_per_worker
+    steps_per_global_round = world_size * steps_per_worker_round
+    target_rounds = max(1, round(target_global_steps / steps_per_global_round))
+    ckpt_every_rounds = max(1, round(ckpt_every_steps / steps_per_global_round)) if ckpt_every_steps > 0 else 0
+
+    phase_vol = Path(f"/vol/scale_runs/{run_tag}/{phase}")
+    ckpt_dir = phase_vol / "checkpoints"
+    evals_dir = phase_vol / "evals"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    evals_dir.mkdir(parents=True, exist_ok=True)
+
+    sidecar_p = Path(init_ckpt + ".json")
+    sidecar_template = json.loads(sidecar_p.read_text()) if sidecar_p.is_file() else {"schema": 1, "config": {}}
+    if isinstance(sidecar_template.get("config"), dict):
+        if single_slot_only:
+            sidecar_template["config"]["single_slot_only"] = 1
+        if no_idle_hold:
+            sidecar_template["config"]["no_idle_hold"] = 1
+
+    resume_state = ckpt_dir / "coord_state.npz"
+    next_eval_steps = eval_every_steps if eval_every_steps > 0 else 0
+    eval_calls: list[Any] = []
+    t0 = time.perf_counter()
+
+    def _on_ckpt(rec: dict) -> None:
+        nonlocal next_eval_steps
+        vol.commit()
+        g_steps = rec["global_steps"]
+        dt = max(time.perf_counter() - t0, 1.0)
+        print(
+            f"[ELASTIC {run_tag}/{phase}] CKPT {rec['tag']} | round={rec['rounds_completed']}/{target_rounds} "
+            f"| steps={g_steps/1e9:.2f}B | avg_sps={g_steps/dt/1e6:.2f}M | sha={rec['sha256']}",
+            flush=True,
+        )
+        should_eval = (eval_every_steps > 0) and (
+            (next_eval_steps > 0 and g_steps >= next_eval_steps) or rec["tag"] == "final"
+        )
+        if should_eval:
+            if next_eval_steps > 0:
+                while next_eval_steps <= g_steps:
+                    next_eval_steps += eval_every_steps
+            ev_fn = eval_checkpoint.with_options(gpu=eval_gpu, cpu=16.0, memory=49152)
+            ev_out = str(evals_dir / rec["tag"])
+            eval_calls.append(
+                ev_fn.spawn(rec["ema_path"], init_ckpt, ev_out, eval_gpu, 16.0, rec["tag"], g_steps)
+            )
+            print(f"[ELASTIC {run_tag}/{phase}] Spawned async GPU scorecard eval for {rec['tag']}", flush=True)
+
+    srv = elastic_sync.SyncServer(
+        host="0.0.0.0",
+        port=29500,
+        world_size=world_size,
+        token=token,
+        dtype=dtype,
+        outer_lr=outer_lr,
+        outer_mom=outer_mom,
+        ema_decay=ema_decay,
+        hello_barrier=True,
+        hello_timeout_s=300.0,
+        barrier_timeout_s=90.0,
+        target_rounds=target_rounds,
+        steps_per_worker_round=steps_per_worker_round,
+        checkpoint_dir=ckpt_dir,
+        checkpoint_every_rounds=ckpt_every_rounds,
+        sidecar_template=sidecar_template,
+        init_weights_path=init_ckpt,
+        resume_state_path=(resume_state if resume_state.is_file() else None),
+        on_checkpoint=_on_ckpt,
+    )
+    with modal.forward(29500, unencrypted=True) as tunnel:
+        host, port = tunnel.tcp_socket
+        print(
+            f"[ELASTIC COORD {run_tag}/{phase}] world={world_size} target={target_global_steps/1e9:.1f}B "
+            f"({target_rounds} rounds @ {steps_per_global_round/1e6:.2f}M/round, ckpt every {ckpt_every_rounds} rounds) "
+            f"outer=({outer_lr},{outer_mom}) ema={ema_decay} dtype={dtype} listening on {host}:{port}",
+            flush=True,
+        )
+        addr_q.put((host, port))
+        srv.serve_forever()
+
+    st = srv.stats()
+    vol.commit()
+    eval_results = []
+    for c in eval_calls:
+        try:
+            eval_results.append(c.get())
+        except Exception as exc:
+            print(f"[ELASTIC COORD] eval failed: {exc}", flush=True)
+    st["evals"] = eval_results
+    st["final_ema"] = str(ckpt_dir / "policy-final-ema.bin")
+    st["final_live"] = str(ckpt_dir / "policy-final.bin")
+    (phase_vol / "coord_summary.json").write_text(json.dumps(st, indent=2) + "\n")
+    vol.commit()
+    print(f"[ELASTIC COORD {run_tag}/{phase}] COMPLETE: rounds={st['rounds_completed']} steps={st['global_steps']/1e9:.2f}B sha={st['sha256']}", flush=True)
+    return st
+
+
+@app.function(
+    image=bopl_image,
+    volumes={"/vol": vol},
+    timeout=36000,
+    memory=65536,
+    retries=modal.Retries(max_retries=10, initial_delay=5.0),
+)
+def elastic_train_worker(
+    *,
+    rank: int,
+    world_size: int,
+    sync_server: str,
+    token: str,
+    gpu_label: str,
+    cpus: float,
+    init_ckpt: str,
+    workers: int,
+    mb_div: int,
+    hidden: int,
+    ffn: int,
+    single_slot_only: int,
+    no_idle_hold: int,
+    lr: float,
+    adam_lr: float,
+    anneal_lr: int,
+    min_lr_ratio: float,
+    schedule_steps_per_worker: int,
+    entropy: float,
+    entropy_floor: float,
+    entropy_half_life: int,
+    head_scale: str,
+    sync_every: int,
+    sync_dtype: str,
+    sync_mode: str,
+    seed: int,
+) -> dict[str, Any]:
+    """Preemption-proof 1-GPU elastic worker (auto-rejoins coordinator with latest w_global on Modal retry)."""
+    info = _setup_container(cpus)
+    avail_vcpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else int(cpus * 2)
+    env = info["env"].copy()
+    env["BOPL_ENV_THREADS"] = str(min(info["env_threads"], max(4, avail_vcpus - 2)))
+    env["BOPL_QUIET_OVERFLOW"] = "1"
+    env["BOPL_ROLLOUT_BF16"] = "1"
+    env["BOPL_TRAIN_BF16"] = "1"
+    env["BOPL_SYNC_TOKEN"] = token
+    env.pop("BOPL_GPU_SPLIT", None)
+
+    ckpt_p = init_ckpt
+    pool_p = "/app/league/train_pool_v5_h512.json"
+    if hidden != 512 or ffn != 512:
+        _, pool_p = _ensure_xl_pool(
+            hidden=hidden, pre_ffn_dim=ffn, ffn_dim=ffn, critic_dim=ffn,
+            init_ckpt="/vol/checkpoints/v5_54b_s4_ema.bin", env=env,
+        )
+
+    out_dir = Path(f"/tmp/etrain_r{rank}_{os.getpid()}")
+    shutil.rmtree(out_dir, ignore_errors=True)
+    # Vary seed across retry attempts so a preempted & rejoined worker never replays identical games
+    run_seed = seed + (int(time.time()) % 997)
+    # Safety high --steps so coordinator MSG_DONE governs exact cluster termination
+    safety_steps = max(schedule_steps_per_worker * 3, 50_000_000_000)
+
+    cmd = [
+        sys.executable, "/app/train/train.py",
+        "--output", str(out_dir),
+        "--init-weights", ckpt_p,
+        "--steps", str(safety_steps),
+        "--schedule-steps", str(schedule_steps_per_worker),
+        "--seed", str(run_seed),
+        *_common_v5_args(
+            workers=workers, buffers=4, hidden=hidden,
+            pre_ffn_dim=ffn, ffn_dim=ffn, critic_dim=ffn,
+            pool_file=pool_p, minibatch_div=mb_div,
+        ),
+        "--anneal-lr", str(anneal_lr), "--min-lr-ratio", str(min_lr_ratio),
+        "--ema-decay", "0.9995",
+        "--entropy", str(entropy), "--entropy-floor", str(entropy_floor),
+        "--entropy-half-life", str(entropy_half_life),
+        "--entropy-head-scale", head_scale, "--entropy-free-rows", "1",
+        "--checkpoint-every", "100000000000", "--metrics-every", "200000000",
+        "--sync-server", sync_server,
+        "--sync-rank", str(rank),
+        "--sync-world", str(world_size),
+        "--sync-every", str(sync_every),
+        "--sync-dtype", sync_dtype,
+        "--sync-mode", sync_mode,
+    ]
+    # Override LR / Adam LR from _common_v5_args
+    cmd[cmd.index("--learning-rate") + 1] = str(lr)
+    cmd[cmd.index("--adam-lr") + 1] = str(adam_lr)
+    if single_slot_only:
+        cmd += ["--single-slot-only", "1"]
+    if no_idle_hold:
+        cmd += ["--no-idle-hold", "1"]
+
+    t0 = time.perf_counter()
+    proc = subprocess.run(cmd, cwd="/app", env=env, capture_output=True, text=True)
+    wall_s = time.perf_counter() - t0
+    if proc.returncode != 0:
+        err = ((proc.stderr or "") + "\n" + (proc.stdout or ""))[-1500:]
+        print(f"[ELASTIC TRAIN r={rank}] FAILED rc={proc.returncode}:\n{err}", flush=True)
+        raise RuntimeError(f"elastic_train_worker rank {rank} failed rc={proc.returncode}: {err}")
+
+    m = _parse_train_metrics(out_dir) if (out_dir / "metrics.jsonl").is_file() else {}
+    chk_line = next((l for l in (proc.stdout or "").splitlines() if "[ELASTIC_CHECK]" in l), "")
+    sha = chk_line.split("sha256=")[1].split()[0] if "sha256=" in chk_line else ""
+    stall_ms = float(chk_line.split("avg_stall_ms=")[1].split()[0]) if "avg_stall_ms=" in chk_line else 0.0
+    net_ms = float(chk_line.split("avg_net_ms=")[1].split()[0]) if "avg_net_ms=" in chk_line else 0.0
+    print(
+        f"[ELASTIC TRAIN r={rank:2d}/{world_size}] DONE wall={wall_s/60:.1f}m sps={m.get('steady_sps',0)/1e3:.1f}k "
+        f"stall={stall_ms:.1f}ms net={net_ms:.1f}ms sha={sha}",
+        flush=True,
+    )
+    return dict(rank=rank, ok=True, wall_s=round(wall_s, 1), stall_ms=stall_ms, net_ms=net_ms, sha256=sha, **m)
+
+
+# ---------------------------------------------------------------------------
 # Local CLI entrypoint (`modal run cloud/modal_bopl.py --mode ...`)
 # ---------------------------------------------------------------------------
 
@@ -2436,6 +2815,20 @@ def main(
     wave_tag: str = "w5",
     only: str = "",
     world: int = 8,
+    hidden: int = 512,
+    ffn: int = 512,
+    mb_div: int = 4,
+    sync_every: int = 8,
+    sync_dtype: str = "fp16s",
+    sync_mode: str = "pipelined",
+    outer_lr: float = 0.7,
+    outer_mom: float = 0.85,
+    lr: float = 0.00024,
+    adam_lr: float = 0.00012,
+    single_slot_only: int = 0,
+    no_idle_hold: int = 0,
+    ckpt_every: int = 5_000_000_000,
+    eval_every: int = 20_000_000_000,
 ):
     if mode == "bench":
         configs = [
@@ -2704,7 +3097,7 @@ def main(
             f"body={body_steps/1e9:.1f}B + anneal={anneal_steps/1e9:.1f}B, xl=h{xl_hidden}/ffn{xl_ffn}): {arm_list}",
             flush=True,
         )
-        fn = run_ablation_arm.with_options(gpu=gpu, cpu=cpu, memory=49152)
+        fn = run_ablation_arm.with_options(gpu=gpu, cpu=cpu, memory=65536)
         calls = [
             fn.spawn(
                 arm, gpu, cpu, workers, body_steps, anneal_steps,
@@ -2726,7 +3119,7 @@ def main(
             f"Launching {len(specs)} Wave-{wave_tag} exploiters in parallel on {gpu} (cpu={cpu}, w={workers}, steps={steps/1e9:.2f}B)",
             flush=True,
         )
-        fn = run_exploiter.with_options(gpu=gpu, cpu=cpu, memory=32768)
+        fn = run_exploiter.with_options(gpu=gpu, cpu=cpu, memory=49152)
         calls = [fn.spawn(s, gpu, cpu, workers, steps, init_ckpt, wave_tag) for s in specs]
         results = [call.get() for call in calls]
         out_local = ROOT / f"native/artifacts/rl/modal_swarm_{wave_tag}.json"
@@ -2737,5 +3130,110 @@ def main(
             f"\nSWARM {wave_tag} COMPLETE: {len(passed)}/{len(results)} PASSED (~${total_usd:.2f} total) -> {out_local}",
             flush=True,
         )
+
+    elif mode == "eval-ckpt":
+        print(f"Evaluating checkpoint {init_ckpt} on {gpu} (cpu={cpu}) -> /vol/evals/{run_tag}", flush=True)
+        res = eval_checkpoint.with_options(gpu=gpu, cpu=cpu, memory=49152).remote(
+            init_ckpt, "/vol/checkpoints/v5_54b_s4_ema.bin", f"/vol/evals/{run_tag}", gpu, cpu, run_tag, 0
+        )
+        out_local = ROOT / f"native/artifacts/rl/modal_eval_{run_tag}.json"
+        out_local.write_text(json.dumps(res, indent=2) + "\n")
+        print(f"Saved eval -> {out_local}", flush=True)
+
+    elif mode == "train-elastic":
+        # Production Elastic Multi-Container Streaming DiLoCo scale-up run (body + optional cosine cooldown)
+        head_scale_body = "0.015,1.8,0.25" if single_slot_only else "0.015,1.5,0.20"
+        head_scale_anneal = "0.015,1.4,0.20" if single_slot_only else "0.015,1.2,0.20"
+
+        def _run_elastic_phase(
+            phase_name: str,
+            phase_init: str,
+            total_steps: int,
+            *,
+            anneal: int,
+            min_lr: float,
+            ent: float,
+            ent_floor: float,
+            ent_hl: int,
+            h_scale: str,
+            ema_d: float,
+            seed_base: int,
+        ) -> dict[str, Any]:
+            token = secrets.token_hex(16)
+            sched_per_worker = max(1_000_000, total_steps // world)
+            print(
+                f"\n=== [ELASTIC TRAIN {run_tag}/{phase_name}] {world}x({gpu} + {cpu:.0f}c) "
+                f"h={hidden} ffn={ffn} w={workers} mb={mb_div} K={sync_every} {sync_dtype} {sync_mode} "
+                f"outer=({outer_lr},{outer_mom}) steps={total_steps/1e9:.1f}B anneal={anneal} ===",
+                flush=True,
+            )
+            with modal.Queue.ephemeral() as addr_q:
+                coord_call = elastic_train_coordinator.spawn(
+                    run_tag=run_tag, phase=phase_name, world_size=world, token=token,
+                    init_ckpt=phase_init, target_global_steps=total_steps,
+                    workers_per_gpu=workers, sync_every=sync_every, dtype=sync_dtype,
+                    outer_lr=outer_lr, outer_mom=outer_mom, ema_decay=ema_d,
+                    ckpt_every_steps=ckpt_every, eval_every_steps=eval_every,
+                    eval_gpu=gpu, single_slot_only=single_slot_only, no_idle_hold=no_idle_hold,
+                    addr_q=addr_q,
+                )
+                host, port = addr_q.get(timeout=240)
+                sync_addr = f"{host}:{port}"
+                print(f"[ELASTIC TRAIN {run_tag}/{phase_name}] Coordinator at {sync_addr}; spawning {world} workers...", flush=True)
+                w_fn = elastic_train_worker.with_options(gpu=gpu, cpu=cpu, memory=65536)
+                w_calls = [
+                    w_fn.spawn(
+                        rank=r, world_size=world, sync_server=sync_addr, token=token,
+                        gpu_label=gpu, cpus=cpu, init_ckpt=phase_init,
+                        workers=workers, mb_div=mb_div, hidden=hidden, ffn=ffn,
+                        single_slot_only=single_slot_only, no_idle_hold=no_idle_hold,
+                        lr=lr, adam_lr=adam_lr, anneal_lr=anneal, min_lr_ratio=min_lr,
+                        schedule_steps_per_worker=sched_per_worker,
+                        entropy=ent, entropy_floor=ent_floor, entropy_half_life=max(1, ent_hl // world),
+                        head_scale=h_scale, sync_every=sync_every, sync_dtype=sync_dtype,
+                        sync_mode=sync_mode, seed=seed_base,
+                    )
+                    for r in range(world)
+                ]
+                coord_res = coord_call.get()
+                w_res = []
+                for c in w_calls:
+                    try:
+                        w_res.append(c.get())
+                    except Exception as exc:
+                        w_res.append({"ok": False, "error": str(exc)})
+            return {"coord": coord_res, "workers": w_res}
+
+        out_summary: dict[str, Any] = {
+            "run_tag": run_tag, "gpu": gpu, "world": world, "cpu": cpu,
+            "hidden": hidden, "ffn": ffn, "workers": workers, "mb_div": mb_div,
+            "sync_every": sync_every, "sync_dtype": sync_dtype, "sync_mode": sync_mode,
+            "outer_lr": outer_lr, "outer_mom": outer_mom, "init_ckpt": init_ckpt,
+            "single_slot_only": single_slot_only, "no_idle_hold": no_idle_hold,
+        }
+        steps_per_global_round = world * sync_every * (workers * 3 // 2) * 128
+        cur_ckpt = init_ckpt
+        if body_steps > 0:
+            body_hl = min(4_000_000_000, max(300_000_000, body_steps // 15))
+            body_ema = 0.5 ** (steps_per_global_round / body_hl)
+            body_res = _run_elastic_phase(
+                "body", cur_ckpt, body_steps,
+                anneal=0, min_lr=1.0, ent=0.0008, ent_floor=0.00035, ent_hl=4_000_000_000,
+                h_scale=head_scale_body, ema_d=body_ema, seed_base=4101,
+            )
+            out_summary["body"] = body_res
+            cur_ckpt = body_res["coord"]["final_ema"]
+        if anneal_steps > 0:
+            anneal_hl = min(1_500_000_000, max(150_000_000, anneal_steps // 8))
+            anneal_ema = 0.5 ** (steps_per_global_round / anneal_hl)
+            anneal_res = _run_elastic_phase(
+                "anneal", cur_ckpt, anneal_steps,
+                anneal=1, min_lr=0.05, ent=0.0004, ent_floor=0.00018, ent_hl=3_000_000_000,
+                h_scale=head_scale_anneal, ema_d=anneal_ema, seed_base=4201,
+            )
+            out_summary["anneal"] = anneal_res
+        out_local = ROOT / f"native/artifacts/rl/modal_elastic_{run_tag}.json"
+        out_local.write_text(json.dumps(out_summary, indent=2) + "\n")
+        print(f"\nELASTIC SCALE RUN {run_tag} COMPLETE! Saved -> {out_local}", flush=True)
     else:
-        raise SystemExit(f"Unknown --mode {mode!r}; expected bench|arms|swarm")
+        raise SystemExit(f"Unknown --mode {mode!r}; expected bench|arms|swarm|eval-ckpt|train-elastic")
