@@ -2551,8 +2551,6 @@ def eval_checkpoint(
     volumes={"/vol": vol},
     cpu=8.0,
     memory=16384,
-    nonpreemptible=True,
-    i6pn=True,
     timeout=36000,
 )
 def elastic_train_coordinator(
@@ -2632,7 +2630,7 @@ def elastic_train_coordinator(
             print(f"[ELASTIC {run_tag}/{phase}] Spawned async GPU scorecard eval for {rec['tag']}", flush=True)
 
     srv = elastic_sync.SyncServer(
-        host="::",
+        host="0.0.0.0",
         port=29500,
         world_size=world_size,
         token=token,
@@ -2652,19 +2650,10 @@ def elastic_train_coordinator(
         resume_state_path=(resume_state if resume_state.is_file() else None),
         on_checkpoint=_on_ckpt,
     )
-    import contextlib
-    import socket as _sock
-
-    i6pn_ip = None
-    try:
-        i6pn_ip = _sock.getaddrinfo("i6pn.modal.local", None, _sock.AF_INET6)[0][4][0]
-    except OSError:
-        i6pn_ip = None
-
-    if i6pn_ip:
-        host, port = f"[{i6pn_ip}]", 29500
+    with modal.forward(29500, unencrypted=True) as tunnel:
+        host, port = tunnel.tcp_socket
         print(
-            f"[ELASTIC COORD {run_tag}/{phase}] i6pn=ON cloud={os.environ.get('MODAL_CLOUD_PROVIDER','?')} "
+            f"[ELASTIC COORD {run_tag}/{phase}] cloud={os.environ.get('MODAL_CLOUD_PROVIDER','?')} "
             f"region={os.environ.get('MODAL_REGION','?')} world={world_size} target={target_global_steps/1e9:.1f}B "
             f"({target_rounds} rounds @ {steps_per_global_round/1e6:.2f}M/round, ckpt every {ckpt_every_rounds} rounds) "
             f"outer=({outer_lr},{outer_mom}) ema={ema_decay:.6f} dtype={dtype} listening on {host}:{port}",
@@ -2672,18 +2661,6 @@ def elastic_train_coordinator(
         )
         addr_q.put((host, port))
         srv.serve_forever()
-    else:
-        with modal.forward(29500, unencrypted=True) as tunnel:
-            host, port = tunnel.tcp_socket
-            print(
-                f"[ELASTIC COORD {run_tag}/{phase}] i6pn=OFF(forward) cloud={os.environ.get('MODAL_CLOUD_PROVIDER','?')} "
-                f"region={os.environ.get('MODAL_REGION','?')} world={world_size} target={target_global_steps/1e9:.1f}B "
-                f"({target_rounds} rounds @ {steps_per_global_round/1e6:.2f}M/round, ckpt every {ckpt_every_rounds} rounds) "
-                f"outer=({outer_lr},{outer_mom}) ema={ema_decay:.6f} dtype={dtype} listening on {host}:{port}",
-                flush=True,
-            )
-            addr_q.put((host, port))
-            srv.serve_forever()
 
     st = srv.stats()
     vol.commit()
@@ -2707,7 +2684,6 @@ def elastic_train_coordinator(
     volumes={"/vol": vol},
     timeout=36000,
     memory=65536,
-    i6pn=True,
     retries=modal.Retries(max_retries=10, initial_delay=5.0),
 )
 def elastic_train_worker(
@@ -2802,7 +2778,7 @@ def elastic_train_worker(
     proc = subprocess.run(cmd, cwd="/app", env=env, capture_output=True, text=True)
     wall_s = time.perf_counter() - t0
     if proc.returncode != 0:
-        err = ((proc.stderr or "") + "\n" + (proc.stdout or ""))[-1500:]
+        err = (proc.stderr or proc.stdout or "")[-1800:]
         print(f"[ELASTIC TRAIN r={rank}] FAILED rc={proc.returncode}:\n{err}", flush=True)
         raise RuntimeError(f"elastic_train_worker rank {rank} failed rc={proc.returncode}: {err}")
 
@@ -2843,8 +2819,8 @@ def main(
     hidden: int = 512,
     ffn: int = 512,
     mb_div: int = 4,
-    sync_every: int = 8,
-    sync_dtype: str = "fp16s",
+    sync_every: int = 32,
+    sync_dtype: str = "int8s",
     sync_mode: str = "pipelined",
     outer_lr: float = 1.0,
     outer_mom: float = 0.0,
@@ -2854,8 +2830,8 @@ def main(
     no_idle_hold: int = 0,
     ckpt_every: int = 5_000_000_000,
     eval_every: int = 20_000_000_000,
-    coord_cloud: str = "gcp",
-    coord_region: str = "us-west",
+    coord_cloud: str = "",
+    coord_region: str = "",
 ):
     if mode == "bench":
         configs = [
