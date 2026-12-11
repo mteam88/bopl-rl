@@ -1464,6 +1464,7 @@ def main():
             sys.path.insert(0, str(ROOT/'train'))
             import elastic_sync
             sync_host, _, sync_port_s = a.sync_server.rpartition(':')
+            sync_host = sync_host.strip('[]')
             if not sync_host or not sync_port_s.isdigit():
                 raise SystemExit(f'--sync-server expects host:port, got {a.sync_server!r}')
             sync_token = a.sync_token or os.environ.get('BOPL_SYNC_TOKEN', '')

@@ -201,7 +201,7 @@ class SyncServer:
         resume_state_path: Optional[str | Path] = None,
         on_checkpoint: Optional[Callable[[dict], None]] = None,
     ) -> None:
-        self.host = host
+        self.host = host.strip("[]")
         self.port = port
         self.world_size = world_size
         self.token = token.encode()[:32].ljust(32, b"\x00")
@@ -267,8 +267,16 @@ class SyncServer:
             self.w_ema = w0.astype(np.float64)
             self._round_sum = np.zeros_like(w0, dtype=np.float32)
 
-        self._srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        self._srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if ":" in self.host:
+            self._srv = socket.socket(socket.AF_INET6, socket.SOCK_STREAM)
+            self._srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try:
+                self._srv.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+            except OSError:
+                pass
+        else:
+            self._srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            self._srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self._srv.bind((self.host, self.port))
         self._srv.listen(max(64, world_size * 4))
         self.bound_port = self._srv.getsockname()[1]
@@ -618,7 +626,7 @@ class SyncClient:
         shm_path: str,
         pipelined: bool = True,
     ) -> None:
-        self.host = host
+        self.host = host.strip("[]")
         self.port = int(port)
         self.rank = int(rank)
         self.token = token.encode()[:32].ljust(32, b"\x00")

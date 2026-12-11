@@ -2552,6 +2552,7 @@ def eval_checkpoint(
     cpu=8.0,
     memory=16384,
     nonpreemptible=True,
+    i6pn=True,
     timeout=36000,
 )
 def elastic_train_coordinator(
@@ -2631,7 +2632,7 @@ def elastic_train_coordinator(
             print(f"[ELASTIC {run_tag}/{phase}] Spawned async GPU scorecard eval for {rec['tag']}", flush=True)
 
     srv = elastic_sync.SyncServer(
-        host="0.0.0.0",
+        host="::",
         port=29500,
         world_size=world_size,
         token=token,
@@ -2651,10 +2652,19 @@ def elastic_train_coordinator(
         resume_state_path=(resume_state if resume_state.is_file() else None),
         on_checkpoint=_on_ckpt,
     )
-    with modal.forward(29500, unencrypted=True) as tunnel:
-        host, port = tunnel.tcp_socket
+    import contextlib
+    import socket as _sock
+
+    i6pn_ip = None
+    try:
+        i6pn_ip = _sock.getaddrinfo("i6pn.modal.local", None, _sock.AF_INET6)[0][4][0]
+    except OSError:
+        i6pn_ip = None
+
+    if i6pn_ip:
+        host, port = f"[{i6pn_ip}]", 29500
         print(
-            f"[ELASTIC COORD {run_tag}/{phase}] cloud={os.environ.get('MODAL_CLOUD_PROVIDER','?')} "
+            f"[ELASTIC COORD {run_tag}/{phase}] i6pn=ON cloud={os.environ.get('MODAL_CLOUD_PROVIDER','?')} "
             f"region={os.environ.get('MODAL_REGION','?')} world={world_size} target={target_global_steps/1e9:.1f}B "
             f"({target_rounds} rounds @ {steps_per_global_round/1e6:.2f}M/round, ckpt every {ckpt_every_rounds} rounds) "
             f"outer=({outer_lr},{outer_mom}) ema={ema_decay:.6f} dtype={dtype} listening on {host}:{port}",
@@ -2662,6 +2672,18 @@ def elastic_train_coordinator(
         )
         addr_q.put((host, port))
         srv.serve_forever()
+    else:
+        with modal.forward(29500, unencrypted=True) as tunnel:
+            host, port = tunnel.tcp_socket
+            print(
+                f"[ELASTIC COORD {run_tag}/{phase}] i6pn=OFF(forward) cloud={os.environ.get('MODAL_CLOUD_PROVIDER','?')} "
+                f"region={os.environ.get('MODAL_REGION','?')} world={world_size} target={target_global_steps/1e9:.1f}B "
+                f"({target_rounds} rounds @ {steps_per_global_round/1e6:.2f}M/round, ckpt every {ckpt_every_rounds} rounds) "
+                f"outer=({outer_lr},{outer_mom}) ema={ema_decay:.6f} dtype={dtype} listening on {host}:{port}",
+                flush=True,
+            )
+            addr_q.put((host, port))
+            srv.serve_forever()
 
     st = srv.stats()
     vol.commit()
@@ -2685,6 +2707,7 @@ def elastic_train_coordinator(
     volumes={"/vol": vol},
     timeout=36000,
     memory=65536,
+    i6pn=True,
     retries=modal.Retries(max_retries=10, initial_delay=5.0),
 )
 def elastic_train_worker(
@@ -2823,14 +2846,15 @@ def main(
     sync_every: int = 8,
     sync_dtype: str = "fp16s",
     sync_mode: str = "pipelined",
-    outer_lr: float = 0.7,
-    outer_mom: float = 0.85,
+    outer_lr: float = 1.0,
+    outer_mom: float = 0.0,
     lr: float = 0.00024,
     adam_lr: float = 0.00012,
     single_slot_only: int = 0,
     no_idle_hold: int = 0,
     ckpt_every: int = 5_000_000_000,
     eval_every: int = 20_000_000_000,
+    coord_cloud: str = "gcp",
     coord_region: str = "us-west",
 ):
     if mode == "bench":
@@ -3171,7 +3195,12 @@ def main(
                 flush=True,
             )
             with modal.Queue.ephemeral() as addr_q:
-                coord_fn = elastic_train_coordinator.with_options(region=coord_region) if coord_region else elastic_train_coordinator
+                c_opts: dict[str, Any] = {}
+                if coord_cloud:
+                    c_opts["cloud"] = coord_cloud
+                if coord_region:
+                    c_opts["region"] = coord_region
+                coord_fn = elastic_train_coordinator.with_options(**c_opts) if c_opts else elastic_train_coordinator
                 coord_call = coord_fn.spawn(
                     run_tag=run_tag, phase=phase_name, world_size=world, token=token,
                     init_ckpt=phase_init, target_global_steps=total_steps,
@@ -3184,7 +3213,12 @@ def main(
                 host, port = addr_q.get(timeout=240)
                 sync_addr = f"{host}:{port}"
                 print(f"[ELASTIC TRAIN {run_tag}/{phase_name}] Coordinator at {sync_addr}; spawning {world} workers...", flush=True)
-                w_fn = elastic_train_worker.with_options(gpu=gpu, cpu=cpu, memory=65536)
+                w_opts: dict[str, Any] = dict(gpu=gpu, cpu=cpu, memory=65536)
+                if coord_cloud:
+                    w_opts["cloud"] = coord_cloud
+                if coord_region:
+                    w_opts["region"] = coord_region
+                w_fn = elastic_train_worker.with_options(**w_opts)
                 w_calls = [
                     w_fn.spawn(
                         rank=r, world_size=world, sync_server=sync_addr, token=token,
