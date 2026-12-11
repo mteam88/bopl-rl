@@ -165,9 +165,11 @@ def _write_atomic_bytes(path: Path, data: bytes) -> None:
 
 def _write_sidecar(bin_path: Path, template: dict, *, learner_steps: int, weights_kind: str) -> None:
     meta = json.loads(json.dumps(template))
+    digest = hashlib.sha256(bin_path.read_bytes()).hexdigest()
     meta["learner_steps"] = int(learner_steps)
     meta["game_steps"] = int(round(learner_steps * 4 / 3))
-    meta["sha256"] = hashlib.sha256(bin_path.read_bytes()).hexdigest()
+    meta["weights_sha256"] = digest
+    meta["sha256"] = digest
     meta["weights_bytes"] = bin_path.stat().st_size
     if isinstance(meta.get("config"), dict):
         meta["config"]["weights"] = weights_kind
@@ -542,6 +544,7 @@ class SyncServer:
         self._srv.settimeout(1.0)
         threads: list[threading.Thread] = []
         done_since: Optional[float] = None
+        listen_started = time.perf_counter()
         try:
             while not self._stop:
                 try:
@@ -557,6 +560,9 @@ class SyncServer:
                                 break
                         elif len(self.done_ranks) >= self.world_size and not self.active_ranks:
                             break
+                        elif not self.seen_ranks and (time.perf_counter() - listen_started) > max(420.0, self.hello_timeout_s + 120.0):
+                            print("[SyncServer] Aborting: no workers connected before startup timeout.", flush=True)
+                            break
                     continue
                 except OSError:
                     break
@@ -571,7 +577,13 @@ class SyncServer:
                 pass
             for t in threads:
                 t.join(timeout=5.0)
-            # Ensure final checkpoint is flushed before returning
+            # Flush already-scheduled checkpoints first so we never double-save "final"
+            for fut in list(self._ckpt_futs):
+                try:
+                    fut.result(timeout=120.0)
+                except Exception as exc:
+                    print(f"[SyncServer] checkpoint flush error: {exc}", flush=True)
+            self._ckpt_futs.clear()
             if self.checkpoint_dir is not None and self.w_global is not None:
                 if not any(c["tag"] == "final" for c in self.saved_checkpoints):
                     with self._lock:
