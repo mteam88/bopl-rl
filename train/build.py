@@ -57,7 +57,7 @@ binding_cc = shutil.which("clang") or shutil.which("cc") or "cc"
 subprocess.run([binding_cc, "-O3", f"-march={args.cpu_arch}", "-ffp-contract=off", "-fPIC", "-DPRECISION_FLOAT",
                 "-I" + str(overlay), "-I" + str(ABI), "-c", str(HERE / "binding.c"), "-o", str(out / "bopl_binding.o")],
                check=True)
-subprocess.run(["cc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-c",
+subprocess.run(["cc", "-O3", f"-march={args.cpu_arch}", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-c",
                 str(ABI / "bopl_rl.c"), "-o", str(out / "bopl_rl.o")], check=True)
 target = source / "pufferlib" / ("_C" + sysconfig.get_config_var("EXT_SUFFIX"))
 
@@ -170,16 +170,16 @@ else:
 # (bopl_search.h), as the Makefile's research target builds it; without
 # policy_eval.c every eval/environment.py load fails on bopl_policy_eval_close.
 # Only the evaluator gets -ffast-math: the observation code must round as the trainer's does.
-subprocess.run(["cc", "-O3", "-std=gnu11", "-march=native", "-ffast-math", "-fPIC", "-c", "-I" + str(source / "src"),
+subprocess.run(["cc", "-O3", "-std=gnu11", f"-march={args.cpu_arch}", "-ffast-math", "-fPIC", "-c", "-I" + str(source / "src"),
                 "-I" + str(HERE), str(HERE / "policy_eval.c"), "-o", str(out / "bopl_research_policy.o")], check=True)
-link(["cc", "-O3", "-std=c11", "-fPIC", "-shared", "-I" + str(ABI), str(HERE / "eval_binding.c"),
+link(["cc", "-O3", "-std=c11", f"-march={args.cpu_arch}", "-fPIC", "-shared", "-I" + str(ABI), str(HERE / "eval_binding.c"),
       str(ABI / "bopl_rl.c"), str(out / "bopl_research_policy.o"), "-lm", "-lpthread"], out / "libbopl_research.so")
 (out / "bopl_research_policy.o").unlink()
 # policy_eval.c is the CPU forward pass evaluate.py / the pool rater load through
 # native_policy.py; it shares the head layout with the trainer, so rebuild it in
 # lockstep (overnight-7 lost 4 trials to a stale copy missing _create_aim).
 # -ffp-contract=off: no FMA, so the vectorised fast path rounds as the plain loops do.
-link(["cc", "-O3", "-std=gnu11", "-march=native", "-ffp-contract=off", "-fPIC", "-shared", "-I" + str(source / "src"),
+link(["cc", "-O3", "-std=gnu11", f"-march={args.cpu_arch}", "-ffp-contract=off", "-fPIC", "-shared", "-I" + str(source / "src"),
       str(HERE / "policy_eval.c"), "-lm"], out / "libbopl_policy_eval.so")
 shutil.copyfile(HERE / "bopl.ini", source / "config/bopl.ini")
 print(target)

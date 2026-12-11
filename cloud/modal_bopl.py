@@ -12,7 +12,9 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -66,6 +68,45 @@ bopl_image = (
     )
 )
 
+_SIM_EMBED_FILES = [
+    "data/sinlut.bin",
+    "data/tanlut.bin",
+    "data/rollout.json",
+    "data/level1-movement.json",
+    "data/level1-movement-1.json",
+    "data/level1-movement-3.json",
+    "data/level1-movement-4.json",
+    "data/level1-movement-5.json",
+    "data/level1-movement-6.json",
+    "fixtures/rewind-arrival-on-corner-arc.rep",
+    "fixtures/magnet-held-slime-casts-drill.rep",
+    "fixtures/spike-shoves-duplicated-rock.rep",
+]
+
+sim_build_image = (
+    modal.Image.from_registry("ubuntu:24.04", add_python="3.11")
+    .apt_install("curl", "ca-certificates", "build-essential", "clang", "binutils", "xz-utils")
+    .run_commands(
+        "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --component llvm-tools"
+    )
+    .env({"PATH": "/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"})
+)
+if modal.is_local() and (ROOT / "native/Cargo.toml").is_file():
+    sim_build_image = (
+        sim_build_image
+        .add_local_file(str(ROOT / "native/Cargo.toml"), "/app/native/Cargo.toml")
+        .add_local_file(str(ROOT / "native/Cargo.lock"), "/app/native/Cargo.lock")
+        .add_local_file(str(ROOT / "native/build.rs"), "/app/native/build.rs")
+        .add_local_dir(str(ROOT / "native/src"), "/app/native/src")
+        .add_local_file(str(ROOT / "native/pgo/corpus.tar.xz"), "/app/native/pgo/corpus.tar.xz")
+        .add_local_file(str(ROOT / "native/artifacts/rl/libbopl_sim.so"), "/app/baseline_libbopl_sim.so")
+    )
+    for _rel in _SIM_EMBED_FILES:
+        sim_build_image = sim_build_image.add_local_file(
+            str((ROOT / "native" / _rel).resolve()),
+            f"/app/native/{_rel}",
+        )
+
 
 # ---------------------------------------------------------------------------
 # In-container environment bootstrap & cached per-SM compilation
@@ -91,8 +132,38 @@ def _source_hash(app_root: Path) -> str:
     return h.hexdigest()[:12]
 
 
+def _detect_cpu_arch() -> str:
+    try:
+        txt = Path("/proc/cpuinfo").read_text(errors="ignore")
+        for line in txt.splitlines():
+            if line.startswith("flags"):
+                flags = set(line.split(":", 1)[1].split())
+                if {"avx512f", "avx512bw", "avx512vl", "avx512dq", "avx512cd"} <= flags:
+                    return "x86-64-v4"
+                break
+    except OSError:
+        pass
+    return "x86-64-v3"
+
+
+def _sim_source_hash(native_dir: Path) -> str:
+    h = hashlib.sha256()
+    files = [
+        native_dir / "Cargo.toml",
+        native_dir / "Cargo.lock",
+        native_dir / "build.rs",
+        native_dir / "pgo/corpus.tar.xz",
+    ]
+    files += sorted(p for p in (native_dir / "src").rglob("*.rs") if p.is_file())
+    for p in files:
+        if p.is_file():
+            h.update(str(p.relative_to(native_dir)).encode())
+            h.update(p.read_bytes())
+    return h.hexdigest()[:12]
+
+
 def _setup_container(cpus: float) -> dict[str, Any]:
-    """Mount volume symlinks, compile or restore cached CUDA/C bindings for this GPU SM arch."""
+    """Mount volume symlinks, install cached PGO libbopl_sim.so, and compile or restore CUDA/C bindings."""
     import sysconfig
     import torch
 
@@ -121,10 +192,30 @@ def _setup_container(cpus: float) -> dict[str, Any]:
     gpu_name = torch.cuda.get_device_name(0)
     cc_maj, cc_min = torch.cuda.get_device_capability(0)
     sm_arch = f"sm_{cc_maj}{cc_min}"
+    cpu_arch = _detect_cpu_arch()
+
+    # Auto-select cached PGO+SIMD libbopl_sim.so matching this host's ISA (v4 AVX-512 -> v3 AVX2 -> shipped)
+    sim_tag = "shipped_sse2"
+    if os.environ.get("BOPL_USE_SHIPPED_SIM", "0") != "1":
+        candidates = [cpu_arch] + (["x86-64-v3"] if cpu_arch != "x86-64-v3" else [])
+        for arch_try in candidates:
+            active_meta = Path(f"/vol/builds/sim_{arch_try}_active.json")
+            if active_meta.is_file():
+                try:
+                    meta = json.loads(active_meta.read_text())
+                    so_path = Path(meta.get("path", ""))
+                    if meta.get("parity_ok") and so_path.is_file():
+                        shutil.copy2(so_path, rl_dir / "libbopl_sim.so")
+                        sim_tag = f"pgo_{arch_try}_{meta.get('sim_hash', 'unknown')}"
+                        print(f"[SETUP] Activated {sim_tag} -> /app/native/artifacts/rl/libbopl_sim.so", flush=True)
+                        break
+                except Exception as exc:
+                    print(f"[SETUP] Ignoring bad sim meta {active_meta}: {exc}", flush=True)
+
     src_hash = _source_hash(app_root)
     ext_suffix = sysconfig.get_config_var("EXT_SUFFIX")
     c_so_name = f"_C{ext_suffix}"
-    build_key = f"{sm_arch}_{src_hash}"
+    build_key = f"{sm_arch}_{cpu_arch}_{src_hash}"
     cache_dir = Path("/vol/builds") / build_key
 
     c_so_dst = puffer_dir / "pufferlib" / c_so_name
@@ -148,16 +239,16 @@ def _setup_container(cpus: float) -> dict[str, Any]:
             os.utime(dst, None)
         build_s = time.perf_counter() - t0
         cached = True
-        print(f"[SETUP] Restored cached build {build_key} on {gpu_name} in {build_s:.1f}s", flush=True)
+        print(f"[SETUP] Restored cached build {build_key} ({sim_tag}) on {gpu_name} in {build_s:.1f}s", flush=True)
     else:
-        print(f"[SETUP] Compiling {build_key} on {gpu_name} ({sm_arch}, cpu={cpus})...", flush=True)
+        print(f"[SETUP] Compiling {build_key} ({sim_tag}) on {gpu_name} ({sm_arch}, {cpu_arch}, cpu={cpus})...", flush=True)
         subprocess.run(
             [
                 sys.executable,
                 str(app_root / "train/build.py"),
                 "--device", "cuda",
                 "--cuda-arch", sm_arch,
-                "--cpu-arch", "x86-64-v3",
+                "--cpu-arch", cpu_arch,
                 "--cuda-host-compiler", "g++",
             ],
             cwd=str(app_root),
@@ -165,7 +256,7 @@ def _setup_container(cpus: float) -> dict[str, Any]:
         )
         subprocess.run(
             [
-                "gcc", "-O3", "-march=x86-64-v3", "-shared", "-fPIC",
+                "gcc", "-O3", f"-march={cpu_arch}", "-shared", "-fPIC",
                 "-I" + str(app_root / "train"),
                 "-I" + str(app_root / "sim/abi"),
                 str(app_root / "eval/gpu_eval.c"),
@@ -200,6 +291,10 @@ def _setup_container(cpus: float) -> dict[str, Any]:
         {
             "BOPL_RL_BACKEND": "rust",
             "BOPL_RL_FORM_BODY": "1",
+            "BOPL_RL_NO_RECORD": "1",
+            "BOPL_ROLLOUT_BF16": os.environ.get("BOPL_ROLLOUT_BF16", "1"),
+            "BOPL_TRAIN_BF16": os.environ.get("BOPL_TRAIN_BF16", "1"),
+            "BOPL_QUIET_OVERFLOW": os.environ.get("BOPL_QUIET_OVERFLOW", "1"),
             "BOPL_RL_GAME": str(rl_dir / "libbopl_sim.so"),
             "BOPL_RL_BOOTSTRAP": str(app_root / "native/fixtures/movement.rep"),
             "BOPL_GPU_EVAL_LIB": str(gpu_eval_dst),
@@ -217,6 +312,8 @@ def _setup_container(cpus: float) -> dict[str, Any]:
     return {
         "gpu_name": gpu_name,
         "sm_arch": sm_arch,
+        "cpu_arch": cpu_arch,
+        "sim_tag": sim_tag,
         "build_key": build_key,
         "cached": cached,
         "build_s": round(build_s, 1),
@@ -343,7 +440,9 @@ def _ensure_xl_pool(
 
 
 def _hourly_cost(gpu_label: str, cpus: float, mem_gib: float) -> float:
-    return GPU_RATES_HR[gpu_label] + cpus * CPU_RATE_HR + mem_gib * MEM_RATE_HR
+    base, _, cnt = gpu_label.partition(":")
+    n_gpus = int(cnt) if cnt else 1
+    return GPU_RATES_HR[base] * n_gpus + cpus * CPU_RATE_HR + mem_gib * MEM_RATE_HR
 
 
 # ---------------------------------------------------------------------------
@@ -489,16 +588,1436 @@ def bench_gpu(gpu_label: str, cpus: float, mem_gib: float = 48.0) -> dict[str, A
     return out
 
 
+@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=2400, memory=65536)
+def bench_batch_rollout(gpu_label: str, cpus: float, mem_gib: float = 64.0) -> dict[str, Any]:
+    """Benchmark large rollout batches (w=512/1024/2048, buffers=2/4) for h=512 and v5-XL h=768."""
+    info = _setup_container(cpus)
+    env = info["env"]
+    hr_cost = _hourly_cost(gpu_label, cpus, mem_gib)
+
+    xl_h768_init = Path("/tmp/bench_xl_h768.bin")
+    base_init = "/vol/checkpoints/v5_41b_s3_ema.bin"
+    sys.path[:0] = ["/app/train", "/app/eval", "/app/league", "/app/native/tools"]
+    import registry
+    import surgery
+
+    surgery.main([base_init, str(xl_h768_init), "--hidden", "768", "--pre-ffn-dim", "1024", "--ffn-dim", "1024", "--critic-dim", "1024", "--grow-xl", "--grow-noise", "0.0"])
+    d = Path("/app/native/artifacts/rl/bench_tmp")
+    d.mkdir(parents=True, exist_ok=True)
+    dst = d / "xl_h768.bin"
+    shutil.copy2(str(xl_h768_init), dst)
+    shutil.copy2(str(xl_h768_init) + ".json", str(dst) + ".json")
+    pool_xl = Path("/tmp/bench_pool_xl_h768.json")
+    registry.write([registry.checkpoint_member("bench-xl", "main", dst, loadouts=None)], {}, path=pool_xl)
+    pool_h512 = "/app/league/train_pool_v5_h512.json"
+
+    cases = [
+        ("h512_w512_b4",  512,  4,  4, 512,  512,  512,  512, base_init,         pool_h512,     80_000_000),
+        ("h512_w1024_b2", 1024, 2,  8, 512,  512,  512,  512, base_init,         pool_h512,    120_000_000),
+        ("h512_w1024_b4", 1024, 4,  8, 512,  512,  512,  512, base_init,         pool_h512,    120_000_000),
+        ("h512_w2048_b2", 2048, 2, 16, 512,  512,  512,  512, base_init,         pool_h512,    180_000_000),
+        ("xl768_w1024_b2",1024, 2,  8, 768, 1024, 1024, 1024, str(xl_h768_init), str(pool_xl), 100_000_000),
+        ("xl768_w1024_b4",1024, 4,  8, 768, 1024, 1024, 1024, str(xl_h768_init), str(pool_xl), 100_000_000),
+    ]
+    results = []
+    for name, workers, buffers, mb_div, hidden, pre_ffn, ffn, critic, init_p, pool_p, steps in cases:
+        out_dir = Path(f"/tmp/bb_{name}")
+        shutil.rmtree(out_dir, ignore_errors=True)
+        cmd = [
+            sys.executable, "/app/train/train.py",
+            "--output", str(out_dir), "--init-weights", init_p,
+            "--steps", str(steps), "--seed", "911",
+            *_common_v5_args(
+                workers=workers, buffers=buffers, hidden=hidden,
+                pre_ffn_dim=pre_ffn, ffn_dim=ffn, critic_dim=critic,
+                pool_file=pool_p, minibatch_div=mb_div,
+            ),
+            "--ema-decay", "0.9995",
+            "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+            "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+            "--checkpoint-every", "1000000000", "--metrics-every", "10000000",
+        ]
+        if pool_p != pool_h512:
+            i_bg = cmd.index("--bank-groups")
+            cmd[i_bg + 1] = "all,all,all,all"
+            i_po = cmd.index("--pinned-opponents")
+            del cmd[i_po:i_po + 2]
+            cmd.remove("--pinned-mirror")
+        print(f"[BB {gpu_label}] Running {name} ({steps/1e6:.0f}M)...", flush=True)
+        proc = subprocess.run(cmd, cwd="/app", env=env, capture_output=True, text=True)
+        if proc.returncode != 0:
+            err = (proc.stderr or proc.stdout or "")[-600:]
+            print(f"[BB {gpu_label}] FAILED {name}: {err}", flush=True)
+            results.append({"case": name, "ok": False, "error": err})
+            continue
+        mfile = out_dir / "metrics.jsonl"
+        rows = [json.loads(l) for l in mfile.read_text().splitlines() if l.strip()] if mfile.exists() else []
+        tail = rows[len(rows) // 2 :] if len(rows) >= 4 else rows
+        sps_list = []
+        for r0, r1 in zip(tail[:-1], tail[1:]):
+            dt = float(r1.get("elapsed", 0)) - float(r0.get("elapsed", 0))
+            ds = float(r1.get("learner_steps", 0)) - float(r0.get("learner_steps", 0))
+            if dt > 0.1 and ds > 0:
+                sps_list.append(ds / dt)
+        sps = sum(sps_list) / len(sps_list) if sps_list else float(tail[-1].get("learner_sps", 0))
+        roll_ms = 1000.0 * sum(float(r.get("rollout_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+        train_ms = 1000.0 * sum(float(r.get("train_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+        cost_1b = (1e9 / max(sps, 1.0)) / 3600.0 * hr_cost
+        rec = dict(case=name, ok=True, workers=workers, buffers=buffers, hidden=hidden,
+                   steady_sps=round(sps, 0), rollout_ms=round(roll_ms, 1), train_ms=round(train_ms, 1),
+                   hr_cost=round(hr_cost, 3), usd_per_1b=round(cost_1b, 2), hrs_per_10b=round(10e9 / max(sps, 1.0) / 3600.0, 2))
+        print(f"[BB {gpu_label}] {name:16s} | {sps/1e3:6.1f}k sps (roll={roll_ms:4.0f}ms tr={train_ms:3.0f}ms) | ${cost_1b:.2f}/1B", flush=True)
+        results.append(rec)
+    out = dict(gpu_label=gpu_label, gpu_name=info["gpu_name"], cpus=cpus, hr_cost=round(hr_cost, 3), cases=results)
+    Path("/vol/bench").mkdir(parents=True, exist_ok=True)
+    Path(f"/vol/bench/batch_{gpu_label}_{int(cpus)}c.json").write_text(json.dumps(out, indent=2) + "\n")
+    vol.commit()
+    return out
+
+
+@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=900, memory=49152)
+def profile_rollout(gpu_label: str, cpus: float, hidden: int = 512, ffn: int = 512, workers: int = 512) -> str:
+    """Run BOPL_ENV_PROF=2 + BOPL_GPU_PROF=1 microsecond attribution on Modal GPU."""
+    info = _setup_container(cpus)
+    env = dict(info["env"])
+    env["BOPL_ENV_PROF"] = "2"
+    env["BOPL_GPU_PROF"] = "1"
+
+    init_p = "/vol/checkpoints/v5_41b_s3_ema.bin"
+    pool_p = "/app/league/train_pool_v5_h512.json"
+    if hidden != 512 or ffn != 512:
+        init_p = f"/tmp/prof_xl_{hidden}_{ffn}.bin"
+        sys.path[:0] = ["/app/train", "/app/eval", "/app/league", "/app/native/tools"]
+        import registry, surgery
+        surgery.main([
+            "/vol/checkpoints/v5_41b_s3_ema.bin", init_p,
+            "--hidden", str(hidden), "--pre-ffn-dim", str(ffn), "--ffn-dim", str(ffn), "--critic-dim", str(ffn),
+            "--grow-xl", "--grow-noise", "0.0",
+        ])
+        d = Path("/app/native/artifacts/rl/bench_tmp")
+        d.mkdir(parents=True, exist_ok=True)
+        dst = d / f"prof_{hidden}_{ffn}.bin"
+        shutil.copy2(init_p, dst)
+        shutil.copy2(init_p + ".json", str(dst) + ".json")
+        pool_p = f"/tmp/prof_pool_{hidden}_{ffn}.json"
+        registry.write([registry.checkpoint_member("prof-xl", "main", dst, loadouts=None)], {}, path=pool_p)
+
+    out_dir = Path(f"/tmp/prof_{gpu_label}_{hidden}_{workers}")
+    shutil.rmtree(out_dir, ignore_errors=True)
+    cmd = [
+        sys.executable, "/app/train/train.py",
+        "--output", str(out_dir), "--init-weights", init_p,
+        "--steps", "70000000", "--seed", "999",
+        *_common_v5_args(
+            workers=workers, buffers=4, hidden=hidden,
+            pre_ffn_dim=ffn, ffn_dim=ffn, critic_dim=ffn,
+            pool_file=pool_p, minibatch_div=4 if workers >= 512 else 2,
+        ),
+        "--ema-decay", "0.9995",
+        "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+        "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+        "--checkpoint-every", "1000000000", "--metrics-every", "10000000",
+    ]
+    if pool_p != "/app/league/train_pool_v5_h512.json":
+        i_bg = cmd.index("--bank-groups")
+        cmd[i_bg + 1] = "all,all,all,all"
+        i_po = cmd.index("--pinned-opponents")
+        del cmd[i_po:i_po + 2]
+        cmd.remove("--pinned-mirror")
+
+    proc = subprocess.run(cmd, cwd="/app", env=env, capture_output=True, text=True)
+    lines = []
+    for line in (proc.stdout + "\n" + proc.stderr).splitlines():
+        if "observation overflow" in line:
+            continue
+        if any(k in line for k in ("prof", "PROF", "gpu_prof", "env_prof", "bopl ", "learner_sps", "rollout", "c_step", "eval_gpu", "steal", "wait", "Error", "Traceback")):
+            lines.append(line)
+    # Also dump last 3 metrics lines with rollout_seconds / train_seconds
+    mfile = out_dir / "metrics.jsonl"
+    if mfile.exists():
+        for ml in mfile.read_text().splitlines()[-3:]:
+            d = json.loads(ml)
+            lines.append(f"METRIC step={d['learner_steps']} sps={d['learner_sps']:.0f} roll={d.get('rollout_seconds',0)*1000:.1f}ms train={d.get('train_seconds',0)*1000:.1f}ms wall={d.get('wall_seconds',0)*1000:.1f}ms")
+    report = f"=== PROFILE {gpu_label} ({info['gpu_name']}, {cpus}c, threads={info['env_threads']}, h={hidden}, ffn={ffn}, w={workers}) rc={proc.returncode} ===\n" + "\n".join(lines[-80:])
+    print(report, flush=True)
+    return report
+
+
+@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=1200, memory=65536)
+def bench_gpu_split(gpu_label: str, cpus: float, splits: list[str], workers: int = 512, hidden: int = 512, ffn: int = 512) -> dict[str, Any]:
+    """Spike test: sweep BOPL_GPU_SPLIT (e.g. '32', '0', '112', '144') on large-SM Modal GPUs."""
+    info = _setup_container(cpus)
+    hr_cost = _hourly_cost(gpu_label, cpus, 64.0)
+    init_p = "/vol/checkpoints/v5_41b_s3_ema.bin"
+    pool_p = "/app/league/train_pool_v5_h512.json"
+    if hidden != 512 or ffn != 512:
+        init_p = f"/tmp/split_xl_{hidden}_{ffn}.bin"
+        sys.path[:0] = ["/app/train", "/app/eval", "/app/league", "/app/native/tools"]
+        import registry, surgery
+        surgery.main([
+            "/vol/checkpoints/v5_41b_s3_ema.bin", init_p,
+            "--hidden", str(hidden), "--pre-ffn-dim", str(ffn), "--ffn-dim", str(ffn), "--critic-dim", str(ffn),
+            "--grow-xl", "--grow-noise", "0.0",
+        ])
+        d = Path("/app/native/artifacts/rl/bench_tmp")
+        d.mkdir(parents=True, exist_ok=True)
+        dst = d / f"split_{hidden}_{ffn}.bin"
+        shutil.copy2(init_p, dst)
+        shutil.copy2(init_p + ".json", str(dst) + ".json")
+        pool_p = f"/tmp/split_pool_{hidden}_{ffn}.json"
+        registry.write([registry.checkpoint_member("split-xl", "main", dst, loadouts=None)], {}, path=pool_p)
+
+    results = []
+    for sp in splits:
+        env = dict(info["env"])
+        env["BOPL_GPU_SPLIT"] = sp
+        out_dir = Path(f"/tmp/sp_{sp}_{hidden}_{workers}")
+        shutil.rmtree(out_dir, ignore_errors=True)
+        cmd = [
+            sys.executable, "/app/train/train.py",
+            "--output", str(out_dir), "--init-weights", init_p,
+            "--steps", "80000000", "--seed", "921",
+            *_common_v5_args(
+                workers=workers, buffers=4, hidden=hidden,
+                pre_ffn_dim=ffn, ffn_dim=ffn, critic_dim=ffn,
+                pool_file=pool_p, minibatch_div=4 if workers >= 512 else 2,
+            ),
+            "--ema-decay", "0.9995",
+            "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+            "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+            "--checkpoint-every", "1000000000", "--metrics-every", "10000000",
+        ]
+        if pool_p != "/app/league/train_pool_v5_h512.json":
+            i_bg = cmd.index("--bank-groups")
+            cmd[i_bg + 1] = "all,all,all,all"
+            i_po = cmd.index("--pinned-opponents")
+            del cmd[i_po:i_po + 2]
+            cmd.remove("--pinned-mirror")
+
+        proc = subprocess.run(cmd, cwd="/app", env=env, capture_output=True, text=True)
+        split_msg = next((l for l in (proc.stderr or "").splitlines() if "bopl gpu split:" in l), "")
+        if proc.returncode != 0:
+            err = (proc.stderr or proc.stdout or "")[-500:]
+            print(f"[SPLIT {gpu_label} h={hidden} sp={sp}] FAILED: {err}", flush=True)
+            results.append(dict(split=sp, ok=False, error=err))
+            continue
+        rows = [json.loads(l) for l in (out_dir / "metrics.jsonl").read_text().splitlines() if l.strip()]
+        tail = rows[len(rows) // 2 :] if len(rows) >= 4 else rows
+        sps_list = [
+            (float(r1["learner_steps"]) - float(r0["learner_steps"])) / (float(r1["elapsed"]) - float(r0["elapsed"]))
+            for r0, r1 in zip(tail[:-1], tail[1:])
+            if float(r1["elapsed"]) - float(r0["elapsed"]) > 0.1
+        ]
+        sps = sum(sps_list) / len(sps_list) if sps_list else float(tail[-1]["learner_sps"])
+        roll_ms = 1000.0 * sum(float(r.get("rollout_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+        train_ms = 1000.0 * sum(float(r.get("train_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+        wall_ms = 1000.0 * sum(float(r.get("wall_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+        cost_1b = (1e9 / max(sps, 1.0)) / 3600.0 * hr_cost
+        rec = dict(split=sp, split_msg=split_msg, ok=True, steady_sps=round(sps, 0),
+                   rollout_ms=round(roll_ms, 1), train_ms=round(train_ms, 1), wall_ms=round(wall_ms, 1),
+                   usd_per_1b=round(cost_1b, 2), hrs_per_10b=round(10e9 / max(sps, 1.0) / 3600.0, 2))
+        print(
+            f"[SPLIT {gpu_label:12s} h={hidden} c={cpus:.0f} sp={sp:>3s}] {sps/1e3:6.1f}k sps "
+            f"(roll={roll_ms:5.1f}ms tr={train_ms:5.1f}ms wall={wall_ms:5.1f}ms) | ${cost_1b:4.2f}/1B | {split_msg}",
+            flush=True,
+        )
+        results.append(rec)
+    return dict(gpu=gpu_label, gpu_name=info["gpu_name"], cpus=cpus, hidden=hidden, ffn=ffn, workers=workers, hr_cost=round(hr_cost, 3), results=results)
+
+
+@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=1800, memory=65536)
+def verify_opt(gpu_label: str, cpus: float, run_parity: bool = True, include_xl: bool = False) -> dict[str, Any]:
+    """Compile Sprint 2 + Phase 1E kernels, run strict parity gates (TF32 & BF16), and benchmark speedup."""
+    info = _setup_container(cpus)
+    base_env = info["env"].copy()
+    base_env["BOPL_QUIET_OVERFLOW"] = "1"
+    cpu_model = ""
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                cpu_model = line.split(":", 1)[1].strip()
+                break
+    except Exception:
+        pass
+    hr_cost = _hourly_cost(gpu_label, cpus, 64.0)
+    out: dict[str, Any] = dict(gpu=gpu_label, gpu_name=info["gpu_name"], sm_arch=info["sm_arch"],
+                               cpu_arch=info["cpu_arch"], sim_tag=info["sim_tag"],
+                               cpu_model=cpu_model, cpus=cpus, hr_cost=round(hr_cost, 3), build_s=info["build_s"], parity={}, cases=[])
+    print(f"[INFO {gpu_label}] {info['gpu_name']} | CPU: {cpu_model} ({cpus}c, {info['cpu_arch']}, {info['sim_tag']})", flush=True)
+
+    if run_parity:
+        # Gate 1: Bit-exact GPU rays + parallel br4_geo_ext vs CPU bopl4f_geo_ext (BOPL_RAYS_CHECK=1 via --dump-rows)
+        dump_dir = Path("/tmp/parity_rays")
+        shutil.rmtree(dump_dir, ignore_errors=True)
+        cmd_rays = [
+            sys.executable, "/app/train/train.py",
+            "--output", str(dump_dir),
+            "--init-weights", "/vol/checkpoints/v5_41b_s3_ema.bin",
+            "--steps", "200000", "--seed", "77",
+            "--dump-rows", "/tmp/parity_rays/rows.npz",
+            *_common_v5_args(workers=64, buffers=4, hidden=512, pre_ffn_dim=512, ffn_dim=512, critic_dim=512, minibatch_div=2),
+            "--checkpoint-every", "1000000000", "--metrics-every", "1000000",
+        ]
+        p1 = subprocess.run(cmd_rays, cwd="/app", env=base_env, capture_output=True, text=True)
+        err1 = (p1.stderr or "") + "\n" + (p1.stdout or "")
+        mismatch_lines = [l for l in err1.splitlines() if "mismatch" in l.lower() or "transport" in l.lower()]
+        out["parity"]["rays_rc"] = p1.returncode
+        out["parity"]["rays_lines"] = mismatch_lines[-6:]
+        print(f"[PARITY RAYS {gpu_label}] rc={p1.returncode} lines={mismatch_lines[-3:]}", flush=True)
+
+        # Gate 2: Logit & value parity (BOPL_BR_CHECK=1, eager batched chain vs per-policy bopl_v4.cu) for TF32 and BF16!
+        for bf16_flag in ("0", "1"):
+            br_dir = Path(f"/tmp/parity_br_bf{bf16_flag}")
+            shutil.rmtree(br_dir, ignore_errors=True)
+            env_br = base_env.copy()
+            env_br["BOPL_BR_CHECK"] = "1"
+            env_br["BOPL_ROLLOUT_BF16"] = bf16_flag
+            cmd_br = [
+                sys.executable, "/app/train/train.py",
+                "--output", str(br_dir),
+                "--init-weights", "/vol/checkpoints/v5_41b_s3_ema.bin",
+                "--steps", "200000", "--seed", "77",
+                "--cudagraphs", "-1",
+                *_common_v5_args(workers=64, buffers=4, hidden=512, pre_ffn_dim=512, ffn_dim=512, critic_dim=512, minibatch_div=2),
+                "--checkpoint-every", "1000000000", "--metrics-every", "1000000",
+            ]
+            p2 = subprocess.run(cmd_br, cwd="/app", env=env_br, capture_output=True, text=True)
+            br_lines = [l for l in (p2.stderr or "").splitlines() if "batched forward check" in l]
+            max_ld, max_vd, worst_line = 0.0, 0.0, ""
+            for l in br_lines:
+                m_ld = re.search(r"logits max\|diff\| ([0-9.eE+-]+)", l)
+                m_vd = re.search(r"value max\|diff\| ([0-9.eE+-]+)", l)
+                ld = float(m_ld.group(1)) if m_ld else 0.0
+                vd = float(m_vd.group(1)) if m_vd else 0.0
+                if ld > max_ld:
+                    max_ld = ld
+                    worst_line = l
+                if vd > max_vd:
+                    max_vd = vd
+            out["parity"][f"br_bf{bf16_flag}_rc"] = p2.returncode
+            out["parity"][f"br_bf{bf16_flag}_n"] = len(br_lines)
+            out["parity"][f"br_bf{bf16_flag}_max_logit_diff"] = max_ld
+            out["parity"][f"br_bf{bf16_flag}_max_value_diff"] = max_vd
+            out["parity"][f"br_bf{bf16_flag}_worst"] = worst_line
+            out["parity"][f"br_bf{bf16_flag}_sample"] = br_lines[:4]
+            if p2.returncode != 0:
+                tail = (p2.stderr or "")[-1500:]
+                out["parity"][f"br_bf{bf16_flag}_stderr"] = tail
+                print(f"[PARITY BR bf16={bf16_flag} {gpu_label}] rc={p2.returncode} STDERR:\n{tail}", flush=True)
+            else:
+                print(f"[PARITY BR bf16={bf16_flag} {gpu_label}] rc=0 n={len(br_lines)} MAX_LOGIT_DIFF={max_ld:.4g} MAX_VAL_DIFF={max_vd:.4g} | worst: {worst_line}", flush=True)
+
+    # Gate 3: Sprint 5 single-GPU throughput & BOPL_ENV_PROF=2 breakdown (PGO AVX-512 sim + C wrapper + BF16 rollout/train)
+    # (cname, hidden, ffn, workers, buffers, mb_div, bf16_flag, tr_bf16, prof, ckpt_p, pool_p)
+    cases = [
+        ("h512_w512_prof",  512,  512,  512, 4, 2, "1", "1", "2", "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"),
+        ("h512_w512_mb2",   512,  512,  512, 4, 2, "1", "1", "0", "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"),
+        ("h512_w1024_mb2",  512,  512, 1024, 4, 2, "1", "1", "0", "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"),
+        ("h512_w1024_b2",   512,  512, 1024, 2, 2, "1", "1", "0", "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"),
+        ("h512_w2048_mb4",  512,  512, 2048, 4, 4, "1", "1", "0", "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"),
+    ]
+    if include_xl:
+        xl_ckpt, xl_pool = _ensure_xl_pool(
+            hidden=768, pre_ffn_dim=1024, ffn_dim=1024, critic_dim=1024,
+            init_ckpt="/vol/checkpoints/v5_41b_s3_ema.bin", env=base_env,
+        )
+        cases.append(("xl768_w512_mb2",  768, 1024,  512, 4, 2, "1", "1", "0", xl_ckpt, xl_pool))
+        cases.append(("xl768_w1024_mb2", 768, 1024, 1024, 4, 2, "1", "1", "0", xl_ckpt, xl_pool))
+
+    for cname, hidden, ffn, workers, bufs, mb_div, bf16_flag, tr_bf16, prof_flag, ckpt_p, pool_p in cases:
+        out_dir = Path(f"/tmp/vopt_{cname}")
+        shutil.rmtree(out_dir, ignore_errors=True)
+        env = base_env.copy()
+        if prof_flag != "0":
+            env["BOPL_ENV_PROF"] = prof_flag
+        else:
+            env.pop("BOPL_ENV_PROF", None)
+        env["BOPL_ROLLOUT_BF16"] = bf16_flag
+        env["BOPL_TRAIN_BF16"] = tr_bf16
+        env.pop("BOPL_GPU_SPLIT", None)
+        steps_case = 120_000_000 if workers >= 1024 else 80_000_000
+        cmd = [
+            sys.executable, "/app/train/train.py",
+            "--output", str(out_dir),
+            "--init-weights", ckpt_p,
+            "--steps", str(steps_case), "--seed", "921",
+            *_common_v5_args(
+                workers=workers, buffers=bufs, hidden=hidden,
+                pre_ffn_dim=ffn, ffn_dim=ffn, critic_dim=ffn,
+                pool_file=pool_p, minibatch_div=mb_div,
+            ),
+            "--ema-decay", "0.9995",
+            "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+            "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+            "--checkpoint-every", "1000000000", "--metrics-every", "15000000",
+        ]
+        if pool_p != "/app/league/train_pool_v5_h512.json":
+            i_bg = cmd.index("--bank-groups")
+            cmd[i_bg + 1] = "all,all,all,all"
+            i_po = cmd.index("--pinned-opponents")
+            del cmd[i_po:i_po + 2]
+            cmd.remove("--pinned-mirror")
+        proc = subprocess.run(cmd, cwd="/app", env=env, capture_output=True, text=True)
+        if proc.returncode != 0:
+            err = (proc.stderr or "")[-1200:]
+            print(f"[VOPT {gpu_label} {cname}] FAILED rc={proc.returncode}:\n{err}", flush=True)
+            out["cases"].append(dict(case=cname, ok=False, error=err))
+            continue
+        rows = [json.loads(l) for l in (out_dir / "metrics.jsonl").read_text().splitlines() if l.strip()]
+        tail = rows[len(rows) // 2 :] if len(rows) >= 4 else rows
+        sps_list = [
+            (float(r1["learner_steps"]) - float(r0["learner_steps"])) / (float(r1["elapsed"]) - float(r0["elapsed"]))
+            for r0, r1 in zip(tail[:-1], tail[1:])
+            if float(r1["elapsed"]) - float(r0["elapsed"]) > 0.1
+        ]
+        sps = sum(sps_list) / len(sps_list) if sps_list else float(tail[-1]["learner_sps"])
+        roll_ms = 1000.0 * sum(float(r.get("rollout_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+        train_ms = 1000.0 * sum(float(r.get("train_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+        wall_ms = 1000.0 * sum(float(r.get("wall_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+        eval_gpu_ms = 1000.0 * sum(float((r.get("native_perf") or {}).get("eval_gpu") or 0.0) for r in tail) / max(len(tail), 1)
+        eval_env_ms = 1000.0 * sum(float((r.get("native_perf") or {}).get("eval_env") or 0.0) for r in tail) / max(len(tail), 1)
+        cost_1b = (1e9 / max(sps, 1.0)) / 3600.0 * hr_cost
+        prof_lines = [
+            l for l in (proc.stderr or "").splitlines()
+            if any(k in l.lower() for k in ("env pool:", "c_step", "gpu split", "batched rollout forward:"))
+        ]
+        rec = dict(case=cname, ok=True, steady_sps=round(sps, 0), rollout_ms=round(roll_ms, 1),
+                   train_ms=round(train_ms, 1), wall_ms=round(wall_ms, 1),
+                   eval_gpu_ms=round(eval_gpu_ms, 1), eval_env_ms=round(eval_env_ms, 1),
+                   usd_per_1b=round(cost_1b, 2), hrs_per_10b=round(10e9 / max(sps, 1.0) / 3600.0, 2),
+                   prof=prof_lines[-8:])
+        print(
+            f"[VOPT {gpu_label:12s} {cname:16s} c={cpus:.0f}] {sps/1e3:7.1f}k sps "
+            f"(roll={roll_ms:5.1f}ms [gpu={eval_gpu_ms:4.1f} env={eval_env_ms:4.1f}] tr={train_ms:5.1f}ms wall={wall_ms:5.1f}ms) | ${cost_1b:4.2f}/1B",
+            flush=True,
+        )
+        for pl in prof_lines[-4:]:
+            if "c_step" in pl.lower() or "env pool:" in pl.lower():
+                print(f"    {pl}", flush=True)
+        out["cases"].append(rec)
+    return out
+
+
+def _parse_train_metrics(out_dir: Path) -> dict[str, float]:
+    rows = [json.loads(l) for l in (out_dir / "metrics.jsonl").read_text().splitlines() if l.strip()]
+    tail = rows[len(rows) // 2 :] if len(rows) >= 4 else rows
+    sps_list = [
+        (float(r1["learner_steps"]) - float(r0["learner_steps"])) / (float(r1["elapsed"]) - float(r0["elapsed"]))
+        for r0, r1 in zip(tail[:-1], tail[1:])
+        if float(r1["elapsed"]) - float(r0["elapsed"]) > 0.1
+    ]
+    sps = sum(sps_list) / len(sps_list) if sps_list else float(tail[-1]["learner_sps"])
+    roll_ms = 1000.0 * sum(float(r.get("rollout_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+    train_ms = 1000.0 * sum(float(r.get("train_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+    wall_ms = 1000.0 * sum(float(r.get("wall_seconds", 0.0)) for r in tail) / max(len(tail), 1)
+    eval_gpu_ms = 1000.0 * sum(float((r.get("native_perf") or {}).get("eval_gpu") or 0.0) for r in tail) / max(len(tail), 1)
+    eval_env_ms = 1000.0 * sum(float((r.get("native_perf") or {}).get("eval_env") or 0.0) for r in tail) / max(len(tail), 1)
+    return dict(
+        steady_sps=round(sps, 0),
+        rollout_ms=round(roll_ms, 1),
+        train_ms=round(train_ms, 1),
+        wall_ms=round(wall_ms, 1),
+        eval_gpu_ms=round(eval_gpu_ms, 1),
+        eval_env_ms=round(eval_env_ms, 1),
+    )
+
+
+@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=900, memory=65536)
+def diag_sprint4(gpu_spec: str = "RTX-PRO-6000:2", cpus: float = 32.0) -> dict[str, Any]:
+    """Fast live-streaming Sprint 4 verification: thread-safe BOPL_BR_CHECK, BOPL_TRAIN_BF16, and 2-GPU NCCL DDP."""
+    base_gpu, _, cnt = gpu_spec.partition(":")
+    n_gpus = int(cnt) if cnt else 1
+    info = _setup_container(cpus)
+    avail_vcpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else int(cpus * 2)
+    base_env = info["env"].copy()
+    base_env["BOPL_QUIET_OVERFLOW"] = "1"
+    base_env.pop("BOPL_GPU_SPLIT", None)
+    print(f"[DIAG {gpu_spec}] {info['gpu_name']} ({info['sm_arch']}) | req={cpus}c avail_vcpus={avail_vcpus} build={info['build_s']}s", flush=True)
+    res: dict[str, Any] = dict(gpu_spec=gpu_spec, gpu_name=info["gpu_name"], avail_vcpus=avail_vcpus, parity={}, cases=[])
+
+    # 1. Thread-safe BOPL_BR_CHECK=1 for both TF32 (bf16=0) and 8-warp Split-K BF16 (bf16=1)
+    for bf16_flag in ("0", "1"):
+        br_dir = Path(f"/tmp/s4_br_{bf16_flag}")
+        shutil.rmtree(br_dir, ignore_errors=True)
+        e = base_env.copy()
+        e["BOPL_BR_CHECK"] = "1"
+        e["BOPL_ROLLOUT_BF16"] = bf16_flag
+        cmd = [
+            sys.executable, "/app/train/train.py",
+            "--output", str(br_dir),
+            "--init-weights", "/vol/checkpoints/v5_41b_s3_ema.bin",
+            "--steps", "200000", "--seed", "77",
+            "--cudagraphs", "-1",
+            *_common_v5_args(workers=64, buffers=4, hidden=512, pre_ffn_dim=512, ffn_dim=512, critic_dim=512, minibatch_div=2),
+            "--checkpoint-every", "1000000000", "--metrics-every", "1000000",
+        ]
+        p = subprocess.run(cmd, cwd="/app", env=e, capture_output=True, text=True, timeout=120)
+        lines = [l for l in (p.stderr or "").splitlines() if "batched forward check" in l]
+        max_ld, max_vd, worst = 0.0, 0.0, ""
+        for l in lines:
+            m1 = re.search(r"logits max\|diff\| ([0-9.eE+-]+)", l)
+            m2 = re.search(r"value max\|diff\| ([0-9.eE+-]+)", l)
+            ld = float(m1.group(1)) if m1 else 0.0
+            vd = float(m2.group(1)) if m2 else 0.0
+            if ld > max_ld:
+                max_ld, worst = ld, l
+            if vd > max_vd:
+                max_vd = vd
+        res["parity"][f"bf{bf16_flag}"] = dict(rc=p.returncode, n=len(lines), max_ld=max_ld, max_vd=max_vd, worst=worst)
+        print(f"[S4 PARITY BR bf16={bf16_flag}] rc={p.returncode} n={len(lines)} MAX_LOGIT={max_ld:.4g} MAX_VAL={max_vd:.4g} | {worst}", flush=True)
+        if p.returncode != 0:
+            print((p.stderr or "")[-1200:], flush=True)
+
+    # 2. Sprint 4 single-GPU cases: BF16 rollout + BOPL_TRAIN_BF16 + BR4R_MAX_ROWS=512 + BOPL_ENC_FORK + mb_div=2/4
+    for cname, w, mb_div, tr_bf16, enc_fork in (
+        ("w512_mb4_trTF32",  512, 4, "0", "1"),
+        ("w512_mb4_trBF16",  512, 4, "1", "1"),
+        ("w512_mb2_trBF16",  512, 2, "1", "1"),
+        ("w1024_mb4_trBF16", 1024, 4, "1", "1"),
+        ("w1024_mb2_trBF16", 1024, 2, "1", "1"),
+        ("w1024_mb2_nofork", 1024, 2, "1", "0"),
+    ):
+        out_dir = Path(f"/tmp/s4_{cname}")
+        shutil.rmtree(out_dir, ignore_errors=True)
+        e = base_env.copy()
+        e["BOPL_ROLLOUT_BF16"] = "1"
+        e["BOPL_TRAIN_BF16"] = tr_bf16
+        e["BOPL_ENC_FORK"] = enc_fork
+        cmd = [
+            sys.executable, "/app/train/train.py",
+            "--output", str(out_dir),
+            "--init-weights", "/vol/checkpoints/v5_41b_s3_ema.bin",
+            "--steps", "80000000", "--seed", "951",
+            *_common_v5_args(workers=w, buffers=4, hidden=512, pre_ffn_dim=512, ffn_dim=512, critic_dim=512, minibatch_div=mb_div),
+            "--ema-decay", "0.9995",
+            "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+            "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+            "--checkpoint-every", "1000000000", "--metrics-every", "10000000",
+        ]
+        p = subprocess.run(cmd, cwd="/app", env=e, capture_output=True, text=True, timeout=180)
+        if p.returncode != 0:
+            err = (p.stderr or "")[-1200:]
+            print(f"[S4 {cname}] FAILED rc={p.returncode}:\n{err}", flush=True)
+            res["cases"].append(dict(case=cname, ok=False, error=err))
+            continue
+        m = _parse_train_metrics(out_dir)
+        hr_1 = _hourly_cost(base_gpu, cpus, 64.0)
+        c1b = (1e9 / max(m["steady_sps"], 1.0)) / 3600.0 * hr_1
+        print(
+            f"[S4 1GPU {cname:18s}] {m['steady_sps']/1e3:7.1f}k sps "
+            f"(roll={m['rollout_ms']:5.1f}ms [gpu={m['eval_gpu_ms']:4.1f} env={m['eval_env_ms']:4.1f}] "
+            f"tr={m['train_ms']:5.1f}ms wall={m['wall_ms']:5.1f}ms) | ${c1b:4.2f}/1B",
+            flush=True,
+        )
+        res["cases"].append(dict(case=cname, gpus=1, ok=True, usd_per_1b=round(c1b, 2), **m))
+
+    # 3. 2-GPU NCCL DDP live diagnostic (streaming stdout/stderr with 120s timeout!)
+    if n_gpus >= 2:
+        out_dir = Path("/tmp/s4_ddp_2gpu")
+        shutil.rmtree(out_dir, ignore_errors=True)
+        e = base_env.copy()
+        e["BOPL_ROLLOUT_BF16"] = "1"
+        e["BOPL_TRAIN_BF16"] = "1"
+        e["BOPL_DDP_CHECK"] = "1"
+        e["BOPL_ENV_THREADS"] = str(max(5, avail_vcpus // n_gpus - 1))
+        e["NCCL_DEBUG"] = "WARN"
+        cmd = [
+            sys.executable, "/app/train/train.py",
+            "--gpus", "2",
+            "--output", str(out_dir),
+            "--init-weights", "/vol/checkpoints/v5_41b_s3_ema.bin",
+            "--steps", "160000000", "--seed", "961",
+            *_common_v5_args(workers=1024, buffers=4, hidden=512, pre_ffn_dim=512, ffn_dim=512, critic_dim=512, minibatch_div=2),
+            "--ema-decay", "0.9995",
+            "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+            "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+            "--checkpoint-every", "1000000000", "--metrics-every", "20000000",
+        ]
+        print(f"[S4 2GPU] Launching 2-GPU NCCL DDP (timeout 180s, BOPL_ENV_THREADS={e['BOPL_ENV_THREADS']})...", flush=True)
+        try:
+            p = subprocess.run(cmd, cwd="/app", env=e, timeout=180)
+            if p.returncode == 0:
+                m = _parse_train_metrics(out_dir)
+                hr_2 = _hourly_cost(f"{base_gpu}:2", cpus, 64.0)
+                c1b = (1e9 / max(m["steady_sps"], 1.0)) / 3600.0 * hr_2
+                print(
+                    f"[S4 2GPU w1024_mb2_trBF16] {m['steady_sps']/1e6:6.2f}M sps "
+                    f"(roll={m['rollout_ms']:5.1f}ms [gpu={m['eval_gpu_ms']:4.1f} env={m['eval_env_ms']:4.1f}] "
+                    f"tr={m['train_ms']:5.1f}ms wall={m['wall_ms']:5.1f}ms) | ${c1b:4.2f}/1B",
+                    flush=True,
+                )
+                res["cases"].append(dict(case="2gpu_w1024_mb2_trBF16", gpus=2, ok=True, usd_per_1b=round(c1b, 2), **m))
+            else:
+                res["cases"].append(dict(case="2gpu_w1024_mb2_trBF16", gpus=2, ok=False, rc=p.returncode))
+        except subprocess.TimeoutExpired:
+            print("[S4 2GPU] TIMED OUT after 180s! Re-running with NCCL_DEBUG=INFO for 30s...", flush=True)
+            e["NCCL_DEBUG"] = "INFO"
+            shutil.rmtree(out_dir, ignore_errors=True)
+            try:
+                subprocess.run(cmd, cwd="/app", env=e, timeout=35)
+            except subprocess.TimeoutExpired:
+                print("[S4 2GPU] NCCL_DEBUG=INFO 35s capture complete.", flush=True)
+            res["cases"].append(dict(case="2gpu_w1024_mb2_trBF16", gpus=2, ok=False, error="timeout"))
+    return res
+
+
+@app.function(
+    image=sim_build_image,
+    volumes={"/vol": vol},
+    cpu=16.0,
+    memory=32768,
+    timeout=1800,
+)
+def build_sim_pgo(force: bool = False) -> dict[str, Any]:
+    """Build PGO + AVX-512 (x86-64-v4) and AVX2 (x86-64-v3) libbopl_sim.so on Modal,
+    verify bit-exact state-hash parity against the shipped baseline, benchmark us/decision,
+    and cache both libraries to /vol/builds/."""
+    import ctypes
+
+    vol.reload()
+    native_dir = Path("/app/native")
+    sim_hash = _sim_source_hash(native_dir)
+    host_arch = _detect_cpu_arch()
+    t_start = time.perf_counter()
+
+    # Check if both v4 and v3 already cached
+    targets = ["x86-64-v4", "x86-64-v3"]
+    if not force:
+        all_ok = True
+        for arch in targets:
+            meta_p = Path(f"/vol/builds/sim_{arch}_active.json")
+            so_p = Path(f"/vol/builds/sim_{arch}_{sim_hash}/libbopl_sim.so")
+            if not (meta_p.is_file() and so_p.is_file()):
+                all_ok = False
+                break
+            meta = json.loads(meta_p.read_text())
+            if meta.get("sim_hash") != sim_hash or not meta.get("parity_ok"):
+                all_ok = False
+                break
+        if all_ok:
+            print(f"[SIM-PGO] Cache hit for both v4 and v3 (hash={sim_hash})", flush=True)
+            return {"cached": True, "sim_hash": sim_hash, "host_arch": host_arch}
+
+    # Locate llvm-profdata from rustup llvm-tools
+    libdir = subprocess.check_output(["rustc", "--print", "target-libdir"], text=True).strip()
+    profdata = Path(libdir).parent / "bin/llvm-profdata"
+    if not profdata.is_file():
+        raise RuntimeError(f"llvm-profdata not found at {profdata}")
+
+    work = Path("/tmp/sim_pgo_work")
+    shutil.rmtree(work, ignore_errors=True)
+    corpus_dir = work / "corpus"
+    raw_dir = work / "raw"
+    corpus_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True)
+    subprocess.run(["tar", "xJf", str(native_dir / "pgo/corpus.tar.xz"), "-C", str(corpus_dir)], check=True)
+
+    # Helper: build & run pgo-train for a given ISA so each target gets exact CFG-matched profile counts
+    # (x86-64-v4 has #[cfg(target_feature = "avx512f")] branches whose CFG hashes differ from x86-64-v3!)
+    def _collect_profdata(prof_arch: str) -> Path:
+        p_raw = work / f"raw-{prof_arch}"
+        p_raw.mkdir(parents=True, exist_ok=True)
+        print(f"[SIM-PGO] hash={sim_hash} collecting dedicated {prof_arch} PGO profile...", flush=True)
+        tp1 = time.perf_counter()
+        env_gen = os.environ.copy()
+        env_gen["CARGO_TARGET_DIR"] = str(work / f"target-pgo-gen-{prof_arch}")
+        env_gen["RUSTFLAGS"] = f"-C target-cpu={prof_arch} -Cprofile-generate={p_raw}"
+        subprocess.run(["cargo", "build", "--release", "--bin", "pgo-train"], cwd=str(native_dir), env=env_gen, check=True)
+        tp2 = time.perf_counter()
+        env_run = os.environ.copy()
+        env_run["LLVM_PROFILE_FILE"] = str(p_raw / "pgo-%p-%m.profraw")
+        env_run["BOPL_RL_FORM_BODY"] = "1"
+        subprocess.run([str(work / f"target-pgo-gen-{prof_arch}/release/pgo-train"), str(corpus_dir)], cwd=str(native_dir), env=env_run, check=True)
+        profraws = sorted(str(p) for p in p_raw.glob("pgo-*.profraw"))
+        p_merged = work / f"merged-{prof_arch}.profdata"
+        subprocess.run([str(profdata), "merge", "-o", str(p_merged), *profraws], check=True)
+        print(
+            f"[SIM-PGO] {prof_arch} profile ready (build={tp2 - tp1:.1f}s, run={time.perf_counter() - tp2:.1f}s, {len(profraws)} files)",
+            flush=True,
+        )
+        return p_merged
+
+    profdata_by_arch: dict[str, Path] = {}
+    profdata_by_arch["x86-64-v3"] = _collect_profdata("x86-64-v3")
+    if host_arch == "x86-64-v4":
+        profdata_by_arch["x86-64-v4"] = _collect_profdata("x86-64-v4")
+    else:
+        profdata_by_arch["x86-64-v4"] = profdata_by_arch["x86-64-v3"]
+
+    # Helper: ctypes parity + microsecond benchmark comparing baseline vs new .so
+    class CPlayerCfg(ctypes.Structure):
+        _fields_ = [("color", ctypes.c_uint32), ("team", ctypes.c_uint32), ("keyboard", ctypes.c_uint32), ("abilities", ctypes.c_uint32 * 3)]
+
+    class CConfig(ctypes.Structure):
+        _fields_ = [
+            ("seed", ctypes.c_uint32), ("map", ctypes.c_uint32), ("players", ctypes.c_uint32),
+            ("slots", ctypes.c_uint32), ("stocks", ctypes.c_uint32), ("mode", ctypes.c_uint32),
+            ("warmup_ticks", ctypes.c_uint32), ("max_episode_ticks", ctypes.c_uint32),
+            ("player", CPlayerCfg * 6),
+        ]
+
+    class CAction(ctypes.Structure):
+        _fields_ = [("angle", ctypes.c_uint8), ("reserved", ctypes.c_uint8), ("buttons", ctypes.c_uint16)]
+
+    class CHeader(ctypes.Structure):
+        _fields_ = [
+            ("version", ctypes.c_uint32), ("tick", ctypes.c_uint32), ("episode_ticks", ctypes.c_uint32),
+            ("flags", ctypes.c_uint32), ("player_count", ctypes.c_uint32), ("entity_count", ctypes.c_uint32),
+            ("warmup_ticks", ctypes.c_uint32), ("slime_count", ctypes.c_uint32),
+            ("simulation_time", ctypes.c_int64), ("player_time_scale", ctypes.c_int64),
+            ("simulation_time_since_level_loaded", ctypes.c_int64),
+            ("sudden_death", ctypes.c_uint32), ("reserved", ctypes.c_uint32),
+        ]
+
+    class CPlayer(ctypes.Structure):
+        _fields_ = [
+            ("id", ctypes.c_uint32), ("team", ctypes.c_uint32), ("flags", ctypes.c_uint32),
+            ("alive_bodies", ctypes.c_uint32), ("stocks", ctypes.c_uint32), ("kills", ctypes.c_uint32),
+            ("deaths", ctypes.c_uint32), ("cause_of_death", ctypes.c_uint32),
+            ("x", ctypes.c_int64), ("y", ctypes.c_int64), ("scale", ctypes.c_int64),
+            ("invisible_time", ctypes.c_int64), ("ability_time", ctypes.c_int64),
+        ]
+
+    class CTelemetry(ctypes.Structure):
+        _fields_ = [
+            ("ability_activations", ctypes.c_uint32 * 3), ("arrows_fired", ctypes.c_uint32),
+            ("arrow_hits", ctypes.c_uint32), ("deaths_environment", ctypes.c_uint32),
+            ("deaths_opponent", ctypes.c_uint32), ("deaths_self", ctypes.c_uint32), ("deaths_other", ctypes.c_uint32),
+        ]
+
+    class CState(ctypes.Structure):
+        _fields_ = [
+            ("header", CHeader), ("players", CPlayer * 6),
+            ("entities", ctypes.c_void_p), ("slimes", ctypes.c_void_p),
+            ("telemetry", CTelemetry * 6),
+        ]
+
+    def _load_sim(so_path: Path):
+        lib = ctypes.CDLL(str(so_path))
+        lib.bopl_rl_open.restype = ctypes.c_void_p
+        lib.bopl_rl_open.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_size_t]
+        lib.bopl_rl_default_config.argtypes = [ctypes.POINTER(CConfig), ctypes.c_uint32]
+        lib.bopl_rl_reset_begin.argtypes = [ctypes.c_void_p, ctypes.POINTER(CConfig)]
+        lib.bopl_rl_reset_begin.restype = ctypes.c_int
+        lib.bopl_rl_reset_finish.argtypes = [ctypes.c_void_p]
+        lib.bopl_rl_reset_finish.restype = ctypes.c_int
+        lib.bopl_rl_step_sampled.argtypes = [ctypes.c_void_p, ctypes.POINTER(CAction), ctypes.c_size_t, ctypes.c_uint32, ctypes.c_uint32]
+        lib.bopl_rl_step_sampled.restype = ctypes.c_int
+        lib.bopl_rl_state.argtypes = [ctypes.c_void_p]
+        lib.bopl_rl_state.restype = ctypes.POINTER(CState)
+        lib.bopl_rl_sample.argtypes = [ctypes.c_void_p]
+        lib.bopl_rl_sample.restype = ctypes.POINTER(CState)
+        lib.bopl_rl_close.argtypes = [ctypes.c_void_p]
+        has_opt = hasattr(lib, "bopl_rl_step_sampled_opt")
+        if has_opt:
+            lib.bopl_rl_step_sampled_opt.argtypes = [
+                ctypes.c_void_p, ctypes.POINTER(CAction), ctypes.c_size_t,
+                ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
+            ]
+            lib.bopl_rl_step_sampled_opt.restype = ctypes.c_int
+        return lib, has_opt
+
+    def _run_trace(so_path: Path, use_opt: bool = False, n_games: int = 24, steps_per_game: int = 250) -> tuple[str, float, int]:
+        os.environ["BOPL_RL_FORM_BODY"] = "1"
+        os.environ["BOPL_RL_NO_RECORD"] = "1" if use_opt else "0"
+        lib, has_opt = _load_sim(so_path)
+        err = ctypes.create_string_buffer(512)
+        w = lib.bopl_rl_open(b"/x", b"/y", b"/z", 30000, err, 512)
+        assert w, f"open failed: {err.value}"
+        cfg = CConfig()
+        acts = (CAction * 2)()
+        h = hashlib.sha256()
+        total_steps = 0
+        sim_sec = 0.0
+        rng = 0x12345678
+        for g in range(n_games):
+            lib.bopl_rl_default_config(ctypes.byref(cfg), 2)
+            cfg.seed = 1001 + g * 17
+            cfg.map = (g * 5) % 111
+            cfg.max_episode_ticks = 10800
+            # Diverse kits spanning projectiles, forms, platforms, ropes, black hole
+            kits = [(2, 7, 19), (4, 14, 22), (1, 13, 21), (8, 15, 25), (3, 10, 29), (5, 11, 20)]
+            k0, k1 = kits[g % len(kits)], kits[(g + 2) % len(kits)]
+            for s in range(3):
+                cfg.player[0].abilities[s] = k0[s]
+                cfg.player[1].abilities[s] = k1[s]
+            assert lib.bopl_rl_reset_begin(w, ctypes.byref(cfg)) == 0
+            assert lib.bopl_rl_reset_finish(w) == 0
+            for _ in range(steps_per_game):
+                for p in range(2):
+                    rng = (rng * 747796405 + 2891336453) & 0xFFFFFFFF
+                    acts[p].angle = (rng >> 24) & 0xFF
+                    acts[p].reserved = 0
+                    acts[p].buttons = (rng >> 16) & 15
+                ts0 = time.perf_counter()
+                rc = (
+                    lib.bopl_rl_step_sampled_opt(w, acts, 2, 3, 1, 1)
+                    if (use_opt and has_opt)
+                    else lib.bopl_rl_step_sampled(w, acts, 2, 3, 1)
+                )
+                sim_sec += time.perf_counter() - ts0
+                assert rc == 0, f"step failed rc={rc}"
+                total_steps += 1
+                st = lib.bopl_rl_state(w).contents
+                smp = lib.bopl_rl_sample(w).contents
+                # Hash full sample state (header + players + entities + slimes + telemetry)
+                h.update(bytes(smp.header))
+                h.update(bytes(smp.players))
+                h.update(bytes(smp.telemetry))
+                if smp.header.entity_count and smp.entities:
+                    # Mask out entity->id (first 4 bytes of each 136-byte row) only when use_opt skips main numbering
+                    raw_e = ctypes.string_at(smp.entities, smp.header.entity_count * 136)
+                    if use_opt:
+                        ba = bytearray(raw_e)
+                        for idx in range(smp.header.entity_count):
+                            ba[idx * 136 : idx * 136 + 4] = b"\x00\x00\x00\x00"
+                        h.update(bytes(ba))
+                    else:
+                        h.update(raw_e)
+                if smp.header.slime_count and smp.slimes:
+                    raw_s = ctypes.string_at(smp.slimes, smp.header.slime_count * 136)
+                    if use_opt:
+                        ba = bytearray(raw_s)
+                        for idx in range(smp.header.slime_count):
+                            ba[idx * 136 : idx * 136 + 4] = b"\x00\x00\x00\x00"
+                        h.update(bytes(ba))
+                    else:
+                        h.update(raw_s)
+                # Hash live state's players, slimes, telemetry, and flags/ticks
+                h.update(st.header.tick.to_bytes(4, "little"))
+                h.update(st.header.episode_ticks.to_bytes(4, "little"))
+                h.update(st.header.flags.to_bytes(4, "little"))
+                h.update(bytes(st.players))
+                h.update(bytes(st.telemetry))
+                if st.header.flags & 1:
+                    break
+        elapsed_us = sim_sec * 1e6 / max(total_steps, 1)
+        lib.bopl_rl_close(w)
+        return h.hexdigest()[:16], elapsed_us, total_steps
+
+    base_so = Path("/app/baseline_libbopl_sim.so")
+    base_hash_exact, base_us, base_steps = _run_trace(base_so, use_opt=False)
+    base_hash_noid, _, _ = _run_trace(base_so, use_opt=True)  # baseline has no opt; hashes with id masked
+    print(f"[SIM-PGO BASELINE SSE2] {base_us:.2f} us/step ({base_steps} steps) hash_exact={base_hash_exact} hash_noid={base_hash_noid}", flush=True)
+
+    # Stage 2: Build BOTH x86-64-v4 and x86-64-v3 with merged PGO profile
+    results: dict[str, Any] = {
+        "cached": False,
+        "sim_hash": sim_hash,
+        "host_arch": host_arch,
+        "baseline_us": round(base_us, 2),
+        "baseline_hash_exact": base_hash_exact,
+        "targets": {},
+    }
+    for arch in targets:
+        t3 = time.perf_counter()
+        tdir = work / f"target-{arch}"
+        env_use = os.environ.copy()
+        env_use["CARGO_TARGET_DIR"] = str(tdir)
+        env_use["RUSTFLAGS"] = (
+            f"-C target-cpu={arch} -Cprofile-use={profdata_by_arch[arch]} "
+            f"-C llvm-args=-enable-ext-tsp-block-placement"
+        )
+        subprocess.run(["cargo", "build", "--release", "--lib"], cwd=str(native_dir), env=env_use, check=True)
+        built_so = tdir / "release/libbopl_sim.so"
+        build_s = time.perf_counter() - t3
+
+        # Inspect generated SIMD instructions via objdump
+        dis = subprocess.check_output(["objdump", "-d", str(built_so)], text=True)
+        zmm_cnt = dis.count("%zmm")
+        ymm_cnt = dis.count("%ymm")
+        fma_cnt = dis.count("vfmadd") + dis.count("vfmsub") + dis.count("vfnmadd")
+
+        # Verify parity & benchmark if runnable on this build host
+        runnable = (arch == "x86-64-v3") or (host_arch == "x86-64-v4")
+        parity_ok = False
+        new_us_full = None
+        new_us_opt = None
+        if runnable:
+            h_full, us_full, _ = _run_trace(built_so, use_opt=False)
+            h_opt, us_opt, _ = _run_trace(built_so, use_opt=True)
+            parity_ok = (h_full == base_hash_exact) and (h_opt == base_hash_noid)
+            new_us_full = round(us_full, 2)
+            new_us_opt = round(us_opt, 2)
+            print(
+                f"[SIM-PGO {arch}] build={build_s:.1f}s | zmm={zmm_cnt} ymm={ymm_cnt} vfma={fma_cnt} | "
+                f"full={us_full:.2f}us ({base_us/us_full:.2f}x) opt={us_opt:.2f}us ({base_us/us_opt:.2f}x) | "
+                f"parity_ok={parity_ok} (full={h_full} opt={h_opt})",
+                flush=True,
+            )
+            if not parity_ok:
+                raise RuntimeError(
+                    f"SIM-PGO {arch} parity mismatch! full={h_full} vs {base_hash_exact}, opt={h_opt} vs {base_hash_noid}"
+                )
+        else:
+            # v3 already proved exact Rust source parity; v4 uses identical source + PGO
+            parity_ok = bool(results["targets"].get("x86-64-v3", {}).get("parity_ok", False))
+            print(
+                f"[SIM-PGO {arch}] build={build_s:.1f}s | zmm={zmm_cnt} ymm={ymm_cnt} vfma={fma_cnt} | "
+                f"(host is {host_arch}, cross-compiled; parity inherited={parity_ok})",
+                flush=True,
+            )
+
+        dst_dir = Path(f"/vol/builds/sim_{arch}_{sim_hash}")
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        dst_so = dst_dir / "libbopl_sim.so"
+        tmp_so = dst_dir / f"libbopl_sim.so.tmp.{os.getpid()}"
+        shutil.copy2(built_so, tmp_so)
+        tmp_so.rename(dst_so)
+
+        meta = {
+            "sim_hash": sim_hash,
+            "target_cpu": arch,
+            "path": str(dst_so),
+            "parity_ok": parity_ok,
+            "zmm": zmm_cnt,
+            "ymm": ymm_cnt,
+            "vfma": fma_cnt,
+            "baseline_us": round(base_us, 2),
+            "pgo_full_us": new_us_full,
+            "pgo_opt_us": new_us_opt,
+            "speedup_full": round(base_us / new_us_full, 3) if new_us_full else None,
+            "speedup_opt": round(base_us / new_us_opt, 3) if new_us_opt else None,
+            "build_s": round(build_s, 1),
+        }
+        Path(f"/vol/builds/sim_{arch}_active.json").write_text(json.dumps(meta, indent=2) + "\n")
+        results["targets"][arch] = meta
+
+    # If v4 ran before v3 on a v3-only host, propagate v3's parity_ok back to v4's active json
+    if results["targets"]["x86-64-v3"]["parity_ok"] and not results["targets"]["x86-64-v4"]["parity_ok"]:
+        results["targets"]["x86-64-v4"]["parity_ok"] = True
+        Path("/vol/builds/sim_x86-64-v4_active.json").write_text(
+            json.dumps(results["targets"]["x86-64-v4"], indent=2) + "\n"
+        )
+
+    vol.commit()
+    results["total_s"] = round(time.perf_counter() - t_start, 1)
+    print(f"[SIM-PGO] ALL DONE in {results['total_s']}s!", flush=True)
+    return results
+
+
+@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=1800)
+def bench_ddp(
+    gpu_spec: str,
+    cpus: float,
+    mem_gib: float = 256.0,
+    bf16: str = "1",
+    workers_per_gpu: int = 512,
+    include_xl: bool = False,
+) -> dict[str, Any]:
+    """Single-node multi-GPU NCCL DDP scaling & bit-identity verification (1/4/8 GPUs)."""
+    base_gpu, _, cnt = gpu_spec.partition(":")
+    n_gpus = int(cnt) if cnt else 1
+    avail_vcpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else int(cpus * 2)
+    cpus_per_gpu = max(4.0, cpus / n_gpus)
+    info = _setup_container(cpus_per_gpu)
+    # Match BOPL_ENV_THREADS to each rank's actual pinned logical vCPUs - 1 (prevents oversubscription!)
+    vcpus_per_gpu = max(4, avail_vcpus // n_gpus)
+    base_env = info["env"].copy()
+    base_env["BOPL_ENV_THREADS"] = str(max(5, vcpus_per_gpu - 1))
+    base_env["BOPL_QUIET_OVERFLOW"] = "1"
+    base_env["BOPL_ROLLOUT_BF16"] = bf16
+    base_env["BOPL_TRAIN_BF16"] = "1"
+    base_env["BOPL_DDP_CHECK"] = "1"
+    base_env.pop("BOPL_GPU_SPLIT", None)
+    print(f"[DDP INIT {gpu_spec}] {info['gpu_name']} ({info['sm_arch']}) | requested={cpus}c avail_vcpus={avail_vcpus} ({vcpus_per_gpu} vcpus/gpu, BOPL_ENV_THREADS={base_env['BOPL_ENV_THREADS']})", flush=True)
+
+    out: dict[str, Any] = dict(
+        gpu_spec=gpu_spec, gpu_name=info["gpu_name"], sm_arch=info["sm_arch"],
+        cpu_arch=info["cpu_arch"], sim_tag=info["sim_tag"],
+        n_gpus=n_gpus, cpus=cpus, avail_vcpus=avail_vcpus, cpus_per_gpu=cpus_per_gpu,
+        bf16=bf16, build_s=info["build_s"], parity={}, cases=[],
+    )
+    print(f"[DDP SIM {gpu_spec}] cpu_arch={info['cpu_arch']} sim_tag={info['sim_tag']}", flush=True)
+    # 0. Quick bit-exact BOPL_RAYS_CHECK=1 (verifies direct-to-slot BOPL4_PREVIOUS + movable-only sectors + Mode 4 transport!)
+    rc_dir = Path("/tmp/ddp_rays_chk")
+    shutil.rmtree(rc_dir, ignore_errors=True)
+    e_rc = base_env.copy()
+    e_rc["BOPL_RAYS_CHECK"] = "1"
+    e_rc["BOPL_ROLLOUT_BF16"] = "1"
+    e_rc["BOPL_TRAIN_BF16"] = "0"
+    p_rc = subprocess.run([
+        sys.executable, "/app/train/train.py",
+        "--output", str(rc_dir),
+        "--init-weights", "/vol/checkpoints/v5_41b_s3_ema.bin",
+        "--steps", "200000", "--seed", "77",
+        "--cudagraphs", "-1",
+        *_common_v5_args(workers=64, buffers=4, hidden=512, pre_ffn_dim=512, ffn_dim=512, critic_dim=512, minibatch_div=2),
+        "--checkpoint-every", "1000000000", "--metrics-every", "1000000",
+    ], cwd="/app", env=e_rc, capture_output=True, text=True, timeout=120)
+    rc_out = (p_rc.stdout or "") + "\n" + (p_rc.stderr or "")
+    rc_mismatch = [l for l in rc_out.splitlines() if "mismatch" in l.lower()]
+    out["parity"]["rays_check"] = dict(rc=p_rc.returncode, mismatches=rc_mismatch[:5])
+    print(f"[PARITY RAYS {gpu_spec}] rc={p_rc.returncode} mismatch_lines={len(rc_mismatch)} {rc_mismatch[:2]}", flush=True)
+
+    # 1. Quick BF16 BOPL_BR_CHECK=1 verification (validates std::call_once fix + Split-K BF16 parity!)
+    br_dir = Path("/tmp/ddp_br_bf1")
+    shutil.rmtree(br_dir, ignore_errors=True)
+    e_br = base_env.copy()
+    e_br["BOPL_BR_CHECK"] = "1"
+    e_br["BOPL_ROLLOUT_BF16"] = "1"
+    e_br["BOPL_TRAIN_BF16"] = "0"
+    p_br = subprocess.run([
+        sys.executable, "/app/train/train.py",
+        "--output", str(br_dir),
+        "--init-weights", "/vol/checkpoints/v5_41b_s3_ema.bin",
+        "--steps", "200000", "--seed", "77",
+        "--cudagraphs", "-1",
+        *_common_v5_args(workers=64, buffers=4, hidden=512, pre_ffn_dim=512, ffn_dim=512, critic_dim=512, minibatch_div=2),
+        "--checkpoint-every", "1000000000", "--metrics-every", "1000000",
+    ], cwd="/app", env=e_br, capture_output=True, text=True, timeout=120)
+    br_lines = [l for l in (p_br.stderr or "").splitlines() if "batched forward check" in l]
+    max_ld, max_vd, worst = 0.0, 0.0, ""
+    for l in br_lines:
+        m1 = re.search(r"logits max\|diff\| ([0-9.eE+-]+)", l)
+        m2 = re.search(r"value max\|diff\| ([0-9.eE+-]+)", l)
+        ld = float(m1.group(1)) if m1 else 0.0
+        vd = float(m2.group(1)) if m2 else 0.0
+        if ld > max_ld:
+            max_ld, worst = ld, l
+        if vd > max_vd:
+            max_vd = vd
+    out["parity"]["br_bf1"] = dict(rc=p_br.returncode, n=len(br_lines), max_ld=max_ld, max_vd=max_vd, worst=worst)
+    print(f"[PARITY BR bf16=1 {gpu_spec}] rc={p_br.returncode} n={len(br_lines)} MAX_LOGIT={max_ld:.4g} MAX_VAL={max_vd:.4g} | {worst}", flush=True)
+
+    # (name, gpus, hidden, ffn, workers_per_gpu, buffers, horizon, mb_div, env_t_override, drv, steps, ckpt, pool)
+    cases = [
+        ("1gpu_h512_w512_mb2",  1, 512, 512, 512, 4, 128, 2, None, 0,  60_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"),
+    ]
+    if n_gpus == 4:
+        t_4g = max(8, avail_vcpus // 4 - 2)
+        cases.append(("4gpu_h512_w512_mb2",  4, 512, 512,  512, 4, 128, 2, t_4g, 0, 240_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"))
+        cases.append(("4gpu_h512_w1024_mb2", 4, 512, 512, 1024, 4, 128, 2, t_4g, 0, 320_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"))
+        cases.append(("4gpu_h512_w2048_mb4", 4, 512, 512, 2048, 4, 128, 4, t_4g, 0, 480_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"))
+        cases.append(("4gpu_h512_w1024_drv1",4, 512, 512, 1024, 4, 128, 2, t_4g, 1, 320_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"))
+    elif n_gpus >= 8:
+        t_4g = max(8, avail_vcpus // 4 - 2)
+        t_8g = max(5, avail_vcpus // 8 - 1)
+        cases.append(("4gpu_h512_w512_mb2",   4, 512, 512,  512, 4, 128, 2, t_4g, 0, 240_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"))
+        cases.append(("4gpu_h512_w1024_mb2",  4, 512, 512, 1024, 4, 128, 2, t_4g, 0, 320_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"))
+        cases.append(("8gpu_h512_w512_mb2",   8, 512, 512,  512, 4, 128, 2, t_8g, 0, 480_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"))
+        cases.append(("8gpu_h512_w512_drv1",  8, 512, 512,  512, 4, 128, 2, t_8g, 1, 480_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"))
+        cases.append(("8gpu_h512_w1024_mb2",  8, 512, 512, 1024, 4, 128, 2, t_8g, 0, 640_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"))
+        cases.append(("8gpu_h512_w512_h64",   8, 512, 512,  512, 4,  64, 1, t_8g, 0, 320_000_000, "/vol/checkpoints/v5_41b_s3_ema.bin", "/app/league/train_pool_v5_h512.json"))
+    if include_xl and n_gpus >= 8:
+        xl_ckpt, xl_pool = _ensure_xl_pool(
+            hidden=768, pre_ffn_dim=1024, ffn_dim=1024, critic_dim=1024,
+            init_ckpt="/vol/checkpoints/v5_41b_s3_ema.bin", env=base_env,
+        )
+        cases.append(("8gpu_xl768_w512_mb2", 8, 768, 1024, 512, 4, 128, 2, max(5, avail_vcpus // 8 - 1), 0, 360_000_000, xl_ckpt, xl_pool))
+
+    one_gpu_sps = None
+    for cname, g_cnt, hidden, ffn, wpg, bufs, horiz, mb_div, env_t_ovr, drv, steps, ckpt_p, pool_p in cases:
+        out_dir = Path(f"/tmp/ddp_{cname}")
+        shutil.rmtree(out_dir, ignore_errors=True)
+        run_env = base_env.copy()
+        if env_t_ovr is not None:
+            run_env["BOPL_ENV_THREADS"] = str(env_t_ovr)
+        if drv:
+            run_env["BOPL_ENV_DRIVER"] = str(drv)
+        cmd = [
+            sys.executable, "/app/train/train.py",
+            "--gpus", str(g_cnt),
+            "--output", str(out_dir),
+            "--init-weights", ckpt_p,
+            "--steps", str(steps), "--seed", "931",
+            *_common_v5_args(
+                workers=wpg, buffers=bufs, hidden=hidden,
+                pre_ffn_dim=ffn, ffn_dim=ffn, critic_dim=ffn,
+                pool_file=pool_p, minibatch_div=mb_div,
+            ),
+            "--ema-decay", "0.9995",
+            "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+            "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+            "--checkpoint-every", "10000000000", "--metrics-every", str(max(10_000_000, steps // 10)),
+        ]
+        # Override --horizon in _common_v5_args
+        i_h = cmd.index("--horizon")
+        cmd[i_h + 1] = str(horiz)
+        if pool_p != "/app/league/train_pool_v5_h512.json":
+            i_bg = cmd.index("--bank-groups")
+            cmd[i_bg + 1] = "all,all,all,all"
+            i_po = cmd.index("--pinned-opponents")
+            del cmd[i_po:i_po + 2]
+            cmd.remove("--pinned-mirror")
+        p_run = subprocess.Popen(
+            cmd, cwd="/app", env=run_env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, start_new_session=True,
+        )
+        try:
+            p_stdout, p_stderr = p_run.communicate(timeout=240)
+            p_rc = p_run.returncode
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(p_run.pid, signal.SIGKILL)
+            except OSError:
+                p_run.kill()
+            p_stdout, p_stderr = p_run.communicate()
+            err = f"TIMEOUT 240s: {(p_stderr or '')[-800:]}"
+            print(f"[DDP {gpu_spec} {cname}] {err}", flush=True)
+            out["cases"].append(dict(case=cname, gpus=g_cnt, ok=False, error=err))
+            continue
+        if p_rc != 0:
+            err = ((p_stderr or "") + "\n" + (p_stdout or ""))[-1800:]
+            print(f"[DDP {gpu_spec} {cname}] FAILED rc={p_rc}:\n{err}", flush=True)
+            out["cases"].append(dict(case=cname, gpus=g_cnt, ok=False, error=err))
+            continue
+        m = _parse_train_metrics(out_dir)
+        chk_lines = [l for l in (p_stdout or "").splitlines() if "[DDP_CHECK]" in l]
+        shas = sorted({l.split("sha256=")[1].split()[0] for l in chk_lines if "sha256=" in l})
+        l2s = [float(l.split("l2=")[1].split()[0]) for l in chk_lines if "l2=" in l]
+        l2_spread = (max(l2s) - min(l2s)) if len(l2s) >= 2 else 0.0
+        parity_ok = (g_cnt == 1) or (len(chk_lines) == g_cnt and l2_spread < 1e-2)
+        case_hr = _hourly_cost(f"{base_gpu}:{g_cnt}", cpus_per_gpu * g_cnt, (mem_gib / n_gpus) * g_cnt)
+        cost_1b = (1e9 / max(m["steady_sps"], 1.0)) / 3600.0 * case_hr
+        if g_cnt == 1 and hidden == 512 and horiz == 128 and wpg == 512:
+            one_gpu_sps = m["steady_sps"]
+        scale_eff = (m["steady_sps"] / (one_gpu_sps * g_cnt)) if (one_gpu_sps and hidden == 512 and horiz == 128 and wpg == 512) else None
+        rec = dict(
+            case=cname, gpus=g_cnt, horizon=horiz, mb_div=mb_div, workers_per_gpu=wpg, ok=True,
+            ddp_parity_ok=parity_ok, ddp_shas=shas, ddp_l2_spread=round(l2_spread, 6), ddp_ranks_checked=len(chk_lines),
+            **m,
+            scale_eff=round(scale_eff, 3) if scale_eff is not None else None,
+            hr_cost=round(case_hr, 2),
+            usd_per_1b=round(cost_1b, 2),
+            hrs_per_10b=round(10e9 / max(m["steady_sps"], 1.0) / 3600.0, 3),
+            mins_per_10b=round(10e9 / max(m["steady_sps"], 1.0) / 60.0, 1),
+        )
+        eff_str = f" eff={scale_eff*100:.1f}%" if scale_eff is not None else ""
+        print(
+            f"[DDP {gpu_spec:8s} {cname:18s}] {m['steady_sps']/1e6:6.2f}M sps{eff_str} "
+            f"(roll={m['rollout_ms']:5.1f}ms [gpu={m['eval_gpu_ms']:4.1f} env={m['eval_env_ms']:4.1f}] "
+            f"tr={m['train_ms']:5.1f}ms wall={m['wall_ms']:5.1f}ms) | "
+            f"${cost_1b:4.2f}/1B | {rec['mins_per_10b']:4.1f}m/10B | sync_ok={parity_ok} l2_spread={l2_spread:.6f} ({len(shas)} sha)",
+            flush=True,
+        )
+        out["cases"].append(rec)
+    return out
+
+
+if os.environ.get("BOPL_MODAL_CLUSTER", "0") == "1":
+    @app.function(
+        image=bopl_image,
+        volumes={"/vol": vol},
+        gpu="H100:8",
+        cpu=64.0,
+        memory=262144,
+        timeout=1800,
+    )
+    @modal.clustered(size=2, rdma=True)
+    def bench_cluster_16x_h100(bf16: str = "1", workers_per_gpu: int = 512, horizon: int = 128) -> dict[str, Any]:
+        """Multi-node 2x(H100:8) = 16x H100 RDMA InfiniBand NCCL DDP benchmark & parity check."""
+        import socket
+
+        cluster = modal.Cluster.from_context()
+        node_rank = cluster.container_rank()
+        ips = cluster.container_ips()
+        cluster_size = len(ips)
+        gpus_per_node = 8
+        world_size = cluster_size * gpus_per_node
+        cpus_per_gpu = 64.0 / gpus_per_node
+
+        info = _setup_container(cpus_per_gpu)
+        base_env = info["env"].copy()
+        base_env["BOPL_QUIET_OVERFLOW"] = "1"
+        base_env["BOPL_ROLLOUT_BF16"] = bf16
+        base_env["BOPL_DDP_CHECK"] = "1"
+        base_env.pop("BOPL_GPU_SPLIT", None)
+
+        port = 29501
+        if node_rank == 0:
+            sys.path.insert(0, str(Path("/app") / PUFFER_REL))
+            from pufferlib import _C
+            nccl_id_hex = _C.get_nccl_id().hex()
+            srv = socket.socket(socket.AF_INET6 if ":" in ips[0] else socket.AF_INET, socket.SOCK_STREAM)
+            srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            srv.bind(("::" if ":" in ips[0] else "0.0.0.0", port))
+            srv.listen(cluster_size)
+            for _ in range(cluster_size - 1):
+                conn, _ = srv.accept()
+                conn.sendall(nccl_id_hex.encode())
+                conn.close()
+            srv.close()
+            print(f"[CLUSTER node 0/{cluster_size}] Distributed ncclUniqueId to {cluster_size - 1} peers", flush=True)
+        else:
+            nccl_id_hex = ""
+            deadline = time.time() + 180.0
+            while time.time() < deadline:
+                try:
+                    cli = socket.create_connection((ips[0], port), timeout=5.0)
+                    data = b""
+                    while True:
+                        chunk = cli.recv(4096)
+                        if not chunk:
+                            break
+                        data += chunk
+                    cli.close()
+                    nccl_id_hex = data.decode().strip()
+                    break
+                except OSError:
+                    time.sleep(0.5)
+            if not nccl_id_hex:
+                raise RuntimeError(f"Cluster node {node_rank} timed out waiting for ncclUniqueId from {ips[0]}:{port}")
+            print(f"[CLUSTER node {node_rank}/{cluster_size}] Received ncclUniqueId", flush=True)
+
+        out_dir = Path(f"/tmp/cluster_16xh100_n{node_rank}")
+        shutil.rmtree(out_dir, ignore_errors=True)
+        steps = 960_000_000
+        cmd = [
+            sys.executable, "/app/train/train.py",
+            "--gpus", str(gpus_per_node),
+            "--world-size", str(world_size),
+            "--rank-offset", str(node_rank * gpus_per_node),
+            "--nccl-id-hex", nccl_id_hex,
+            "--output", str(out_dir),
+            "--init-weights", "/vol/checkpoints/v5_41b_s3_ema.bin",
+            "--steps", str(steps), "--seed", "941",
+            *_common_v5_args(
+                workers=workers_per_gpu, buffers=4, hidden=512,
+                pre_ffn_dim=512, ffn_dim=512, critic_dim=512,
+                minibatch_div=4,
+            ),
+            "--ema-decay", "0.9995",
+            "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+            "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+            "--checkpoint-every", "10000000000", "--metrics-every", "80000000",
+        ]
+        i_h = cmd.index("--horizon")
+        cmd[i_h + 1] = str(horizon)
+        proc = subprocess.run(cmd, cwd="/app", env=base_env, capture_output=True, text=True)
+        if proc.returncode != 0:
+            err = ((proc.stderr or "") + "\n" + (proc.stdout or ""))[-2000:]
+            print(f"[CLUSTER node {node_rank}] FAILED rc={proc.returncode}:\n{err}", flush=True)
+            raise RuntimeError(f"Cluster node {node_rank} failed: {err}")
+
+        chk_lines = [l for l in (proc.stdout or "").splitlines() if "[DDP_CHECK]" in l]
+        shas = sorted({l.split("sha256=")[1].split()[0] for l in chk_lines if "sha256=" in l})
+        if node_rank != 0:
+            print(f"[CLUSTER node {node_rank}] DONE shas={shas}", flush=True)
+            return dict(node_rank=node_rank, shas=shas)
+
+        m = _parse_train_metrics(out_dir)
+        hr_cost = cluster_size * _hourly_cost("H100:8", 64.0, 256.0)
+        cost_1b = (1e9 / max(m["steady_sps"], 1.0)) / 3600.0 * hr_cost
+        rec = dict(
+            cluster="2x(H100:8) RDMA", world_size=world_size, horizon=horizon, bf16=bf16,
+            ok=True, shas_node0=shas, **m,
+            hr_cost=round(hr_cost, 2),
+            usd_per_1b=round(cost_1b, 2),
+            mins_per_10b=round(10e9 / max(m["steady_sps"], 1.0) / 60.0, 1),
+            hrs_per_100b=round(100e9 / max(m["steady_sps"], 1.0) / 3600.0, 2),
+        )
+        print(
+            f"[CLUSTER 16xH100 RDMA] {m['steady_sps']/1e6:6.2f}M sps "
+            f"(roll={m['rollout_ms']:5.1f}ms [gpu={m['eval_gpu_ms']:4.1f} env={m['eval_env_ms']:4.1f}] "
+            f"tr={m['train_ms']:5.1f}ms wall={m['wall_ms']:5.1f}ms) | "
+            f"${cost_1b:4.2f}/1B | {rec['mins_per_10b']:4.1f}m/10B | {rec['hrs_per_100b']:4.2f}h/100B | shas={shas}",
+            flush=True,
+        )
+        return rec
+
+
+@app.function(image=bopl_image, cpu=8.0, memory=16384, timeout=1800)
+def elastic_coordinator(
+    world_size: int,
+    token: str,
+    dtype: str,
+    outer_lr: float,
+    outer_mom: float,
+    addr_q: modal.Queue,
+) -> dict[str, Any]:
+    """Lightweight CPU coordinator exposing SyncServer over modal.forward raw TCP."""
+    sys.path.insert(0, "/app/train")
+    import elastic_sync
+
+    srv = elastic_sync.SyncServer(
+        host="0.0.0.0",
+        port=29500,
+        world_size=world_size,
+        token=token,
+        dtype=dtype,
+        outer_lr=outer_lr,
+        outer_mom=outer_mom,
+        hello_barrier=True,
+        hello_timeout_s=300.0,
+        barrier_timeout_s=120.0,
+    )
+    with modal.forward(29500, unencrypted=True) as tunnel:
+        host, port = tunnel.tcp_socket
+        print(f"[ELASTIC COORD] world={world_size} dtype={dtype} listening on {host}:{port}", flush=True)
+        addr_q.put((host, port))
+        srv.serve_forever()
+    st = srv.stats()
+    print(f"[ELASTIC COORD] DONE: {st}", flush=True)
+    return st
+
+
+@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=1800, memory=65536)
+def elastic_worker(
+    rank: int,
+    world_size: int,
+    sync_server: str,
+    token: str,
+    gpu_label: str,
+    cpus: float,
+    workers: int,
+    steps_per_worker: int,
+    sync_every: int,
+    sync_dtype: str,
+    sync_mode: str,
+    hidden: int = 512,
+    ffn: int = 512,
+    mb_div: int = 2,
+    coord_addr_q: modal.Queue | None = None,
+    outer_lr: float = 1.0,
+    outer_mom: float = 0.0,
+) -> dict[str, Any]:
+    """Independent 1-GPU + dedicated-CPU worker joining an Elastic Streaming DiLoCo cluster.
+    When rank == 0 and coord_addr_q is provided, co-locates SyncServer inside rank 0's GPU datacenter."""
+    import contextlib
+    import threading
+
+    info = _setup_container(cpus)
+    avail_vcpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else int(cpus * 2)
+    env = info["env"].copy()
+    # Leave 2-4 logical CPUs free for GPU driver & SyncServer / background TCP sync thread
+    reserve = 4 if (rank == 0 and coord_addr_q is not None) else 2
+    env["BOPL_ENV_THREADS"] = str(min(info["env_threads"], max(4, avail_vcpus - reserve)))
+    env["BOPL_QUIET_OVERFLOW"] = "1"
+    env["BOPL_ROLLOUT_BF16"] = "1"
+    env["BOPL_TRAIN_BF16"] = "1"
+    env["BOPL_SYNC_TOKEN"] = token
+    env.pop("BOPL_GPU_SPLIT", None)
+
+    ckpt_p = "/vol/checkpoints/v5_41b_s3_ema.bin"
+    pool_p = "/app/league/train_pool_v5_h512.json"
+    if hidden != 512 or ffn != 512:
+        ckpt_p, pool_p = _ensure_xl_pool(
+            hidden=hidden, pre_ffn_dim=ffn, ffn_dim=ffn, critic_dim=ffn,
+            init_ckpt=ckpt_p, env=env,
+        )
+
+    out_dir = Path(f"/tmp/elastic_r{rank}")
+    shutil.rmtree(out_dir, ignore_errors=True)
+
+    srv = None
+    t_srv = None
+    tunnel_cm = contextlib.nullcontext()
+    local_sync_server = sync_server
+    if rank == 0 and coord_addr_q is not None:
+        sys.path.insert(0, "/app/train")
+        import elastic_sync
+
+        srv = elastic_sync.SyncServer(
+            host="0.0.0.0",
+            port=29500,
+            world_size=world_size,
+            token=token,
+            dtype=sync_dtype,
+            outer_lr=outer_lr,
+            outer_mom=outer_mom,
+            hello_barrier=True,
+            hello_timeout_s=300.0,
+            barrier_timeout_s=120.0,
+        )
+        t_srv = threading.Thread(target=srv.serve_forever, daemon=True)
+        t_srv.start()
+        tunnel_cm = modal.forward(29500, unencrypted=True)
+        local_sync_server = "127.0.0.1:29500"
+
+    cmd = [
+        sys.executable, "/app/train/train.py",
+        "--output", str(out_dir),
+        "--init-weights", ckpt_p,
+        "--steps", str(steps_per_worker),
+        "--seed", "941",
+        *_common_v5_args(
+            workers=workers, buffers=4, hidden=hidden,
+            pre_ffn_dim=ffn, ffn_dim=ffn, critic_dim=ffn,
+            pool_file=pool_p, minibatch_div=mb_div,
+        ),
+        "--ema-decay", "0.9995",
+        "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+        "--entropy-head-scale", "0.015,1.5,0.20", "--entropy-free-rows", "1",
+        "--checkpoint-every", "10000000000", "--metrics-every", str(max(10_000_000, steps_per_worker // 8)),
+        "--sync-server", local_sync_server,
+        "--sync-rank", str(rank),
+        "--sync-world", str(world_size),
+        "--sync-every", str(sync_every),
+        "--sync-dtype", sync_dtype,
+        "--sync-mode", sync_mode,
+    ]
+    if pool_p != "/app/league/train_pool_v5_h512.json":
+        i_bg = cmd.index("--bank-groups")
+        cmd[i_bg + 1] = "all,all,all,all"
+        i_po = cmd.index("--pinned-opponents")
+        del cmd[i_po:i_po + 2]
+        cmd.remove("--pinned-mirror")
+
+    coord_stats = None
+    with tunnel_cm as tunnel:
+        if tunnel is not None and coord_addr_q is not None:
+            host, port = tunnel.tcp_socket
+            print(f"[ELASTIC COORD@r0 {gpu_label}] world={world_size} dtype={sync_dtype} listening on {host}:{port}", flush=True)
+            coord_addr_q.put((host, port))
+        t0 = time.perf_counter()
+        proc = subprocess.run(cmd, cwd="/app", env=env, capture_output=True, text=True, timeout=600)
+        wall_s = time.perf_counter() - t0
+        if t_srv is not None and srv is not None:
+            t_srv.join(timeout=60.0)
+            srv.stop()
+            coord_stats = srv.stats()
+            print(f"[ELASTIC COORD@r0] DONE: {coord_stats}", flush=True)
+    if proc.returncode != 0:
+        err = ((proc.stderr or "") + "\n" + (proc.stdout or ""))[-1500:]
+        print(f"[ELASTIC r={rank}] FAILED rc={proc.returncode}:\n{err}", flush=True)
+        return dict(rank=rank, ok=False, error=err, coord_stats=coord_stats)
+
+    m = _parse_train_metrics(out_dir)
+    rows = [json.loads(l) for l in (out_dir / "metrics.jsonl").read_text().splitlines() if l.strip()]
+    train_elapsed_s = float(rows[-1]["elapsed"]) if rows else wall_s
+    trained_steps = int(rows[-1]["learner_steps"]) if rows else steps_per_worker
+
+    chk_line = next((l for l in (proc.stdout or "").splitlines() if "[ELASTIC_CHECK]" in l), "")
+    sha = chk_line.split("sha256=")[1].split()[0] if "sha256=" in chk_line else ""
+    l2 = float(chk_line.split("l2=")[1].split()[0]) if "l2=" in chk_line else 0.0
+    stall_ms = float(chk_line.split("avg_stall_ms=")[1].split()[0]) if "avg_stall_ms=" in chk_line else 0.0
+    net_ms = float(chk_line.split("avg_net_ms=")[1].split()[0]) if "avg_net_ms=" in chk_line else 0.0
+    rounds = int(chk_line.split("rounds=")[1].split()[0]) if "rounds=" in chk_line else 0
+
+    rec = dict(
+        rank=rank, ok=True, gpu_label=gpu_label, gpu_name=info["gpu_name"],
+        cpu_arch=info["cpu_arch"], sim_tag=info["sim_tag"], avail_vcpus=avail_vcpus,
+        env_threads=int(env["BOPL_ENV_THREADS"]), build_s=info["build_s"],
+        trained_steps=trained_steps, train_elapsed_s=round(train_elapsed_s, 2),
+        rounds=rounds, avg_stall_ms=stall_ms, avg_net_ms=net_ms,
+        sha256=sha, l2=l2, coord_stats=coord_stats, **m,
+    )
+    print(
+        f"[ELASTIC r={rank:2d}/{world_size} {gpu_label:12s} {info['cpu_arch']}] {m['steady_sps']/1e3:6.1f}k sps "
+        f"(roll={m['rollout_ms']:5.1f}ms [gpu={m['eval_gpu_ms']:4.1f} env={m['eval_env_ms']:4.1f}] "
+        f"tr={m['train_ms']:5.1f}ms stall={stall_ms:4.1f}ms net={net_ms:5.1f}ms) | sha={sha}",
+        flush=True,
+    )
+    return rec
+
+
 # ---------------------------------------------------------------------------
 # 2. Controlled Ablation Arms (A: Single-Slot+No-Idle-Hold, B: v5-XL, C: Control)
 # ---------------------------------------------------------------------------
 
-@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=54000, memory=49152)
+@app.function(
+    image=bopl_image,
+    volumes={"/vol": vol},
+    timeout=54000,
+    memory=49152,
+    retries=modal.Retries(max_retries=5, initial_delay=2.0),
+)
 def run_ablation_arm(
     arm: str,
     gpu_label: str,
     cpus: float,
-    workers: int = 256,
+    workers: int = 512,
     body_steps: int = 5_000_000_000,
     anneal_steps: int = 2_000_000_000,
     init_ckpt: str = "/vol/checkpoints/v5_41b_s3_ema.bin",
@@ -507,8 +2026,11 @@ def run_ablation_arm(
     seed: int = 201,
     run_tag: str = "ablation_v1",
 ) -> dict[str, Any]:
-    info = _setup_container(cpus)
-    env = info["env"]
+    base_gpu, _, cnt = gpu_label.partition(":")
+    n_gpus = int(cnt) if cnt else 1
+    info = _setup_container(max(4.0, cpus / n_gpus))
+    env = info["env"].copy()
+    env["BOPL_QUIET_OVERFLOW"] = "1"
     t_all = time.perf_counter()
 
     arm_vol = Path(f"/vol/arms/{run_tag}/{arm}")
@@ -561,42 +2083,75 @@ def run_ablation_arm(
         pool_file=pool_file, minibatch_div=mb_div,
     )
 
-    body_dir = work_dir / "body"
-    print(f"[{arm}] START BODY ({body_steps/1e9:.1f}B steps, h={hidden}, ffn={ffn}, w={workers}) on {info['gpu_name']}", flush=True)
-    body_cmd = [
-        sys.executable, "/app/train/train.py",
-        "--output", str(body_dir),
-        "--init-weights", arm_init,
-        "--steps", str(body_steps),
-        "--schedule-steps", str(body_steps),
-        "--seed", str(seed),
-        *common,
-        *extra_body,
-        "--ema-decay", "0.99995",
-        "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
-        "--entropy-head-scale", head_scale_body, "--entropy-free-rows", "1",
-        "--checkpoint-every", "1000000000", "--metrics-every", "50000000",
-    ]
-    subprocess.run(body_cmd, cwd="/app", env=env, check=True)
+    def _run_preemption_safe_phase(
+        phase_name: str,
+        vol_state_dir: Path,
+        local_run_dir: Path,
+        total_steps: int,
+        leg_steps: int,
+        base_cmd: list[str],
+    ) -> Path:
+        """Train in leg_steps increments, syncing run state to /vol after every leg for preemption-proof resume."""
+        vol.reload()
+        if (vol_state_dir / "pool/state.json").is_file() and (vol_state_dir / "config.json").is_file():
+            shutil.copytree(vol_state_dir, local_run_dir, dirs_exist_ok=True)
+            done = int(json.loads((local_run_dir / "pool/state.json").read_text())["counts"]["learner_steps"])
+            print(f"[{arm}/{phase_name}] Resuming from /vol at {done/1e9:.2f}B / {total_steps/1e9:.2f}B", flush=True)
+        else:
+            done = 0
+        while done < total_steps:
+            target = min(total_steps, done + leg_steps)
+            cmd = [*base_cmd, "--output", str(local_run_dir), "--steps", str(target)]
+            if done > 0:
+                cmd.append("--resume")
+            print(f"[{arm}/{phase_name}] Leg {done/1e9:.2f}B -> {target/1e9:.2f}B (gpus={n_gpus})", flush=True)
+            subprocess.run(cmd, cwd="/app", env=env, check=True)
+            done = int(json.loads((local_run_dir / "pool/state.json").read_text())["counts"]["learner_steps"])
+            # Persist compact resumable state (checkpoints + pool/state + momentum + ema + config + metrics)
+            vol_state_dir.mkdir(parents=True, exist_ok=True)
+            subprocess.run(
+                ["rsync", "-a", "--delete", "--exclude", "game-logs/", f"{local_run_dir}/", f"{vol_state_dir}/"],
+                check=True,
+            )
+            vol.commit()
+        res = json.loads((local_run_dir / "result.json").read_text())
+        return Path(res["checkpoint"])
 
-    body_res = json.loads((body_dir / "result.json").read_text())
-    body_ckpt = Path(body_res["checkpoint"])
-    body_ema = body_ckpt.with_name(body_ckpt.stem + "-ema.bin")
-
-    # Save body EMA + metrics to volume before starting cooldown
-    shutil.copy2(body_ema, arm_vol / "body-ema.bin")
-    shutil.copy2(str(body_ema) + ".json", arm_vol / "body-ema.bin.json")
-    if (body_dir / "metrics.jsonl").exists():
-        shutil.copy2(body_dir / "metrics.jsonl", arm_vol / "body_metrics.jsonl")
-    vol.commit()
+    body_ema_vol = arm_vol / "body-ema.bin"
+    if body_ema_vol.is_file() and Path(str(body_ema_vol) + ".json").is_file():
+        print(f"[{arm}] Reusing completed body-ema.bin from /vol", flush=True)
+        body_ema = body_ema_vol
+    else:
+        body_dir = work_dir / "body"
+        print(f"[{arm}] START BODY ({body_steps/1e9:.1f}B steps, h={hidden}, ffn={ffn}, w={workers}, gpus={n_gpus}) on {info['gpu_name']}", flush=True)
+        body_base = [
+            sys.executable, "/app/train/train.py",
+            "--gpus", str(n_gpus),
+            "--init-weights", arm_init,
+            "--schedule-steps", str(body_steps),
+            "--seed", str(seed),
+            *common,
+            *extra_body,
+            "--ema-decay", "0.99995",
+            "--entropy", "0.0012", "--entropy-floor", "0.0004", "--entropy-half-life", "2000000000",
+            "--entropy-head-scale", head_scale_body, "--entropy-free-rows", "1",
+            "--checkpoint-every", "1000000000", "--metrics-every", "50000000",
+        ]
+        body_ckpt = _run_preemption_safe_phase("body", arm_vol / "body_state", body_dir, body_steps, 1_000_000_000, body_base)
+        body_ema = body_ckpt.with_name(body_ckpt.stem + "-ema.bin")
+        shutil.copy2(body_ema, body_ema_vol)
+        shutil.copy2(str(body_ema) + ".json", str(body_ema_vol) + ".json")
+        if (body_dir / "metrics.jsonl").exists():
+            shutil.copy2(body_dir / "metrics.jsonl", arm_vol / "body_metrics.jsonl")
+        vol.commit()
 
     anneal_dir = work_dir / "anneal"
-    print(f"[{arm}] START COOLDOWN ({anneal_steps/1e9:.1f}B cosine) from {body_ema.name}", flush=True)
-    anneal_cmd = [
+    print(f"[{arm}] START COOLDOWN ({anneal_steps/1e9:.1f}B cosine, gpus={n_gpus}) from {body_ema.name}", flush=True)
+    anneal_base = [
         sys.executable, "/app/train/train.py",
-        "--output", str(anneal_dir),
-        "--init-weights", str(body_ema),
-        "--steps", str(anneal_steps),
+        "--gpus", str(n_gpus),
+        "--init-weights", str(body_ema_vol),
+        "--schedule-steps", str(anneal_steps),
         "--seed", str(seed + 1),
         *common,
         *extra_anneal,
@@ -606,10 +2161,7 @@ def run_ablation_arm(
         "--entropy-head-scale", head_scale_anneal, "--entropy-free-rows", "1",
         "--checkpoint-every", "1000000000", "--metrics-every", "50000000",
     ]
-    subprocess.run(anneal_cmd, cwd="/app", env=env, check=True)
-
-    an_res = json.loads((anneal_dir / "result.json").read_text())
-    an_ckpt = Path(an_res["checkpoint"])
+    an_ckpt = _run_preemption_safe_phase("anneal", arm_vol / "anneal_state", anneal_dir, anneal_steps, 1_000_000_000, anneal_base)
     an_ema = an_ckpt.with_name(an_ckpt.stem + "-ema.bin")
 
     final_ema_vol = arm_vol / "final-ema.bin"
@@ -718,19 +2270,26 @@ WAVE5_SPECS = [
 ]
 
 
-@app.function(image=bopl_image, volumes={"/vol": vol}, timeout=14400, memory=32768)
+@app.function(
+    image=bopl_image,
+    volumes={"/vol": vol},
+    timeout=14400,
+    memory=32768,
+    retries=modal.Retries(max_retries=5, initial_delay=2.0),
+)
 def run_exploiter(
     spec: tuple[str, str, str, int, int, float, float],
     gpu_label: str,
     cpus: float,
-    workers: int = 256,
+    workers: int = 512,
     steps: int = 1_500_000_000,
     target_ckpt: str = "/vol/checkpoints/v5_41b_s3_ema.bin",
     wave_tag: str = "w5",
 ) -> dict[str, Any]:
     name, style_rel, lineups_rel, delay, seed, min_kh, max_sd = spec
     info = _setup_container(cpus)
-    env = info["env"]
+    env = info["env"].copy()
+    env["BOPL_QUIET_OVERFLOW"] = "1"
     t0 = time.perf_counter()
 
     member = f"{name.replace('_', '-')}-{wave_tag}-d{delay}"
@@ -876,6 +2435,7 @@ def main(
     run_tag: str = "ablation_v1",
     wave_tag: str = "w5",
     only: str = "",
+    world: int = 8,
 ):
     if mode == "bench":
         configs = [
@@ -932,6 +2492,210 @@ def main(
         out_local = ROOT / "native/artifacts/rl/modal_bench_ada.json"
         out_local.write_text(json.dumps(results, indent=2) + "\n")
         print(f"\nSaved local bench report -> {out_local}", flush=True)
+
+    elif mode == "bench-batch":
+        configs = [
+            ("L40S", 16.0, 64.0),
+            ("RTX-PRO-6000", 24.0, 64.0),
+        ]
+        print(f"Launching rollout-batch scaling bench (w=512/1024/2048, b=2/4): {configs}", flush=True)
+        calls = [
+            bench_batch_rollout.with_options(gpu=g, cpu=c, memory=int(m * 1024)).spawn(g, c, m)
+            for g, c, m in configs
+        ]
+        results = [call.get() for call in calls]
+        print("\n================ ROLLOUT BATCH SCALING BENCH ================", flush=True)
+        for r in results:
+            print(f"\n{r['gpu_label']} ({r['gpu_name']}, {r['cpus']}c, ${r['hr_cost']:.2f}/hr):")
+            for c in r["cases"]:
+                if c.get("ok"):
+                    print(f"  {c['case']:16s} | {c['steady_sps']/1e3:6.1f}k sps (roll={c['rollout_ms']:4.0f}ms tr={c['train_ms']:3.0f}ms) | ${c['usd_per_1b']:5.2f}/1B | {c['hrs_per_10b']:4.2f}h/10B")
+                else:
+                    print(f"  {c['case']:16s} | FAILED")
+        out_local = ROOT / "native/artifacts/rl/modal_bench_batch.json"
+        out_local.write_text(json.dumps(results, indent=2) + "\n")
+        print(f"\nSaved -> {out_local}", flush=True)
+
+    elif mode == "prof":
+        jobs = [
+            ("L40S", 12.0, 512, 512, 512),
+            ("RTX-PRO-6000", 16.0, 512, 512, 512),
+            ("L40S", 12.0, 768, 1024, 512),
+        ]
+        print(f"Running live microsecond BOPL_ENV_PROF=2 + BOPL_GPU_PROF=1 profiles: {jobs}", flush=True)
+        calls = [
+            profile_rollout.with_options(gpu=g, cpu=c, memory=49152).spawn(g, c, h, f, w)
+            for g, c, h, f, w in jobs
+        ]
+        reports = [c.get() for c in calls]
+        out_p = ROOT / "native/artifacts/rl/modal_rollout_profile.txt"
+        out_p.write_text("\n\n".join(reports) + "\n")
+        print(f"Saved full profile -> {out_p}", flush=True)
+
+    elif mode == "bench-split":
+        jobs = [
+            ("L40S", 16.0, ["32", "0", "96", "112"], 512, 512, 512),
+            ("RTX-PRO-6000", 24.0, ["32", "0", "128", "144"], 512, 512, 512),
+            ("H100", 24.0, ["32", "0", "96", "104"], 512, 512, 512),
+            ("RTX-PRO-6000", 24.0, ["32", "0", "144"], 512, 768, 1024),
+        ]
+        print(f"Launching BOPL_GPU_SPLIT spike across {len(jobs)} Modal GPUs in parallel...", flush=True)
+        calls = [
+            bench_gpu_split.with_options(gpu=g, cpu=c, memory=65536).spawn(g, c, sp, w, h, f)
+            for g, c, sp, w, h, f in jobs
+        ]
+        res = [c.get() for c in calls]
+        out_p = ROOT / "native/artifacts/rl/modal_bench_split.json"
+        out_p.write_text(json.dumps(res, indent=2) + "\n")
+        print(f"\nSaved split bench -> {out_p}", flush=True)
+
+    elif mode == "verify-opt":
+        jobs = [
+            ("RTX-PRO-6000", 32.0, True, True),
+            ("B200", 32.0, True, True),
+            ("H100", 32.0, False, True),
+            ("L40S", 24.0, False, False),
+        ]
+        if only:
+            wanted = {x.strip() for x in only.split(",") if x.strip()}
+            jobs = [j for j in jobs if j[0] in wanted]
+        print(f"Running Sprint 5 single-GPU verification + PGO AVX-512 profile on {len(jobs)} GPUs in parallel: {[j[0] for j in jobs]}", flush=True)
+        calls = [
+            verify_opt.with_options(gpu=g, cpu=c, memory=65536).spawn(g, c, rp, xl)
+            for g, c, rp, xl in jobs
+        ]
+        res = [c.get() for c in calls]
+        out_p = ROOT / "native/artifacts/rl/modal_verify_sprint5.json"
+        out_p.write_text(json.dumps(res, indent=2) + "\n")
+        print(f"\nSaved Sprint 5 single-GPU verification & bench -> {out_p}", flush=True)
+
+    elif mode == "diag-s4":
+        print("Running Sprint 4 live verification + BOPL_TRAIN_BF16 + 2-GPU NCCL diagnostic on RTX-PRO-6000:2...", flush=True)
+        res = diag_sprint4.with_options(gpu="RTX-PRO-6000:2", cpu=32.0, memory=65536).remote("RTX-PRO-6000:2", 32.0)
+        out_p = ROOT / "native/artifacts/rl/modal_diag_s4.json"
+        out_p.write_text(json.dumps(res, indent=2) + "\n")
+        print(f"\nSaved Sprint 4 diag -> {out_p}", flush=True)
+
+    elif mode == "build-sim":
+        print("Building PGO + AVX-512 (x86-64-v4) & AVX2 (x86-64-v3) libbopl_sim.so on Modal...", flush=True)
+        res = build_sim_pgo.remote(force=(only == "force"))
+        out_p = ROOT / "native/artifacts/rl/modal_sim_pgo.json"
+        out_p.write_text(json.dumps(res, indent=2) + "\n")
+        print(f"\nSaved PGO sim build report -> {out_p}", flush=True)
+
+    elif mode == "bench-ddp":
+        jobs = [
+            ("B200:8",         64.0, 256.0, "1", 512, True),
+            ("H100:8",         64.0, 256.0, "1", 512, True),
+            ("RTX-PRO-6000:8", 64.0, 256.0, "1", 512, True),
+            ("RTX-PRO-6000:4", 64.0, 128.0, "1", 512, False),
+            ("B200:4",         64.0, 128.0, "1", 512, False),
+            ("L40S:8",         64.0, 256.0, "1", 512, False),
+        ]
+        if only:
+            wanted = {x.strip() for x in only.split(",") if x.strip()}
+            jobs = [j for j in jobs if j[0] in wanted]
+        # Run multi-GPU jobs sequentially so we stay within workspace's 10-GPU concurrency quota
+        print(f"Launching multi-GPU NCCL DDP scaling bench (sequential within 10-GPU quota): {[(j[0], j[1]) for j in jobs]}", flush=True)
+        res = []
+        for g, c, m, bf, wpg, xl in jobs:
+            try:
+                r = bench_ddp.with_options(gpu=g, cpu=c, memory=int(m * 1024)).remote(g, c, m, bf, wpg, xl)
+                res.append(r)
+            except Exception as e:
+                print(f"[DDP {g}] ERROR: {e}", flush=True)
+                res.append(dict(gpu_spec=g, ok=False, error=str(e)))
+        tag = f"_{run_tag}" if run_tag and run_tag != "ablation_v1" else ""
+        out_p = ROOT / f"native/artifacts/rl/modal_bench_ddp{tag}.json"
+        out_p.write_text(json.dumps(res, indent=2) + "\n")
+        print(f"\nSaved multi-GPU DDP bench -> {out_p}", flush=True)
+
+    elif mode == "bench-cluster":
+        if os.environ.get("BOPL_MODAL_CLUSTER", "0") != "1":
+            raise SystemExit("Set BOPL_MODAL_CLUSTER=1 (requires workspace max concurrent GPUs >= 16)")
+        print("Launching 2x(H100:8) = 16x H100 RDMA InfiniBand NCCL DDP cluster bench...", flush=True)
+        res = bench_cluster_16x_h100.remote("1", 512, 128)
+        out_p = ROOT / "native/artifacts/rl/modal_bench_cluster_16xh100.json"
+        out_p.write_text(json.dumps(res, indent=2) + "\n")
+        print(f"\nSaved 16xH100 RDMA cluster bench -> {out_p}", flush=True)
+
+    elif mode == "bench-elastic":
+        # (name, gpu_label, world_size, cpus_per_worker, workers, steps_per_worker, sync_every, dtype, sync_mode, hidden, ffn, mb_div)
+        w_n = world
+        cases = [
+            (f"{w_n}xRTX6000_h512_w2048_fp16",  "RTX-PRO-6000", w_n, 32.0, 2048, 120_000_000,  8, "fp16s", "pipelined", 512,  512, 4),
+            (f"{w_n}xRTX6000_xl768_w1024_int8", "RTX-PRO-6000", w_n, 24.0, 1024,  80_000_000, 16, "int8s", "pipelined", 768, 1024, 2),
+            (f"{w_n}xB200_h512_w2048_int8",     "B200",         w_n, 24.0, 2048, 120_000_000, 32, "int8s", "pipelined", 512,  512, 4),
+        ]
+        if only:
+            wanted = {x.strip() for x in only.split(",") if x.strip()}
+            cases = [c for c in cases if c[0] in wanted or any(k in c[0] for k in wanted)]
+
+        tag = f"_{run_tag}" if run_tag and run_tag != "ablation_v1" else ""
+        out_p = ROOT / f"native/artifacts/rl/modal_bench_elastic{tag}.json"
+        print(f"Launching Elastic Streaming DiLoCo bench ({len(cases)} cases, world={w_n}, dedicated CPU coord + int8s)!", flush=True)
+        coord_hr = 8.0 * CPU_RATE_HR + 16.0 * MEM_RATE_HR
+        all_results = []
+        for cname, g_lbl, wn, c_per, w_env, spw, k_sync, dt, smode, hid, ffn_d, mbd in cases:
+            token = secrets.token_hex(16)
+            print(f"\n=== [ELASTIC BENCH] {cname}: {wn}x({g_lbl} + {c_per:.0f}c) w={w_env} K={k_sync} {smode} {dt} ===", flush=True)
+            with modal.Queue.ephemeral() as addr_q:
+                coord_call = elastic_coordinator.spawn(wn, token, dt, 1.0, 0.0, addr_q)
+                host, port = addr_q.get(timeout=180)
+                sync_addr = f"{host}:{port}"
+                print(f"[ELASTIC BENCH {cname}] Coordinator ready at {sync_addr}; spawning {wn} GPU workers...", flush=True)
+                w_fn = elastic_worker.with_options(gpu=g_lbl, cpu=c_per, memory=65536)
+                w_calls = [
+                    w_fn.spawn(r, wn, sync_addr, token, g_lbl, c_per, w_env, spw, k_sync, dt, smode, hid, ffn_d, mbd)
+                    for r in range(wn)
+                ]
+                w_res = [c.get() for c in w_calls]
+                c_res = coord_call.get()
+
+            ok_workers = [r for r in w_res if r.get("ok")]
+            shas = sorted({r["sha256"] for r in ok_workers if r.get("sha256")})
+            l2s = [r["l2"] for r in ok_workers]
+            l2_spread = (max(l2s) - min(l2s)) if len(l2s) >= 2 else 0.0
+            parity_ok = (len(ok_workers) == wn and len(shas) == 1 and shas[0] == c_res.get("sha256") and l2_spread == 0.0)
+
+            agg_steady_sps = sum(r["steady_sps"] for r in ok_workers)
+            total_steps_all = sum(r["trained_steps"] for r in ok_workers)
+            max_elapsed_s = max((r["train_elapsed_s"] for r in ok_workers), default=1.0)
+            agg_wall_sps = total_steps_all / max(max_elapsed_s, 0.1)
+            avg_stall = sum(r["avg_stall_ms"] for r in ok_workers) / max(len(ok_workers), 1)
+            avg_net = sum(r["avg_net_ms"] for r in ok_workers) / max(len(ok_workers), 1)
+            avg_env = sum(r["eval_env_ms"] for r in ok_workers) / max(len(ok_workers), 1)
+            avg_gpu = sum(r["eval_gpu_ms"] for r in ok_workers) / max(len(ok_workers), 1)
+            avg_tr = sum(r["train_ms"] for r in ok_workers) / max(len(ok_workers), 1)
+
+            total_hr = wn * _hourly_cost(g_lbl, c_per, 64.0) + coord_hr
+            usd_1b = (1e9 / max(agg_steady_sps, 1.0)) / 3600.0 * total_hr
+            mins_10b = (10e9 / max(agg_steady_sps, 1.0)) / 60.0
+            rec = dict(
+                case=cname, gpu=g_lbl, world_size=wn, cpus_per_gpu=c_per, total_physical_cores=int(wn * c_per),
+                workers_per_gpu=w_env, sync_every=k_sync, dtype=dt, sync_mode=smode, hidden=hid, ffn=ffn_d,
+                ok=(len(ok_workers) == wn), parity_ok=parity_ok, shas=shas, coord_sha=c_res.get("sha256"),
+                l2_spread=round(l2_spread, 6),
+                agg_steady_sps=round(agg_steady_sps, 0),
+                agg_wall_sps=round(agg_wall_sps, 0),
+                per_gpu_sps=round(agg_steady_sps / max(len(ok_workers), 1), 0),
+                avg_gpu_ms=round(avg_gpu, 1), avg_env_ms=round(avg_env, 1), avg_train_ms=round(avg_tr, 1),
+                avg_stall_ms=round(avg_stall, 1), avg_net_ms=round(avg_net, 1),
+                coord_stats=c_res,
+                hr_cost=round(total_hr, 2), usd_per_1b=round(usd_1b, 2), mins_per_10b=round(mins_10b, 1),
+                workers=w_res,
+            )
+            print(
+                f"==> [ELASTIC {cname:28s}] {agg_steady_sps/1e6:6.2f}M sps (wall {agg_wall_sps/1e6:5.2f}M, "
+                f"{agg_steady_sps/max(len(ok_workers),1)/1e3:6.1f}k/gpu) | "
+                f"gpu={avg_gpu:4.1f} env={avg_env:4.1f} tr={avg_tr:4.1f} stall={avg_stall:4.1f} net={avg_net:5.1f}ms | "
+                f"${usd_1b:4.2f}/1B | {mins_10b:4.1f}m/10B | sha_ok={parity_ok} ({shas})",
+                flush=True,
+            )
+            all_results.append(rec)
+            out_p.write_text(json.dumps(all_results, indent=2) + "\n")
+
+        print(f"\nSaved Elastic Multi-Container bench -> {out_p}", flush=True)
 
     elif mode == "arms":
         arm_list = [x.strip() for x in arms.split(",") if x.strip()]

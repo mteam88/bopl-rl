@@ -209,10 +209,11 @@ typedef struct {
     unsigned char *image; size_t image_capacity;
     int valid, compact;
     uint64_t source_mask; uint8_t source_counts[BOPL_ABILITY_COUNT];
+    uint8_t has_form_body;
     /* To 128 bytes: the publish's swap of three copies (bopl_step_finish_from)
      * is then whole 64-byte moves, where 80 bytes went as two overlapping ones
      * through a stack temporary that the reload could not forward from. */
-    uint8_t pad[128-40-BOPL_ABILITY_COUNT];
+    uint8_t pad[128-41-BOPL_ABILITY_COUNT];
 } BoplStateCopy;
 _Static_assert(sizeof(BoplStateCopy)==128, "the copy is two 64-byte moves");
 _Static_assert(BOPL_ABILITY_COUNT<=64, "source_mask holds every source ability");
@@ -229,12 +230,14 @@ static void bopl_state_copy(BoplStateCopy *copy, const BoplRlState *state) {
     *copy->state=*state;
     BoplRlEntity *to=(BoplRlEntity*)copy->image;
     const BoplRlEntity *from=state->entities;
-    uint32_t kept=0; int ropes=0; uint64_t mask=0;
+    uint32_t kept=0; int ropes=0; uint64_t mask=0; uint32_t form_kept=0, form_all=0;
     memset(copy->source_counts, 0, sizeof(copy->source_counts));
     for (uint32_t i=0; i<entities; i++) {
         const BoplRlEntity *entity=&from[i];
         ropes|=entity->kind==3;
+        form_all|=entity->flags;
         if ((entity->flags&(BOPL_ENTITY_ACTIVE|BOPL_ENTITY_DESTROYED))!=BOPL_ENTITY_ACTIVE) continue;
+        form_kept|=entity->flags;
         if (kept<BOPL4_ENTITIES) {
             uint32_t source=entity->reserved[0];
             if (source>0 && source<=BOPL_ABILITY_COUNT) { copy->source_counts[source-1]++; mask|=1ull<<(source-1); }
@@ -244,6 +247,7 @@ static void bopl_state_copy(BoplStateCopy *copy, const BoplRlState *state) {
     if (ropes) { memcpy(to, from, (size_t)entities*sizeof(*to)); kept=entities; }
     copy->state->header.entity_count=kept;
     copy->compact=!ropes; copy->source_mask=mask;
+    copy->has_form_body=((ropes?form_all:form_kept)&BOPL_ENTITY_FORM_BODY)!=0;
     BoplRlSlime *slime_rows=(BoplRlSlime*)(to+kept);
     if (slimes) memcpy(slime_rows, state->slimes, (size_t)slimes*sizeof(*slime_rows));
     copy->state->entities=to; copy->state->slimes=slime_rows;
@@ -272,6 +276,7 @@ typedef struct {
     int num_agents, players, banks;
     float *obs_ptr[BOPL_MAX_SLOTS], *action_ptr[BOPL_MAX_SLOTS], *reward_ptr[BOPL_MAX_SLOTS], *terminal_ptr[BOPL_MAX_SLOTS];
     unsigned char *mask_ptr[BOPL_MAX_SLOTS];
+    uint16_t mask_aim_ready;
     /* PufferLib selfplay-pool protocol (MY_USES_TAGS): tag 0 self-play,
      * 1+active_bank historical. boundary_reached is raised at every match
      * start and cleared by the trainer (count_aligned reset) right after it
@@ -516,9 +521,13 @@ static int bopl_previous_offset(const BoplPuffer *env, int player) {
 static void bopl_note_overflow(BoplPuffer *env, int active_count, int count,
                                int visible_slimes, int visible_slots) {
     if (active_count>count || visible_slimes>BOPL_OBS_SLIMES || visible_slots>BOPL_OBS_SLOTS) {
-        if (env->log.observation_overflow==0)
-            fprintf(stderr, "Bopl policy observation overflow: %d entities, %d slimes, %d slots (truncated)\n",
-                    active_count, visible_slimes, visible_slots);
+        if (env->log.observation_overflow==0) {
+            static int quiet_overflow = -1;
+            if (quiet_overflow < 0) { const char *q = getenv("BOPL_QUIET_OVERFLOW"); quiet_overflow = (q && q[0] == '1'); }
+            if (!quiet_overflow)
+                fprintf(stderr, "Bopl policy observation overflow: %d entities, %d slimes, %d slots (truncated)\n",
+                        active_count, visible_slimes, visible_slots);
+        }
         env->log.observation_overflow++;
     }
 }
@@ -581,7 +590,7 @@ static void bopl_count_overflow(BoplPuffer *env, const BoplRlState *state) {
 /* The row counts the last encode left in observation row `row`, or NULL when
  * the row's memory is not known to hold a previous encode (then every unused
  * slot is zeroed and the row is recorded). */
-static void bopl_written_forget(BoplPuffer *env) { env->written_count=0; }
+static void bopl_written_forget(BoplPuffer *env) { env->written_count=0; env->mask_aim_ready=0; }
 static void bopl_written_forget_row(BoplPuffer *env, const float *row) {
     for (int i=0; i<env->written_count; i++) if (env->written[i].row==row) { env->written[i]=env->written[--env->written_count]; return; }
 }
@@ -618,6 +627,7 @@ static void bopl4_geo_save(const float *row, const Bopl4Scene *scene) {
     if (bopl4_geo_count<BOPL_MAX_PLAYERS) { bopl4_geo_scenes[bopl4_geo_count].row=row; bopl4_geo_scenes[bopl4_geo_count].scene=*scene; bopl4_geo_count++; }
 }
 static void bopl4_finish_geo_ext(BoplPuffer *env) {
+    if (!bopl4_geo_count) return;
     for (int a=0; a<env->players; a++) {
         if (bopl_layout_of(env, a)!=4) continue;
         float *obs=bopl_obs_row(env, a);
@@ -672,9 +682,11 @@ static void bopl_pack_rows(BoplPuffer *env) {
             /* Mode 4: the head and state went in at the encode; now the blocks the host wrote since. */
             float *slot=bopl4_state_rows[state_row].slot;
             Bopl4StateHead *head=(Bopl4StateHead*)slot;
-            memcpy(slot+BOPL4_STATE_FIXED_OFFSET, obs+BOPL4_OBS_PREVIOUS_OFFSET, BOPL4_PREVIOUS*sizeof(float));
-            /* The critic block went straight to the slot (bopl4_privileged) unless the host row is checked. */
-            if (check) memcpy(slot+BOPL4_STATE_FIXED_OFFSET+BOPL4_PREVIOUS, obs+BOPL4_OBS_PRIVILEGED_OFFSET, BOPL4_PRIVILEGED*sizeof(float));
+            /* Previous action and critic blocks went straight to the slot unless the host row is checked. */
+            if (check) {
+                memcpy(slot+BOPL4_STATE_FIXED_OFFSET, obs+BOPL4_OBS_PREVIOUS_OFFSET, BOPL4_PREVIOUS*sizeof(float));
+                memcpy(slot+BOPL4_STATE_FIXED_OFFSET+BOPL4_PREVIOUS, obs+BOPL4_OBS_PRIVILEGED_OFFSET, BOPL4_PRIVILEGED*sizeof(float));
+            }
             if (bopl4_state_rows[state_row].enemy) {
                 head->flags|=BOPL4_STATE_ENEMY;
                 head->enemy_dx=bopl4_state_rows[state_row].enemy_dx; head->enemy_dy=bopl4_state_rows[state_row].enemy_dy;
@@ -1045,9 +1057,12 @@ typedef struct {
     const BoplRlState *state;
     const BoplStateCopy *copy;   /* the state's copy, when it is one (bopl_encode_copy) */
     const unsigned char *image; size_t image_bytes;   /* its image with the trig (fits), else NULL */
-    /* With image: the shipped entities' bopl_fix(x), bopl_fix(y) and whether
-     * they move (inverse_mass > 0), for every row's sectors. */
-    double entity_x[BOPL4_STATE_ENTITIES], entity_y[BOPL4_STATE_ENTITIES]; uint8_t movable[BOPL4_STATE_ENTITIES];
+    /* With image: only the movable shipped entities (inverse_mass > 0), for
+     * every row's sectors (~3-6 bodies instead of all ~18-30 entities). */
+    double movable_x[BOPL4_STATE_ENTITIES], movable_y[BOPL4_STATE_ENTITIES];
+    uint16_t movable_idx[BOPL4_STATE_ENTITIES];
+    uint32_t movable_count;
+    uint8_t has_form_body;
     int fits, shared_census, census_ready;
     uint32_t shipped, runs, run_begin[BOPL4_STATE_ENTITIES], run_count[BOPL4_STATE_ENTITIES];
     Bopl4Census census;
@@ -1058,13 +1073,15 @@ static void bopl4_shared_init(Bopl4Shared *shared, const BoplRlState *state) {
     uint32_t entities=state->header.entity_count, slimes=state->header.slime_count;
     shared->state=state; shared->census_ready=0; shared->shared_census=1;
     for (uint32_t i=0; i<state->header.player_count; i++) if (state->players[i].flags&4) shared->shared_census=0;
-    uint32_t shipped=0, runs=0, ropes=0;
+    uint32_t shipped=0, runs=0, ropes=0, form_all=0, form_kept=0;
     Bopl4Census *c=&shared->census;
     if (shared->shared_census) { memset(c->source_counts, 0, sizeof(c->source_counts)); c->source_mask=0; }
     for (uint32_t i=0; i<entities; i++) {
         const BoplRlEntity *entity=&state->entities[i];
         ropes|=entity->kind==3;
+        form_all|=entity->flags;
         if ((entity->flags&(BOPL_ENTITY_ACTIVE|BOPL_ENTITY_DESTROYED))!=BOPL_ENTITY_ACTIVE || shipped>BOPL4_STATE_ENTITIES) continue;
+        form_kept|=entity->flags;
         if (shipped<BOPL4_STATE_ENTITIES) {
             uint32_t source=entity->reserved[0];
             if (shared->shared_census && source>0 && source<=BOPL_ABILITY_COUNT) { c->source_counts[source-1]++; c->source_mask|=1ull<<(source-1); }
@@ -1075,6 +1092,7 @@ static void bopl4_shared_init(Bopl4Shared *shared, const BoplRlState *state) {
     }
     if (ropes) { shipped=entities; runs=1; shared->run_begin[0]=0; shared->run_count[0]=entities; }
     shared->shipped=shipped; shared->runs=runs;
+    shared->has_form_body=((ropes?form_all:form_kept)&BOPL_ENTITY_FORM_BODY)!=0;
     shared->fits=shipped<=BOPL4_STATE_ENTITIES && slimes<=BOPL4_SLIMES && bopl4_state_words(shipped, slimes)<=BOPL4_PACK_P;
     if (!shared->fits) return;
     for (uint32_t i=0; i<slimes; i++) bopl4_sincos(&state->slimes[i], &shared->trig[2*i], &shared->trig[2*i+1]);
@@ -1094,15 +1112,23 @@ static void bopl4_shared_from_copy(Bopl4Shared *shared, const BoplStateCopy *cop
     shared->state=state; shared->census_ready=0; shared->shared_census=1;
     for (uint32_t i=0; i<state->header.player_count; i++) if (state->players[i].flags&4) shared->shared_census=0;
     shared->shipped=entities; shared->runs=1; shared->run_begin[0]=0; shared->run_count[0]=entities;
+    shared->has_form_body=copy->has_form_body;
     shared->fits=entities<=BOPL4_STATE_ENTITIES && slimes<=BOPL4_SLIMES && bopl4_state_words(entities, slimes)<=BOPL4_PACK_P;
     if (!shared->fits) return;
     float *trig=(float*)(copy->image+(size_t)entities*sizeof(BoplRlEntity)+(size_t)slimes*sizeof(BoplRlSlime));
     for (uint32_t i=0; i<slimes; i++) bopl4_sincos(&state->slimes[i], &trig[2*i], &trig[2*i+1]);
     shared->image=copy->image; shared->image_bytes=(size_t)((unsigned char*)(trig+2*slimes)-copy->image);
+    uint32_t mc=0;
     for (uint32_t i=0; i<entities; i++) {
         const BoplRlEntity *entity=&state->entities[i];
-        shared->entity_x[i]=bopl_fix(entity->x); shared->entity_y[i]=bopl_fix(entity->y); shared->movable[i]=entity->inverse_mass>0;
+        if (entity->inverse_mass>0) {
+            shared->movable_idx[mc]=(uint16_t)i;
+            shared->movable_x[mc]=bopl_fix(entity->x);
+            shared->movable_y[mc]=bopl_fix(entity->y);
+            mc++;
+        }
     }
+    shared->movable_count=mc;
     if (shared->shared_census && copy->compact) {
         Bopl4Census *c=&shared->census;
         c->count=(int)entities; c->visible_slimes=(int)slimes; c->visible_slots=0;
@@ -1130,12 +1156,16 @@ static int bopl4_encode_state(BoplPuffer *env, const BoplRlState *state, int a, 
     if (shared->state!=state) { if (shared->copy) bopl4_shared_from_copy(shared, shared->copy); else bopl4_shared_init(shared, state); }
     if (!shared->fits) return 0;
     uint32_t entities=shared->shipped, slimes=state->header.slime_count;
-    if (bopl4_check_rows()) {
+    int check=bopl4_check_rows();
+    if (check) {
         /* The CPU's row as well, for the transport check (rays included). */
         bopl4_defer=0; bopl_encode_v4_row(env, state, a, count_overflow); bopl4_defer=1;
-    } else if (count_overflow) bopl4_count_row(env, state, a, shared);
+        memset(obs+BOPL4_OBS_PREVIOUS_OFFSET, 0, BOPL4_PREVIOUS*sizeof(float));
+    } else {
+        if (count_overflow) bopl4_count_row(env, state, a, shared);
+        memset(slot+BOPL4_STATE_FIXED_OFFSET, 0, BOPL4_PREVIOUS*sizeof(float));
+    }
     bopl_written_forget_row(env, obs);   /* the host row is not written */
-    memset(obs+BOPL4_OBS_PREVIOUS_OFFSET, 0, BOPL4_PREVIOUS*sizeof(float));
     int ablation=bopl_ablate_of(env, a);
     Bopl4StateHead *head=(Bopl4StateHead*)slot;
     memset(head, 0, sizeof(*head));
@@ -1181,7 +1211,7 @@ static int bopl4_encode_state(BoplPuffer *env, const BoplRlState *state, int a, 
     }
     /* Layout v4.3: the slimes with a form body as the CPU writer reads them
      * (bopl4_form_view), their trig with them; this row's slot only. */
-    if ((ablation>=0?ablation:bopl4_ablation_default())&BOPL4_ABLATE_DRILL && bopl4_form_any(state)) {
+    if (((ablation>=0?ablation:bopl4_ablation_default())&BOPL4_ABLATE_DRILL) && shared->has_form_body) {
         float *trig=(float*)(shipped_slimes+slimes);
         for (uint32_t i=0; i<slimes; i++) {
             const BoplRlEntity *form=bopl4_form_body(state, &state->slimes[i]);
@@ -1194,24 +1224,24 @@ static int bopl4_encode_state(BoplPuffer *env, const BoplRlState *state, int a, 
     /* One run (a copy): the sectors read the source, not the slot just stored. */
     const BoplRlEntity *source=shared->runs==1?&state->entities[shared->run_begin[0]]:shipped;
     if (shared->image) {
-        /* bopl4_sector without its branches, over the positions found once
-         * for every row: off the octant edges, its sign/steep case as a
-         * select; an entity near an edge gets 8 here and bopl4_sector after. */
+        /* Only movable entities (inverse_mass > 0) need an octant sector; all
+         * static walls/platforms stay 0. */
+        memset(sectors, 0, entities);
         unsigned char edges=0;
-#ifdef __clang__
-#pragma clang loop interleave_count(1)   /* ~18 entities: an 8-wide body, not 32 */
-#endif
-        for (uint32_t i=0; i<entities; i++) {
-            double dx=shared->entity_x[i]-self_x, dy=shared->entity_y[i]-self_y;
+        uint32_t mc=shared->movable_count;
+        for (uint32_t m=0; m<mc; m++) {
+            double dx=shared->movable_x[m]-self_x, dy=shared->movable_y[m]-self_y;
             double ax=fabs(dx), ay=fabs(dy), big=fmax(ax, ay);
             int edge=(fmin(ax, ay)<=1e-6*big) | (fabs(ax-ay)<=1e-6*big);
             int steep=ay>ax;
             int sector=dy<0 ? (dx<0?steep:3-steep) : (dx>0?4+steep:7-steep);
-            unsigned char value=shared->movable[i]?(unsigned char)(edge?8:sector):0;
-            sectors[i]=value; edges|=value==8;
+            unsigned char value=(unsigned char)(edge?8:sector);
+            sectors[shared->movable_idx[m]]=value; edges|=value==8;
         }
-        if (edges) for (uint32_t i=0; i<entities; i++)
-            if (sectors[i]==8) sectors[i]=(unsigned char)bopl4_sector(shared->entity_x[i]-self_x, shared->entity_y[i]-self_y);
+        if (edges) for (uint32_t m=0; m<mc; m++) {
+            uint16_t idx=shared->movable_idx[m];
+            if (sectors[idx]==8) sectors[idx]=(unsigned char)bopl4_sector(shared->movable_x[m]-self_x, shared->movable_y[m]-self_y);
+        }
     } else for (uint32_t i=0; i<entities; i++) {
         const BoplRlEntity *entity=&source[i];
         sectors[i]=entity->inverse_mass>0?(unsigned char)bopl4_sector(bopl_fix(entity->x)-self_x, bopl_fix(entity->y)-self_y):0;
@@ -1225,11 +1255,14 @@ static void bopl_encode_one(BoplPuffer *env, const BoplRlState *state, int a, in
         float *obs=bopl_obs_row(env, a);
         memset(obs, 0, BOPL_OBS_STRIDE*sizeof(float)); bopl_written_zeroed(env, obs);
     } else if (bopl_layout_of(env, a)==4) {
-        if (!bopl4_encode_state(env, state, a, count_overflow, shared)) bopl_encode_v4_row(env, state, a, count_overflow);
+        if (!bopl4_encode_state(env, state, a, count_overflow, shared)) {
+            if (bopl4_relations.state!=state) bopl4_relations_open(state);
+            bopl_encode_v4_row(env, state, a, count_overflow);
+        }
     } else bopl_encode_v3_row(env, state, a, count_overflow);
 }
 static void bopl_encode_shared(BoplPuffer *env, const BoplRlState *state, int count_overflow, Bopl4Shared *shared) {
-    bopl4_relations_open(state);   /* the CPU rows of this state share their entity relations */
+    if (!bopl4_defer || bopl4_check_rows()) bopl4_relations_open(state);
     for (int a=0; a<env->players; a++) bopl_encode_one(env, state, a, count_overflow, shared);
     bopl4_relations_close();
 }
@@ -1258,7 +1291,7 @@ static void bopl_encode_delayed_per_seat(BoplPuffer *env, const BoplRlState *liv
         const BoplRlState *s=copy?bopl_state_copy_get(copy):live;
         int co=(d==9 && count_d9);
         Bopl4Shared shared; shared.state=NULL; shared.copy=copy; shared.image=NULL;
-        bopl4_relations_open(s);
+        if (!bopl4_defer || bopl4_check_rows()) bopl4_relations_open(s);
         for (int a=0; a<env->players; a++) if (bopl_delay_of(env, a)==d)
             bopl_encode_one(env, s, a, co, &shared);
         bopl4_relations_close();
@@ -1322,9 +1355,14 @@ static uint16_t bopl_bow_buttons(const BoplPuffer *env, int player) {
  * bodies: every player's controlling slime in bopl_rl_state(env->world)
  * (bopl_controlling_bodies), or NULL to look the player's up there. */
 static void bopl_write_mask_bodies(BoplPuffer *env, int player, const BoplRlSlime *const *bodies) {
-    unsigned char *mask=env->mask_ptr[bopl_slot(env, player)];
+    int slot=bopl_slot(env, player);
+    unsigned char *mask=env->mask_ptr[slot];
     if (!mask) return;
-    memset(mask, 1, BOPL_LOGITS);
+    if (!(env->mask_aim_ready&(1u<<slot))) {
+        memset(mask, 1, BOPL_ACT_AIM);
+        env->mask_aim_ready|=(uint16_t)(1u<<slot);
+    }
+    memset(mask+BOPL_ACT_AIM, 1, BOPL_ACT_BUTTONS+BOPL_ACT_HOLD);
     if (env->hold_left[player]>0) {
         memset(mask+BOPL_ACT_AIM, 0, BOPL_ACT_BUTTONS+BOPL_ACT_HOLD);
         mask[BOPL_ACT_AIM+env->held[player]]=1;
@@ -1637,8 +1675,11 @@ static void bopl_reset_observations(BoplPuffer *env, const BoplRlState *state) {
     env->delay_cursor=0; env->sample_counted=1;
     memset(env->hold_left, 0, sizeof(env->hold_left)); memset(env->held, 0, sizeof(env->held)); memset(env->hold_run, 0, sizeof(env->hold_run));
     memset(env->action_history, 0, sizeof(env->action_history));
+    int check=bopl4_check_rows();
     for (int i=0; i<env->players; i++) {
-        float *previous=bopl_obs_row(env, i)+bopl_previous_offset(env, i);
+        float *obs=bopl_obs_row(env, i);
+        int sr=(bopl4_defer && !check)?bopl4_state_row(obs):-1;
+        float *previous=sr>=0?bopl4_state_rows[sr].slot+BOPL4_STATE_FIXED_OFFSET:obs+bopl_previous_offset(env, i);
         previous[0]=1;
         if (bopl_layout_of(env, i)==4) for (int h=0; h<BOPL4_HISTORY; h++) previous[BOPL_PREVIOUS_FEATURES+BOPL4_HISTORY_FEATURES*h]=1;
         bopl_write_mask(env, i);
@@ -1719,11 +1760,7 @@ static int64_t bopl_self_deaths(const BoplRlTelemetry *now, const BoplRlTelemetr
  * them like any kill, so bopl_opponent_kills counts them too and the counters
  * alone cannot tell which victim a kill was. Self-kills stay deaths_self's.
  * A backend without events cannot score a team game: it fails the env. */
-static int bopl_team_kills(const BoplRl *world, const BoplRlState *state, int players, int64_t *team_kills) {
-    for (int i=0; i<players; i++) team_kills[i]=0;
-    uint32_t count=0;
-    if (!world || !bopl_rl_event_support(world)) return -1;
-    const BoplRlEvent *events=bopl_rl_events(world, &count);
+static void bopl_team_kills_from(const BoplRlEvent *events, uint32_t count, const BoplRlState *state, int players, int64_t *team_kills) {
     for (uint32_t e=0; e<count && events; e++) {
         const BoplRlEvent *event=&events[e];
         if (event->kind!=BOPL_EVENT_DEATH || !event->actor || event->actor==event->subject) continue;
@@ -1734,6 +1771,13 @@ static int bopl_team_kills(const BoplRl *world, const BoplRlState *state, int pl
         }
         if (actor>=0 && subject>=0 && state->players[actor].team==state->players[subject].team) team_kills[actor]++;
     }
+}
+static int bopl_team_kills(const BoplRl *world, const BoplRlState *state, int players, int64_t *team_kills) {
+    for (int i=0; i<players; i++) team_kills[i]=0;
+    uint32_t count=0;
+    if (!world || !bopl_rl_event_support(world)) return -1;
+    const BoplRlEvent *events=bopl_rl_events(world, &count);
+    bopl_team_kills_from(events, count, state, players, team_kills);
     return 0;
 }
 /* Layout v4.2 kill credit (BOPL4_ABLATE_OBSFIX). A Missile's blast and a
@@ -1849,7 +1893,10 @@ static void c_reset(BoplPuffer *env) {
          * under identity routing). */
         for (int bank=0; bank<env->banks; bank++) {
             memset(env->obs_ptr[1+bank], 0, BOPL_OBS_STRIDE*sizeof(float)); bopl_written_zeroed(env, env->obs_ptr[1+bank]);
-            if (env->mask_ptr[1+bank]) memset(env->mask_ptr[1+bank], 1, BOPL_LOGITS);
+            if (env->mask_ptr[1+bank]) {
+                memset(env->mask_ptr[1+bank], 1, BOPL_LOGITS);
+                env->mask_aim_ready|=(uint16_t)(1u<<(1+bank));
+            }
         }
         env->side=((env->loadout_learner_first && env->loadout_mode==BOPL_LOADOUT_SET) || env->bank_kits) && env->players==2
             ?env->config_side:(int)(bopl_side_random(env)&1u);
@@ -1935,7 +1982,7 @@ static void bopl_step_begin_from(BoplPuffer *env, BoplStepPhase *phase, const Bo
         holds[i]=((bopl_actflags_of(env, i)&BOPL_ACTFLAG_NO_IDLE_HOLD) && !(((uint16_t)buttons)&14u))?0:raw_hold;
         actions[i].angle=(uint8_t)angle;
         actions[i].buttons=bopl_latch(env, i, (uint16_t)buttons, raw_hold, &fresh[i]);
-        if (!env->banks || i==env->side) {
+        if ((!env->banks || i==env->side) && (actions[i].buttons&14u)) {
             const BoplRlPlayer *player=&before->players[i];
             const BoplRlSlime *controller=bopl_controlling_slime(before,player->id,bopl_fix(player->x),bopl_fix(player->y));
             if (controller) for (int slot=0; slot<3; slot++) if (actions[i].buttons&(1u<<(slot+1))) {
@@ -1967,6 +2014,13 @@ static void bopl_count_unpublished(BoplPuffer *env) {
     }
     if (!env->sample_counted) { bopl_count_overflow(env, bopl_state_copy_get(&env->sample_copy)); env->sample_counted=1; }
 }
+static inline uint32_t bopl_step_advance_flags(const BoplPuffer *env) {
+    if (!env->observation_delay || env->no_autoreset || bopl4_check_rows()) return 0;
+    if (env->style && env->style->uses_entities) return 0;
+    for (int i=0; i<env->players; i++)
+        if (env->bot_select[i] || bopl_delay_of(env, i)==0) return 0;
+    return BOPL_RL_STEP_SKIP_MAIN_ENTITIES;
+}
 static void bopl_step_advance(BoplPuffer *env, const BoplStepPhase *phase) {
     const BoplRlAction *actions=phase->actions;
     // Sample at phase 3 of each four-tick decision. At t=12 return the
@@ -1974,7 +2028,8 @@ static void bopl_step_advance(BoplPuffer *env, const BoplStepPhase *phase) {
     if (env->observation_delay) {
         // Both phases in one game roundtrip: the phase-3 state is returned
         // alongside the final state (identical when the episode ends in phase 1).
-        if (bopl_rl_step_sampled(env->world, actions, env->players, 3, 1)) bopl_failed(env, "sampled step");
+        // Skip main-state entity refresh/publish when no consumer reads live entities.
+        if (bopl_rl_step_sampled_opt(env->world, actions, env->players, 3, 1, bopl_step_advance_flags(env))) bopl_failed(env, "sampled step");
         bopl_step_sample(env, bopl_rl_sample(env->world));
     } else if (bopl_rl_step(env->world, actions, env->players, (uint32_t)env->repeat)) bopl_failed(env, "step");
 }
@@ -2002,12 +2057,21 @@ static void bopl_step_finish_with(BoplPuffer *env, const BoplStepPhase *phase, c
     int terminal=(state->header.flags&BOPL_RL_TERMINAL)!=0;
     int decided=bopl_decided(state, env->players);
     const BoplRlEvent *style_events=NULL; uint32_t style_event_count=0; int style_support=0;
-    if (env->style && world) style_events=bopl_style_events(env->world, &style_event_count, &style_support);
+    if (world && (env->style || env->team_play || bopl4_defer || bopl_layout_of(env, 0)==4)) {
+        style_events=bopl_style_events(env->world, &style_event_count, &style_support);
+    }
     int64_t team_kills[BOPL_MAX_PLAYERS]={0};
-    if (env->team_play && bopl_team_kills(world?env->world:NULL, state, env->players, team_kills))
-        bopl_failed(env, "team play needs the game's death events");
+    if (env->team_play) {
+        if (!world || !style_support) bopl_failed(env, "team play needs the game's death events");
+        if (style_event_count) bopl_team_kills_from(style_events, style_event_count, state, env->players, team_kills);
+    }
     BoplCredit credit;
-    bopl_credit_kills(env, world?env->world:NULL, state, &credit);
+    int has_credit=0;
+    if (style_event_count) {
+        int on=0;
+        for (int i=0; i<env->players; i++) on|=bopl_obsfix_of(env, i);
+        if (on) { bopl_credit_from(env, style_events, style_event_count, state, &credit); has_credit=1; }
+    }
     for (int i=0; i<env->players; i++) {
         const BoplRlPlayer *player=&state->players[i];
         int slot=bopl_slot(env, i), learner=!env->banks || i==env->side;
@@ -2022,27 +2086,35 @@ static void bopl_step_finish_with(BoplPuffer *env, const BoplStepPhase *phase, c
          * (the same single add per field and decision), not reloaded from the
          * row after: a vector load of fields just stored one by one waits for
          * the stores to retire instead of forwarding. */
-        int64_t filed[BOPL_EVENT_FIELDS]={0};   /* v4.2 kill credit's refiling of deaths_other */
-        filed[6]=credit.opponent[i]; filed[7]=credit.self[i]; filed[8]=-credit.opponent[i]-credit.self[i];
-        for (int field=0; field<BOPL_EVENT_FIELDS; field++) {
-            float value=(float)((int64_t)(events[field]-previous[field])+filed[field]);
-            stats[field]=value;
-            if (learner) c->telemetry[field]+=value;
+        if (has_credit) {
+            int64_t filed[BOPL_EVENT_FIELDS]={0};   /* v4.2 kill credit's refiling of deaths_other */
+            filed[6]=credit.opponent[i]; filed[7]=credit.self[i]; filed[8]=-credit.opponent[i]-credit.self[i];
+            for (int field=0; field<BOPL_EVENT_FIELDS; field++) {
+                float value=(float)((int64_t)(events[field]-previous[field])+filed[field]);
+                stats[field]=value;
+                if (learner) c->telemetry[field]+=value;
+            }
+        } else {
+            for (int field=0; field<BOPL_EVENT_FIELDS; field++) {
+                float value=(float)(int64_t)(events[field]-previous[field]);
+                stats[field]=value;
+                if (learner) c->telemetry[field]+=value;
+            }
         }
         BoplOutcome o=bopl_outcome(state, i, decided, env->kills[i], env->deaths[i],
                                    env->reward_kill, env->reward_timeout);
-        if (credit.kills[i]) {
+        if (has_credit && credit.kills[i]) {
             o.kills+=credit.kills[i]; env->credited_kills[i]+=(uint32_t)credit.kills[i];
             o.shaping=env->reward_kill*((float)o.kills-(float)o.deaths);
         }
-        if (env->team_play) team_kills[i]+=credit.team[i];
+        if (env->team_play && has_credit) team_kills[i]+=credit.team[i];
         if (env->team_play) {
             /* A teammate's death is not a kill: it is charged like the player's own. */
             o.kills-=team_kills[i];
             o.shaping=env->reward_kill*((float)o.kills-(float)o.deaths-(float)team_kills[i]);
         }
         /* Read before previous_telemetry advances below. */
-        int64_t self_deaths=bopl_self_deaths(&state->telemetry[i], &env->previous_telemetry[i])+credit.self[i];
+        int64_t self_deaths=bopl_self_deaths(&state->telemetry[i], &env->previous_telemetry[i])+(has_credit?credit.self[i]:0);
         if (o.kills<0) bopl_failed(env, "opponent kill counter regressed");
         /* Terminal reward as paid: the win/loss outcome, or the timeout penalty
          * both players receive on truncation (0 in the phase-1 comparison). */
@@ -2062,8 +2134,15 @@ static void bopl_step_finish_with(BoplPuffer *env, const BoplStepPhase *phase, c
         /* Retain the original arithmetic/order for the actual PPO reward. */
         float reward=o.shaping+o.outcome;
         reward-=env->reward_self_death*(float)self_deaths;
-        if (env->style && learner)
-            reward+=bopl_style_scale*bopl_style_reward(env, state, style_events, style_event_count, style_support, i);
+        if (env->style && learner) {
+            if (env->style->event_only && style_event_count==0) {
+                float *sl=env->style_slots+(size_t)i*env->style->hist_floats;
+                sl[0]=1.0f; sl[1]=(float)state->header.episode_ticks;
+                env->style_decisions++;
+            } else {
+                reward+=bopl_style_scale*bopl_style_reward(env, state, style_events, style_event_count, style_support, i);
+            }
+        }
         *env->reward_ptr[slot]=reward; env->returns[i]+=reward;
         c->game_steps++;
         if (learner) {
@@ -2134,12 +2213,17 @@ static void bopl_step_finish_with(BoplPuffer *env, const BoplStepPhase *phase, c
     } else compute_observations_from(env, state);
     const BoplRlSlime *bodies[BOPL_MAX_PLAYERS];
     bopl_controlling_bodies(state, bodies);
-    if (!terminal) for (int i=0; i<env->players; i++) {
-        // Own button history is known immediately; it is not world information.
-        float *previous=bopl_obs_row(env, i)+bopl_previous_offset(env, i);
-        bopl_previous_action(previous, actions[i], env->hold_left[i], env->hold_run[i]);
-        if (bopl_layout_of(env, i)==4) bopl4_previous_history(previous, env->action_history[i], actions[i]);
-        bopl_write_mask_bodies(env, i, world?bodies:NULL);
+    if (!terminal) {
+        int check=bopl4_check_rows();
+        for (int i=0; i<env->players; i++) {
+            // Own button history is known immediately; it is not world information.
+            float *obs=bopl_obs_row(env, i);
+            int sr=(bopl4_defer && !check)?bopl4_state_row(obs):-1;
+            float *previous=sr>=0?bopl4_state_rows[sr].slot+BOPL4_STATE_FIXED_OFFSET:obs+bopl_previous_offset(env, i);
+            bopl_previous_action(previous, actions[i], env->hold_left[i], env->hold_run[i]);
+            if (bopl_layout_of(env, i)==4) bopl4_previous_history(previous, env->action_history[i], actions[i]);
+            bopl_write_mask_bodies(env, i, world?bodies:NULL);
+        }
     }
     bopl4_finish_geo_ext(env);
     /* The critic's privileged block sees the world as it is now, not as the

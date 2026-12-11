@@ -93,6 +93,7 @@ typedef struct { uint32_t resume; uint8_t n, all; BoplStyleCheck check[BS_PRE_CH
 typedef struct { uint32_t kind, when, value, reserved; } BoplStyleTerm;
 typedef struct {
     uint32_t n_consts, n_code, n_slots, n_terms, n_cats, hist_floats, max_stack;
+    uint32_t event_only, uses_entities;
     float fade_start, fade_end;
     const float *consts;
     const uint64_t *cats;
@@ -340,6 +341,17 @@ static int bopl_style_load(BoplStyleProgram *p, const void *bytes, size_t length
         if (bs_verify(p, p->terms[i].when, 0, error, capacity) || bs_verify(p, p->terms[i].value, 0, error, capacity)) {
             bopl_style_free(p); return -1;
         }
+    }
+    p->event_only = (ns == 0) ? 1u : 0u;
+    for (uint32_t i=0; i<nt; i++) if (p->terms[i].kind==0) p->event_only=0;
+    p->uses_entities = 0;
+    for (uint32_t pc=0; pc<ncode; ) {
+        uint32_t w=p->code[pc], op=w&0xff, arg=w>>8;
+        if (op==BS_EFIELD || op==BS_EDIST
+            || (op==BS_AGG && (arg==BS_AGG_COUNT_ENT || arg==BS_AGG_MINDIST_ENT || arg==BS_AGG_SOURCES_ENT || arg==BS_AGG_COVER_ENT))) {
+            p->uses_entities=1; break;
+        }
+        pc += 1u + (uint32_t)bs_extra(op);
     }
     if (bs_pre_build(p)) { bopl_style_free(p); return bs_fail(error, capacity, "out of memory", 0); }
     bs_rewrite(p);
@@ -728,12 +740,19 @@ static uint32_t bs_nearest_opponent(BoplStyleCtx *c, int self) {
  * (n_terms floats, may be NULL) receives each term's payout. */
 static float bopl_style_step(const BoplStyleProgram *p, const BoplRlState *s, const BoplRlEvent *events,
                              uint32_t n_events, int event_support, int player, float *slots, float *terms) {
+    uint32_t players=s->header.player_count<6?s->header.player_count:6;
+    if (player<0 || (uint32_t)player>=players) return 0.0f;
+    uint32_t nev=events?n_events:0;
+    if (p->event_only && nev==0) {
+        if (terms) memset(terms, 0, (size_t)p->n_terms*sizeof(float));
+        slots[0]=1.0f; slots[1]=(float)s->header.episode_ticks;
+        return 0.0f;
+    }
     BoplStyleCtx c;
     memset(&c, 0, sizeof(c));
-    c.p=p; c.s=s; c.events=events; c.n_events=events?n_events:0; c.hist=slots;
-    c.players=s->header.player_count<6?s->header.player_count:6;
+    c.p=p; c.s=s; c.events=events; c.n_events=nev; c.hist=slots;
+    c.players=players;
     c.support=event_support?1.0f:0.0f;
-    if (player<0 || (uint32_t)player>=c.players) return 0.0f;
     c.self=(uint32_t)player+1;
     c.opp=bs_nearest_opponent(&c, player);
     float now=(float)s->header.episode_ticks;

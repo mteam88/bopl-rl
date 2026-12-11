@@ -360,7 +360,7 @@ static const LtPlan& lt_plan(cublasLtHandle_t lt, const LtKey& k, const void* A,
             float ms_min = 1e30f;
             for (int rep = 0; rep < 3; rep++) {
                 cudaEventRecord(t0, stream);
-                if (cublasLtMatmul(lt, p.op, &alpha, B, p.la, A, p.lb, &beta, C ? C : D, p.lc, D, p.ld, &results[i].algo, lt_ws(stream, results[i].workspaceSize), results[i].workspaceSize, stream) != CUBLAS_STATUS_SUCCESS) { ms_min = 1e30f; break; }
+                if (cublasLtMatmul(lt, p.op, &alpha, B, p.la, A, p.lb, &beta, C ? C : D, p.lc, D, p.ld, &results[i].algo, lt_ws(stream, results[i].workspaceSize), results[i].workspaceSize, stream) != CUBLAS_STATUS_SUCCESS) { (void)cudaGetLastError(); ms_min = 1e30f; break; }
                 cudaEventRecord(t1, stream);
                 cudaEventSynchronize(t1);
                 float ms = 0; cudaEventElapsedTime(&ms, t0, t1); ms_min = std::min(ms_min, ms);
@@ -624,7 +624,7 @@ template <int K>
 __global__ void __launch_bounds__(SMP_WARPS * 32, 1) set_mlp_pool_rows(const bf16* __restrict__ x, const bf16* __restrict__ w1, const bf16* __restrict__ w2,
                                                                       bf16* __restrict__ h1, const int* offsets, const int* counts, int total_index, const int* totals,
                                                                       float* __restrict__ joined, int ldj, int col0, signed char* __restrict__ winner, int mean_pool,
-                                                                      int B, uint4* __restrict__ pos) {
+                                                                      int B, uint4* __restrict__ pos, bf16* __restrict__ h2_out) {
     constexpr int LDW1 = K + 8, KS = K / 16;
     extern __shared__ __align__(16) bf16 smp_smem[];
     bf16* sw = smp_smem;                              /* W2 (D, I), swizzled */
@@ -739,7 +739,9 @@ __global__ void __launch_bounds__(SMP_WARPS * 32, 1) set_mlp_pool_rows(const bf1
         const int nq = min(16, r_stop - r0);
         for (int q = 0; q < nq; q++) {
             float v[4];
-            bf4_load(stw + q * H2P_D + h2p_chunk(q, lane >> 1) * 8 + (lane & 1) * 4, v);
+            const bf16* src_h2 = stw + q * H2P_D + h2p_chunk(q, lane >> 1) * 8 + (lane & 1) * 4;
+            bf4_load(src_h2, v);
+            if (h2_out) *reinterpret_cast<uint2*>(h2_out + (long)(r0 + q) * H2P_D + c) = *reinterpret_cast<const uint2*>(src_h2);
             #pragma unroll
             for (int j = 0; j < 4; j++) { if (v[j] > best[j]) { best[j] = v[j]; win[j] = r_in; } sum[j] += v[j]; }
             const uint4 m = make_uint4(__ballot_sync(0xffffffffu, v[0] > 0.0f), __ballot_sync(0xffffffffu, v[1] > 0.0f),
@@ -766,22 +768,22 @@ static int stream_sms(cudaStream_t stream) {
 }
 template <int K>
 static void set_mlp_pool_launch(const bf16* x, const bf16* w1, const bf16* w2, bf16* h1, const int* offsets, const int* counts, int total_index, const int* totals,
-                                float* joined, int ldj, int col0, signed char* winner, int mean_pool, int B, uint4* pos, cudaStream_t stream) {
+                                float* joined, int ldj, int col0, signed char* winner, int mean_pool, int B, uint4* pos, bf16* h2_out, cudaStream_t stream) {
     static std::once_flag once;
     std::call_once(once, [] { cudaFuncSetAttribute(set_mlp_pool_rows<K>, cudaFuncAttributeMaxDynamicSharedMemorySize, set_mlp_pool_smem(K)); });
     /* one wave: a block per SM */
     set_mlp_pool_rows<K><<<stream_sms(stream), SMP_WARPS * 32, set_mlp_pool_smem(K), stream>>>(x, w1, w2, h1, offsets, counts, total_index, totals,
-                                                                                               joined, ldj, col0, winner, mean_pool, B, pos);
+                                                                                               joined, ldj, col0, winner, mean_pool, B, pos, h2_out);
 }
 static void set_mlp_pool(int K, const bf16* x, const bf16* w1, const bf16* w2, bf16* h1, const int* offsets, const int* counts, int total_index, const int* totals,
-                         float* joined, int ldj, int col0, signed char* winner, int mean_pool, int B, uint4* pos, cudaStream_t stream) {
+                         float* joined, int ldj, int col0, signed char* winner, int mean_pool, int B, uint4* pos, bf16* h2_out, cudaStream_t stream) {
     switch (K) {
-        case 16: set_mlp_pool_launch<16>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, stream); break;
-        case 32: set_mlp_pool_launch<32>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, stream); break;
-        case 48: set_mlp_pool_launch<48>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, stream); break;
-        case 64: set_mlp_pool_launch<64>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, stream); break;
-        case 80: set_mlp_pool_launch<80>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, stream); break;
-        default: set_mlp_pool_launch<96>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, stream); break;
+        case 16: set_mlp_pool_launch<16>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, h2_out, stream); break;
+        case 32: set_mlp_pool_launch<32>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, h2_out, stream); break;
+        case 48: set_mlp_pool_launch<48>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, h2_out, stream); break;
+        case 64: set_mlp_pool_launch<64>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, h2_out, stream); break;
+        case 80: set_mlp_pool_launch<80>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, h2_out, stream); break;
+        default: set_mlp_pool_launch<96>(x, w1, w2, h1, offsets, counts, total_index, totals, joined, ldj, col0, winner, mean_pool, B, pos, h2_out, stream); break;
     }
 }
 static bool h2_pool_ok(int D, int I, int ldj, int col0) { return D == H2P_D && I == H2P_I && pool4_ok(D, ldj, col0); }
@@ -803,7 +805,8 @@ __device__ __forceinline__ void h2p_ldsm4t(uint32_t* r, const void* p) {
 }
 __global__ void __launch_bounds__(H2P_WARPS * 32, 2) unpool_dh1_rows(const float* __restrict__ grad_joined, int ldj, int col0, const signed char* __restrict__ winner,
         int mean_pool, const int* offsets, const int* counts, int total_index, const int* totals, const uint4* __restrict__ pos,
-        const bf16* __restrict__ w2, const bf16* __restrict__ h1, bf16* __restrict__ dh2, bf16* __restrict__ dh1, int B) {
+        const bf16* __restrict__ w2, const bf16* __restrict__ h1, bf16* __restrict__ dh2, bf16* __restrict__ dh1, int B,
+        const bf16* __restrict__ extra_dh2) {
     __shared__ __align__(16) bf16 sw[H2P_D * H2P_I];
     __shared__ __align__(16) bf16 st[H2P_WARPS][16 * H2P_D];
     for (int i = threadIdx.x; i < H2P_D * H2P_I / 8; i += H2P_WARPS * 32) {
@@ -867,8 +870,10 @@ __global__ void __launch_bounds__(H2P_WARPS * 32, 2) unpool_dh1_rows(const float
                                     __shfl_sync(0xffffffffu, pm.z, q), __shfl_sync(0xffffffffu, pm.w, q)};
             if (q < nq) {
                 if (r_in >= cur_n) take();
+                float ex[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                if (extra_dh2) bf4_load(extra_dh2 + (long)(r0 + q) * H2P_D + c, ex);
                 #pragma unroll
-                for (int j = 0; j < 4; j++) { float gg = gmean[j] + (win[j] == r_in ? gmax[j] : 0.0f); gv[j] = wb[j] >> lane & 1 ? gg : 0.0f; }
+                for (int j = 0; j < 4; j++) { float gg = gmean[j] + (win[j] == r_in ? gmax[j] : 0.0f) + ex[j]; gv[j] = wb[j] >> lane & 1 ? gg : 0.0f; }
                 bf4_store(dh2 + (long)(r0 + q) * H2P_D + c, gv);
                 r_in++;
             }
@@ -1697,29 +1702,29 @@ static PrecisionTensor enc_forward(void* weights, void* activations, PrecisionTe
         const bool need_h2 = (s == 2 && w->ent_attn > 0);
         /* the backward's DRELU bitmask when registered (training) and the pass is wide enough for RELU_AUX to round like RELU */
         void* mask = act >= LT_AUX_MIN_ROWS ? a->relu_mask[s].data : nullptr;
-        /* h1, h2 and the pools in one kernel when training (h2pos registered, no stage hooks, no bitmask to write, h2 not needed for ent_attn) */
-        if (!need_h2 && a->h2pos[s].data && !mask && !g_set_stage.forward && !g_set_stage.backward && set_mlp_pool_ok(K, D, I, LDJ, FD + s * 2 * D)) {
+        /* h1, h2 and the pools in one kernel when training (h2pos registered, no stage hooks, no bitmask to write; writes h2_out for ent_attn too) */
+        if (a->h2pos[s].data && !mask && !g_set_stage.forward && !g_set_stage.backward && set_mlp_pool_ok(K, D, I, LDJ, FD + s * 2 * D)) {
             zero_tail<<<256, BLOCK_SIZE, 0, stream>>>(bfp(a->xpack[s]), K, bfp(a->h1[s]), I, a->totals.data, s, act);
             set_mlp_pool(K, bfp(a->xpack[s]), bfp(a->w1b[s]), bfp(a->w2b[s]), bfp(a->h1[s]), a->offsets.data + (long)s * B, a->counts.data + (long)s * B, s,
-                         a->totals.data, a->joined.data, LDJ, FD + s * 2 * D, (signed char*)a->winner[s].data, w->mean_pool, B, (uint4*)a->h2pos[s].data, stream);
-            prof_mark("enc.set_mlp_pool", stream);
-            continue;
+                         a->totals.data, a->joined.data, LDJ, FD + s * 2 * D, (signed char*)a->winner[s].data, w->mean_pool, B, (uint4*)a->h2pos[s].data,
+                         need_h2 ? bfp(a->h2[s]) : nullptr, stream);
+        } else {
+            /* h1 = ReLU([X | 1_id] [W1 | E^T]^T) = ReLU(W1 x + E[id]) over the active rows */
+            zero_tail<<<256, BLOCK_SIZE, 0, stream>>>(bfp(a->xpack[s]), K, nullptr, 0, a->totals.data, s, act);
+            lt_gemm(false, true, act, I, K, bfp(a->xpack[s]), K, bfp(a->w1b[s]), K, nullptr, bfp(a->h1[s]), I, true,
+                    mask ? CUBLASLT_EPILOGUE_RELU_AUX : CUBLASLT_EPILOGUE_RELU, stream, mask);
+            /* h2 = ReLU(h1 W2^T); W2 stored (D, I) */
+            lt_gemm(false, true, act, D, I, bfp(a->h1[s]), I, bfp(a->w2b[s]), I, nullptr, bfp(a->h2[s]), D, true, CUBLASLT_EPILOGUE_RELU, stream);
+            if (g_set_stage.forward)
+                g_set_stage.forward(s, bfp(a->h2[s]), a->sample[s].data, a->offsets.data + (long)s * B, a->counts.data + (long)s * B, total, B, D, stream);
+            if (pool4_ok(D, LDJ, FD + s * 2 * D))
+                pool_rows4<<<pool4_grid(D, B), POOL_THREADS, 0, stream>>>(bfp(a->h2[s]), D, a->offsets.data + (long)s * B, a->counts.data + (long)s * B, s,
+                                                                         a->totals.data, a->joined.data, LDJ, FD + s * 2 * D, (signed char*)a->winner[s].data, w->mean_pool, B,
+                                                                         (uint4*)a->h2pos[s].data);
+            else
+                pool_rows<<<B, D, 0, stream>>>(bfp(a->h2[s]), D, a->offsets.data + (long)s * B, a->counts.data + (long)s * B, a->cap[s], s,
+                                               a->totals.data, a->joined.data, LDJ, FD + s * 2 * D, (signed char*)a->winner[s].data, w->mean_pool);
         }
-        /* h1 = ReLU([X | 1_id] [W1 | E^T]^T) = ReLU(W1 x + E[id]) over the active rows */
-        zero_tail<<<256, BLOCK_SIZE, 0, stream>>>(bfp(a->xpack[s]), K, nullptr, 0, a->totals.data, s, act);
-        lt_gemm(false, true, act, I, K, bfp(a->xpack[s]), K, bfp(a->w1b[s]), K, nullptr, bfp(a->h1[s]), I, true,
-                mask ? CUBLASLT_EPILOGUE_RELU_AUX : CUBLASLT_EPILOGUE_RELU, stream, mask);
-        /* h2 = ReLU(h1 W2^T); W2 stored (D, I) */
-        lt_gemm(false, true, act, D, I, bfp(a->h1[s]), I, bfp(a->w2b[s]), I, nullptr, bfp(a->h2[s]), D, true, CUBLASLT_EPILOGUE_RELU, stream);
-        if (g_set_stage.forward)
-            g_set_stage.forward(s, bfp(a->h2[s]), a->sample[s].data, a->offsets.data + (long)s * B, a->counts.data + (long)s * B, total, B, D, stream);
-        if (pool4_ok(D, LDJ, FD + s * 2 * D))
-            pool_rows4<<<pool4_grid(D, B), POOL_THREADS, 0, stream>>>(bfp(a->h2[s]), D, a->offsets.data + (long)s * B, a->counts.data + (long)s * B, s,
-                                                                     a->totals.data, a->joined.data, LDJ, FD + s * 2 * D, (signed char*)a->winner[s].data, w->mean_pool, B,
-                                                                     (uint4*)a->h2pos[s].data);
-        else
-            pool_rows<<<B, D, 0, stream>>>(bfp(a->h2[s]), D, a->offsets.data + (long)s * B, a->counts.data + (long)s * B, a->cap[s], s,
-                                           a->totals.data, a->joined.data, LDJ, FD + s * 2 * D, (signed char*)a->winner[s].data, w->mean_pool);
         if (need_h2) {
             /* 4-head context-conditioned gated entity attention into joined[:, FD + 8*D : FD + 9*D] */
             zero_tail<<<256, BLOCK_SIZE, 0, stream>>>(bfp(a->h2[2]), D, nullptr, 0, a->totals.data, 2, act);
@@ -1787,11 +1792,12 @@ static void enc_backward(void* weights, void* activations, PrecisionTensor grad,
         const bool has_ent_attn = (s == 2 && w->ent_attn > 0);
         void* mask = act >= LT_AUX_MIN_ROWS ? a->relu_mask[s].data : nullptr;   /* as the forward decided */
         bf16* dh1 = bfp(a->h2[s]);   /* written over h2 (no longer needed) */
-        if (!has_ent_attn && a->h2pos[s].data && !mask && !g_set_stage.forward && !g_set_stage.backward && h2_pool_ok(D, I, LDJ, FD + s * 2 * D)) {
+        if (a->h2pos[s].data && !mask && !g_set_stage.forward && !g_set_stage.backward && h2_pool_ok(D, I, LDJ, FD + s * 2 * D)) {
             /* dh2 and dh1 = (dh2 W2) * ReLU'(h1) in one kernel, the tails zeroed; dW2 from dh2 below */
             unpool_dh1_rows<<<2 * stream_sms(stream), H2P_WARPS * 32, 0, stream>>>(a->grad_joined.data, LDJ, FD + s * 2 * D,
                 (const signed char*)a->winner[s].data, w->mean_pool, a->offsets.data + (long)s * B, a->counts.data + (long)s * B, s, a->totals.data,
-                (const uint4*)a->h2pos[s].data, bfp(a->w2b[s]), bfp(a->h1[s]), bfp(a->dh2[s]), dh1, B);
+                (const uint4*)a->h2pos[s].data, bfp(a->w2b[s]), bfp(a->h1[s]), bfp(a->dh2[s]), dh1, B,
+                has_ent_attn ? bfp(a->ent_dh2_attn) : nullptr);
             zero_tail<<<256, BLOCK_SIZE, 0, stream>>>(bfp(a->dh2[s]), D, dh1, I, a->totals.data, s, act);
             prof_mark("bwd.enc.unpool_dh1", stream);
             lt_gemm(true, false, D, I, act, bfp(a->dh2[s]), D, bfp(a->h1[s]), I, nullptr, a->wgrad_w2[s].data, I, false, CUBLASLT_EPILOGUE_DEFAULT, stream);
@@ -1875,7 +1881,7 @@ static void enc_reg_params(void* weights, Allocator* alloc) {
     }
 }
 static void enc_reg_forward(EncWeights* w, EncActs* a, Allocator* alloc, int B, bool full) {
-    int H = w->hidden, D = w->D, I = w->I, FD = w->flat_dim, FI = w->flat_in, JW = w->joined_w;
+    int H = w->hidden, D = w->D, I = w->I, FI = w->flat_in, JW = w->joined_w;
     a->B = B; a->gather = Gather{};
     a->flat_input = {.shape = {B, FI}};
     a->joined = {.shape = {B, JW}}; a->fused = {.shape = {B, H}}; a->out = {.shape = {B, H}};

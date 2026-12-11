@@ -111,6 +111,8 @@ int bopl_rl_step(BoplRl *world, const BoplRlAction *actions, size_t count, uint3
  * two separate step calls. A game build without this command is a
  * BOPL_RL_GAME_ERROR ("Unknown RL command"); there is no fallback. */
 int bopl_rl_step_sampled(BoplRl *world, const BoplRlAction *actions, size_t count, uint32_t first, uint32_t second);
+enum BoplRlStepFlags { BOPL_RL_STEP_SKIP_MAIN_ENTITIES=1 };
+int bopl_rl_step_sampled_opt(BoplRl *world, const BoplRlAction *actions, size_t count, uint32_t first, uint32_t second, uint32_t flags);
 const BoplRlState *bopl_rl_sample(const BoplRl *world);
 /* Cached state; valid until the next step/reset/close. NULL before reset or after
  * a transport/game error. This does not cross into the game process. */

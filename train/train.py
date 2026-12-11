@@ -7,9 +7,11 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -387,19 +389,29 @@ def recorded_hypers(config):
                 no_idle_hold=int(config.get('no_idle_hold', 0)))
 
 
-def offset_counters(counts, base):
-    """Cumulative counters of this process plus those of the runs before it."""
-    if base is None:
+def offset_counters(counts, base, world_size=1):
+    """Cumulative global counters of this process (scaled by world_size) plus those of the runs before it."""
+    if base is None and world_size == 1:
         return counts
     out = dict(counts)
+    if world_size > 1:
+        for key in COUNTER_KEYS:
+            out[key] = counts[key] * world_size
+        out['buttons'] = [x * world_size for x in counts['buttons']]
+        out['telemetry'] = [x * world_size for x in counts['telemetry']]
+        for key in ('ability_activations', 'entity_rows', 'entity_overflow'):
+            out[key] = [x * world_size for x in counts[key]]
+        out['map_matches'] = {m: v * world_size for m, v in counts['map_matches'].items()}
+    if base is None:
+        return out
     for key in COUNTER_KEYS:
-        out[key] = counts[key] + base[key]
-    out['buttons'] = [x + y for x, y in zip(counts['buttons'], base['buttons'])]
-    out['telemetry'] = [x + y for x, y in zip(counts['telemetry'], base['telemetry'])]
-    for key in ('ability_activations','entity_rows','entity_overflow'):
-        out[key] = [x + y for x, y in zip(counts[key], base.get(key,[0]*len(counts[key])))]
-    out['map_matches'] = {m: counts['map_matches'].get(m, 0) + base['map_matches'].get(m, 0)
-                          for m in set(counts['map_matches']) | set(base['map_matches'])}
+        out[key] = out[key] + base[key]
+    out['buttons'] = [x + y for x, y in zip(out['buttons'], base['buttons'])]
+    out['telemetry'] = [x + y for x, y in zip(out['telemetry'], base['telemetry'])]
+    for key in ('ability_activations', 'entity_rows', 'entity_overflow'):
+        out[key] = [x + y for x, y in zip(out[key], base.get(key, [0] * len(out[key])))]
+    out['map_matches'] = {m: out['map_matches'].get(m, 0) + base['map_matches'].get(m, 0)
+                          for m in set(out['map_matches']) | set(base['map_matches'])}
     return out
 
 
@@ -679,6 +691,32 @@ def arguments():
     p.add_argument('--no-idle-hold', type=int, choices=(0, 1), default=0,
                    help='ignore hold > 0 when no ability bit is pressed (idle / J) for the learner seat, '
                         'so latching only engages on real ability casts and never locks out idle/jump')
+    p.add_argument('--gpus', type=int, default=1,
+                   help='Local GPUs to train on via native C++ NCCL SPMD DDP (1 = single-GPU default)')
+    p.add_argument('--world-size', type=int, default=0,
+                   help='Global DDP world size across all nodes (0 = --gpus)')
+    p.add_argument('--rank-offset', type=int, default=0,
+                   help='Starting global rank for this node in multi-node DDP (default 0)')
+    p.add_argument('--nccl-id-hex', default='',
+                   help='Hex-encoded 128-byte ncclUniqueId for multi-node DDP (auto-generated on single-node --gpus > 1)')
+    p.add_argument('--ddp-rank', type=int, default=-1, help=argparse.SUPPRESS)
+    p.add_argument('--ddp-gpu-id', type=int, default=0, help=argparse.SUPPRESS)
+    p.add_argument('--ddp-local-rank', type=int, default=0, help=argparse.SUPPRESS)
+    p.add_argument('--ddp-local-world-size', type=int, default=1, help=argparse.SUPPRESS)
+    p.add_argument('--sync-server', default='',
+                   help='Elastic multi-container sync server host:port (enables Streaming DiLoCo / Local-SGD)')
+    p.add_argument('--sync-rank', type=int, default=0,
+                   help='Worker rank for elastic multi-container sync (offsets RNG & pool seeds)')
+    p.add_argument('--sync-world', type=int, default=1,
+                   help='Total worker containers in elastic multi-container sync')
+    p.add_argument('--sync-every', type=int, default=8,
+                   help='Local updates between elastic weight sync rounds (default 8)')
+    p.add_argument('--sync-dtype', choices=('fp32', 'fp16s', 'int8s'), default='fp16s',
+                   help='Wire delta compression for elastic sync (default fp16s)')
+    p.add_argument('--sync-mode', choices=('pipelined', 'sync'), default='pipelined',
+                   help='Elastic sync barrier mode: pipelined (1-round overlapped Streaming DiLoCo) or sync (blocking)')
+    p.add_argument('--sync-token', default='',
+                   help='Shared auth token for elastic sync server (falls back to BOPL_SYNC_TOKEN env var)')
     a = p.parse_args()
     a.style = [Path(x) for part in a.style for x in part.split(',') if x]
     a.style_program = a.style_sha256 = None
@@ -839,8 +877,114 @@ def arguments():
     return a
 
 
+def _launch_ddp(a):
+    """Spawn one clean OS process per local GPU with disjoint CPU slices and a shared NCCL unique ID."""
+    world_size = a.world_size or a.gpus
+    if a.gpus < 1 or world_size < a.gpus or a.rank_offset < 0 or a.rank_offset + a.gpus > world_size:
+        raise SystemExit(f'Invalid DDP geometry: gpus={a.gpus}, world_size={world_size}, rank_offset={a.rank_offset}')
+    nccl_id_hex = a.nccl_id_hex.strip()
+    if not nccl_id_hex:
+        if world_size != a.gpus or a.rank_offset != 0:
+            raise SystemExit('Multi-node DDP (--world-size > --gpus) requires --nccl-id-hex from rank 0')
+        from pufferlib import _C
+        nccl_id_hex = _C.get_nccl_id().hex()
+    if len(bytes.fromhex(nccl_id_hex)) != 128:
+        raise SystemExit(f'--nccl-id-hex must decode to 128 bytes, got {len(bytes.fromhex(nccl_id_hex))}')
+
+    # Strip any launcher-only flags we re-inject cleanly per child
+    base_argv = []
+    skip_next = False
+    strip_flags = {'--nccl-id-hex', '--ddp-rank', '--ddp-gpu-id', '--ddp-local-rank', '--ddp-local-world-size'}
+    for tok in sys.argv[1:]:
+        if skip_next:
+            skip_next = False
+            continue
+        if tok in strip_flags:
+            skip_next = True
+            continue
+        if any(tok.startswith(f + '=') for f in strip_flags):
+            continue
+        base_argv.append(tok)
+
+    procs = []
+    def _term_all(signum=None, frame=None):
+        for p in procs:
+            if p.poll() is None:
+                try:
+                    p.terminate()
+                except OSError:
+                    pass
+    signal.signal(signal.SIGTERM, _term_all)
+    signal.signal(signal.SIGINT, _term_all)
+
+    def _child_pdeathsig():
+        try:
+            import ctypes as _ct
+            _ct.CDLL('libc.so.6').prctl(1, signal.SIGTERM)
+        except Exception:
+            pass
+
+    for local_rank in range(a.gpus):
+        rank = a.rank_offset + local_rank
+        cmd = [
+            sys.executable, str(Path(__file__).resolve()), *base_argv,
+            '--world-size', str(world_size),
+            '--nccl-id-hex', nccl_id_hex,
+            '--ddp-rank', str(rank),
+            '--ddp-gpu-id', str(local_rank),
+            '--ddp-local-rank', str(local_rank),
+            '--ddp-local-world-size', str(a.gpus),
+        ]
+        env = os.environ.copy()
+        if rank != 0 and env.get('BOPL_ENV_PROF_ALL', '0') != '1':
+            env.pop('BOPL_ENV_PROF', None)
+        procs.append(subprocess.Popen(cmd, env=env, preexec_fn=_child_pdeathsig))
+
+    first_rc = 0
+    try:
+        while True:
+            alive = False
+            for p in procs:
+                rc = p.poll()
+                if rc is None:
+                    alive = True
+                elif rc != 0 and first_rc == 0:
+                    first_rc = rc
+                    _term_all()
+            if not alive:
+                break
+            time.sleep(0.05)
+    finally:
+        for p in procs:
+            try:
+                p.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                p.kill()
+                p.wait()
+    if first_rc:
+        raise SystemExit(first_rc)
+
+
 def main():
     a = arguments()
+    if a.ddp_rank < 0 and (a.gpus > 1 or a.world_size > 1):
+        _launch_ddp(a)
+        return
+    ddp_rank = a.ddp_rank if a.ddp_rank >= 0 else 0
+    ddp_world_size = a.world_size if a.world_size > 0 else max(1, a.gpus)
+    ddp_gpu_id = a.ddp_gpu_id if a.ddp_rank >= 0 else 0
+    ddp_local_rank = a.ddp_local_rank if a.ddp_rank >= 0 else 0
+    ddp_local_world_size = a.ddp_local_world_size if a.ddp_rank >= 0 else 1
+    is_master = (ddp_rank == 0)
+    if ddp_local_world_size > 1 and hasattr(os, 'sched_getaffinity') and hasattr(os, 'sched_setaffinity'):
+        avail = sorted(os.sched_getaffinity(0))
+        if len(avail) >= ddp_local_world_size:
+            per = len(avail) // ddp_local_world_size
+            rem = len(avail) % ddp_local_world_size
+            start = ddp_local_rank * per + min(ddp_local_rank, rem)
+            end = start + per + (1 if ddp_local_rank < rem else 0)
+            os.sched_setaffinity(0, set(avail[start:end]))
+    rank_scratch = Path(tempfile.mkdtemp(prefix=f'bopl_ddp_r{ddp_rank}_')) if not is_master else None
     output = a.output.resolve()
     frozen = opponents(a.evaluation_opponents)
     baseline_identity = checkpoint_identity(a.evaluation_baseline) if a.evaluation_baseline else None
@@ -885,11 +1029,12 @@ def main():
             raise SystemExit(f"--resume: --steps {a.steps} is below the {resume['counts']['learner_steps']} already trained")
         if not Path(resume['checkpoint']).exists():
             raise SystemExit(f"--resume: checkpoint {resume['checkpoint']} is missing")
-        (output/'game-logs').mkdir(exist_ok=True)
-    else:
+        if is_master:
+            (output/'game-logs').mkdir(exist_ok=True)
+    elif is_master:
         output.mkdir(parents=True, exist_ok=False)
     frozen_manifest = output/'evaluation-opponents.json' if frozen else None
-    if frozen_manifest and not resume:
+    if is_master and frozen_manifest and not resume:
         atomic_json(frozen_manifest, dict(schema=2, opponents=frozen))
     # One GC heap under every world costs 25-45%
     # of throughput (each gen0 collection suspends every world); four worlds
@@ -925,11 +1070,12 @@ def main():
     # CUDA_INJECTION64_PATH=<cupti_profile.so> dumps a kernel timeline for
     # cupti_timeline.py.
     # OMP_NUM_THREADS below only governs the single-buffer synchronous step.
+    log_dir = (output/'game-logs') if is_master else (rank_scratch/'game-logs')
     for key, value in dict(BOPL_RL_GAME=game, BOPL_RL_BOOTSTRAP=ROOT/'native/fixtures/movement.rep',
-                           BOPL_RL_LOG_DIR=output/'game-logs',
+                           BOPL_RL_LOG_DIR=log_dir,
                            OMP_NUM_THREADS=os.environ.get('BOPL_OMP_THREADS', a.workers)).items():
         os.environ[key] = str(value)
-    (output/'game-logs').mkdir(exist_ok=True)
+    log_dir.mkdir(parents=True, exist_ok=True)
     os.environ['BOPL_NATIVE_ENCODER'] = a.encoder
     # Policy v4 wanted the whole GPU shared on stream priority: its training
     # pass and its rollout chain are both several times v3's, and on the 24/24
@@ -945,7 +1091,26 @@ def main():
     # whole GPU: an explicit count would still partition it. v3 keeps the
     # measured 'auto'. Scheduling only: the numbers do not change.
     serial = os.environ.get('BOPL_ASYNC', '1').strip() == '0'
-    os.environ.setdefault('BOPL_GPU_SPLIT', ('0' if serial else '32') if a.encoder == 'v4' else 'auto')
+    if 'BOPL_GPU_SPLIT' not in os.environ:
+        if ddp_world_size > 1:
+            os.environ['BOPL_GPU_SPLIT'] = '0'
+        elif a.encoder != 'v4':
+            os.environ['BOPL_GPU_SPLIT'] = 'auto'
+        elif serial:
+            os.environ['BOPL_GPU_SPLIT'] = '0'
+        else:
+            # 32/16 green-context split was tuned for the 48-SM RTX 5070; on large
+            # datacenter GPUs (>64 SMs: L40S 142, H100 132, RTX-PRO-6000 188, B200 148),
+            # pinning rollout to 32 SMs left 76-83% of the GPU idle during rollout.
+            # Shared stream-priority scheduling (0) gives 1.8x-2.4x higher throughput.
+            sm_count = 0
+            try:
+                import torch as _torch_sm
+                if _torch_sm.cuda.is_available():
+                    sm_count = _torch_sm.cuda.get_device_properties(ddp_gpu_id).multi_processor_count
+            except Exception:
+                sm_count = 0
+            os.environ['BOPL_GPU_SPLIT'] = '0' if sm_count > 64 else '32'
     v4_shape = a.v4_shape
     if a.encoder == 'v4':
         for name, (variable, key) in V4_SHAPE.items():
@@ -975,17 +1140,18 @@ def main():
     if a.bank_kits:
         bank_kits.install_bot_kit(kit_lib, a.bot_kit or [0, 0, 0])
     style = install_style(_C, a.style_program)
-    if a.style_program is not None:
+    if is_master and a.style_program is not None:
         (output/'style.bin').write_bytes(a.style_program.data)
         (output/'style.bin.txt').write_text(a.style_program.dump())
-    print('Effective loadouts: '+json.dumps(a.loadouts,separators=(',',':')),flush=True)
+    if is_master:
+        print('Effective loadouts: '+json.dumps(a.loadouts,separators=(',',':')),flush=True)
     # A binding compiled from another checkout (a rift's copied venv finder) or before
     # the current env/kernel sources trains silently on stale code; fail instead.
     binding = Path(_C.__file__).resolve()
     if not binding.is_relative_to(ROOT):
         raise RuntimeError(f'pufferlib._C resolves to {binding}, outside {ROOT}: fix the venv editable finder and rebuild')
     puffer_dir = ROOT/'train'
-    sources = [puffer_dir/name for name in ('bopl_puffer.h', 'bopl_style.h', 'binding.c', 'bopl_rollout.cu', 'bopl_set_encoder.cu',
+    sources = [puffer_dir/name for name in ('bopl_puffer.h', 'bopl_style.h', 'binding.c', 'bopl_rollout.cu', 'bopl_rollout_v4.cu', 'bopl_set_encoder.cu',
                                            'bopl_aim.h', 'bopl_layout.h', 'bopl_v4.cu', 'bopl_obs_v4.h', 'bopl_layout_v4.h',
                                            'bopl_rows_v4.h', 'bopl_rays_v4.h', 'bopl_rays_v4.cu', 'bopl_obs_pack.h',
                                            'pufferlib-bopl.patch')] + [ROOT/'sim/abi/bopl_rl.c']
@@ -993,22 +1159,27 @@ def main():
     if stale:
         raise RuntimeError(f'pufferlib._C ({binding}) is older than {stale}; run train/build.py --device cuda')
     torch.cuda.init()
-    torch.manual_seed(a.seed)
+    torch.cuda.set_device(ddp_gpu_id)
+    effective_rank = ddp_rank + a.sync_rank * max(1, ddp_world_size)
+    torch.manual_seed(a.seed + effective_rank * 1009)
     torch.set_num_threads(1)
     # PufferLib parses sys.argv itself; the wrapper owns this command's arguments.
     sys.argv = [sys.argv[0]]
     args = pufferl.load_config('bopl')
     vector = NativeVector(_C, a.workers, a.buffers, a.banks, a.historical_every, a.team_every)
     learner_batch = vector.learner_rows * a.horizon
+    global_learner_batch = learner_batch * ddp_world_size
     if a.minibatch_div < 1 or vector.learner_rows % a.minibatch_div:
         raise SystemExit(f'--minibatch-div {a.minibatch_div} must divide the {vector.learner_rows} learner rows')
     minibatch = learner_batch // a.minibatch_div
     native_batch = vector.total_agents * a.horizon
-    updates = math.ceil(a.steps / learner_batch)
+    updates = math.ceil(a.steps / global_learner_batch)
     # Native replay_ratio multiplies padded rows. Correct for those rows, and
     # round up one float32 ULP because C truncates the resulting update count.
     ratio = float(np.nextafter(np.float32(a.learner_passes * learner_batch / native_batch), np.float32(np.inf)))
-    args.update(seed=a.seed, reset_state=False, cudagraphs=a.cudagraphs)
+    nccl_id_bytes = bytes.fromhex(a.nccl_id_hex) if ddp_world_size > 1 else b''
+    args.update(seed=a.seed, reset_state=False, cudagraphs=a.cudagraphs,
+                rank=ddp_rank, world_size=ddp_world_size, gpu_id=ddp_gpu_id, nccl_id=nccl_id_bytes)
     # Compact layout (NativeVector.compact): each bank's slice holds only its
     # live opponent rows and primary_rows fixes the learner slice, so the
     # trainer's bank_layout ends before the idle tail.
@@ -1019,7 +1190,7 @@ def main():
     if a.kl_reference:
         args['vec'].update(kl_reference=1, kl_coef=a.kl_coef)
     args['policy'].update(hidden_size=a.hidden, num_layers=a.layers)
-    args['train'].update(total_timesteps=updates*native_batch, seed=a.seed,
+    args['train'].update(total_timesteps=updates*native_batch, seed=a.seed + effective_rank * 1009,
                          horizon=a.horizon, minibatch_size=minibatch, replay_ratio=ratio,
                          learning_rate=a.learning_rate, anneal_lr=a.anneal_lr, min_lr_ratio=a.min_lr_ratio,
                          ent_coef=a.entropy, anneal_ent_coef=0,
@@ -1070,7 +1241,8 @@ def main():
         scripted_kinds |= SCRIPTED_KINDS[kind_name] << 4 * (scripted_first_bank + i)
     map_chunks=map_mask_chunks(a.training_maps)
     pool_mask=sum(1 << ability for ability in a.loadouts['pool'])
-    args['env'].update(players=2, banks=a.banks, historical_every=a.historical_every, seed=a.seed,
+    args['env'].update(players=2, banks=a.banks, historical_every=a.historical_every,
+                       seed=a.seed + effective_rank * 100_003,
                        **(dict(team_every=a.team_every) if a.team_every else {}),
                        action_repeat=4, observation_delay=9, learner_delay=a.learner_delay, map=a.training_maps[0],
                        **(dict(single_slot_only=1) if a.single_slot_only else {}),
@@ -1109,10 +1281,12 @@ def main():
     obs_layout_version = layout.V4_LAYOUT_VERSION if a.encoder == 'v4' else 3
     obs_size = layout.obs_size_of(obs_layout_version, v4_shape)
     architecture = {'set': layout.ARCHITECTURE, 'v4': layout.V4_ARCHITECTURE}.get(a.encoder, 'puffernet-mingru')
+    args_json = {k: ('' if k == 'nccl_id' else v) for k, v in args.items()}
     config = dict(schema=1, algorithm='recurrent PPO', backend='pufferlib-native', map_catalogue='identity-124',
                   step_unit='physical_player_decisions', steps=target_physical, learner_steps=a.steps,
                   seed=a.seed, workers=a.workers, banks=a.banks, historical_every=a.historical_every,
                   team_every=a.team_every,
+                  **(dict(world_size=ddp_world_size) if ddp_world_size > 1 else {}),
                   encoder=a.encoder, hidden=a.hidden, layers=a.layers,
                   scripted_bots=a.scripted_bots, scripted_level=a.scripted_level, scripted_roster=a.scripted_roster,
                   scripted_share_min=a.scripted_share_min, scripted_share_max=a.scripted_share_max,
@@ -1148,7 +1322,7 @@ def main():
                   style=(dict(paths=[str(path.resolve()) for path in a.style], sha256=a.style_sha256,
                               terms=a.style_program.term_names, fade=list(a.style_program.fade),
                               fade_steps=a.style_fade_steps or a.steps, program='style.bin') if a.style_program is not None else None),
-                  game=str(game), runtime=runtime, native=args,
+                  game=str(game), runtime=runtime, native=args_json,
                   native_binding_sha256=hashlib.sha256(Path(_C.__file__).read_bytes()).hexdigest())
     if resume:
         # The original config stays the record of the run; only the budget and
@@ -1163,18 +1337,20 @@ def main():
             config['resumed'][-1]['changed'] = schedule_changes
             config.update({name: new for name, (_, new) in schedule_changes.items()})
             config['native']['train'].update(ent_coef=a.entropy, min_ent_coef_ratio=a.entropy_floor/a.entropy)
-            print(f'--resume: entropy schedule changed {schedule_changes}', flush=True)
+            if is_master:
+                print(f'--resume: entropy schedule changed {schedule_changes}', flush=True)
         fixes = config.get('fixes', DEFAULT_FIXES)
         if fixes != schedule_fixes(a):
             config['resumed'][-1]['changed'] = {**config['resumed'][-1].get('changed', {}), 'fixes': [fixes, schedule_fixes(a)]}
             config['fixes'] = schedule_fixes(a)
-            print(f'--resume: fixes changed {fixes} -> {schedule_fixes(a)}', flush=True)
+            if is_master:
+                print(f'--resume: fixes changed {fixes} -> {schedule_fixes(a)}', flush=True)
         rewinds = schedule_rewinds(a, previous_learner_steps)
-        if rewinds:
+        if rewinds and is_master:
             print(f'--resume: warning: {rewinds}', flush=True)
         # Hypers RESUME_HYPERS does not check (gamma, gae_lambda, prio_alpha, ...)
         # train as given; config.json records them instead of keeping the old values.
-        native = native_changes(config['native'], args)
+        native = native_changes(config['native'], args_json)
         if native:
             config['resumed'][-1]['changed'] = {**config['resumed'][-1].get('changed', {}), 'native': native}
             for section, changed in native.items():
@@ -1182,10 +1358,12 @@ def main():
                     config['native'][section].update({key: now for key, (_, now) in changed.items()})
                 else:
                     config['native'][section] = changed[1]
-            print(f'--resume: native hypers changed {native}', flush=True)
-    atomic_json(output/'config.json', config)
+            if is_master:
+                print(f'--resume: native hypers changed {native}', flush=True)
+    if is_master:
+        atomic_json(output/'config.json', config)
     started = time.monotonic()
-    counts = offset_counters(empty_counters(), resume['counts'] if resume else None)
+    counts = offset_counters(empty_counters(), resume['counts'] if resume else None, ddp_world_size)
     trainer = None
     pending = []  # background evaluation (process, log) pairs
     rating = []   # background in-run league rating, at most one (process, log)
@@ -1196,6 +1374,8 @@ def main():
     signal.signal(signal.SIGTERM, request_stop)
     signal.signal(signal.SIGINT, request_stop)
     def status(state, **extra):
+        if not is_master:
+            return
         record = dict(status=state, pid=os.getpid(), step=counts['game_steps'],
                     learner_steps=counts['learner_steps'], matches=counts['matches'],
                     elapsed=time.monotonic()-started, target_steps=target_physical,
@@ -1265,17 +1445,41 @@ def main():
         differs = registry.shape_differs(registry.policy_shape(checkpoint), run_shape)
         if differs:
             raise SystemExit(f'{flag} {checkpoint}: architecture differs from the run: {differs}')
-    print(f'league opponents: {len(league_opponents)}'
-          + (' (' + ', '.join(o['name'] + ('[pinned bank]' if o.get('pinned_bank') else '[pinned]' if o.get('pinned') else '')
-                              for o in league_opponents) + ')'
-             if league_opponents else ''),
-          flush=True)
-    if a.bank_kits:
-        print('kit pinning: ' + json.dumps(dict(bank_groups=bank_groups, bot_kit=a.bot_kit,
-                                                 pinned={o['name']: pinned_kits[o['path']] for o in league_opponents
-                                                         if o.get('pinned')}), separators=(',', ':')), flush=True)
+    if is_master:
+        print(f'league opponents: {len(league_opponents)}'
+              + (' (' + ', '.join(o['name'] + ('[pinned bank]' if o.get('pinned_bank') else '[pinned]' if o.get('pinned') else '')
+                                  for o in league_opponents) + ')'
+                 if league_opponents else ''),
+              flush=True)
+        if a.bank_kits:
+            print('kit pinning: ' + json.dumps(dict(bank_groups=bank_groups, bot_kit=a.bot_kit,
+                                                     pinned={o['name']: pinned_kits[o['path']] for o in league_opponents
+                                                             if o.get('pinned')}), separators=(',', ':')), flush=True)
     share = 0.0
+    elastic_client = None
     try:
+        if a.sync_server:
+            if ddp_world_size > 1:
+                raise SystemExit('--sync-server currently expects 1 GPU per elastic container (--gpus 1)')
+            sys.path.insert(0, str(ROOT/'train'))
+            import elastic_sync
+            sync_host, _, sync_port_s = a.sync_server.rpartition(':')
+            if not sync_host or not sync_port_s.isdigit():
+                raise SystemExit(f'--sync-server expects host:port, got {a.sync_server!r}')
+            sync_token = a.sync_token or os.environ.get('BOPL_SYNC_TOKEN', '')
+            if not sync_token:
+                raise SystemExit('--sync-server requires --sync-token or BOPL_SYNC_TOKEN')
+            shm_dir = Path('/dev/shm') if Path('/dev/shm').is_dir() else Path(tempfile.gettempdir())
+            shm_path = shm_dir / f'bopl_sync_r{a.sync_rank}_{os.getpid()}.bin'
+            elastic_client = elastic_sync.SyncClient(
+                host=sync_host,
+                port=int(sync_port_s),
+                rank=a.sync_rank,
+                token=sync_token,
+                dtype=a.sync_dtype,
+                shm_path=str(shm_path),
+                pipelined=(a.sync_mode == 'pipelined'),
+            )
         trainer = _C.create_pufferl(args)
         vector.attach(trainer)
         # Bank swaps go through the backend: with kit pinning it installs the
@@ -1301,7 +1505,7 @@ def main():
         update_index = 0
         elapsed_before = 0.
         def persist_roster():
-            if roster_entries:
+            if is_master and roster_entries:
                 atomic_json(output/'pool/roster.json', scripted_roster.state_dict(
                     roster_entries, share=share, learner_elo=scripted_roster.LEARNER_ELO))
         def sync_scripted():
@@ -1313,6 +1517,8 @@ def main():
             share = scripted_roster.scripted_share(elos, origin, a.scripted_share_min, a.scripted_share_max)
             set_scripted_curriculum(_C, share, roster_entries, scripted_roster.draw_weights(elos, origin))
         def save():
+            if not is_master:
+                return None
             step = counts['game_steps']
             if step not in saved:
                 path = output/'checkpoints'/f'policy-{step:09d}.bin'
@@ -1347,17 +1553,23 @@ def main():
                 persist_roster()
             return saved[step]
         training_started = time.monotonic()
+        rank_pool_dir = (output/'pool') if is_master else (rank_scratch/'pool')
         if resume:
             saved = {int(path.stem.split('-')[1]): path for path in sorted((output/'checkpoints').glob('policy-*.bin'))
                      if not path.stem.endswith('-ema')}
             initial = saved[min(saved)]
             backend.nbytes = initial.stat().st_size
             _C.load_weights(trainer, resume['checkpoint'])  # also restarts the EMA at these weights
+            if elastic_client is not None:
+                elastic_client.handshake(
+                    lambda p: _C.save_weights(trainer, p),
+                    lambda p: _C.load_weights(trainer, p),
+                )
             # Runs saved before momentum was persisted resume with it cold.
             momentum = resume.get('momentum')
             if momentum and Path(momentum).is_file():
                 _C.load_momentum(trainer, momentum)
-            else:
+            elif is_master:
                 print('--resume: no saved Muon momentum; the optimiser restarts cold', flush=True)
             config['resumed'][-1]['momentum'] = bool(momentum and Path(momentum).is_file())
             if a.ema_decay:
@@ -1365,7 +1577,7 @@ def main():
                 kept = bool(ema and Path(ema).is_file() and previous_config.get('ema_decay') == a.ema_decay)
                 if kept:
                     _C.load_ema_state(trainer, ema)
-                else:
+                elif is_master:
                     print(f'--resume: no saved EMA at decay {a.ema_decay}; it restarts at the resumed weights', flush=True)
                 config['resumed'][-1]['ema'] = kept
             if previous_config.get('ema_decay', 0.) != a.ema_decay:
@@ -1378,7 +1590,10 @@ def main():
             pool, ledger = load_pool_state(resume)
             # This run's own pool directory, not the recorded one: a copied run dir resumed
             # elsewhere must not write or prune (native_selfplay.prune) the original's snapshots.
-            pool['pool_dir'] = str(output/'pool')
+            rank_pool_dir.mkdir(parents=True, exist_ok=True)
+            pool['pool_dir'] = str(rank_pool_dir)
+            if not is_master:
+                pool['rng'] = np.random.default_rng(a.pool_seed + ddp_rank * 1009)
             if len(pool['banks']) != policy_banks:
                 raise SystemExit(f"--resume: the pool manages {len(pool['banks'])} banks but "
                                  f'--banks/--scripted-bots now leave {policy_banks} policy banks')
@@ -1388,7 +1603,8 @@ def main():
             joined, left = native_selfplay.reconcile(pool, ledger, league_opponents)
             config['resumed'][-1].update(opponents=[o['name'] for o in league_opponents],
                                          joined=joined, left=left, bank_groups=bank_groups)
-            print(f'--resume: league members joined {joined or "none"}, left {left or "none"}', flush=True)
+            if is_master:
+                print(f'--resume: league members joined {joined or "none"}, left {left or "none"}', flush=True)
             # Scripted banks never swap: their GPU rows run the initial policy
             # (actions unread; the C environment drives those players).
             for bank in range(policy_banks, a.banks):
@@ -1403,18 +1619,27 @@ def main():
         else:
             if a.init_weights:
                 _C.load_weights(trainer, str(a.init_weights.resolve()))
-            initial = save()
+            if elastic_client is not None:
+                elastic_client.handshake(
+                    lambda p: _C.save_weights(trainer, p),
+                    lambda p: _C.load_weights(trainer, p),
+                )
+            if is_master:
+                initial = save()
+            else:
+                initial = rank_scratch/'initial.bin'
+                _C.save_weights(trainer, str(initial))
             backend.nbytes = initial.stat().st_size
             # Every bank starts from the initial policy; PFSP retires and
             # redraws them independently as each matchup settles.
             for bank in range(a.banks):
                 backend.load_frozen_bank(trainer, bank, str(initial))
-            (output/'pool').mkdir()
-            pool = native_selfplay.state(output/'pool', str(initial), policy_banks, vector.historical_per_bank, trainer.global_step,
+            rank_pool_dir.mkdir(parents=True, exist_ok=True)
+            pool = native_selfplay.state(rank_pool_dir, str(initial), policy_banks, vector.historical_per_bank, trainer.global_step,
                                          max_size=a.pool_size, min_games=a.min_games,
-                                         snapshot_interval=round(a.snapshot_interval*native_per_learner),
-                                         opp_timeout_steps=round(a.opponent_timeout*native_per_learner),
-                                         pfsp_p=a.pfsp_p, seed=a.pool_seed, league=league_opponents,
+                                         snapshot_interval=max(1, round(a.snapshot_interval*native_per_learner/ddp_world_size)),
+                                         opp_timeout_steps=max(1, round(a.opponent_timeout*native_per_learner/ddp_world_size)),
+                                         pfsp_p=a.pfsp_p, seed=a.pool_seed + effective_rank * 1009, league=league_opponents,
                                          bank_groups=bank_groups, window=a.pfsp_window)
             ledger = native_selfplay.members(str(initial), league_opponents)
         pool['pfsp_f'] = a.pfsp_f
@@ -1428,12 +1653,13 @@ def main():
         if vector.snapshot()['learner_steps'] or vector.snapshot()['game_steps']:
             raise RuntimeError('Setup unexpectedly counted game decisions')
         base_counts = resume['counts'] if resume else None
-        counts = offset_counters(vector.snapshot(), base_counts)
-        if not resume:
-            save()  # pool/state.json for the initial checkpoint
-        config['evaluation_baseline'] = str(a.evaluation_baseline.resolve() if a.evaluation_baseline else initial)
-        config['evaluation_baseline_identity'] = checkpoint_identity(Path(config['evaluation_baseline']))
-        atomic_json(output/'config.json', config)
+        counts = offset_counters(vector.snapshot(), base_counts, ddp_world_size)
+        if is_master:
+            if not resume:
+                save()  # pool/state.json for the initial checkpoint
+            config['evaluation_baseline'] = str(a.evaluation_baseline.resolve() if a.evaluation_baseline else initial)
+            config['evaluation_baseline_identity'] = checkpoint_identity(Path(config['evaluation_baseline']))
+            atomic_json(output/'config.json', config)
         evaluated_steps = set()
         # Evaluation runs in the background: the trainer keeps rolling out while
         # evaluate.py plays the saved checkpoint (a blocking eval cost 22-33% of
@@ -1550,7 +1776,7 @@ def main():
             _C.bopl_transport_check(trainer, True)
         if overlap:
             rollout_seconds = _C.rollouts(trainer)  # bootstrap: the first slot before the loop
-            ready = offset_counters(vector.snapshot(), base_counts)
+            ready = offset_counters(vector.snapshot(), base_counts, ddp_world_size)
             dump_rows()
         training_started = time.monotonic()
         deferred = None   # the last update's bookkeeping, not done yet (the loop's end)
@@ -1561,6 +1787,8 @@ def main():
         defer_ab = int(os.environ.get('BOPL_TRAIN_AB_DEFER', '0'))
         def bookkeep(p, evaluate_due=True):
             nonlocal next_checkpoint, next_eval, next_metrics, overflow
+            if not is_master:
+                return
             done = p['counts']   # == counts: the next rollout is not collected yet
             logged = done['learner_steps'] >= min(next_metrics, a.steps) or stop
             if logged and a.metrics_every:
@@ -1602,6 +1830,8 @@ def main():
             # over buffers): eval_gpu = inference graph + action copy-back,
             # eval_env = OpenMP game stepping, rollout = whole barrier.
             record['native_perf'] = {key: native['perf'].get(key) for key in ('rollout', 'eval_gpu', 'eval_env')}
+            if p.get('sync_ms', 0.0) > 0.0:
+                record['elastic_sync_ms'] = round(p['sync_ms'], 2)
             packing = p['packing']
             if packing is not None:
                 # The last training forward's packing (players, slots, entities, slimes): rows the packed set
@@ -1673,7 +1903,8 @@ def main():
                 pass
             finally:
                 counts = current
-        with (output/'metrics.jsonl').open('a') as metrics, (output/'pool.jsonl').open('a') as events, \
+        with ((output/'metrics.jsonl').open('a') if is_master else contextlib.nullcontext()) as metrics, \
+                ((output/'pool.jsonl').open('a') if is_master else contextlib.nullcontext()) as events, \
                 contextlib.ExitStack() as on_exit:
             on_exit.callback(flush_deferred, True)   # a no-op unless the loop failed
             while counts['learner_steps'] < a.steps and not stop:
@@ -1723,18 +1954,27 @@ def main():
                 if overlap:
                     counts = ready
                     if more:
-                        ready = offset_counters(vector.snapshot(), base_counts)
+                        ready = offset_counters(vector.snapshot(), base_counts, ddp_world_size)
                 else:
-                    counts = offset_counters(vector.snapshot(), base_counts)
-                if (counts['learner_steps']-previous['learner_steps'] != learner_batch
-                        or counts['game_steps']-previous['game_steps'] != vector.physical_per_step*a.horizon):
+                    counts = offset_counters(vector.snapshot(), base_counts, ddp_world_size)
+                if (counts['learner_steps']-previous['learner_steps'] != global_learner_batch
+                        or counts['game_steps']-previous['game_steps'] != vector.physical_per_step*a.horizon*ddp_world_size):
                     raise RuntimeError('Native rollout physical/learner decision accounting mismatch')
+                sync_ms = 0.0
+                if elastic_client is not None and ((update_index + 1) % a.sync_every == 0):
+                    sync_ms = elastic_client.sync(
+                        lambda p: _C.save_weights(trainer, p),
+                        lambda p: _C.load_weights(trainer, p),
+                    )
                 elapsed = elapsed_before + time.monotonic()-training_started
                 # Snapshots, PFSP draws and bank retirements from this rollout's finished games.
                 before_pool = native_selfplay.summary(pool, ledger, saturation=False)  # feeds events() only
                 flat = {'env/'+key: value for key, value in native['env'].items()}
                 native_selfplay.credit(pool, flat, ledger)
                 native_selfplay.step(trainer, backend, pool, ledger, update_index)
+                if not is_master:
+                    native_selfplay.register(pool, ledger, counts['game_steps'], counts['learner_steps'])
+                    native_selfplay.prune(pool)
                 update_index += 1
                 scripted = None
                 if roster_entries:
@@ -1775,16 +2015,35 @@ def main():
                                 train_seconds=trained-rolled, before_pool=before_pool, scripted=scripted,
                                 share=share, free=free, applied_scale=applied_scale,
                                 packing=list(_C.bopl_v4_overflow()) if a.encoder == 'v4' else None,
-                                style=style_record, bank_kits=kit_record)
+                                style=style_record, bank_kits=kit_record, sync_ms=sync_ms)
                 previous, previous_elapsed = counts, elapsed
                 if defer_ab and (update_index // defer_ab) & 1:
                     flush_deferred()   # BOPL_TRAIN_AB_DEFER's arm 1: the serial order
             flush_deferred()
+            if elastic_client is not None:
+                elastic_client.finalize(
+                    lambda p: _C.save_weights(trainer, p),
+                    lambda p: _C.load_weights(trainer, p),
+                    has_unsynced_updates=(update_index % a.sync_every != 0),
+                )
+                print(elastic_client.check_summary(), flush=True)
             final = save()
-            if not a.no_eval and not stop and counts['game_steps'] not in evaluated_steps:
-                evaluate(final)
-            finish_evaluation()
-            finish_rating()
+            if ddp_world_size > 1 and os.environ.get('BOPL_DDP_CHECK', '0') == '1':
+                chk_path = final if (is_master and final is not None) else (rank_scratch/'final_check.bin')
+                if not is_master:
+                    _C.save_weights(trainer, str(chk_path))
+                raw = Path(chk_path).read_bytes()
+                w_sha = hashlib.sha256(raw).hexdigest()[:16]
+                # Save a copy in output/ddp_rank_<r>.bin when shared output exists so rank 0 can report exact max|diff|
+                w_arr = np.frombuffer(raw, dtype=np.float32)
+                w_sum = float(w_arr.sum(dtype=np.float64))
+                w_l2 = float(np.sqrt(np.dot(w_arr.astype(np.float64), w_arr.astype(np.float64))))
+                print(f'[DDP_CHECK] rank={ddp_rank}/{ddp_world_size} gpu={ddp_gpu_id} updates={update_index} sha256={w_sha} sum={w_sum:.6f} l2={w_l2:.6f}', flush=True)
+            if is_master:
+                if not a.no_eval and not stop and counts['game_steps'] not in evaluated_steps:
+                    evaluate(final)
+                finish_evaluation()
+                finish_rating()
         status('stopped' if stop else 'complete', checkpoint=str(final))
     except BaseException as error:
         for process, log in pending + rating:
@@ -1793,8 +2052,12 @@ def main():
         status('failed', failure=f'{type(error).__name__}: {error}')
         raise
     finally:
+        if elastic_client is not None:
+            elastic_client.close()
         if trainer is not None:
             _C.close(trainer)
+        if rank_scratch is not None:
+            shutil.rmtree(rank_scratch, ignore_errors=True)
 
 
 if __name__ == '__main__':

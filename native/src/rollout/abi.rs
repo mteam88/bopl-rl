@@ -291,6 +291,47 @@ pub unsafe extern "C" fn bopl_rl_step_sampled(
     }
 }
 
+/// Optional flags variant of `bopl_rl_step_sampled`.
+/// Bit 0 (BOPL_RL_STEP_SKIP_MAIN_ENTITIES): skip entity refresh/publish on the
+/// final live state when only header/players/slimes/telemetry are consumed.
+///
+/// # Safety
+/// `actions` must point to `count` BoplRlAction records.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn bopl_rl_step_sampled_opt(
+    world: *mut Handle,
+    actions: *const CAction,
+    count: usize,
+    first: u32,
+    second: u32,
+    flags: u32,
+) -> i32 {
+    let Some(handle) = (unsafe { world.as_mut() }) else {
+        return ARGUMENT;
+    };
+    handle.world.events.out.clear();
+    if actions.is_null() || !handle.world.valid || count != handle.world.player_count {
+        return ARGUMENT;
+    }
+    if first < 1 || second < 1 || first > 16 || second > 16 || first > 16 - second {
+        return ARGUMENT;
+    }
+    if handle.world.terminal {
+        return ENDED;
+    }
+    let actions = unsafe { std::slice::from_raw_parts(actions, count) };
+    let skip_main_entities = (flags & 1) != 0;
+    match guarded_step(&mut handle.world, |world| {
+        world.step_sampled_opt(actions, first, second, skip_main_entities)
+    }) {
+        Ok(()) => OK,
+        Err(message) => {
+            handle.world.set_error(&message);
+            GAME_ERROR
+        }
+    }
+}
+
 /// # Safety
 /// `world` must be a live handle from `bopl_rl_open` or null.
 #[unsafe(no_mangle)]

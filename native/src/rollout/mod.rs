@@ -6112,6 +6112,8 @@ pub struct RolloutWorld {
     /// BOPL_RL_FORM_BODY=1 at reset: `stamp_forms` exports the Drill form's
     /// body (E_FORM_BODY, E_UNDERGROUND) on published rows.
     pub form_body_export: bool,
+    /// Record per-tick inputs for replay export (disabled during training via BOPL_RL_NO_RECORD=1).
+    pub record_actions: bool,
     /// A Rewind can be cast this episode, decided at reset: a resolved kit
     /// slot holds it, or an ability pickup can appear and be rerolled to it
     /// (the map spawner is on, or a slime can die with the round going on:
@@ -6339,6 +6341,7 @@ impl RolloutWorld {
             sudden_death_tick: 0,
             ability_spawner_enabled: false,
             form_body_export: false,
+            record_actions: true,
             rewind_possible: false,
             ability_spawner_state: Vec::with_capacity(2),
             orbits: Vec::with_capacity(4),
@@ -6481,6 +6484,7 @@ impl RolloutWorld {
         self.sudden_death_tick = src.sudden_death_tick;
         self.ability_spawner_enabled = src.ability_spawner_enabled;
         self.form_body_export = src.form_body_export;
+        self.record_actions = src.record_actions;
         self.rewind_possible = src.rewind_possible;
         self.ability_spawner_state
             .clone_from(&src.ability_spawner_state);
@@ -6610,6 +6614,7 @@ impl RolloutWorld {
             sudden_death_tick: _,
             ability_spawner_enabled: _,
             form_body_export: _,
+            record_actions: _,
             rewind_possible: _,
             ability_spawner_state: _,
             orbits: _,
@@ -6739,6 +6744,8 @@ impl RolloutWorld {
             std::env::var_os("BOPL_RL_ABILITY_SPAWNS").is_some_and(|value| value == "1");
         self.form_body_export =
             std::env::var_os("BOPL_RL_FORM_BODY").is_some_and(|value| value == "1");
+        self.record_actions =
+            !std::env::var_os("BOPL_RL_NO_RECORD").is_some_and(|value| value == "1");
         self.ability_spawner_state.clear();
         self.player_time_scale = Fix::ONE;
         self.duplicates_may_live = false;
@@ -7797,8 +7804,10 @@ impl RolloutWorld {
             }
         }
         // Replays drive every simulated tick from boot, warmup included.
-        for _ in 0..self.warmup {
-            self.recording.push(RecordedActions::default());
+        if self.record_actions {
+            for _ in 0..self.warmup {
+                self.recording.push(RecordedActions::default());
+            }
         }
         self.tick = self.warmup;
         self.destroy_marked_objects();
@@ -9095,7 +9104,9 @@ impl RolloutWorld {
         }
         self.sample_valid = false;
         for _ in 0..repeat.max(1) {
-            self.recording.push(RecordedActions::new(actions));
+            if self.record_actions {
+                self.recording.push(RecordedActions::new(actions));
+            }
             // RlBridge registers this frame before Updater.TickSimulation.
             // Live SlimeController/PlayerBody state therefore consumes the
             // current input immediately. Only Player.Position is stale; that
@@ -9115,6 +9126,16 @@ impl RolloutWorld {
         first: u32,
         second: u32,
     ) -> Result<(), String> {
+        self.step_sampled_opt(actions, first, second, false)
+    }
+
+    pub fn step_sampled_opt(
+        &mut self,
+        actions: &[CAction],
+        first: u32,
+        second: u32,
+        skip_main_entities: bool,
+    ) -> Result<(), String> {
         if first < 1 || second < 1 || first > 16 || second > 16 || first > 16 - second {
             return Err("Sampled step phases too long".into());
         }
@@ -9129,14 +9150,20 @@ impl RolloutWorld {
         self.sample_valid = true;
         if !self.terminal {
             for _ in 0..second {
-                self.recording.push(RecordedActions::new(actions));
+                if self.record_actions {
+                    self.recording.push(RecordedActions::new(actions));
+                }
                 self.game_tick(actions);
                 self.track_form_flags();
                 if self.terminal {
                     break;
                 }
             }
-            self.observe_main();
+            if skip_main_entities {
+                self.observe_main_light();
+            } else {
+                self.observe_main();
+            }
         }
         self.publish_events();
         Ok(())
@@ -40702,6 +40729,36 @@ impl RolloutWorld {
             sudden_death,
         );
         self.state.entities = self.state_entities.as_ptr();
+        self.state.slimes = self.slimes.as_ptr();
+    }
+
+    /// Lightweight `observe_main` for delayed non-bot training steps where
+    /// consumers only read header, players, slimes and telemetry from the live
+    /// state (the delayed `sample` carries full entities). Skips
+    /// `refresh_entities` + `publish_observed`.
+    fn observe_main_light(&mut self) {
+        self.state_entities.clear();
+        let mut slimes = std::mem::take(&mut self.slimes);
+        self.fill_slimes(&mut slimes);
+        self.number_observed_slimes(&mut slimes);
+        self.slimes = slimes;
+        let flags = self.flags();
+        let sudden_death = self.published_sudden_death();
+        Self::write_state(
+            &mut self.state,
+            &self.players,
+            self.player_count,
+            &self.time_stop_protected,
+            &self.state_entities,
+            &self.slimes,
+            self.tick,
+            self.episode_ticks,
+            self.warmup,
+            flags,
+            self.player_time_scale,
+            sudden_death,
+        );
+        self.state.entities = core::ptr::null();
         self.state.slimes = self.slimes.as_ptr();
     }
 

@@ -89,6 +89,38 @@ static_assert(offsetof(Bopl4StateHead, words) == BOPL4_PACK_STATE_WORDS * 4, "th
 
 __device__ __forceinline__ void br4_bar(int id, int threads) { asm volatile("bar.sync %0, %1;" ::"r"(id), "r"(threads) : "memory"); }
 __device__ __forceinline__ void br4_arrive(int id, int threads) { asm volatile("bar.arrive %0, %1;" ::"r"(id), "r"(threads) : "memory"); }
+__device__ __forceinline__ void br4r_pdl_wait() {
+#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 900
+    asm volatile("griddepcontrol.wait;" ::: "memory");
+#endif
+}
+__device__ __forceinline__ void br4r_pdl_release() {
+#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 900
+    asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
+#endif
+}
+static inline bool br4r_pdl_supported() {
+    static int ok = -1;
+    if (ok < 0) {
+        int dev = 0, major = 0;
+        cudaGetDevice(&dev);
+        cudaDeviceGetAttribute(&major, cudaDevAttrComputeCapabilityMajor, dev);
+        ok = (major >= 9) ? 1 : 0;
+    }
+    return ok != 0;
+}
+template <typename... KArgs, typename... Args>
+static void br4r_launch_pdl(void (*kernel)(KArgs...), dim3 grid, dim3 block, size_t smem, cudaStream_t stream, Args&&... args) {
+    cudaLaunchConfig_t cfg = {};
+    cfg.gridDim = grid; cfg.blockDim = block; cfg.dynamicSmemBytes = smem; cfg.stream = stream;
+    cudaLaunchAttribute attr = {};
+    if (br4r_pdl_supported()) {
+        attr.id = cudaLaunchAttributeProgrammaticStreamSerialization; attr.val.programmaticStreamSerializationAllowed = 1;
+        cfg.attrs = &attr; cfg.numAttrs = 1;
+    }
+    cudaError_t e = cudaLaunchKernelEx(&cfg, kernel, args...);
+    if (e != cudaSuccess) { fprintf(stderr, "br4r_launch_pdl: %s\n", cudaGetErrorString(e)); abort(); }
+}
 __device__ __forceinline__ int br4_bar_or(int id, int threads, int p) {
     int out;
     asm volatile("{ .reg .pred q, r; setp.ne.s32 q, %1, 0; bar.red.or.pred r, %2, %3, q; selp.s32 %0, 1, 0, r; }"
@@ -287,6 +319,7 @@ __global__ void __launch_bounds__(BR4E_THREADS, 4) bopl4_encode_rows(const float
                                                                 Bopl4Scene* __restrict__ scenes, Br4Meta* __restrict__ metas,
                                                                 int* __restrict__ counts) {
     __shared__ Br4EShared sh;
+    br4r_pdl_wait();
     const int t = threadIdx.x, r0 = blockIdx.x * BR4E_ROWS, warp = t >> 5, lane = t & 31;
     // P0: the slots' heads, and P1's items.
     if (t < BR4E_ROWS) {
@@ -656,6 +689,7 @@ __global__ void __launch_bounds__(BR4E_THREADS, 4) bopl4_encode_rows(const float
         if (valid && w.enemy.player) w.enemy.player = &metas[r0 + lr].st.players[w.enemy.player - w.st.players];
     }
     __syncthreads();
+    br4r_pdl_release();
     constexpr int MW = (int)(sizeof(Br4Meta) / 4);
     for (int i = t; i < BR4E_ROWS * MW; i += BR4E_THREADS) {
         const int lr = i / MW, j = i % MW;
@@ -674,7 +708,7 @@ __global__ void __launch_bounds__(BR4E_THREADS, 4) bopl4_encode_rows(const float
 // the two overlap), the items dealt out a warp at a time round the blocks so
 // the entity rows spread over the SMs. Each block scans the counts
 // bopl4_encode_rows left (BR4R_MAX_ROWS rows at most per launch).
-constexpr int BR4R_BLOCKS = 64, BR4R_MAX_ROWS = 256;
+constexpr int BR4R_BLOCKS = 64, BR4R_MAX_ROWS = 512;
 // The kinds: (count, part) per segment, a count of BR4E_SEGS (per row) each.
 constexpr int BR4R_KINDS = BOPL4_ENTITY_PARTS + BOPL4_SLIME_PARTS + 1 + BOPL4_PLAYER_PARTS + 2 + BOPL4_OPPONENT_PARTS + 1;
 __constant__ unsigned char br4r_count[BR4R_KINDS] = {0, 0, 0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 6};
@@ -705,47 +739,50 @@ static_assert(BOPL4_ENTITY_FEATURES == 48 && BOPL4_SLIME_FEATURES == 42 && BOPL4
 __device__ static void br4_items(const Br4Meta* __restrict__ metas, const int* __restrict__ counts, int rows, int block, int blocks,
                                  Br4IShared& sh) {
     constexpr int T = BR4_RAYS_THREADS, W = T / 32;
-    static_assert(BR4R_MAX_ROWS <= T && BR4E_SEGS <= 8, "a thread per row, its counts two int4s");
+    static_assert(BR4R_MAX_ROWS <= 2 * T && BR4E_SEGS <= 8, "up to two threads per row, its counts two int4s");
     const int t = threadIdx.x, lane = t & 31, wid = t >> 5;
-    // The segments' exclusive prefixes over the rows, all seven at once (one
-    // memory round and one barrier; a segment at a time took ~8 us).
-    int c[8] = {0, 0, 0, 0, 0, 0, 0, 0};
-    if (t < rows) {
-        const int4 a = ((const int4*)counts)[2 * t], b = ((const int4*)counts)[2 * t + 1];
-        c[0] = a.x; c[1] = a.y; c[2] = a.z; c[3] = a.w; c[4] = b.x; c[5] = b.y; c[6] = b.z; c[7] = b.w;
-    }
-    int x[BR4E_SEGS];
+    int carry[BR4E_SEGS];
     #pragma unroll
-    for (int q = 0; q < BR4E_SEGS; q++) x[q] = c[q];
-    #pragma unroll
-    for (int o = 1; o < 32; o <<= 1)
+    for (int q = 0; q < BR4E_SEGS; q++) carry[q] = 0;
+    for (int base_r = 0; base_r < rows; base_r += T) {
+        const int r = base_r + t;
+        int c[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+        if (r < rows) {
+            const int4 a = ((const int4*)counts)[2 * r], b = ((const int4*)counts)[2 * r + 1];
+            c[0] = a.x; c[1] = a.y; c[2] = a.z; c[3] = a.w; c[4] = b.x; c[5] = b.y; c[6] = b.z; c[7] = b.w;
+        }
+        int x[BR4E_SEGS];
         #pragma unroll
-        for (int q = 0; q < BR4E_SEGS; q++) { const int y = __shfl_up_sync(0xffffffffu, x[q], o); if (lane >= o) x[q] += y; }
-    if (lane == 31) { sh.wsum[wid][0] = make_int4(x[0], x[1], x[2], x[3]); sh.wsum[wid][1] = make_int4(x[4], x[5], x[6], 0); }
-    __syncthreads();
-    // Every thread its warp's offsets and the totals from the warps' sums,
-    // every load in flight at once (a thread's serial sum over the warps
-    // below and thread 0's pass over the kinds behind its own barrier were
-    // ~0.6 us of the items' start); thread 0 the kinds' bases.
-    int below[BR4E_SEGS], total[BR4E_SEGS];
-    #pragma unroll
-    for (int q = 0; q < BR4E_SEGS; q++) below[q] = total[q] = 0;
-    #pragma unroll
-    for (int v = 0; v < W; v++) {
-        const int4 a = sh.wsum[v][0], b = sh.wsum[v][1];
-        const int y[BR4E_SEGS] = {a.x, a.y, a.z, a.w, b.x, b.y, b.z};
+        for (int q = 0; q < BR4E_SEGS; q++) x[q] = c[q];
         #pragma unroll
-        for (int q = 0; q < BR4E_SEGS; q++) { total[q] += y[q]; below[q] += v < wid ? y[q] : 0; }
+        for (int o = 1; o < 32; o <<= 1)
+            #pragma unroll
+            for (int q = 0; q < BR4E_SEGS; q++) { const int y = __shfl_up_sync(0xffffffffu, x[q], o); if (lane >= o) x[q] += y; }
+        if (lane == 31) { sh.wsum[wid][0] = make_int4(x[0], x[1], x[2], x[3]); sh.wsum[wid][1] = make_int4(x[4], x[5], x[6], 0); }
+        __syncthreads();
+        int below[BR4E_SEGS], chunk_tot[BR4E_SEGS];
+        #pragma unroll
+        for (int q = 0; q < BR4E_SEGS; q++) below[q] = chunk_tot[q] = 0;
+        #pragma unroll
+        for (int v = 0; v < W; v++) {
+            const int4 a = sh.wsum[v][0], b = sh.wsum[v][1];
+            const int y[BR4E_SEGS] = {a.x, a.y, a.z, a.w, b.x, b.y, b.z};
+            #pragma unroll
+            for (int q = 0; q < BR4E_SEGS; q++) { chunk_tot[q] += y[q]; below[q] += v < wid ? y[q] : 0; }
+        }
+        #pragma unroll
+        for (int q = 0; q < BR4E_SEGS; q++) if (r < rows) sh.pre[q][r] = carry[q] + below[q] + x[q] - c[q];
+        #pragma unroll
+        for (int q = 0; q < BR4E_SEGS; q++) carry[q] += chunk_tot[q];
+        if (base_r + T < rows) __syncthreads();
     }
-    #pragma unroll
-    for (int q = 0; q < BR4E_SEGS; q++) if (t < rows) sh.pre[q][t] = below[q] + x[q] - c[q];
     if (t == 0) {
         int base = 0;
         sh.base[0] = 0;
         #pragma unroll
-        for (int q = 0; q < BR4E_SEGS; q++) sh.pre[q][rows] = total[q];
+        for (int q = 0; q < BR4E_SEGS; q++) sh.pre[q][rows] = carry[q];
         #pragma unroll
-        for (int k = 0; k < BR4R_KINDS; k++) sh.base[k + 1] = base = (base + total[br4r_seg(k)] + 31) & ~31;
+        for (int k = 0; k < BR4R_KINDS; k++) sh.base[k + 1] = base = (base + carry[br4r_seg(k)] + 31) & ~31;
     }
     __syncthreads();
     const int end = sh.base[BR4R_KINDS];
@@ -1113,6 +1150,298 @@ __device__ static void br4_terrain(Br4Shared& sh, int gt, float* out) {
     }
 }
 
+// Parallel block-wide bopl4f_geo_ext (bit-exact with bopl_rays_v4.h):
+// Uses sh.w unified walls and sh.raw scratch (dead after br4_scene_prepare).
+// Runs the <=9-tick dead-reckoning physics loop with 5 warps computing the 5
+// SDF gradient points across 32 lanes each, then runs all 5 cardinal/opponent
+// marches + 32 edge wall SDFs + dr_sdf_grad/dr_lethal concurrently across all
+// 8 warps, then all 32 edge drop marches concurrently (8 lanes per ray).
+template <int FILTER>   // 0 = all, 1 = solid, 2 = lethal
+__device__ static float br4_geo_sdf_warp(const Br4Shared& sh, int walls, int na, float x, float y) {
+    const int lane = threadIdx.x & 31;
+    float d = 1e9f;
+    for (int j = lane; j < walls; j += 32) {
+        bool keep = true;
+        if constexpr (FILTER != 0) {
+            const int at = sh.w.index[j];
+            const bool lth = at < na ? (((sh.s.axis_lethal >> at) & 1ull) != 0ull)
+                                     : (((sh.s.rot_lethal >> (at - na)) & 1ull) != 0ull);
+            keep = (FILTER == 2) ? lth : !lth;
+        }
+        if (keep) d = fminf(br4_wall_sdf(sh, j, x, y), d);
+    }
+    #pragma unroll
+    for (int o = 16; o > 0; o >>= 1) d = fminf(__shfl_xor_sync(0xffffffffu, d, o), d);
+    return d;
+}
+
+__device__ static void br4_geo_ext(Br4Shared& sh, const float* __restrict__ prev26, float* __restrict__ out) {
+    const Bopl4Scene& s = sh.s;
+    const int tid = threadIdx.x, warp = tid >> 5, lane = tid & 31;
+    const uint32_t meta = s.geo_meta;
+    const int n_ticks = (int)(meta & 15u);
+    const int is_space = (meta & 16u) != 0;
+    int grounded = (meta & 32u) != 0;
+    const int in_ab = (meta & 64u) != 0;
+    const int suppress = (meta & 128u) != 0;
+    const int alive = (meta & 256u) != 0;
+    const int na = s.axis_count, nr = s.rot_count, walls = na + nr;
+    const int water = (s.flags & BOPL4F_WATER) != 0;
+    const float wt = s.water_top;
+    const uint64_t all_axis = (1ull << na) - 1ull;
+    const uint64_t all_rot = (1ull << nr) - 1ull;
+    const bool has_solid = ((all_axis & ~s.axis_lethal) | (all_rot & ~s.rot_lethal)) != 0ull;
+    const bool has_lethal = (s.axis_lethal | s.rot_lethal) != 0ull;
+    const float rad = 0.76f * (s.geo_scale > 0.0f ? s.geo_scale : 1.0f);
+    const float ts = s.geo_ts;
+    const float sx = s.x, sy = s.y;
+    float px = sx, py = sy, vx = s.svx, vy = s.svy;
+    float nx = grounded ? -s.geo_sin : 0.0f, ny = grounded ? s.geo_cos : 1.0f;
+    int just_landed = 0;
+
+    // Step A: <=9-tick physics loop (uniform across all 256 threads).
+    // Dedicated per-tick scratch sh.raw[st * 8 .. st * 8 + 4] (n_ticks <= 15 -> 120 floats) is race-free with one barrier per tick.
+    if (alive && n_ticks > 0 && ts > 0.05f && prev26) {
+        const float dt = bopl4f_div(ts, 60.0f);
+        int pre_age = n_ticks / 4;
+        if (pre_age > 2) pre_age = 2;
+        const float* ha0 = pre_age == 0 ? prev26 : (pre_age == 1 ? prev26 + 12 : prev26 + 19);
+        int prev_jump = (ha0[3] > 0.5f);
+        for (int st = 0; st < n_ticks; st++) {
+            int age = (n_ticks - 1 - st) / 4;
+            if (age < 0) age = 0;
+            if (age > 2) age = 2;
+            const float* ha = age == 0 ? prev26 : (age == 1 ? prev26 + 12 : prev26 + 19);
+            const float in_x = (ha[0] > 0.5f) ? 0.0f : ha[1];
+            const int jump_held = (ha[3] > 0.5f);
+            const int jump_edge = jump_held && !prev_jump;
+            prev_jump = jump_held;
+
+            bool need_grad = false;
+            bool was_grounded_move = false;
+            if (grounded && !suppress) {
+                if (jump_edge && !in_ab) {
+                    const float amt = bopl4f_clamp(0.5f * (ny + 1.0f), 0.25f, 1.0f);
+                    const float tx = ny, ty = -nx;
+                    const float gs = vx * tx + vy * ty;
+                    vx = tx * gs + nx * (0.6f * 45.0f);
+                    vy = ty * gs + amt * 45.0f;
+                    px += vx * 0.01f; py += vy * 0.01f;
+                    grounded = 0;
+                } else {
+                    const float tx = ny, ty = -nx;
+                    float gs = vx * tx + vy * ty;
+                    const float target = (!in_ab) ? (in_x * 19.0f) : 0.0f;
+                    const float step_dv = 180.0f * dt;
+                    float diff = target - gs;
+                    if (diff > step_dv) diff = step_dv;
+                    else if (diff < -step_dv) diff = -step_dv;
+                    gs += diff;
+                    vx = tx * gs; vy = ty * gs;
+                    px += vx * dt; py += vy * dt;
+                    need_grad = true;
+                    was_grounded_move = true;
+                }
+            } else {
+                const float g = (is_space ? 0.85f : 1.7f) * ts;
+                vy -= g + bopl4f_div(g, 45.0f) * vy;
+                if (!suppress && !in_ab) {
+                    const float aa = 3.0f * ts;
+                    vx += in_x * aa - bopl4f_div(aa, 22.0f) * vx;
+                }
+                px += vx * dt; py += vy * dt;
+                need_grad = true;
+            }
+            if (need_grad) {
+                float sdf_c = 40.0f, cnx = 0.0f, cny = 1.0f;
+                if (has_solid) {
+                    const int slot = st * 8;
+                    if (warp < 5) {
+                        const float h = 0.05f;
+                        const float qx = warp == 1 ? px + h : (warp == 2 ? px - h : px);
+                        const float qy = warp == 3 ? py + h : (warp == 4 ? py - h : py);
+                        const float d = br4_geo_sdf_warp<1>(sh, walls, na, qx, qy);
+                        if (lane == 0) sh.raw[slot + warp] = d;
+                    }
+                    __syncthreads();
+                    sdf_c = sh.raw[slot + 0];
+                    const float gx = sh.raw[slot + 1] - sh.raw[slot + 2];
+                    const float gy = sh.raw[slot + 3] - sh.raw[slot + 4];
+                    const float len = bopl4f_sqrt(gx * gx + gy * gy);
+                    if (len > 1e-5f) { cnx = bopl4f_div(gx, len); cny = bopl4f_div(gy, len); }
+                    else { cnx = 0.0f; cny = 1.0f; }
+                }
+                if (was_grounded_move) {
+                    if (sdf_c <= rad + 0.35f) {
+                        px += cnx * (rad - sdf_c); py += cny * (rad - sdf_c);
+                        nx = cnx; ny = cny;
+                    } else grounded = 0;
+                } else {
+                    if (sdf_c <= rad + 0.05f && (vx * cnx + vy * cny) <= 1.0f) {
+                        px += cnx * (rad - sdf_c); py += cny * (rad - sdf_c);
+                        nx = cnx; ny = cny;
+                        const float tx = ny, ty = -nx;
+                        const float gs = vx * tx + vy * ty;
+                        vx = tx * gs; vy = ty * gs;
+                        grounded = 1; just_landed = 1;
+                    }
+                }
+            }
+        }
+    }
+
+    // Step B: All 5 cardinal/opponent marches + 32 edge wall SDF checks + dr_sdf_grad & dr_lethal concurrently.
+    // Scratch layout in sh.raw (past Step A's max 15 * 8 = 120 floats):
+    //   [128..132]: dr_right, dr_up, dr_left, dr_down, opp_down
+    //   [133..138]: dr_sdf[0..4], dr_lethal
+    //   [144..175] (as int): geo_hit[0..15] (dr), geo_hit[16..31] (opp)
+    //   [176..207] (as int): geo_drop[0..15] (dr), geo_drop[16..31] (opp)
+    const float cap = (float)BOPL4_RAY_LENGTH;
+    const bool has_enemy = (s.flags & BOPL4F_ENEMY) != 0;
+    int* geo_hit = (int*)(sh.raw + 144);
+    int* geo_drop = (int*)(sh.raw + 176);
+
+    if (warp < 4) {
+        const float dx = warp == 0 ? 1.0f : (warp == 2 ? -1.0f : 0.0f);
+        const float dy = warp == 1 ? 1.0f : (warp == 3 ? -1.0f : 0.0f);
+        const float d = walls ? br4_marches<32>(sh, walls, lane, true, px, py, dx, dy, cap, cap, false) : cap;
+        if (lane == 0) sh.raw[128 + warp] = d;
+    } else if (warp == 4) {
+        float d = cap;
+        if (has_enemy && walls) d = br4_marches<32>(sh, walls, lane, true, s.enemy_x, s.enemy_y, 0.0f, -1.0f, cap, cap, false);
+        if (lane == 0) sh.raw[132] = d;
+    } else if (warp == 5) {
+        const bool is_opp = lane >= 16;
+        const int idx = is_opp ? (lane - 16) : lane;
+        const int side = idx >> 3, k = (idx & 7) + 1;
+        const float bx = is_opp ? s.enemy_x : px;
+        const float by = is_opp ? s.enemy_y : py;
+        const float qx = bx + (side ? 1.5f : -1.5f) * (float)k;
+        int hit = 0;
+        if (walls && (!is_opp || has_enemy)) hit = (br4_sdf(sh, walls, false, qx, by) < 0.3f) ? 1 : 0;
+        geo_hit[lane] = hit;
+    } else if (warp == 6) {
+        const int grp = lane >> 2, sub = lane & 3;
+        const float h = 0.05f;
+        const float qx = grp == 1 ? px + h : (grp == 2 ? px - h : px);
+        const float qy = grp == 3 ? py + h : (grp == 4 ? py - h : py);
+        const bool want_lethal = (grp == 5);
+        const bool active = (grp < 5) ? has_solid : (grp == 5 ? has_lethal : false);
+        float d = 1e9f;
+        if (active) {
+            for (int j = sub; j < walls; j += 4) {
+                const int at = sh.w.index[j];
+                const bool lth = at < na ? (((s.axis_lethal >> at) & 1ull) != 0ull)
+                                         : (((s.rot_lethal >> (at - na)) & 1ull) != 0ull);
+                if (want_lethal ? lth : !lth) d = fminf(br4_wall_sdf(sh, j, qx, qy), d);
+            }
+        }
+        d = fminf(__shfl_xor_sync(0xffffffffu, d, 1), d);
+        d = fminf(__shfl_xor_sync(0xffffffffu, d, 2), d);
+        if (grp < 6 && sub == 0) sh.raw[133 + grp] = d;
+    }
+    __syncthreads();
+
+    // Step C: All 32 edge drop marches concurrently (32 groups of 8 lanes across 256 threads).
+    const float dr_down = sh.raw[131];
+    float dr_drop = dr_down;
+    if (water && py > wt && py - wt < dr_drop) dr_drop = py - wt;
+    const float dr_thresh = dr_drop + 4.0f;
+    const bool dr_edges = !(water && py > wt && !(py - wt > dr_thresh)) && (walls != 0);
+    int dr_fw[2] = {9, 9};
+    for (int side = 0; side < 2; side++)
+        for (int k = 1; k <= 8; k++) if (geo_hit[side * 8 + k - 1]) { dr_fw[side] = k; break; }
+
+    float opp_drop = sh.raw[132];
+    if (has_enemy && water && s.enemy_y > wt && s.enemy_y - wt < opp_drop) opp_drop = s.enemy_y - wt;
+    const float opp_thresh = opp_drop + 4.0f;
+    const bool opp_edges = has_enemy && !(water && s.enemy_y > wt && !(s.enemy_y - wt > opp_thresh)) && (walls != 0);
+    int opp_fw[2] = {9, 9};
+    if (has_enemy) {
+        for (int side = 0; side < 2; side++)
+            for (int k = 1; k <= 8; k++) if (geo_hit[16 + side * 8 + k - 1]) { opp_fw[side] = k; break; }
+    }
+
+    if (walls) {
+        const int e = tid >> 3, l8 = tid & 7;
+        const bool is_opp = e >= 16;
+        const int ee = is_opp ? (e - 16) : e;
+        const int side = ee >> 3, k = (ee & 7) + 1;
+        const bool live = is_opp ? (opp_edges && k < opp_fw[side]) : (dr_edges && k < dr_fw[side]);
+        const float ox = (is_opp ? s.enemy_x : px) + (side ? 1.5f : -1.5f) * (float)k;
+        const float oy = is_opp ? s.enemy_y : py;
+        const float thr = is_opp ? opp_thresh : dr_thresh;
+        const float d = br4_marches<8>(sh, walls, l8, live, ox, oy, 0.0f, -1.0f, 32.0f, bopl4f_next_up(thr), false);
+        if (l8 == 0) geo_drop[e] = (live && d > thr) ? 1 : 0;
+    } else if (tid < 32) {
+        geo_drop[tid] = 0;
+    }
+    __syncthreads();
+    br4r_pdl_release();
+
+    // Step D: Write all 24 output features bit-identically to bopl4f_geo_ext.
+    if (tid == 0) {
+        const float dr_right = sh.raw[128], dr_up = sh.raw[129], dr_left = sh.raw[130];
+        auto finish_edge = [&](int base, const int fw[2], bool need_edges, float ey, float thr) -> float2 {
+            int fd[2] = {9, 9};
+            if (!walls && !(water && ey > wt && !(ey - wt > thr)) && 32.0f > thr) { fd[0] = fd[1] = 1; }
+            else if (need_edges) {
+                for (int side = 0; side < 2; side++)
+                    for (int k = 1; k < fw[side]; k++) if (geo_drop[base + side * 8 + k - 1]) { fd[side] = k; break; }
+            }
+            float r0, r1;
+            { int k = fw[0] < fd[0] ? fw[0] : fd[0]; r0 = bopl4f_div(k <= 8 ? 1.5f * (float)k : (float)BOPL4_DASH_LENGTH, (float)BOPL4_DASH_LENGTH); }
+            { int k = fw[1] < fd[1] ? fw[1] : fd[1]; r1 = bopl4f_div(k <= 8 ? 1.5f * (float)k : (float)BOPL4_DASH_LENGTH, (float)BOPL4_DASH_LENGTH); }
+            return make_float2(r0, r1);
+        };
+        const float2 dr_e = finish_edge(0, dr_fw, dr_edges, py, dr_thresh);
+        const float dr_water = water ? bopl4f_clip(bopl4f_div(py - wt, 32.0f)) : 1.0f;
+        float dr_lethal = 16.0f;
+        if (has_lethal) {
+            const float d = sh.raw[138];
+            if (d < dr_lethal) dr_lethal = d;
+        }
+        float dr_sdf = 40.0f, dr_nx = 0.0f, dr_ny = 1.0f;
+        if (has_solid) {
+            dr_sdf = sh.raw[133];
+            const float gx = sh.raw[134] - sh.raw[135];
+            const float gy = sh.raw[136] - sh.raw[137];
+            const float len = bopl4f_sqrt(gx * gx + gy * gy);
+            if (len > 1e-5f) { dr_nx = bopl4f_div(gx, len); dr_ny = bopl4f_div(gy, len); }
+        }
+        out[0] = bopl4f_clamp(bopl4f_div(px - sx, 16.0f), -2.0f, 2.0f);
+        out[1] = bopl4f_clamp(bopl4f_div(py - sy, 16.0f), -2.0f, 2.0f);
+        out[2] = bopl4f_clamp(vx * 0.025f, -4.0f, 4.0f);
+        out[3] = bopl4f_clamp(vy * 0.025f, -4.0f, 4.0f);
+        out[4] = (float)grounded;
+        out[5] = (float)just_landed;
+        out[6] = bopl4f_div(dr_drop, cap);
+        out[7] = dr_e.x;
+        out[8] = dr_e.y;
+        out[9] = dr_water;
+        out[10] = bopl4f_div(dr_lethal, 16.0f);
+        out[11] = bopl4f_clamp(bopl4f_div(dr_sdf, 16.0f), -2.0f, 2.5f);
+        out[12] = dr_nx;
+        out[13] = dr_ny;
+        out[14] = bopl4f_div(dr_left, cap);
+        out[15] = bopl4f_div(dr_right, cap);
+        const int has_ground = (dr_down < 25.0f) && (!water || (py - dr_down) > wt + 0.1f);
+        out[16] = (float)has_ground;
+        out[17] = water ? bopl4f_clamp(1.0f - bopl4f_div(py - wt, 12.0f), 0.0f, 1.0f) : 0.0f;
+        out[18] = bopl4f_div(dr_up, cap);
+        out[19] = (dr_drop >= 20.0f || dr_lethal < 4.0f) ? 1.0f : 0.0f;
+        if (has_enemy) {
+            const float2 opp_e = finish_edge(16, opp_fw, opp_edges, s.enemy_y, opp_thresh);
+            out[20] = bopl4f_div(opp_drop, cap);
+            out[21] = water ? bopl4f_clip(bopl4f_div(s.enemy_y - wt, 32.0f)) : 1.0f;
+            out[22] = opp_e.x;
+            out[23] = opp_e.y;
+        } else {
+            out[20] = 0.0f; out[21] = 0.0f; out[22] = 0.0f; out[23] = 0.0f;
+        }
+    }
+}
+
 __device__ static void br4_rays(const float* __restrict__ packed, float* __restrict__ dense, int rows, const Bopl4Scene* __restrict__ scenes,
                                 int r, Br4Shared& sh) {
     if (r >= rows) return;
@@ -1132,12 +1461,14 @@ __device__ static void br4_rays(const float* __restrict__ packed, float* __restr
     const Bopl4Scene& s = sh.s;
     if (!(s.flags & BOPL4F_FAN)) {
         for (int k = i; k < BOPL4_TERRAIN + BOPL4_RAYS * BOPL4_RAY_FEATURES; k += blockDim.x) region[k] = 0.0f;
-        if (i == 0) bopl4f_geo_ext(&sh.s, dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_PREVIOUS_OFFSET,
-                                   dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_GEO_OFFSET);
-        if (!(s.flags & BOPL4F_AIM)) return;
-        if (i >= BR4_MISC) br4_aim_rays(sh, i - BR4_MISC, sh.aim_out);
+        if (s.flags & BOPL4F_AIM) {
+            if (i >= BR4_MISC) br4_aim_rays(sh, i - BR4_MISC, sh.aim_out);
+            __syncthreads();
+            if (i < 2 * BOPL4_RAY_FEATURES) (i < BOPL4_RAY_FEATURES ? aim : los)[i % BOPL4_RAY_FEATURES] = sh.aim_out[i / BOPL4_RAY_FEATURES][i % BOPL4_RAY_FEATURES];
+        }
         __syncthreads();
-        if (i < 2 * BOPL4_RAY_FEATURES) (i < BOPL4_RAY_FEATURES ? aim : los)[i % BOPL4_RAY_FEATURES] = sh.aim_out[i / BOPL4_RAY_FEATURES][i % BOPL4_RAY_FEATURES];
+        br4_geo_ext(sh, dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_PREVIOUS_OFFSET,
+                    dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_GEO_OFFSET);
         return;
     }
     const float x = s.x, y = s.y, wt = s.water_top;
@@ -1225,9 +1556,10 @@ __device__ static void br4_rays(const float* __restrict__ packed, float* __restr
         __syncwarp();
         if ((s.flags & BOPL4F_AIM) && gt < 2 * BOPL4_RAY_FEATURES)
             (gt < BOPL4_RAY_FEATURES ? aim : los)[gt % BOPL4_RAY_FEATURES] = sh.aim_out[gt / BOPL4_RAY_FEATURES][gt % BOPL4_RAY_FEATURES];
-        if (gt == 0) bopl4f_geo_ext(&sh.s, dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_PREVIOUS_OFFSET,
-                                    dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_GEO_OFFSET);
     }
+    __syncthreads();
+    br4_geo_ext(sh, dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_PREVIOUS_OFFSET,
+                dense + (long)r * BOPL_OBS_STRIDE + BOPL4_OBS_GEO_OFFSET);
 }
 
 // The row items and the rays in one launch: blocks [0, item_blocks) the
@@ -1237,7 +1569,8 @@ __global__ void __launch_bounds__(BR4_RAYS_THREADS, 4) bopl4_rays_items(const fl
                                                                        const Bopl4Scene* __restrict__ scenes, const Br4Meta* __restrict__ metas,
                                                                        const int* __restrict__ counts, int item_blocks) {
     __shared__ Br4FusedShared sh;
-    if ((int)blockIdx.x < item_blocks) br4_items(metas, counts, rows, blockIdx.x, item_blocks, sh.items);
+    br4r_pdl_wait();
+    if ((int)blockIdx.x < item_blocks) { br4_items(metas, counts, rows, blockIdx.x, item_blocks, sh.items); br4r_pdl_release(); }
     else br4_rays(packed, dense, rows, scenes, blockIdx.x - item_blocks, sh.rays);
 }
 
@@ -1271,9 +1604,10 @@ extern "C" void bopl4_rays_launch(const float* packed, float* dense, int rows, c
         float* d = dense + (long)at * BOPL_OBS_STRIDE;
         const long first = (long)(p - br4_packed) / BOPL4_PACK_P;
         if (!br4_scenes || p < br4_packed || first + n > br4_slots) { fprintf(stderr, "bopl4_rays_launch: rows outside the packed buffer\n"); abort(); }
-        bopl4_encode_rows<<<(n + BR4E_ROWS - 1) / BR4E_ROWS, BR4E_THREADS, 0, stream>>>(p, d, n, br4_scenes + first, br4_metas + first,
-                                                                                         br4_counts + first * 8);
-        bopl4_rays_items<<<BR4R_BLOCKS + n, BR4_RAYS_THREADS, 0, stream>>>(p, d, n, br4_scenes + first, br4_metas + first,
-                                                                           br4_counts + first * 8, BR4R_BLOCKS);
+        const int item_blocks = n > 256 ? 128 : BR4R_BLOCKS;
+        br4r_launch_pdl(bopl4_encode_rows, dim3((n + BR4E_ROWS - 1) / BR4E_ROWS), dim3(BR4E_THREADS), 0, stream,
+                        p, d, n, br4_scenes + first, br4_metas + first, br4_counts + first * 8);
+        br4r_launch_pdl(bopl4_rays_items, dim3(item_blocks + n), dim3(BR4_RAYS_THREADS), 0, stream,
+                        p, d, n, br4_scenes + first, br4_metas + first, br4_counts + first * 8, item_blocks);
     }
 }

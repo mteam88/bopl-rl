@@ -81,6 +81,7 @@ typedef struct InprocLib {
     int (*reset_pending)(const BoplRl *);
     int (*step)(BoplRl *, const BoplRlAction *, size_t, uint32_t);
     int (*step_sampled)(BoplRl *, const BoplRlAction *, size_t, uint32_t, uint32_t);
+    int (*step_sampled_opt)(BoplRl *, const BoplRlAction *, size_t, uint32_t, uint32_t, uint32_t);
     const BoplRlState *(*state)(const BoplRl *);
     const BoplRlState *(*sample)(const BoplRl *);
     int (*replay)(BoplRl *, const void **, size_t *);
@@ -366,6 +367,7 @@ static InprocLib *load_inproc_lib(BoplRl *w, const char *library, bool first,
     lib->fork=(BoplRl *(*)(const BoplRl *, BoplRl *))dlsym(handle, "bopl_rl_fork");
     lib->events=(const BoplRlEvent *(*)(const BoplRl *, uint32_t *))dlsym(handle, "bopl_rl_events");
     lib->event_support=(int (*)(const BoplRl *))dlsym(handle, "bopl_rl_event_support");
+    lib->step_sampled_opt=(int (*)(BoplRl *, const BoplRlAction *, size_t, uint32_t, uint32_t, uint32_t))dlsym(handle, "bopl_rl_step_sampled_opt");
     lib->capacity=lib->world_capacity?lib->world_capacity():1;
     if (lib->capacity<1) lib->capacity=1;
     const char *limit=getenv("BOPL_RL_WORLDS_PER_RUNTIME");
@@ -607,6 +609,11 @@ int bopl_rl_step_sampled(BoplRl *w, const BoplRlAction *actions, size_t count, u
     if (result) return result;
     w->valid=true; w->sample_valid=true; w->error[0]=0;
     return BOPL_RL_OK;
+}
+int bopl_rl_step_sampled_opt(BoplRl *w, const BoplRlAction *actions, size_t count, uint32_t first, uint32_t second, uint32_t flags) {
+    if (w && w->inproc && w->inproc->lib->step_sampled_opt)
+        return w->inproc->lib->step_sampled_opt(w->inproc->inner, actions, count, first, second, flags);
+    return bopl_rl_step_sampled(w, actions, count, first, second);
 }
 const BoplRlState *bopl_rl_state(const BoplRl *w) { INPROC(w, state(w->inproc->inner)); return w && w->valid ? &w->main.state : NULL; }
 const BoplRlState *bopl_rl_sample(const BoplRl *w) { INPROC(w, sample(w->inproc->inner)); return w && w->valid && w->sample_valid ? &w->sample.state : NULL; }

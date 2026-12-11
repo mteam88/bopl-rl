@@ -389,8 +389,13 @@ static void br4_sets_launch(Br4SetsArgs a, cudaStream_t stream) {
     else br_launch_pdl(br4_sets<128>, dim3(blocks), dim3(BR4_SET_THREADS), smem, stream, a);
 }
 
-// Native v5 rollout helpers: pack_flat with geo_ext, 4-head entity attention, SiLU + residual add.
+// Native v5 rollout helpers: pack_flat with geo_ext, tiled head-parallel BF16 entity attention.
+__global__ void br4_pack_bf16(const float* __restrict__ src, __nv_bfloat16* __restrict__ dst, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) dst[i] = __float2bfloat16(src[i]);
+}
 __global__ void br4_pack_flat(const float* __restrict__ obs, float* __restrict__ flat_in, int rows) {
+    br_pdl_wait(); br_pdl_release();
     constexpr int F4 = BOPL4_FLAT / 4, G4 = BOPL4_GEO_EXT / 4, FI4 = F4 + G4;
     int i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i >= rows * FI4) return;
@@ -398,14 +403,7 @@ __global__ void br4_pack_flat(const float* __restrict__ obs, float* __restrict__
     const float4* src = (const float4*)(obs + (long)r * BOPL_OBS_STRIDE);
     ((float4*)flat_in)[i] = c < F4 ? src[c] : src[BOPL4_OBS_GEO_OFFSET / 4 + (c - F4)];
 }
-__global__ void br4_silu_inplace(float* __restrict__ x, int n) {
-    int i = blockIdx.x * blockDim.x + threadIdx.x;
-    if (i < n) { float v = x[i]; x[i] = v / (1.0f + __expf(-v)); }
-}
-__global__ void br4_add_inplace(float* __restrict__ dst, const float* __restrict__ src, int n) {
-    int i = blockIdx.x * blockDim.x + threadIdx.x;
-    if (i < n) dst[i] += src[i];
-}
+constexpr int BR4_EA_TM = 16;
 struct Br4EntAttnArgs {
     const __nv_bfloat16* ent_h2;  // (rows, BOPL4_ENTITIES, D)
     const int* ent_cnt;           // (rows,)
@@ -413,99 +411,171 @@ struct Br4EntAttnArgs {
     float* joined; int ldj, col0; // write to joined[row, col0 .. col0 + D)
     int rows, D, H_e;
     BrGroups g;
-    BrLinear w_kv, w_q0;          // per-group raw fp32 pointers: (2*D, D) and (D,)
+    int tiles[BR_MAX_GROUPS + 1]; // BR4_EA_TM-row tiles per group
+    const __nv_bfloat16* w_kv_b[BR_MAX_GROUPS]; // per-group BF16 (2*D, D) packed by br4_prepare
+    BrLinear w_kv, w_q0;          // fallback fp32 (2*D, D) and q0 (D,)
 };
+static size_t br4_ent_attn_smem(int D, int H_e) {
+    int dh = D / H_e;
+    return (size_t)2 * dh * D * sizeof(__nv_bfloat16) + (size_t)BR4_EA_TM * (D + dh) * sizeof(float);
+}
+// Grid: (total_row_tiles, H_e), Block: 256 threads.
+// Preloads W_{k,h} and W_{v,h} (dh x D BF16) ONCE per 16-row tile before br_pdl_wait(),
+// cutting W_kv L2 traffic 32x vs per-row fp32 blocks.
 __global__ void __launch_bounds__(256) br4_ent_attn(Br4EntAttnArgs a) {
-    // Factored coalesced multi-head entity attention:
-    //   q_eff[h] = (1/sqrt(dh)) W_{k,h}^T q_h  ->  score[h,r] = q_eff[h] . h2[r]
-    //   h_bar[h] = sum_r softmax(score[h])[r] * h2[r]  ->  out[h] = W_{v,h} h_bar[h]
-    // Dynamic smem layout: [float sm_buf[H_e * D] | bf16 sm_h2[BOPL4_ENTITIES * D]]
     extern __shared__ __align__(16) unsigned char sm_raw[];
-    __shared__ float sm_q[256];
-    __shared__ float sc[v4::ENT_ATTN_MAX_H][BOPL4_ENTITIES];
-    const int row = blockIdx.x, tid = threadIdx.x, D = a.D, H_e = a.H_e;
-    if (row >= a.rows) return;
-    const int n = min(a.ent_cnt[row], (int)BOPL4_ENTITIES);
-    if (n <= 0) {
-        for (int c = tid; c < D; c += blockDim.x) a.joined[(long)row * a.ldj + a.col0 + c] = 0.0f;
-        return;
-    }
-    float* sm_buf = (float*)sm_raw;                           // (H_e, D): holds q_eff then h_bar
-    __nv_bfloat16* sm_h2 = (__nv_bfloat16*)(sm_buf + H_e * D); // (n, D)
-    const int grp = br_group_of(a.g, row);
-    const float* W_kv = a.w_kv.w[grp];
-    const float* q0 = a.w_q0.w[grp];
-    const __nv_bfloat16* h2_row = a.ent_h2 + (long)row * BOPL4_ENTITIES * D;
-    const int dh = D / H_e;
-    const float scale = rsqrtf((float)dh);
-
-    // Step 0: coalesced load of h2_row and q + q0 into shared memory
-    for (int i = tid; i < n * D; i += blockDim.x) sm_h2[i] = h2_row[i];
-    for (int c = tid; c < D; c += blockDim.x) sm_q[c] = a.ent_q[(long)row * D + c] + q0[c];
-    __syncthreads();
-
-    // Step 1: coalesced q_eff[h, i] = scale * sum_c q[h*dh + c] * bf(W_k[h*dh + c, i])
-    for (int idx = tid; idx < H_e * D; idx += blockDim.x) {
-        int h = idx / D, i = idx - h * D;
-        int c0 = h * dh;
-        float acc = 0.0f;
-        for (int c = 0; c < dh; c++)
-            acc = fmaf(sm_q[c0 + c], br4_bf(W_kv[(long)(c0 + c) * D + i]), acc);
-        sm_buf[idx] = acc * scale;
-    }
-    __syncthreads();
-
-    // Step 2a: one warp per head computes scores sc[h, r] = dot(q_eff[h], h2[r]) + softmax
+    __shared__ float sm_q0[256];
+    __shared__ int sm_cnt[BR4_EA_TM];
+    __shared__ float sm_sc[8][BOPL4_ENTITIES];
+    const int rt = blockIdx.x, h = blockIdx.y, tid = threadIdx.x;
     const int warp = tid >> 5, lane = tid & 31;
-    if (warp < H_e) {
-        const float* qe = sm_buf + warp * D;
+    const int D = a.D, H_e = a.H_e, dh = D / H_e, c0 = h * dh;
+    int grp = 0;
+    while (grp + 1 < a.g.n && rt >= a.tiles[grp + 1]) grp++;
+    const int row0 = a.g.end[grp] + (rt - a.tiles[grp]) * BR4_EA_TM;
+    const int cnt = min(BR4_EA_TM, a.g.end[grp + 1] - row0);
+    if (cnt <= 0) return;
+
+    __nv_bfloat16* sm_wk = (__nv_bfloat16*)sm_raw;
+    __nv_bfloat16* sm_wv = sm_wk + dh * D;
+    float* sm_buf = (float*)(sm_wv + dh * D);       // (BR4_EA_TM, D): holds q_eff then h_bar
+    float* sm_q = sm_buf + BR4_EA_TM * D;           // (BR4_EA_TM, dh)
+
+    // Preload head h's W_k, W_v (dh x D BF16) and q0 before PDL wait (overlaps ent_q GEMM).
+    const __nv_bfloat16* W_kv_b = a.w_kv_b[grp];
+    const int nw = dh * D;
+    if (W_kv_b) {
+        const __nv_bfloat16* wk_src = W_kv_b + (long)c0 * D;
+        const __nv_bfloat16* wv_src = W_kv_b + (long)(D + c0) * D;
+        if ((nw & 7) == 0) {
+            const uint4* wk4 = (const uint4*)wk_src;
+            const uint4* wv4 = (const uint4*)wv_src;
+            uint4* dwk4 = (uint4*)sm_wk;
+            uint4* dwv4 = (uint4*)sm_wv;
+            for (int i = tid; i < nw / 8; i += 256) { dwk4[i] = __ldg(wk4 + i); dwv4[i] = __ldg(wv4 + i); }
+        } else {
+            for (int i = tid; i < nw; i += 256) { sm_wk[i] = __ldg(wk_src + i); sm_wv[i] = __ldg(wv_src + i); }
+        }
+    } else {
+        const float* wk_src = a.w_kv.w[grp] + (long)c0 * D;
+        const float* wv_src = a.w_kv.w[grp] + (long)(D + c0) * D;
+        for (int i = tid; i < nw; i += 256) { sm_wk[i] = __float2bfloat16(wk_src[i]); sm_wv[i] = __float2bfloat16(wv_src[i]); }
+    }
+    const float* q0 = a.w_q0.w[grp] + c0;
+    for (int c = tid; c < dh; c += 256) sm_q0[c] = q0[c];
+    __syncthreads();
+
+    br_pdl_wait();
+
+    // Step 0: Load counts and ent_q + q0 for this tile's rows.
+    if (tid < cnt) sm_cnt[tid] = min(a.ent_cnt[row0 + tid], (int)BOPL4_ENTITIES);
+    for (int idx = tid; idx < cnt * dh; idx += 256) {
+        int r = idx / dh, c = idx - r * dh;
+        sm_q[idx] = a.ent_q[(long)(row0 + r) * D + c0 + c] + sm_q0[c];
+    }
+    __syncthreads();
+
+    // Step 1: q_eff[r, i] = scale * sum_c sm_q[r, c] * sm_wk[c, i], register-blocked 4 rows/thread.
+    const float scale = rsqrtf((float)dh);
+    const int r_stride = 256 / D;
+    const int i_col = tid % D, r_off = tid / D;
+    for (int r0 = r_off; r0 < cnt; r0 += 4 * r_stride) {
+        float acc[4] = {0.f, 0.f, 0.f, 0.f};
+        const int r1 = r0 + r_stride, r2 = r0 + 2 * r_stride, r3 = r0 + 3 * r_stride;
+        for (int c = 0; c < dh; c++) {
+            const float wk = __bfloat162float(sm_wk[c * D + i_col]);
+            acc[0] = fmaf(sm_q[r0 * dh + c], wk, acc[0]);
+            if (r1 < cnt) acc[1] = fmaf(sm_q[r1 * dh + c], wk, acc[1]);
+            if (r2 < cnt) acc[2] = fmaf(sm_q[r2 * dh + c], wk, acc[2]);
+            if (r3 < cnt) acc[3] = fmaf(sm_q[r3 * dh + c], wk, acc[3]);
+        }
+        sm_buf[r0 * D + i_col] = acc[0] * scale;
+        if (r1 < cnt) sm_buf[r1 * D + i_col] = acc[1] * scale;
+        if (r2 < cnt) sm_buf[r2 * D + i_col] = acc[2] * scale;
+        if (r3 < cnt) sm_buf[r3 * D + i_col] = acc[3] * scale;
+    }
+    __syncthreads();
+
+    // Step 2: 8 warps process cnt <= 16 rows (at most 2 rows/warp): scores, parallel softmax, h_bar.
+    const int k_iters = D >> 5;   // D divides 256 and D >= 32 (br4_check; fallback loop handles D < 32)
+    for (int r = warp; r < cnt; r += 8) {
+        const int n = sm_cnt[r];
+        if (n <= 0) {
+            for (int i = lane; i < D; i += 32) sm_buf[r * D + i] = 0.0f;
+            continue;
+        }
+        float qe[8];
+        #pragma unroll
+        for (int k = 0; k < 8; k++) if (k < k_iters) qe[k] = sm_buf[r * D + k * 32 + lane];
+        const __nv_bfloat16* h2_row = a.ent_h2 + (long)(row0 + r) * BOPL4_ENTITIES * D;
         float mx = -1e30f;
-        for (int r = 0; r < n; r++) {
-            const __nv_bfloat16* hr = sm_h2 + r * D;
+        for (int e = 0; e < n; e++) {
+            const __nv_bfloat16* hr = h2_row + (long)e * D;
             float dot = 0.0f;
-            for (int i = lane; i < D; i += 32) dot = fmaf(qe[i], __bfloat162float(hr[i]), dot);
+            #pragma unroll
+            for (int k = 0; k < 8; k++) if (k < k_iters) dot = fmaf(qe[k], __bfloat162float(hr[k * 32 + lane]), dot);
             #pragma unroll
             for (int o = 16; o > 0; o >>= 1) dot += __shfl_xor_sync(0xffffffffu, dot, o);
-            if (lane == 0) sc[warp][r] = dot;
+            if (lane == 0) sm_sc[warp][e] = dot;
             if (dot > mx) mx = dot;
         }
         __syncwarp();
         float denom = 0.0f;
-        for (int r = 0; r < n; r++) {
-            float sr = sc[warp][r];
-            __syncwarp();
-            float e = __expf(sr - mx);
-            if (lane == 0) sc[warp][r] = e;
-            denom += e;
+        for (int e0 = 0; e0 < n; e0 += 32) {
+            int e = e0 + lane;
+            float ev = e < n ? __expf(sm_sc[warp][e] - mx) : 0.0f;
+            if (e < n) sm_sc[warp][e] = ev;
+            denom += ev;
+        }
+        #pragma unroll
+        for (int o = 16; o > 0; o >>= 1) denom += __shfl_xor_sync(0xffffffffu, denom, o);
+        const float inv_d = denom > 0.0f ? (1.0f / denom) : 0.0f;
+        for (int e0 = 0; e0 < n; e0 += 32) {
+            int e = e0 + lane;
+            if (e < n) sm_sc[warp][e] *= inv_d;
         }
         __syncwarp();
-        float inv_d = denom > 0.0f ? (1.0f / denom) : 0.0f;
-        if (lane == 0) {
-            for (int r = 0; r < n; r++) sc[warp][r] *= inv_d;
+        float hb[8] = {0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f};
+        for (int e = 0; e < n; e++) {
+            const float pe = sm_sc[warp][e];
+            const __nv_bfloat16* hr = h2_row + (long)e * D;
+            #pragma unroll
+            for (int k = 0; k < 8; k++) if (k < k_iters) hb[k] = fmaf(pe, __bfloat162float(hr[k * 32 + lane]), hb[k]);
         }
-    }
-    __syncthreads();
-
-    // Step 2b: h_bar[h, i] = sum_r p[h, r] * h2[r, i] (overwrites sm_buf)
-    for (int idx = tid; idx < H_e * D; idx += blockDim.x) {
-        int h = idx / D, i = idx - h * D;
-        float acc = 0.0f;
-        for (int r = 0; r < n; r++) acc = fmaf(sc[h][r], __bfloat162float(sm_h2[r * D + i]), acc);
-        sm_buf[idx] = acc;
-    }
-    __syncthreads();
-
-    // Step 3: coalesced out[o] = dot(bf(W_v[o, :]), h_bar[o / dh, :]), 8 warps across o in [0..D)
-    const float* W_v = W_kv + (long)D * D;
-    for (int o = warp; o < D; o += (int)(blockDim.x >> 5)) {
-        int h = o / dh;
-        const float* wv = W_v + (long)o * D;
-        const float* hb = sm_buf + h * D;
-        float acc = 0.0f;
-        for (int i = lane; i < D; i += 32) acc = fmaf(br4_bf(wv[i]), hb[i], acc);
         #pragma unroll
-        for (int s = 16; s > 0; s >>= 1) acc += __shfl_xor_sync(0xffffffffu, acc, s);
-        if (lane == 0) a.joined[(long)row * a.ldj + a.col0 + o] = acc;
+        for (int k = 0; k < 8; k++) if (k < k_iters) sm_buf[r * D + k * 32 + lane] = hb[k];
+    }
+    __syncthreads();
+    br_pdl_release();
+
+    // Step 3: out[r, o] = dot(sm_wv[o, :], sm_buf[r, :]) for o in [0..dh), 8 warps across o.
+    for (int o = warp; o < dh; o += 8) {
+        float wv[8];
+        #pragma unroll
+        for (int k = 0; k < 8; k++) if (k < k_iters) wv[k] = __bfloat162float(sm_wv[o * D + k * 32 + lane]);
+        for (int r0 = 0; r0 < cnt; r0 += 4) {
+            float acc[4] = {0.f, 0.f, 0.f, 0.f};
+            #pragma unroll
+            for (int rr = 0; rr < 4; rr++) {
+                if (r0 + rr < cnt) {
+                    const float* hb = sm_buf + (r0 + rr) * D;
+                    #pragma unroll
+                    for (int k = 0; k < 8; k++) if (k < k_iters) acc[rr] = fmaf(wv[k], hb[k * 32 + lane], acc[rr]);
+                }
+            }
+            #pragma unroll
+            for (int o2 = 16; o2 > 0; o2 >>= 1) {
+                #pragma unroll
+                for (int rr = 0; rr < 4; rr++) acc[rr] += __shfl_xor_sync(0xffffffffu, acc[rr], o2);
+            }
+            if (lane == 0) {
+                #pragma unroll
+                for (int rr = 0; rr < 4; rr++) {
+                    if (r0 + rr < cnt)
+                        a.joined[(long)(row0 + r0 + rr) * a.ldj + a.col0 + c0 + o] = sm_cnt[r0 + rr] > 0 ? acc[rr] : 0.0f;
+                }
+            }
+        }
     }
 }
 
@@ -546,7 +616,7 @@ __global__ void __launch_bounds__(256) br4_rows(Br4RowsArgs a) {
     for (int c = threadIdx.x; c < n; c += blockDim.x) {
         float v = x[c] + (res ? res[c] : 0.0f);
         rowbuf[c] = v;
-        if (a.mode == BR4_RESIDUAL_LN_PRIV) a.y[(long)row * a.ldy + c] = v;
+        if (a.mode == BR4_RESIDUAL_LN_PRIV && a.y) a.y[(long)row * a.ldy + c] = v;
     }
     if (a.mode == BR4_RESIDUAL_LN_PRIV)
         for (int c = threadIdx.x; c < a.P; c += blockDim.x) rowbuf[n + c] = a.priv[(long)row * a.ldpriv + c];
@@ -599,7 +669,7 @@ __global__ void __launch_bounds__(256) br4_rows(Br4RowsArgs a) {
 struct Br4Wt {   // one group's GEMM-side weights (br_prepare) and the set MLPs' bf16 packs (br4_pack_set_weights)
     float *flat, *fusion, *gru[BR_MAX_LAYERS], *ffn_in, *ffn_out, *actor, *cin, *b1, *b2;
     float *ent_q, *pre_ffn_in, *pre_ffn_out;
-    __nv_bfloat16 *w1t[4], *w2b[4];
+    __nv_bfloat16 *w1t[4], *w2b[4], *ent_kv_b;
 };
 struct Br4Acts {
     float *joined, *enc, *comb, *gru[2], *ln, *f, *y, *z, *lnc, *b, *z2, *dec;
@@ -646,33 +716,49 @@ static void br4_run(BrPlan& p, int buf, const Br4Groups& gr, const float* obs, c
         w_cin.w[g] = q.wt[g].cin; w_b1.w[g] = q.wt[g].b1; w_b2.w[g] = q.wt[g].b2; w_cout.w[g] = gr.cout[g];
         gate.state[g] = gr.state[g]; gate.state_rows[g] = gr.state_rows[g];
     }
-    // encoder
+    // encoder: optional parallel flat+ent_q on critic stream (BOPL_ENC_FORK=1; default 0, neutral on large GPUs).
+    static int enc_fork_flag = -1;
+    if (enc_fork_flag < 0) { const char* e = getenv("BOPL_ENC_FORK"); enc_fork_flag = (e && atoi(e) != 0) ? 1 : 0; }
+    const bool enc_fork = enc_fork_flag && q.C && A.critic;
+    cudaStream_t fs = enc_fork ? A.critic : stream;
+    if (enc_fork) {
+        cudaEventRecord(A.fork, stream);
+        cudaStreamWaitEvent(fs, A.fork, 0);
+    }
     br4_sets_launch(sa, stream);
     if (q.GEO) {
-        br4_pack_flat<<<grid_size(rows * (q.FI / 4)), BLOCK_SIZE, 0, stream>>>(obs, A.flat_in, rows);
-        br_gemm_launch(p, A.flat_in, q.FI, A.joined, q.JW, q.FI, q.FD, q.FD, 1, w_flat, stream);
+        br_launch_pdl(br4_pack_flat, dim3(grid_size(rows * (q.FI / 4))), dim3(BLOCK_SIZE), 0, fs, obs, A.flat_in, rows);
+        br_gemm_launch(p, A.flat_in, q.FI, A.joined, q.JW, q.FI, q.FD, q.FD, 1, w_flat, fs);
     } else {
-        br_gemm_launch(p, obs, BOPL_OBS_STRIDE, A.joined, q.JW, v4::FLAT, q.FD, q.FD, 1, w_flat, stream);
+        br_gemm_launch(p, obs, BOPL_OBS_STRIDE, A.joined, q.JW, v4::FLAT, q.FD, q.FD, 1, w_flat, fs);
+    }
+    if (q.ENT_ATTN)
+        br_gemm_launch(p, A.joined, q.JW, A.ent_q, q.D, q.FD, q.D, q.D, 0, w_ent_q, fs);
+    if (enc_fork) {
+        cudaEventRecord(A.join, fs);
+        cudaStreamWaitEvent(stream, A.join, 0);
     }
     if (q.ENT_ATTN) {
-        br_gemm_launch(p, A.joined, q.JW, A.ent_q, q.D, q.FD, q.D, q.D, 0, w_ent_q, stream);
         Br4EntAttnArgs ea = {};
         ea.ent_h2 = A.ent_h2; ea.ent_cnt = A.ent_cnt; ea.ent_q = A.ent_q;
         ea.joined = A.joined; ea.ldj = q.JW; ea.col0 = q.FD + 8 * q.D;
         ea.rows = rows; ea.D = q.D; ea.H_e = q.ENT_ATTN; ea.g = p.g;
+        ea.tiles[0] = 0;
+        for (int g = 0; g < p.g.n; g++) {
+            ea.tiles[g + 1] = ea.tiles[g] + (p.g.end[g + 1] - p.g.end[g] + BR4_EA_TM - 1) / BR4_EA_TM;
+            ea.w_kv_b[g] = q.wt[g].ent_kv_b;
+        }
         ea.w_kv = w_ent_kv; ea.w_q0 = w_ent_q0;
-        size_t smem = (size_t)q.ENT_ATTN * q.D * sizeof(float) + (size_t)BOPL4_ENTITIES * q.D * sizeof(__nv_bfloat16);
-        br4_ent_attn<<<rows, 256, smem, stream>>>(ea);
+        size_t smem = br4_ent_attn_smem(q.D, q.ENT_ATTN);
+        br_launch_pdl(br4_ent_attn, dim3(ea.tiles[p.g.n], q.ENT_ATTN), dim3(256), smem, stream, ea);
     }
     br_gemm_launch(p, A.joined, q.JW, A.ln, q.LNW, q.JW, H, H, 0, w_fus, stream);
     Br4RowsArgs ra = {}; ra.rows = rows; ra.g = p.g;
     ra.mode = BR4_LN; ra.W = H; ra.x = A.ln; ra.ldx = q.LNW; ra.out = q.PF ? A.enc_ln : A.enc; ra.ldout = H;
     br_launch_pdl(br4_rows, dim3(rows), dim3(256), 0, stream, ra);
     if (q.PF) {
-        br_gemm_launch(p, A.enc_ln, H, A.pre_f, q.PF, H, q.PF, q.PF, 0, w_pfi, stream);
-        br4_silu_inplace<<<grid_size(rows * q.PF), BLOCK_SIZE, 0, stream>>>(A.pre_f, rows * q.PF);
-        br_gemm_launch(p, A.pre_f, q.PF, A.enc, H, q.PF, H, H, 0, w_pfo, stream);
-        br4_add_inplace<<<grid_size(rows * H), BLOCK_SIZE, 0, stream>>>(A.enc, A.enc_ln, rows * H);
+        br_gemm_launch(p, A.enc_ln, H, A.pre_f, q.PF, H, q.PF, q.PF, 2, w_pfi, stream);
+        br_gemm_launch(p, A.pre_f, q.PF, A.enc, H, q.PF, H, H, 0, w_pfo, stream, A.enc_ln, H);
     }
     // MinGRU
     const float* x = A.enc;
@@ -683,28 +769,18 @@ static void br4_run(BrPlan& p, int buf, const Br4Groups& gr, const float* obs, c
         br_launch_pdl(br_gate, dim3(grid_size(rows * H)), dim3(BLOCK_SIZE), 0, stream, gate);
         x = A.gru[l & 1];
     }
-    // decoder: y = h + FFN(LN(h)); then LN([y, priv]) for the critic. Without
-    // the FFN y is h itself: the actor reads h and the critic's branch forks
-    // before the LN, which only the critic reads (the LN's y = h + 0.0f
-    // differs from h at most in the sign of a zero, which the GEMM's sum from
-    // +0 drops). 2026-10-08 (fwd_bench, 200 spec steps): actions ready
-    // 145 -> 142 us on 1 stream.
+    // decoder: y = h + FFN(LN(h)) with residual fused into w_fo so LN([y, priv]) runs off
+    // the actor critical path on the critic stream for learner rows only.
     const float* priv = obs + BOPL4_OBS_PRIVILEGED_OFFSET;
-    ra = Br4RowsArgs{}; ra.rows = rows; ra.g = p.g;
     const float* y = x;
     if (q.F) {
+        ra = Br4RowsArgs{}; ra.rows = rows; ra.g = p.g;
         ra.mode = BR4_LN; ra.W = H; ra.x = x; ra.ldx = H; ra.out = A.ln; ra.ldout = q.LNW;
         br_launch_pdl(br4_rows, dim3(rows), dim3(256), 0, stream, ra);
         br_gemm_launch(p, A.ln, q.LNW, A.f, q.F, H, q.F, q.F, 1, w_fi, stream);
-        br_gemm_launch(p, A.f, q.F, A.y, H, q.F, H, H, 0, w_fo, stream);
-        ra = Br4RowsArgs{}; ra.rows = rows; ra.g = p.g;
-        ra.mode = BR4_RESIDUAL_LN_PRIV; ra.W = q.W; ra.x = A.y; ra.ldx = H; ra.res = x; ra.ldres = H;
+        br_gemm_launch(p, A.f, q.F, A.y, H, q.F, H, H, 0, w_fo, stream, x, H);
         y = A.y;
-    } else {
-        ra.mode = BR4_RESIDUAL_LN_PRIV; ra.W = q.W; ra.x = x; ra.ldx = H;
     }
-    ra.y = A.y; ra.ldy = H; ra.out = A.ln; ra.ldout = q.LNW; ra.priv = priv; ra.ldpriv = BOPL_OBS_STRIDE; ra.P = q.P;
-    if (q.F) br_launch_pdl(br4_rows, dim3(rows), dim3(256), 0, stream, ra);   // A.y = y (trunk output), A.ln = LN([y, priv])
     if (q.C) {
         cudaEventRecord(A.fork, stream);
         cudaStreamWaitEvent(A.critic, A.fork, 0);
@@ -712,15 +788,16 @@ static void br4_run(BrPlan& p, int buf, const Br4Groups& gr, const float* obs, c
     br_gemm_launch(p, y, H, A.dec, p.ld_dec, H, p.dec_cols + (q.C ? 0 : 1), p.ld_dec, 0, w_act, stream);
     if (q.C) {
         cudaStream_t cs = A.critic;
-        if (!q.F) br_launch_pdl(br4_rows, dim3(p.g.end[1]), dim3(256), 0, cs, ra);   // A.ln = LN([h, priv]), the learner's rows
+        const int crows = p.g.end[1];
+        ra = Br4RowsArgs{}; ra.rows = crows; ra.g = p.g;
+        ra.mode = BR4_RESIDUAL_LN_PRIV; ra.W = q.W; ra.x = y; ra.ldx = H;
+        ra.out = A.ln; ra.ldout = q.LNW; ra.priv = priv; ra.ldpriv = BOPL_OBS_STRIDE; ra.P = q.P;
+        br_launch_pdl(br4_rows, dim3(crows), dim3(256), 0, cs, ra);   // A.ln = LN([y, priv]), learner rows only
         // The critic runs over the learner's rows only (group 0, its own row
         // tiles): the frozen banks' values are never read (their advantages
         // are zeroed, the statistics take learner rows), and their value
-        // column stays the zero A.dec was allocated with. The banks' rows are
-        // 4 of 16 per tile, so this is 4 of the 7 tiles of the three widest
-        // GEMMs (K, N = 512) and the two LNs.
+        // column stays the zero A.dec was allocated with.
         BrPlan pl = p; pl.g.n = 1;
-        const int crows = p.g.end[1];
         br_gemm_launch(pl, A.ln, q.LNW, A.z, q.C, q.W, q.C, q.C, 0, w_cin, cs);
         ra = Br4RowsArgs{}; ra.rows = crows; ra.g = p.g;
         ra.mode = BR4_LN; ra.W = q.C; ra.x = A.z; ra.ldx = q.C; ra.out = A.lnc; ra.ldout = q.C;
@@ -811,57 +888,77 @@ static void br4_init(PuffeRL* pufferl, BrPlan* p) {
         for (int l = 0; l < p->layers; l++) zalloc(&w.gru[l], (size_t)br_frag_floats(H, 3 * H));
         zalloc(&w.ffn_in, q->F ? (size_t)br_frag_floats(H, q->F) : 0); zalloc(&w.ffn_out, q->F ? (size_t)br_frag_floats(q->F, H) : 0);
         zalloc(&w.actor, (size_t)br_frag_floats(H, p->ld_dec));
-        zalloc(&w.cin, q->C ? (size_t)br_frag_floats(q->W, q->C) : 0);
-        zalloc(&w.b1, q->C ? (size_t)br_frag_floats(q->C, q->C) : 0); zalloc(&w.b2, q->C ? (size_t)br_frag_floats(q->C, q->C) : 0);
+        // Critic only runs on group 0 (learner); frozen banks never run the critic.
+        zalloc(&w.cin, (g == 0 && q->C) ? (size_t)br_frag_floats(q->W, q->C) : 0);
+        zalloc(&w.b1, (g == 0 && q->C) ? (size_t)br_frag_floats(q->C, q->C) : 0);
+        zalloc(&w.b2, (g == 0 && q->C) ? (size_t)br_frag_floats(q->C, q->C) : 0);
         for (int k = 0; k < 4; k++) {
             assert(cudaMalloc((void**)&w.w1t[k], (size_t)v4::SPEC[k].features * q->I * sizeof(__nv_bfloat16)) == cudaSuccess);
             assert(cudaMalloc((void**)&w.w2b[k], (size_t)q->D * q->I * sizeof(__nv_bfloat16)) == cudaSuccess);
         }
+        if (q->ENT_ATTN)
+            assert(cudaMalloc((void**)&w.ent_kv_b, (size_t)2 * q->D * q->D * sizeof(__nv_bfloat16)) == cudaSuccess);
     }
     size_t smem = br4_sets_smem(q->I);
     br4_sets_init(q->D, q->I);
+    if (q->ENT_ATTN) {
+        size_t ea_smem = br4_ent_attn_smem(q->D, q->ENT_ATTN);
+        if (ea_smem > 48 * 1024)
+            assert(cudaFuncSetAttribute(br4_ent_attn, cudaFuncAttributeMaxDynamicSharedMemorySize, (int)ea_smem) == cudaSuccess);
+    }
     p->v4 = q;
     fprintf(stderr, "bopl batched rollout forward: policy v4/v5 chain (set %d/%d, flat %d/%d, ent_attn %d, pre_ffn %d, ffn %d, critic %d%s bins=%d), %.1f KB shared\n",
             q->D, q->I, q->FD, q->FI, q->ENT_ATTN, q->PF, q->F, q->C, q->P ? " privileged" : "", q->CBINS, smem / 1024.0);
 }
 
-// Every group's GEMM weights into the GEMM-side layout (rollout start).
+// Dirty groups' GEMM/set/ent_kv weights into the rollout layout (rollout start).
+// Group 0 (learner) is always packed; frozen banks are only packed on init or after load_frozen_bank.
 static void br4_prepare(PuffeRL* pufferl, BrPlan& p, cudaStream_t stream) {
     Br4Plan& q = *p.v4; int H = p.H;
     BrLinear s_flat = {}, s_fus = {}, s_fi = {}, s_fo = {}, s_act = {}, s_cin = {}, s_b1 = {}, s_b2 = {}, s_gru[BR_MAX_LAYERS] = {};
     BrLinear d_flat = {}, d_fus = {}, d_fi = {}, d_fo = {}, d_act = {}, d_cin = {}, d_b1 = {}, d_b2 = {}, d_gru[BR_MAX_LAYERS] = {};
     BrLinear s_eq = {}, d_eq = {}, s_pfi = {}, d_pfi = {}, s_pfo = {}, d_pfo = {};
+    int nd = 0;
     for (int g = 0; g < p.g.n; g++) {
+        if (g > 0 && !((p.bank_dirty >> g) & 1u)) continue;
         PolicyWeights* w; br_group_weights(pufferl, g, 0, &w, nullptr);
         auto* ew = (v4::EncWeights*)w->encoder; auto* mw = (MinGRUWeights*)w->network; auto* dw = (v4::DecWeights*)w->decoder;
-        s_flat.w[g] = ew->flat.data; d_flat.w[g] = q.wt[g].flat;
-        s_fus.w[g] = ew->fusion.data; d_fus.w[g] = q.wt[g].fusion;
-        s_eq.w[g] = ew->ent_q.data; d_eq.w[g] = q.wt[g].ent_q;
-        s_pfi.w[g] = ew->pre_ffn_in.data; d_pfi.w[g] = q.wt[g].pre_ffn_in;
-        s_pfo.w[g] = ew->pre_ffn_out.data; d_pfo.w[g] = q.wt[g].pre_ffn_out;
-        for (int l = 0; l < p.layers; l++) { s_gru[l].w[g] = mw->weights[l].data; d_gru[l].w[g] = q.wt[g].gru[l]; }
-        s_fi.w[g] = dw->ffn_in.data; d_fi.w[g] = q.wt[g].ffn_in;
-        s_fo.w[g] = dw->ffn_out.data; d_fo.w[g] = q.wt[g].ffn_out;
-        s_act.w[g] = dw->actor.data; d_act.w[g] = q.wt[g].actor;
-        s_cin.w[g] = dw->critic_in.data; d_cin.w[g] = q.wt[g].cin;
-        s_b1.w[g] = dw->critic_b1.data; d_b1.w[g] = q.wt[g].b1;
-        s_b2.w[g] = dw->critic_b2.data; d_b2.w[g] = q.wt[g].b2;
+        s_flat.w[nd] = ew->flat.data; d_flat.w[nd] = q.wt[g].flat;
+        s_fus.w[nd] = ew->fusion.data; d_fus.w[nd] = q.wt[g].fusion;
+        s_eq.w[nd] = ew->ent_q.data; d_eq.w[nd] = q.wt[g].ent_q;
+        s_pfi.w[nd] = ew->pre_ffn_in.data; d_pfi.w[nd] = q.wt[g].pre_ffn_in;
+        s_pfo.w[nd] = ew->pre_ffn_out.data; d_pfo.w[nd] = q.wt[g].pre_ffn_out;
+        for (int l = 0; l < p.layers; l++) { s_gru[l].w[nd] = mw->weights[l].data; d_gru[l].w[nd] = q.wt[g].gru[l]; }
+        s_fi.w[nd] = dw->ffn_in.data; d_fi.w[nd] = q.wt[g].ffn_in;
+        s_fo.w[nd] = dw->ffn_out.data; d_fo.w[nd] = q.wt[g].ffn_out;
+        s_act.w[nd] = dw->actor.data; d_act.w[nd] = q.wt[g].actor;
+        if (g == 0) {
+            s_cin.w[0] = dw->critic_in.data; d_cin.w[0] = q.wt[0].cin;
+            s_b1.w[0] = dw->critic_b1.data; d_b1.w[0] = q.wt[0].b1;
+            s_b2.w[0] = dw->critic_b2.data; d_b2.w[0] = q.wt[0].b2;
+        }
         for (int k = 0; k < 4; k++) {
             int n = q.I * v4::SPEC[k].features + q.D * q.I;
             br4_pack_set_weights<<<grid_size(n), BLOCK_SIZE, 0, stream>>>(ew->w1[k].data, v4::SPEC[k].features, ew->w2[k].data, q.D, q.I, q.wt[g].w1t[k], q.wt[g].w2b[k]);
         }
+        if (q.ENT_ATTN && q.wt[g].ent_kv_b) {
+            int nkv = 2 * q.D * q.D;
+            br4_pack_bf16<<<grid_size(nkv), BLOCK_SIZE, 0, stream>>>(ew->ent_kv.data, q.wt[g].ent_kv_b, nkv);
+        }
+        nd++;
     }
-    br_transpose_launch(p, s_flat, d_flat, p.g.n, q.FD, q.FI, q.FD, stream);
-    if (q.ENT_ATTN) br_transpose_launch(p, s_eq, d_eq, p.g.n, q.D, q.FD, q.D, stream);
-    br_transpose_launch(p, s_fus, d_fus, p.g.n, H, q.JW, H, stream);
-    if (q.PF) { br_transpose_launch(p, s_pfi, d_pfi, p.g.n, q.PF, H, q.PF, stream); br_transpose_launch(p, s_pfo, d_pfo, p.g.n, H, q.PF, H, stream); }
-    for (int l = 0; l < p.layers; l++) br_transpose_launch(p, s_gru[l], d_gru[l], p.g.n, 3 * H, H, 3 * H, stream);
-    if (q.F) { br_transpose_launch(p, s_fi, d_fi, p.g.n, q.F, H, q.F, stream); br_transpose_launch(p, s_fo, d_fo, p.g.n, H, q.F, H, stream); }
-    br_transpose_launch(p, s_act, d_act, p.g.n, p.dec_cols + (q.C ? 0 : 1), H, p.ld_dec, stream);   /* cdim 0: the value is the actor's last row */
+    p.bank_dirty = 0u;
+    br_transpose_launch(p, s_flat, d_flat, nd, q.FD, q.FI, q.FD, stream);
+    if (q.ENT_ATTN) br_transpose_launch(p, s_eq, d_eq, nd, q.D, q.FD, q.D, stream);
+    br_transpose_launch(p, s_fus, d_fus, nd, H, q.JW, H, stream);
+    if (q.PF) { br_transpose_launch(p, s_pfi, d_pfi, nd, q.PF, H, q.PF, stream); br_transpose_launch(p, s_pfo, d_pfo, nd, H, q.PF, H, stream); }
+    for (int l = 0; l < p.layers; l++) br_transpose_launch(p, s_gru[l], d_gru[l], nd, 3 * H, H, 3 * H, stream);
+    if (q.F) { br_transpose_launch(p, s_fi, d_fi, nd, q.F, H, q.F, stream); br_transpose_launch(p, s_fo, d_fo, nd, H, q.F, H, stream); }
+    br_transpose_launch(p, s_act, d_act, nd, p.dec_cols + (q.C ? 0 : 1), H, p.ld_dec, stream);   /* cdim 0: the value is the actor's last row */
     if (q.C) {
-        br_transpose_launch(p, s_cin, d_cin, p.g.n, q.C, q.W, q.C, stream);
-        br_transpose_launch(p, s_b1, d_b1, p.g.n, q.C, q.C, q.C, stream);
-        br_transpose_launch(p, s_b2, d_b2, p.g.n, q.C, q.C, q.C, stream);
+        br_transpose_launch(p, s_cin, d_cin, 1, q.C, q.W, q.C, stream);
+        br_transpose_launch(p, s_b1, d_b1, 1, q.C, q.C, q.C, stream);
+        br_transpose_launch(p, s_b2, d_b2, 1, q.C, q.C, q.C, stream);
     }
 }
 
@@ -880,6 +977,7 @@ static void br4_free(PuffeRL* pufferl, BrPlan* p) {
         Br4Wt& w = q->wt[g];
         for (float* ptr : {w.flat, w.fusion, w.ffn_in, w.ffn_out, w.actor, w.cin, w.b1, w.b2, w.ent_q, w.pre_ffn_in, w.pre_ffn_out}) cudaFree(ptr);
         for (int k = 0; k < 4; k++) { cudaFree(w.w1t[k]); cudaFree(w.w2b[k]); }
+        cudaFree(w.ent_kv_b);
         for (int l = 0; l < p->layers; l++) cudaFree(w.gru[l]);
     }
     free(q->acts);
@@ -913,19 +1011,24 @@ static void br4_chain(PuffeRL* pufferl, BrPlan& p, int buf, const float* obs, co
 // the step started from. Prints the max abs difference per group for the
 // logits and the value; the two paths differ by TF32 / bf16 rounding order
 // only (~1e-3 abs on logits of order 1). Group 0 is the learner.
-struct BrCheckState { float* saved[BR_MAX_GROUPS]; size_t bytes[BR_MAX_GROUPS]; int on; };
+constexpr int BR_CHECK_MAX_BUFS = 8;
+struct BrCheckState { float* saved[BR_CHECK_MAX_BUFS][BR_MAX_GROUPS]; size_t bytes[BR_MAX_GROUPS]; int on; };
 static BrCheckState* br_check_state(PuffeRL* pufferl) {
     static BrCheckState st = {};
-    static int init = 0;
-    if (!init) {
-        init = 1;
+    static std::once_flag init_once;
+    std::call_once(init_once, [pufferl]() {
         st.on = br_env_int("BOPL_BR_CHECK", 0);
-        if (st.on) for (int g = 0; g < pufferl->br->g.n; g++) {
-            PolicyWeights* w; PrecisionTensor* s; br_group_weights(pufferl, g, 0, &w, &s);
-            st.bytes[g] = (size_t)numel(s->shape) * sizeof(float);
-            assert(cudaMalloc((void**)&st.saved[g], st.bytes[g]) == cudaSuccess);
+        if (st.on) {
+            int nb = pufferl->hypers.num_buffers;
+            assert(nb <= BR_CHECK_MAX_BUFS);
+            for (int g = 0; g < pufferl->br->g.n; g++) {
+                PolicyWeights* w; PrecisionTensor* s; br_group_weights(pufferl, g, 0, &w, &s);
+                st.bytes[g] = (size_t)numel(s->shape) * sizeof(float);
+                for (int b = 0; b < nb; b++)
+                    assert(cudaMalloc((void**)&st.saved[b][g], st.bytes[g]) == cudaSuccess);
+            }
         }
-    }
+    });
     return &st;
 }
 static bool br_check_eager(cudaStream_t stream) {
@@ -938,12 +1041,14 @@ static void br_check_pre(PuffeRL* pufferl, int buf, cudaStream_t stream) {
     if (!st->on || !br_check_eager(stream)) return;
     for (int g = 0; g < pufferl->br->g.n; g++) {
         PolicyWeights* w; PrecisionTensor* s; br_group_weights(pufferl, g, buf, &w, &s);
-        cudaMemcpyAsync(st->saved[g], s->data, st->bytes[g], cudaMemcpyDeviceToDevice, stream);
+        cudaMemcpyAsync(st->saved[buf][g], s->data, st->bytes[g], cudaMemcpyDeviceToDevice, stream);
     }
 }
 static void br_check_post(PuffeRL* pufferl, int buf, int t, const float* terminals, const float* dec_rows, cudaStream_t stream) {
     BrCheckState* st = br_check_state(pufferl);
     if (!st->on || !br_check_eager(stream)) return;
+    static std::mutex br_check_mu;
+    std::lock_guard<std::mutex> lk(br_check_mu);
     BrPlan& p = *pufferl->br;
     HypersT& hypers = pufferl->hypers;
     RolloutBuf rollouts = rollout_slot_view(pufferl->rollouts, pufferl->write_slot, hypers.horizon);
@@ -960,7 +1065,7 @@ static void br_check_post(PuffeRL* pufferl, int buf, int t, const float* termina
         else { pol = &pufferl->frozen_banks[g - 1].policy; a = &pufferl->frozen_banks[g - 1].buffer_activations[buf]; }
         br_group_weights(pufferl, g, buf, &w, &s);
         // the step's starting state, reset where the env's terminal is set, in a scratch tensor
-        PrecisionTensor state = *s; state.data = st->saved[g];
+        PrecisionTensor state = *s; state.data = st->saved[buf][g];
         int layers = (int)s->shape[0], H = (int)s->shape[2];
         bopl_mask_state_rows<<<grid_size(n * H), BLOCK_SIZE, 0, stream>>>(state.data, terminals + off, n, layers, (int)s->shape[1], H);
         PrecisionTensor obs = puf_slice(rollouts.observations, t, start + off, n);
