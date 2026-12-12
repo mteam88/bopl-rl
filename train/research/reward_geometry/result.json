@@ -1,0 +1,195 @@
+{
+  "gamma": 0.995,
+  "gae_lambda": 0.9,
+  "horizon": 128,
+  "streams": [
+    {
+      "cache": {
+        "path": "learn_audit/fresh48801.npz",
+        "sha256": "88da5ed5e7137ab2027505da69386768295e8137c65f2017f1822ea0a2bef002"
+      },
+      "sidecar": {
+        "path": "renew_ab/direct_12401/checkpoints/policy-032768000.bin.json",
+        "sha256": "b4330480f2d9913d517a518d5a9548c60340806a001aacfa800dbda4696c82b2"
+      },
+      "weights_sha256": "51622122e4b6bf7bfdbd7f8c2c77515c5a01b4ddeebb7958b6223a2f209689fe",
+      "complete_games": 71,
+      "seat_decisions": 98304,
+      "terminal_seats_at_bootstrap": 0,
+      "nonterminal_paid_seats": 13,
+      "one_before_end_seats": 13,
+      "nonterminal_paid_worlds": 12,
+      "one_before_end_worlds": 12,
+      "complete_mc_seat_decisions": 97622,
+      "historical_mc_ev": 0.021714,
+      "raw_adv_cosine": 0.970643,
+      "terminal_windows": {
+        "15": {
+          "positions": 2018,
+          "fraction": 0.020528,
+          "historical": {
+            "squared_share": 0.632646,
+            "abs_share": 0.223413
+          },
+          "outcome_only": {
+            "squared_share": 0.570989,
+            "abs_share": 0.200484
+          }
+        },
+        "30": {
+          "positions": 3890,
+          "fraction": 0.039571,
+          "historical": {
+            "squared_share": 0.723402,
+            "abs_share": 0.303284
+          },
+          "outcome_only": {
+            "squared_share": 0.664749,
+            "abs_share": 0.276189
+          }
+        }
+      }
+    },
+    {
+      "cache": {
+        "path": "learn_audit/fresh48802.npz",
+        "sha256": "330e45b9c89716b02602a6feff588c6da04fd6eb3f31c1ba3b06157ac655353f"
+      },
+      "sidecar": {
+        "path": "renew_ab/direct_12402/checkpoints/policy-032768000.bin.json",
+        "sha256": "618d9c4287be9211ab477abcd7453223e958c1fde301160bb94c580594d17549"
+      },
+      "weights_sha256": "835df424a28a69f30afa8c1b565bd82e07b0af21d7032c2f880b7426fe0c7bdf",
+      "complete_games": 82,
+      "seat_decisions": 98304,
+      "terminal_seats_at_bootstrap": 6,
+      "nonterminal_paid_seats": 17,
+      "one_before_end_seats": 17,
+      "nonterminal_paid_worlds": 15,
+      "one_before_end_worlds": 15,
+      "complete_mc_seat_decisions": 94680,
+      "historical_mc_ev": 0.163401,
+      "raw_adv_cosine": 0.969679,
+      "terminal_windows": {
+        "15": {
+          "positions": 2256,
+          "fraction": 0.022949,
+          "historical": {
+            "squared_share": 0.542599,
+            "abs_share": 0.189958
+          },
+          "outcome_only": {
+            "squared_share": 0.472258,
+            "abs_share": 0.167363
+          }
+        },
+        "30": {
+          "positions": 4362,
+          "fraction": 0.044373,
+          "historical": {
+            "squared_share": 0.63877,
+            "abs_share": 0.262462
+          },
+          "outcome_only": {
+            "squared_share": 0.571104,
+            "abs_share": 0.236057
+          }
+        }
+      }
+    },
+    {
+      "cache": {
+        "path": "learn_audit/mature48801.npz",
+        "sha256": "0d11bb69d49f266898246689aba312173ed06ac11ca97503d51f47c6e96e7a71"
+      },
+      "sidecar": {
+        "path": "v5_h512_142b/v5-142b-ema.bin.json",
+        "sha256": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f"
+      },
+      "weights_sha256": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+      "complete_games": 48,
+      "seat_decisions": 98304,
+      "terminal_seats_at_bootstrap": 0,
+      "nonterminal_paid_seats": 17,
+      "one_before_end_seats": 14,
+      "nonterminal_paid_worlds": 14,
+      "one_before_end_worlds": 11,
+      "complete_mc_seat_decisions": 97370,
+      "historical_mc_ev": 0.198699,
+      "raw_adv_cosine": 0.927489,
+      "terminal_windows": {
+        "15": {
+          "positions": 1410,
+          "fraction": 0.014343,
+          "historical": {
+            "squared_share": 0.533311,
+            "abs_share": 0.179494
+          },
+          "outcome_only": {
+            "squared_share": 0.392979,
+            "abs_share": 0.140689
+          }
+        },
+        "30": {
+          "positions": 2634,
+          "fraction": 0.026794,
+          "historical": {
+            "squared_share": 0.648638,
+            "abs_share": 0.254887
+          },
+          "outcome_only": {
+            "squared_share": 0.52841,
+            "abs_share": 0.2123
+          }
+        }
+      }
+    },
+    {
+      "cache": {
+        "path": "learn_audit/mature48802.npz",
+        "sha256": "6d833be99e7217d46efb77be0e180737b7ab9eb57ba641e0736a93bcb134c60c"
+      },
+      "sidecar": {
+        "path": "v5_h512_142b/v5-142b-ema.bin.json",
+        "sha256": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f"
+      },
+      "weights_sha256": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+      "complete_games": 44,
+      "seat_decisions": 98304,
+      "terminal_seats_at_bootstrap": 0,
+      "nonterminal_paid_seats": 11,
+      "one_before_end_seats": 11,
+      "nonterminal_paid_worlds": 8,
+      "one_before_end_worlds": 8,
+      "complete_mc_seat_decisions": 97972,
+      "historical_mc_ev": 0.221617,
+      "raw_adv_cosine": 0.923443,
+      "terminal_windows": {
+        "15": {
+          "positions": 1312,
+          "fraction": 0.013346,
+          "historical": {
+            "squared_share": 0.564061,
+            "abs_share": 0.182367
+          },
+          "outcome_only": {
+            "squared_share": 0.391836,
+            "abs_share": 0.138649
+          }
+        },
+        "30": {
+          "positions": 2556,
+          "fraction": 0.026001,
+          "historical": {
+            "squared_share": 0.648739,
+            "abs_share": 0.253
+          },
+          "outcome_only": {
+            "squared_share": 0.484675,
+            "abs_share": 0.202302
+          }
+        }
+      }
+    }
+  ]
+}
