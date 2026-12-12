@@ -214,15 +214,42 @@ public static class RlAgentCatalog
         return seat;
     }
 
+    // A no-picker launch has no saved choices. Never silently substitute
+    // Random or the shim default for a malformed or unsupported fixed kit.
+    public static bool TryLaunchKit(string spec, int[] own, string text, NamedSpriteList catalog, out Seat seat)
+    {
+        seat = null;
+        if (string.IsNullOrEmpty(text)) return true;
+        var bot = new Bot { Path = spec, Spec = spec };
+        bot.Kits.Add(own);
+        if (spec.EndsWith(".bin")) SidecarPool(bot);
+        bool Valid(int id) => id > 1 && id < catalog.sprites.Count && catalog.sprites[id].associatedGameObject != null;
+        if (text == "random") {
+            if (!bot.AnyKit || !bot.Pool.TrueForAll(Valid)) return false;
+            seat = new Seat { Bot = bot };
+            return true;
+        }
+        var kit = Triple(text);
+        if (kit == null || !Array.TrueForAll(kit, Valid) || !Allowed(bot, kit)) return false;
+        seat = new Seat { Bot = bot, Kit = kit };
+        return true;
+    }
+
     private static int[] ParseKit(Bot bot, string text)
     {
         if (!bot.CanRandomize) return bot.Kits.Count > 0 ? (int[])bot.Kits[0].Clone() : null;
         if (string.IsNullOrEmpty(text) || text == "random") return null;
-        string[] parts = text.Replace(" ", "").Split(',');
+        var kit = Triple(text);
+        return kit != null && Allowed(bot, kit) ? kit : null;
+    }
+
+    private static int[] Triple(string text)
+    {
+        string[] parts = text.Split(',');
         if (parts.Length != 3) return null;
         var kit = new int[3];
         for (int i = 0; i < 3; i++) if (!int.TryParse(parts[i], out kit[i])) return null;
-        return Allowed(bot, kit) ? kit : null;
+        return kit;
     }
 
     // A kit this bot may be seated with: one of its set, or three of its pool.

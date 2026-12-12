@@ -13,7 +13,7 @@
 # (rsynced from the PowerSpec, with ratings) is kept instead. Bots whose
 # checkpoint is not on this Mac are hidden. A spec (and --kit) preselects;
 # --no-picker is the old fixed-agent mode (the spec, else default-agent, else
-# mixed-v2-hard).
+# mixed-v2-hard). --kit then fixes the order, or draws from the pool for random.
 #
 # A .roster (Tools/rating_roster.py) draws a different member per round; the
 # shim logs the draws and play_vs_agent_results.py attributes each round.
@@ -30,7 +30,7 @@
 # need the q32 shadow sim, libbopl_sim_q32.dylib, beside the shim: built here
 # by `make agent-shadow-lib-mac` (cargo build --release --features q32) when
 # native/Cargo.toml is present, else taken from native/artifacts/rl.
-set -u
+set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 APP=${BOPL_APP:-$ROOT/Builds/macOS/BoplBattle.app}
 GAME=$APP/Contents/MacOS/BoplBattle
@@ -46,8 +46,8 @@ while [ $# -gt 0 ]; do
     --seat) SEAT=${2:?--seat requires 1, 2 or random}; shift 2 ;;
     --seed) SEED=$2; shift 2 ;;
     --maps) MAPS=$2; shift 2 ;;
-    --kit) KIT=$2; shift 2 ;;
-    --no-picker) PICKER=0; shift ;;   # RL map indices the rotation may draw (0,1,2,3,4), or training | held-out | all (native/data/map-set.json)
+    --kit) KIT=${2:?--kit requires a,b,c or random}; shift 2 ;;
+    --no-picker) PICKER=0; shift ;;
     -h|--help) sed -n 2,27p "$0"; exit 0 ;;
     *) AGENT=$1; shift ;;
   esac
@@ -70,22 +70,40 @@ case "$AGENT" in
 esac
 [ -x "$GAME" ] || { echo "no build at $GAME (just sync-mac && just build-mac on the PowerSpec)" >&2; exit 2; }
 # `open` would only focus a running copy; a second exec'd instance would fight over the save dir.
-if pgrep -x BoplBattle >/dev/null; then echo "BoplBattle is already running; quit it first" >&2; exit 3; fi
+if pgrep -x BoplBattle >/dev/null; then
+  echo "BoplBattle is already running; quit it first" >&2; exit 3
+else
+  [ "$?" = 1 ] || { echo "could not check for a running game" >&2; exit 3; }
+fi
 
-make -C "$ROOT" agent-mac >/dev/null || [ -f "$LIB" ] || { echo "could not build libbopl_agent.dylib" >&2; exit 2; }
-mkdir -p "$APP/Contents/Plugins"
-cp -f "$LIB" "$APP/Contents/Plugins/libbopl_agent.dylib"
-codesign -s - -f "$APP/Contents/Plugins/libbopl_agent.dylib" 2>/dev/null
+# Never substitute an old shim for a failed build. Prepare and verify all
+# signatures before replacing either installed file (atomic per plugin).
+PLUGINS=$APP/Contents/Plugins
+SIM=""
+make -B -C "$ROOT" agent-mac >/dev/null
 if [ "${BOPL_AGENT_SHADOW:-}" = 1 ] || [ -n "${BOPL_AGENT_SEARCH:-}" ]; then
   SIM=$ROOT/native/artifacts/rl/libbopl_sim_q32.dylib
   if [ -f "$ROOT/native/Cargo.toml" ]; then
-    make -C "$ROOT" agent-shadow-lib-mac >/dev/null || { echo "could not build the q32 shadow sim (cargo build --release --features q32)" >&2; exit 2; }
+    make -C "$ROOT" agent-shadow-lib-mac >/dev/null
   fi
-  [ -f "$SIM" ] || { echo "no q32 shadow sim at $SIM (sync native/ and run make agent-shadow-lib-mac; docs/INGAME_SEARCH.md)" >&2; exit 2; }
-  cp -f "$SIM" "$APP/Contents/Plugins/libbopl_sim_q32.dylib"
-  codesign -s - -f "$APP/Contents/Plugins/libbopl_sim_q32.dylib" 2>/dev/null
 fi
-export DYLD_LIBRARY_PATH="$APP/Contents/Plugins${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+mkdir -p "$PLUGINS"
+STAGE=$(mktemp -d "$PLUGINS/.install.XXXXXXXX")
+trap 'rm -rf "$STAGE"' EXIT
+stage_plugin() {
+  local dest="$STAGE/${1##*/}"
+  [ -s "$1" ] || { echo "missing or empty plugin: $1" >&2; exit 2; }
+  [ ! -d "$PLUGINS/${1##*/}" ] || { echo "invalid plugin destination" >&2; exit 2; }
+  cp "$1" "$dest"
+  codesign -s - -f "$dest"
+  codesign --verify "$dest"
+}
+stage_plugin "$LIB"
+if [ -n "$SIM" ]; then stage_plugin "$SIM"; fi
+mv -f "$STAGE"/*.dylib "$PLUGINS/"
+rmdir "$STAGE"
+trap - EXIT
+export DYLD_LIBRARY_PATH="$PLUGINS${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
 
 mkdir -p "$HUMAN"
 SESSION=$(date +%Y%m%d-%H%M%S)
@@ -142,7 +160,15 @@ ENVARGS=(--env "BOPL_AGENT_SEED=$BOPL_AGENT_SEED"
 [ -n "$CATALOG" ] && ENVARGS+=(--env "BOPL_AGENT_CATALOG=$CATALOG" --env "BOPL_AGENT_ROOT=$ROOT")
 [ -n "${BOPL_AGENT_SHADOW:-}" ] && ENVARGS+=(--env "BOPL_AGENT_SHADOW=$BOPL_AGENT_SHADOW")
 [ -n "${BOPL_AGENT_SEARCH:-}" ] && ENVARGS+=(--env "BOPL_AGENT_SEARCH=$BOPL_AGENT_SEARCH")
+# Hash the signed copies, not the compiler output. A failed launch must
+# not archive a previous run's Player.log or consume a stale results file.
+ARCHIVE=("$PYTHON" "$ROOT/Tools/play_vs_agent_results.py" "$RESULTS" --game "$GAME"
+         --library "$PLUGINS/${LIB##*/}" --out "$HUMAN" --player-log "$PLAYER_LOG" --roster-log "$ROSTER_LOG")
+[ -n "$SIM" ] && ARCHIVE+=(--shadow-library "$PLUGINS/${SIM##*/}")
+[ -n "$AGENT" ] && ARCHIVE+=(--agent "$AGENT")
+[ -n "$SEAT" ] && ARCHIVE+=(--seat "$SEAT")
+[ -n "$CATALOG" ] && ARCHIVE+=(--catalog "$CATALOG")
+[ -n "$KIT" ] && [ "$PICKER" = 0 ] && ARCHIVE+=(--kit "$KIT")
+"${ARCHIVE[@]}" --freeze-launch
 open -W -n -a "$APP" "${ENVARGS[@]}"
-STATUS=$?
-"$PYTHON" "$ROOT/Tools/play_vs_agent_results.py" "$RESULTS" ${AGENT:+--agent "$AGENT"} --game "$GAME" --library "$LIB" --out "$HUMAN" ${SEAT:+--seat "$SEAT"} --player-log "$PLAYER_LOG" --roster-log "$ROSTER_LOG"
-exit $STATUS
+"${ARCHIVE[@]}" --verify-launch

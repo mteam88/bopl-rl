@@ -17,7 +17,7 @@ MODEL = ART / 'renew_ab/direct_12401/checkpoints/policy-032768000.bin'
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / 'Tools'), str(ROOT / 'eval'), str(ROOT)]
 os.environ.update(OPENBLAS_NUM_THREADS='1', CUDA_VISIBLE_DEVICES='', BOPL_RL_BACKEND='rust', BOPL_RL_FORM_BODY='1')
-from play_vs_agent_results import seat_verified, sha256
+from play_vs_agent_results import seat_verified, kit_verified, parse_kit, sha256
 from replay_data import ReplayWorld, decode
 
 
@@ -79,7 +79,7 @@ def build(tmp):
     shutil.copy2(ROOT / 'native/target-q32/release/libbopl_sim.so', plugins / 'libbopl_sim_q32.so')
 
 
-def run(tmp, model, seat, device, control=False):
+def run(tmp, model, seat, device, control, kit):
     linux = tmp / 'Linux'
     plugins = linux / 'BoplBattle_Data/Plugins/x86_64'
     d = tmp / f'{seat}-{device}-{int(control)}'
@@ -99,13 +99,15 @@ def run(tmp, model, seat, device, control=False):
                XDG_RUNTIME_DIR=str(d), PROBE_DEVICE=device, BOPL_AGENT=str(policy), BOPL_AGENT_SEED='1234', BOPL_AGENT_SEAT=str(seat),
                BOPL_AGENT_SHADOW='1', BOPL_AGENT_RESULTS=str(d / 'results.jsonl'), BOPL_DEMOLOG='1',
                PROBE_TRACE=str(d / 'trace'))
+    if kit:
+        env['BOPL_AGENT_KIT'] = kit
     with (d / 'stdout').open('w') as out:
-        subprocess.run(['timeout', '-k', '3', '45', './BoplBattle.x86_64', '-batchmode', '-nographics', '-noaudio',
+        subprocess.run(['timeout', '-k', '3', '150', './BoplBattle.x86_64', '-batchmode', '-nographics', '-noaudio',
                         '-job-worker-count', '1', '-logFile', str(d / 'Player.log')],
                        env=env, cwd=linux, stdout=out, stderr=subprocess.STDOUT, check=True)
 
 
-def verify(tmp, model, sim, seat, device, control):
+def verify(tmp, model, sim, seat, device, control, kit):
     d = tmp / f'{seat}-{device}-{int(control)}'
     g = json.loads((d / 'results.jsonl').read_text())
     log = (d / 'Player.log').read_text()
@@ -124,7 +126,8 @@ def verify(tmp, model, sim, seat, device, control):
     assert g['shadow'] == 'ended' and g['shadow_compared'] == n + 1
     agent, = g['agents']
     assert not agent['failed'] and agent['player'] == seat and agent['index'] == b
-    assert agent['team'] == g['players'][b]['team'] and agent['kit'] == [2, 4, 14]
+    assert agent['team'] == g['players'][b]['team']
+    assert kit_verified(g, kit) if kit else agent['kit'] == [2, 4, 14]
     assert agent['policy_clock'] == {'observation_delay_ticks': delay, 'repeat': 4}
     assert agent['decisions'] == g['decisions'] == g['timing']['bridge_decision_ticks'] == (n + 3) // 4
     spawns = re.findall(r'^SPAWNLOG P(\d+) team (\d+) spawn#(\d+) at \(([^,]+),([^)]+)\)', log, re.M)
@@ -140,7 +143,7 @@ def verify(tmp, model, sim, seat, device, control):
     for i, (player, replay) in enumerate(zip(g['players'], m['players'])):
         assert all(player[k] == replay[k] for k in ('id', 'team', 'keyboard', 'abilities'))
         assert player['team'] == (1, 5)[i] and player['keyboard'] == (i != b and device == 'keyboard')
-        assert player['abilities'] == ([2, 4, 14] if i == b else [4, 14, 2]) and replay['color'] == int(i == b)
+        assert player['abilities'] == (agent['kit'] if i == b else [4, 14, 2]) and replay['color'] == int(i == b)
     assert not inputs['delay'].any() and not inputs['buttons'][:240].any() and not inputs['angle'][:240].any()
     human = inputs[240:, 1-b]
     if device == 'keyboard':
@@ -174,6 +177,7 @@ def main():
     if not __debug__:
         raise RuntimeError('Assertions must be enabled')
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--kit', type=parse_kit, help='exercise a no-picker kit override')
     parser.add_argument('--verify', type=Path, metavar='DIR', help='recheck a trusted previous run (loads its q32 library)')
     parser.add_argument('--model', type=Path, default=MODEL, help='zero-delay single-slot renewable .bin with .bin.json')
     args = parser.parse_args()
@@ -197,8 +201,11 @@ def main():
     results = []
     for leg in legs:
         if not args.verify:
-            run(tmp, model, *leg)
-        results.append(verify(tmp, model, sim, *leg))
+            run(tmp, model, *leg, args.kit)
+        row = verify(tmp, model, sim, *leg, args.kit)
+        if args.kit:
+            row['kit_request'] = args.kit
+        results.append(row)
     print(json.dumps(dict(synthetic=True, world_seed=25117179, sampler_seed=1234, map=0, warmup_ticks=240, repeat=4,
                           weights_sha256=sha256(model), sidecar_sha256=sha256(side), sim_sha256=sha256(sim),
                           instrumented_shim_sha256=sha256(plugins / 'libbopl_agent.so'),

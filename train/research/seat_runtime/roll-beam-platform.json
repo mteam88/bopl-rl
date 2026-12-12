@@ -1,0 +1,135 @@
+{
+  "synthetic": true,
+  "world_seed": 25117179,
+  "sampler_seed": 1234,
+  "map": 0,
+  "warmup_ticks": 240,
+  "repeat": 4,
+  "weights_sha256": "51622122e4b6bf7bfdbd7f8c2c77515c5a01b4ddeebb7958b6223a2f209689fe",
+  "sidecar_sha256": "b4330480f2d9913d517a518d5a9548c60340806a001aacfa800dbda4696c82b2",
+  "sim_sha256": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+  "instrumented_shim_sha256": "e5b6114f2a2348a0979602f2f61c3a2f6a91c868b312837cc6c8c13588268af5",
+  "instrumented_assembly_sha256": "72857fc13f5333f33e65fe0a83080ad31ca2cc659c8363dd8d90bd83a4b7b5bb",
+  "legs": [
+    {
+      "bot_seat": 1,
+      "synthetic_device": "keyboard",
+      "delay_ticks": 0,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "packets": 7148,
+      "decisions": 1787,
+      "shadow_compared": 7149,
+      "endpoint_match": true,
+      "spawn": 0,
+      "bot_xy": [
+        -14.37871,
+        8.850175
+      ],
+      "trace_sha256": "99d4d91a6111d4e516623e61858d0c60dd6ff868d0721d47bc2661d8ea7a21ae",
+      "replay_sha256": "76ad90c62bcf1b5b338939ffc449b164775b592a1f3e5bb8d3d17ee717ba4678",
+      "kit_request": "16,28,14"
+    },
+    {
+      "bot_seat": 2,
+      "synthetic_device": "keyboard",
+      "delay_ticks": 0,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "packets": 7360,
+      "decisions": 1840,
+      "shadow_compared": 7361,
+      "endpoint_match": true,
+      "spawn": 1,
+      "bot_xy": [
+        12.72236,
+        8.658801
+      ],
+      "trace_sha256": "74bde28d7b849ed61ac5cc864106a87e5ea4a2bfb3905e208b78fc472f14676d",
+      "replay_sha256": "15c0dfd41bda668635bcafbed39e721d98b49a590ca3ec3ff96a83f7de376669",
+      "kit_request": "16,28,14"
+    },
+    {
+      "bot_seat": 1,
+      "synthetic_device": "pad",
+      "delay_ticks": 0,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "packets": 7148,
+      "decisions": 1787,
+      "shadow_compared": 7149,
+      "endpoint_match": true,
+      "spawn": 0,
+      "bot_xy": [
+        -14.37871,
+        8.850175
+      ],
+      "trace_sha256": "99d4d91a6111d4e516623e61858d0c60dd6ff868d0721d47bc2661d8ea7a21ae",
+      "replay_sha256": "20c7abf81c5e9248e3d3a49e22cd39eae510881477a3d2f054ec25073f69dd3c",
+      "kit_request": "16,28,14"
+    },
+    {
+      "bot_seat": 2,
+      "synthetic_device": "pad",
+      "delay_ticks": 0,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "packets": 7360,
+      "decisions": 1840,
+      "shadow_compared": 7361,
+      "endpoint_match": true,
+      "spawn": 1,
+      "bot_xy": [
+        12.72236,
+        8.658801
+      ],
+      "trace_sha256": "74bde28d7b849ed61ac5cc864106a87e5ea4a2bfb3905e208b78fc472f14676d",
+      "replay_sha256": "7407edad74a21127ccac86e2d17703ad88f9092b259f0571919f34e61616a66f",
+      "kit_request": "16,28,14"
+    },
+    {
+      "bot_seat": 2,
+      "synthetic_device": "pad",
+      "delay_ticks": 9,
+      "first_encoder_ticks": [
+        0,
+        0,
+        0,
+        3,
+        7
+      ],
+      "packets": 3426,
+      "decisions": 857,
+      "shadow_compared": 3427,
+      "endpoint_match": true,
+      "spawn": 1,
+      "bot_xy": [
+        12.72236,
+        8.658801
+      ],
+      "trace_sha256": "8d7f163917163a8286f3623944f5e2c2002ffcc0f4b4af6e723d063e49b292a1",
+      "replay_sha256": "172b72d3d37721c900918fd29f787738d226b22f354f741288e5a4b659942ed7",
+      "kit_request": "16,28,14"
+    }
+  ]
+}

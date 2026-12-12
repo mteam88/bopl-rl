@@ -84,12 +84,103 @@ def seat_verified(record, request):
             and all(isinstance(p.get('team'), int) for p in roster) and roster[0]['team'] < roster[1]['team'])
 
 
+def parse_kit(text):
+    if not text or text == 'random':
+        return text
+    values = [int(x) for x in text.split(',') if x.strip().isascii() and x.strip().isdecimal()]
+    if len(text.split(',')) != 3 or len(values) != 3 or min(values) < 2 or max(values) > 38:
+        raise ValueError('expected three concrete ability IDs (2..38) or random')
+    return ','.join(map(str, values))
+
+
+def kit_verified(record, request):
+    if not request:
+        return None
+    bots = record.get('agents') or []
+    players = [p for p in record.get('players', []) if p.get('agent')]
+    kit = record.get('kit')
+    return (len(bots) == len(players) == 1 and record.get('bots') == 1
+            and type(record.get('agent_player')) is int
+            and bots[0].get('player') == players[0].get('id') == record.get('agent_player')
+            and bots[0].get('kit_choice') == record.get('kit_choice') == request
+            and isinstance(kit, list) and len(kit) == 3 and all(type(x) is int and 2 <= x <= 38 for x in kit)
+            and bots[0].get('kit') == kit == players[0].get('abilities')
+            and (request == 'random' or ','.join(map(str, kit)) == request))
+
+
+def fixed_policy_verified(record, manifest):
+    """Bind the bridge's own log to an explicit fixed-seat, no-picker checkpoint."""
+    if not manifest or not manifest['seat'] or 'catalog' in manifest['files'] or 'model' not in manifest['files']:
+        return None
+    bots = record.get('agents') or []
+    expected = 'policy:' + manifest['files']['model']['sha256']
+    return (len(bots) == 1 and bots[0].get('agent_id') == record.get('agent_id') == expected
+            and bots[0].get('agent') == record.get('agent') == manifest['agent']
+            and bots[0].get('player') == record.get('agent_player')
+            and bots[0].get('index') == record.get('agent_index')
+            and bots[0].get('policy_clock') == {'observation_delay_ticks': 0, 'repeat': 4})
+
+
+def assembly_path(game):
+    if game.parent.name == 'MacOS':
+        return game.parent.parent / 'Resources/Data/Managed/Assembly-CSharp.dll'
+    return game.parent / 'BoplBattle_Data/Managed/Assembly-CSharp.dll'
+
+
+def launch_inputs(args):
+    # File provenance, not a claim about dynamic loading or the in-game picker.
+    files = dict(game=args.game, assembly=assembly_path(args.game), library=args.library,
+                 shadow_library=args.shadow_library, catalog=args.catalog)
+    if args.agent and args.agent.endswith('.bin'):
+        files.update(model=Path(args.agent), sidecar=Path(args.agent + '.json'))
+    elif args.agent and args.agent.endswith('.roster'):
+        files['roster'] = Path(args.agent)
+    return {k: {'path': str(f), 'sha256': sha256(f)} for k, f in files.items() if f is not None}
+
+
+def log_stamp(path):
+    if not path or not path.is_file():
+        return None
+    st = path.stat()
+    return [st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size]
+
+
+def freeze_launch(args, manifest):
+    if args.results.exists() or (args.roster_log and args.roster_log.exists()):
+        raise FileExistsError('session files already exist')
+    files = launch_inputs(args)
+    if 'model' in files and args.catalog is None and (args.seat or args.kit):
+        meta = json.loads(Path(files['sidecar']['path']).read_text())
+        if args.kit:
+            cfg = meta.get('config', {}).get('loadouts', {})
+            if cfg.get('mode') == 'pool':
+                pool = {x for x in cfg['pool'] if 2 <= x <= 38}
+                if not pool or (args.kit != 'random' and not set(map(int, args.kit.split(','))) <= pool):
+                    raise ValueError('unsupported checkpoint kit')
+    if args.seat and 'model' in files and args.catalog is None:
+        if meta.get('weights_sha256') != files['model']['sha256']:
+            raise ValueError('fixed duel checkpoint SHA-256 mismatch')
+        for k in ('learner_delay_ticks', 'observation_delay_ticks'):
+            v = meta.get('config', {}).get(k)
+            if type(v) is not int or v != 0:
+                raise ValueError(f'fixed duel requires explicit {k}=0')
+    with manifest.open('x') as f:
+        json.dump(dict(files=files, previous_log=log_stamp(args.player_log),
+                       agent=args.agent, seat=args.seat, kit=args.kit), f, indent=2, sort_keys=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('results', type=Path, help='BOPL_AGENT_RESULTS file of the session')
     parser.add_argument('--agent', help='the session spec, for records without their own (older builds)')
     parser.add_argument('--game', type=Path, required=True)
     parser.add_argument('--library', type=Path, required=True)
+    parser.add_argument('--kit', type=parse_kit, help='expected no-picker bot kit')
+    parser.add_argument('--shadow-library', type=Path)
+    parser.add_argument('--catalog', type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--freeze-launch', action='store_true', help='record installed files before opening the game')
+    mode.add_argument('--verify-launch', action='store_true', help='require the same files before archiving')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--seat', choices=('1', '2', 'random'), help='expected BOPL_AGENT_SEAT for the session')
     parser.add_argument('--player-log', type=Path)
@@ -97,10 +188,24 @@ def main():
     args = parser.parse_args()
     session = args.results.stem.replace('.session-', '')
     out = args.out
+    manifest = out / f'{session}-launch.json'
+    before = launch_sha = None
+    if args.freeze_launch:
+        out.mkdir(parents=True, exist_ok=True)
+        freeze_launch(args, manifest)
+        return 0
+    if args.verify_launch:
+        before = json.loads(manifest.read_text())
+        launch_sha = sha256(manifest)
+        if before['previous_log'] == log_stamp(args.player_log):
+            args.player_log = None  # no new log; never relabel the previous session
     # Keep starts and aborts even if no terminal row ever reached the archive.
     if args.player_log and args.player_log.exists():
         out.mkdir(parents=True, exist_ok=True)
         shutil.copy2(args.player_log, out / f'{session}-Player.log')
+    if args.verify_launch and (before['files'] != launch_inputs(args) or before['agent'] != args.agent
+                               or before['seat'] != args.seat or before.get('kit') != args.kit):
+        raise ValueError('launch inputs changed; leaving raw session unmerged')
     if not args.results.exists():
         print('no rounds were played (no results file)', file=sys.stderr)
         return 0
@@ -143,9 +248,8 @@ def main():
         return path, shas.get(path)
 
     game_sha = sha256(args.game) if args.game.exists() else None
-    assembly = args.game.parent / 'BoplBattle_Data/Managed/Assembly-CSharp.dll'
-    if args.game.parent.name == 'MacOS':
-        assembly = args.game.parent.parent / 'Resources/Data/Managed/Assembly-CSharp.dll'
+    assembly = assembly_path(args.game)
+    shadow_sha = sha256(args.shadow_library) if args.shadow_library else None
     assembly_sha = sha256(assembly) if assembly.exists() else None
     library_sha = sha256(args.library) if args.library.exists() else None
     written = 0
@@ -183,6 +287,12 @@ def main():
                 shas[sidecar] = sha256(sidecar) if sidecar.exists() else None
             requested = args.seat or record.get('seat_request')
             verified = seat_verified(record, requested)
+            policy_ok = fixed_policy_verified(record, before)
+            if policy_ok is False:
+                print(f"round {record.get('round')}: fixed checkpoint or clock unverified", file=sys.stderr)
+            kit_ok = kit_verified(record, args.kit)
+            if kit_ok is False:
+                print(f"round {record.get('round')}: bot kit {args.kit} unverified; check build and roster", file=sys.stderr)
             if verified is False:
                 print(f"round {record.get('round')}: bot seat {requested} unverified; check build and roster", file=sys.stderr)
             level = record.get('level')
@@ -196,6 +306,7 @@ def main():
                                               'observed_sudden_death', 'game_ended', 'hitstop_clock', 'timing', 'shadow', 'shadow_compared', 'shadow_report', 'search')},
                 'roster': spec_of(record) if spec_of(record).endswith('.roster') else None,
                 'bot': record.get('bot'), 'bot_kind': record.get('bot_kind'), 'bot_rating': record.get('bot_rating'),
+                'kit_expected': args.kit, 'kit_verified': kit_ok, 'fixed_policy_verified': policy_ok,
                 'kit_choice': record.get('kit_choice'), 'agent_kit': record.get('kit'),
                 'agent_index': record.get('agent_index'), 'agent_player': record.get('agent_player'),
                 'bots': record.get('bots', len(agents)), 'agents': record.get('agents'),
@@ -207,6 +318,8 @@ def main():
                 'replay': str(replay_copy) if replay_copy else None, 'replay_sha256': replay_sha, 'replay_source': replay_source,
                 'game': str(args.game), 'game_sha256': game_sha, 'assembly_sha256': assembly_sha,
                 'library': str(args.library), 'library_sha256': library_sha,
+                'shadow_library': str(args.shadow_library) if args.shadow_library else None,
+                'shadow_library_sha256': shadow_sha, 'launch_manifest_sha256': launch_sha,
                 'source_hash': record.get('source_hash'), 'catalog_hash': record.get('catalog_hash'),
                 'failed': record.get('failed', False), 'round': record.get('round'), 'session': session,
                 'time': record.get('time'),

@@ -107,7 +107,7 @@ public static class RlAgent
     {
         public IntPtr Handle;
         public string Id = "", Spec, KitChoice;
-        public RlAgentCatalog.Seat Seat;     // null: BOPL_AGENT without the catalog
+        public RlAgentCatalog.Seat Seat;     // null: no catalog and no kit override
         public int[] Abilities;              // the shim's loadout; the kit played is Kit
         public int[] Kit;
         public Player Player;
@@ -330,6 +330,15 @@ public static class RlAgent
             seats.RemoveAt(failed);
         }
         if (agents.Count == 0) return;
+        if (!RlAgentCatalog.Present) {
+            var agent = agents[0];
+            string requested = Environment.GetEnvironmentVariable("BOPL_AGENT_KIT");
+            if (!RlAgentCatalog.TryLaunchKit(agent.Spec, agent.Abilities, requested, catalog, out agent.Seat)) {
+                Debug.LogError("BOPL_AGENT_KIT: invalid or unsupported kit " + requested + " for " + agent.Spec);
+                CloseAll();
+                return;
+            }
+        }
         OpenShadow();
         AttachSearch();
         abilityCatalog = catalog;
@@ -352,7 +361,7 @@ public static class RlAgent
                 duelSeats.Insert(list, agent.Player, duelSeat);
                 Debug.Log("BOPL_AGENT_SEAT: match " + duelSeats.Matches + " request " + seatRequest + " bot P" + duelSeat + " base seed " + baseSeed);
             }
-            Debug.Log("BOPL_AGENT: " + agent.Id + (agent.Seat == null ? "" : " (" + agent.Seat.Bot.Id + ", kit " + agent.KitChoice + ")") + " joins as player "
+            Debug.Log("BOPL_AGENT: " + agent.Id + (agent.Seat == null ? "" : " (" + (agent.Seat.Bot.Id == null ? "" : agent.Seat.Bot.Id + ", ") + "kit " + agent.KitChoice + ")") + " joins as player "
                       + agent.Player.Id + " (team " + agent.Player.Team + ", abilities " + string.Join(",", agent.Kit) + "), base seed " + baseSeed);
         }
     }

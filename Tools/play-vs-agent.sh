@@ -20,7 +20,7 @@
 # choice, and starts on the newest league main on a random kit. A spec on the
 # command line (and --kit) preselects instead. --no-picker is the old fixed-agent
 # mode: the spec, else $BOPL_AGENT_DEFAULT, else native/artifacts/rl/human/
-# default-agent, else mixed-v2-hard, on its own training kit. When the game
+# default-agent, else mixed-v2-hard, on its own kit unless --kit overrides it. When the game
 # exits, every round's auto-saved replay is copied to native/artifacts/rl/human/
 # and a result row (with every bot and kit of that round) is appended to
 # native/artifacts/rl/human/games.jsonl (Tools/play_vs_agent_results.py).
@@ -45,7 +45,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --seat) SEAT=${2:?--seat requires 1, 2 or random}; shift 2 ;;
     --seed) SEED=$2; shift 2 ;;
-    --kit) KIT=$2; shift 2 ;;
+    --kit) KIT=${2:?--kit requires a,b,c or random}; shift 2 ;;
     --no-picker) PICKER=0; shift ;;
     --headless) HEADLESS=":94"; if [ $# -gt 1 ] && [[ "$2" == :* ]]; then HEADLESS=$2; shift; fi; shift ;;
     --install-desktop) INSTALL=1; shift ;;
@@ -148,5 +148,7 @@ fi
 wait "$GPID"
 STATUS=$?
 [ -n "$HEADLESS" ] && { kill "${XVFB:-0}" 2>/dev/null; pkill -f "Xvfb $HEADLESS" 2>/dev/null; }
-"$PYTHON" "$ROOT/Tools/play_vs_agent_results.py" "$RESULTS" ${AGENT:+--agent "$AGENT"} --game "$GAME" --library "$LIB" --out "$HUMAN" ${SEAT:+--seat "$SEAT"} --player-log "$PLAYER_LOG" --roster-log "$ROSTER_LOG"
+EXPECTED_KIT=""
+[ -n "$KIT" ] && [ "$PICKER" = 0 ] && EXPECTED_KIT=$KIT
+"$PYTHON" "$ROOT/Tools/play_vs_agent_results.py" "$RESULTS" ${AGENT:+--agent "$AGENT"} ${EXPECTED_KIT:+--kit "$EXPECTED_KIT"} --game "$GAME" --library "$LIB" --out "$HUMAN" ${SEAT:+--seat "$SEAT"} --player-log "$PLAYER_LOG" --roster-log "$ROSTER_LOG"
 exit $STATUS
