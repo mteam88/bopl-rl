@@ -4,7 +4,7 @@
 #
 #   Tools/play-vs-agent.sh                      # pick the opponent in the game
 #   Tools/play-vs-agent.sh <policy-*.bin | mixed-v2-hard | ... | <name>.roster> [--kit a,b,c|random]
-#                          [--seed N] [--headless [:DISPLAY]] [--no-picker]
+#                          [--seed N] [--seat 1|2|random] [--headless [:DISPLAY]] [--no-picker]
 #   Tools/play-vs-agent.sh --install-desktop    # desktop entry next to bopl-battle.desktop
 #
 # Launches this checkout's Linux build (Builds/Linux) the Sunshine/Moonlight-safe
@@ -40,8 +40,10 @@ REPLAYS="$HOME/.config/unity3d/Johan Gronvall/BoplBattle/replays"
 PLAYER_LOG="$HOME/.config/unity3d/Johan Gronvall/BoplBattle/Player.log"
 
 AGENT=""; KIT=""; SEED=""; HEADLESS=""; INSTALL=0; PICKER=1
+SEAT=${BOPL_AGENT_SEAT:-}
 while [ $# -gt 0 ]; do
   case "$1" in
+    --seat) SEAT=${2:?--seat requires 1, 2 or random}; shift 2 ;;
     --seed) SEED=$2; shift 2 ;;
     --kit) KIT=$2; shift 2 ;;
     --no-picker) PICKER=0; shift ;;
@@ -51,6 +53,11 @@ while [ $# -gt 0 ]; do
     *) AGENT=$1; shift ;;
   esac
 done
+case "$SEAT" in
+  '') ;;
+  1|2|random) export BOPL_AGENT_SEAT=$SEAT ;;
+  *) echo "--seat must be 1, 2 or random (opposed local 1v1 only)" >&2; exit 2 ;;
+esac
 
 if [ $INSTALL = 1 ]; then
   mkdir -p "$HOME/.local/share/applications"
@@ -107,7 +114,7 @@ if [ $PICKER = 1 ]; then
   "$PYTHON" "$ROOT/Tools/bot_catalog.py" --out "$CATALOG" || [ -f "$CATALOG" ] || { echo "no bot catalog" >&2; exit 2; }
   export BOPL_AGENT_CATALOG=$CATALOG BOPL_AGENT_ROOT=$ROOT
 fi
-echo "agent ${AGENT:-chosen in the game}${KIT:+ kit $KIT}  seed $SEED  results $RESULTS"
+echo "agent ${AGENT:-chosen in the game}${KIT:+ kit $KIT}  seed $SEED${SEAT:+ bot seat $SEAT}  results $RESULTS"
 [ -n "$AGENT" ] && echo "$AGENT" > "$HUMAN/last-agent"
 
 if [ -n "$HEADLESS" ]; then
@@ -141,5 +148,5 @@ fi
 wait "$GPID"
 STATUS=$?
 [ -n "$HEADLESS" ] && { kill "${XVFB:-0}" 2>/dev/null; pkill -f "Xvfb $HEADLESS" 2>/dev/null; }
-"$PYTHON" "$ROOT/Tools/play_vs_agent_results.py" "$RESULTS" ${AGENT:+--agent "$AGENT"} --game "$GAME" --library "$LIB" --out "$HUMAN" --player-log "$PLAYER_LOG" --roster-log "$ROSTER_LOG"
+"$PYTHON" "$ROOT/Tools/play_vs_agent_results.py" "$RESULTS" ${AGENT:+--agent "$AGENT"} --game "$GAME" --library "$LIB" --out "$HUMAN" ${SEAT:+--seat "$SEAT"} --player-log "$PLAYER_LOG" --roster-log "$ROSTER_LOG"
 exit $STATUS

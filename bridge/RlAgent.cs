@@ -77,6 +77,8 @@ public static class RlAgent
     [DllImport(Library)] private static extern int bopl_agent_ability(IntPtr agent, int slot);
     [DllImport(Library)] private static extern int bopl_agent_warmup_ticks(IntPtr agent);
     [DllImport(Library)] private static extern int bopl_agent_max_episode_ticks(IntPtr agent);
+    [DllImport(Library)] private static extern int bopl_agent_observation_delay(IntPtr agent);
+    [DllImport(Library)] private static extern int bopl_agent_repeat(IntPtr agent);
     [DllImport(Library)] private static extern int bopl_agent_decisions(IntPtr agent);
     [DllImport(Library)] private static extern IntPtr bopl_agent_id(IntPtr agent);
     [DllImport(Library)] private static extern IntPtr bopl_shadow_open([MarshalAs(UnmanagedType.LPStr)] string library, byte[] error, UIntPtr capacity);
@@ -100,7 +102,7 @@ public static class RlAgent
     public static bool Enabled => RlAgentCatalog.Present || !string.IsNullOrEmpty(envSpec);
     private static readonly string resultsPath = Environment.GetEnvironmentVariable("BOPL_AGENT_RESULTS");
 
-    // One per AI player of the match, in PlayerList order (they join after the humans).
+    // One per AI player of the match, in PlayerList order (normally after humans).
     private sealed class Agent
     {
         public IntPtr Handle;
@@ -117,6 +119,9 @@ public static class RlAgent
     // The first agent's handle: the shadow and the search attach to it alone.
     private static IntPtr handle => agents.Count > 0 ? agents[0].Handle : IntPtr.Zero;
     private static System.Random kitDraw;
+    private static readonly string seatRequest = Environment.GetEnvironmentVariable("BOPL_AGENT_SEAT");
+    private static RlDuelSeats duelSeats;
+    private static int duelSeat;
     private static NamedSpriteList abilityCatalog;
     private static int warmupTicks;
     private static string openError;
@@ -149,6 +154,8 @@ public static class RlAgent
     // This round's wall times: the shim tick on decision ticks and on the
     // others (ms), and the frames (Time.unscaledDeltaTime, ms) while it plays.
     private static readonly List<double> decisionMs = new List<double>(4096), otherMs = new List<double>(16384), frameMs = new List<double>(16384);
+    private static readonly List<double> decisionBridgeMs = new List<double>(4096);
+    private static bool observedSuddenDeath;
     private static int lastFrame = -1;
     private static readonly System.Diagnostics.Stopwatch tickWatch = new System.Diagnostics.Stopwatch();
 
@@ -260,7 +267,10 @@ public static class RlAgent
         return color;
     }
 
-    // CharacterSelectHandler.TryStartGame_inner: append the AI players after the
+    private static int BotTeam(RlAgentCatalog.Seat seat, List<int> teams) =>
+        seat != null && RlAgentCatalog.ValidTeam(seat.Team) ? seat.Team : RlAgentCatalog.LaterTeam(teams);
+
+    // CharacterSelectHandler.TryStartGame_inner: normally append the AI players after the
     // human ones, one per picker seat (RlAgentCatalog.Seats; BOPL_AGENT alone is
     // one). Each gets its seat's team (unset: the latest team no human and no
     // earlier bot is on, RlAgentCatalog.LaterTeam) and a colour nobody else
@@ -282,6 +292,21 @@ public static class RlAgent
             Debug.LogWarning("BOPL_AGENT: " + seats.Count + " bots for " + room + " free player slots; the last " + (seats.Count - room) + " sit out");
             seats.RemoveRange(Math.Max(0, room), seats.Count - Math.Max(0, room));
         }
+        // One seed sequence per launch: a later match (after the picker changed the
+        // bot) continues the round count, so no two rounds of a session share a seed.
+        if (kitDraw == null) {
+            string seed = Environment.GetEnvironmentVariable("BOPL_AGENT_SEED");
+            baseSeed = !string.IsNullOrEmpty(seed) && uint.TryParse(seed, out uint parsed) ? parsed : (uint)Environment.TickCount;
+            kitDraw = new System.Random(unchecked((int)baseSeed));
+        }
+        var teams = list.ConvertAll(p => p.Team);
+        duelSeat = 0;
+        if (!string.IsNullOrEmpty(seatRequest)) {
+            if (duelSeats == null) duelSeats = new RlDuelSeats(baseSeed);
+            if (!GameLobby.isOnlineGame && !GameLobby.isPlayingAReplay && seats.Count == 1)
+                duelSeat = duelSeats.Plan(seatRequest, list, seats.Count, BotTeam(seats[0], teams));
+            if (duelSeat == 0) Debug.LogWarning("BOPL_AGENT_SEAT: request " + seatRequest + " not applied; not an eligible local duel");
+        }
         // Every shim is opened for the final player count: a bot that fails to
         // open (or warms up differently from the first) drops out and the rest
         // are opened again for the smaller match.
@@ -289,7 +314,7 @@ public static class RlAgent
             int failed = -1;
             for (int i = 0; i < seats.Count && failed < 0; i++) {
                 string spec = seats[i]?.Bot.Path ?? envSpec;
-                var agent = Open(spec, list.Count + seats.Count, list.Count + i);
+                var agent = Open(spec, list.Count + seats.Count, duelSeat == 0 ? list.Count + i : duelSeat - 1);
                 if (agent == null) { Debug.LogError("BOPL_AGENT=" + spec + ": " + openError); failed = i; break; }
                 agent.Seat = seats[i];
                 agents.Add(agent);
@@ -307,18 +332,10 @@ public static class RlAgent
         if (agents.Count == 0) return;
         OpenShadow();
         AttachSearch();
-        // One seed sequence per launch: a later match (after the picker changed the
-        // bot) continues the round count, so no two rounds of a session share a seed.
-        if (kitDraw == null) {
-            string seed = Environment.GetEnvironmentVariable("BOPL_AGENT_SEED");
-            baseSeed = !string.IsNullOrEmpty(seed) && uint.TryParse(seed, out uint parsed) ? parsed : (uint)Environment.TickCount;
-            kitDraw = new System.Random(unchecked((int)baseSeed));
-        }
         abilityCatalog = catalog;
         var taken = list.ConvertAll(p => p.Color);
-        var teams = list.ConvertAll(p => p.Team);
         foreach (var agent in agents) {
-            int team = agent.Seat != null && RlAgentCatalog.ValidTeam(agent.Seat.Team) ? agent.Seat.Team : RlAgentCatalog.LaterTeam(teams);
+            int team = BotTeam(agent.Seat, teams);
             teams.Add(team);
             int color = ColorIndex(taken, colors);
             taken.Add(colors[color].playerMaterial);
@@ -330,9 +347,13 @@ public static class RlAgent
             agent.KitChoice = RlAgentCatalog.KitChoiceText(agent.Seat);
             SetKit(agent, RlAgentCatalog.KitFor(agent.Seat, kitDraw) ?? agent.Abilities);
             nextId++;
-            list.Add(agent.Player);
+            if (duelSeat == 0) list.Add(agent.Player);
+            else {
+                duelSeats.Insert(list, agent.Player, duelSeat);
+                Debug.Log("BOPL_AGENT_SEAT: match " + duelSeats.Matches + " request " + seatRequest + " bot P" + duelSeat + " base seed " + baseSeed);
+            }
             Debug.Log("BOPL_AGENT: " + agent.Id + (agent.Seat == null ? "" : " (" + agent.Seat.Bot.Id + ", kit " + agent.KitChoice + ")") + " joins as player "
-                      + agent.Player.Id + " (team " + team + ", abilities " + string.Join(",", agent.Kit) + "), base seed " + baseSeed);
+                      + agent.Player.Id + " (team " + agent.Player.Team + ", abilities " + string.Join(",", agent.Kit) + "), base seed " + baseSeed);
         }
     }
 
@@ -391,6 +412,7 @@ public static class RlAgent
         }
         searchFellBackLogged = false;
         decisionMs.Clear(); otherMs.Clear(); frameMs.Clear(); lastFrame = -1;
+        decisionBridgeMs.Clear(); observedSuddenDeath = false;
         RlObservation.Reset();
         RlObservation.RebaseRound(players);
         applied.Clear();
@@ -423,6 +445,11 @@ public static class RlAgent
             for (int i = 0; i < players.Count; i++) { players[i].OverrideInputWithNetworkInput(zero); applied[players[i].Id] = zero; }
             return;
         }
+        // Time from before observation assembly through the applied packets,
+        // once per decision tick even with several agents. Not display latency.
+        long began = System.Diagnostics.Stopwatch.GetTimestamp();
+        int previousDecisions = decisionMs.Count;
+        observedSuddenDeath |= GameSessionHandler.SuddenDeathInProgress;
         if (humansFrozen) {
             for (int i = 0; i < players.Count; i++) if (!players[i].IsAgent) players[i].RestoreLocalInputs();
             applied.Clear();
@@ -469,6 +496,8 @@ public static class RlAgent
             applied[agent.Player.Id] = packet;
             agent.Player.OverrideInputWithNetworkInput(packet);
         }
+        if (decisionMs.Count != previousDecisions)
+            decisionBridgeMs.Add(1000.0 * (System.Diagnostics.Stopwatch.GetTimestamp() - began) / System.Diagnostics.Stopwatch.Frequency);
     }
 
     // Updater.Update, immediately after TickSimulation.
@@ -550,6 +579,8 @@ public static class RlAgent
         var timing = new JObject {
             ["decision_ticks"] = decisionMs.Count, ["decision_ms_mean"] = Mean(decisionMs), ["decision_ms_p50"] = Percentile(decisionMs, 0.5),
             ["decision_ms_p95"] = Percentile(decisionMs, 0.95), ["decision_ms_p99"] = Percentile(decisionMs, 0.99), ["decision_ms_max"] = Max(decisionMs),
+            ["bridge_decision_ticks"] = decisionBridgeMs.Count, ["bridge_decision_ms_p99"] = Percentile(decisionBridgeMs, 0.99),
+            ["bridge_decision_ms_max"] = Max(decisionBridgeMs), ["bridge_over_60hz"] = Over(decisionBridgeMs, 1000.0 / 60.0),
             ["other_ms_mean"] = Mean(otherMs), ["other_ms_max"] = Max(otherMs),
             ["frames"] = frameMs.Count, ["frame_ms_p50"] = Percentile(frameMs, 0.5), ["frame_ms_p95"] = Percentile(frameMs, 0.95),
             ["frame_ms_p99"] = Percentile(frameMs, 0.99), ["frame_ms_max"] = Max(frameMs), ["frames_over_33ms"] = Over(frameMs, 1000.0 / 30.0)
@@ -655,6 +686,17 @@ public static class RlAgent
         return true;
     }
 
+    private static JToken PolicyClock(Agent agent)
+    {
+        // A roster handle reports its first member's clock, not necessarily
+        // the one drawn this round. Never certify its clock from that value.
+        if (agent.Spec.EndsWith(".roster", StringComparison.Ordinal)) return null;
+        try {
+            return new JObject { ["observation_delay_ticks"] = bopl_agent_observation_delay(agent.Handle),
+                ["repeat"] = bopl_agent_repeat(agent.Handle) };
+        } catch (EntryPointNotFoundException) { return null; } // older shim
+    }
+
     // One line per round. The top-level agent fields are the first bot's (as
     // with one bot); "agents" lists every bot with its kit and team. The round
     // goes to a team (GameSessionHandler: the last team standing, and every
@@ -689,6 +731,7 @@ public static class RlAgent
                     ["kit"] = new JArray(agent.Kit[0], agent.Kit[1], agent.Kit[2]), ["bot_rating"] = bot?.Rating, ["player"] = agent.Player.Id,
                     ["index"] = agent.Index, ["team"] = agent.Player.Team, ["won"] = winningTeam >= 0 && agent.Player.Team == winningTeam,
                     ["ally_of_human"] = players.Exists(p => !p.IsAgent && p.Team == agent.Player.Team),
+                    ["policy_clock"] = PolicyClock(agent),
                     ["decisions"] = bopl_agent_decisions(agent.Handle), ["max_episode_ticks"] = agent.MaxEpisodeTicks, ["failed"] = agent.Failed
                 });
             }
@@ -698,6 +741,10 @@ public static class RlAgent
                 ["agent"] = first.Spec, ["agent_id"] = first.Id, ["bot"] = first.Seat?.Bot.Id, ["bot_kind"] = first.Seat?.Bot.Kind, ["kit_choice"] = first.KitChoice,
                 ["kit"] = new JArray(first.Kit[0], first.Kit[1], first.Kit[2]), ["bot_rating"] = first.Seat?.Bot.Rating, ["agent_player"] = first.Player.Id, ["agent_index"] = first.Index,
                 ["bots"] = agents.Count, ["agents"] = bots,
+                ["seat_request"] = seatRequest, ["duel_seat"] = duelSeat, ["base_seed"] = baseSeed,
+                ["duel_match"] = duelSeat == 0 ? null : (JToken)duelSeats.Matches,
+                ["observed_sudden_death"] = observedSuddenDeath, ["game_ended"] = GameSessionHandler.HasGameEnded(),
+                ["ability_spawns"] = Environment.GetEnvironmentVariable("BOPL_RL_ABILITY_SPAWNS") == "1",
                 ["players"] = roster, ["winner"] = winner == null ? null : (JToken)winner.Id, ["draw"] = winner == null,
                 ["winner_team"] = winningTeam >= 0 ? (JToken)winningTeam : null, ["winners"] = new JArray(winners.ConvertAll(p => (object)p.Id).ToArray()),
                 ["agent_won"] = winner != null && winners.Exists(p => p.IsAgent), ["human_won"] = winner != null && winners.Exists(p => !p.IsAgent),

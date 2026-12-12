@@ -1,0 +1,196 @@
+{
+  "archive": {
+    "agent_hash_values": 18,
+    "bot_kit_count": 6,
+    "counts": {
+      "bot_activations": 1652,
+      "bot_already_down": 514,
+      "bot_bow_censored": 33,
+      "bot_bow_completed": 775,
+      "bot_bow_gt_16": 475,
+      "bot_bow_gt_32": 286,
+      "bot_bow_gt_4": 656,
+      "bot_multi": 807,
+      "bot_seat_2": 371,
+      "bot_win": 102,
+      "bot_with_slot_down": 1652,
+      "early_terminal": 22,
+      "end_mismatch": 34,
+      "end_mismatch_stocks_0": 25,
+      "end_mismatch_stocks_2": 9,
+      "excluded_1v1": 41,
+      "human_activations": 1292,
+      "human_already_down": 66,
+      "human_bow_censored": 12,
+      "human_bow_completed": 528,
+      "human_bow_gt_16": 488,
+      "human_bow_gt_32": 429,
+      "human_bow_gt_4": 518,
+      "human_bow_gt_64": 146,
+      "human_bow_jump_changed": 2,
+      "human_multi": 1,
+      "human_win": 269,
+      "human_with_slot_down": 1292,
+      "journal": 788,
+      "no_terminal_by_recorded_end": 12,
+      "not_1v1": 376,
+      "sd_proxy": 1,
+      "stocks_0": 337,
+      "stocks_2": 34,
+      "strict_end_match": 337,
+      "unique_1v1": 371
+    },
+    "human_kit_count": 11,
+    "journal_sha256": "c55f22707eb7ffb41682f2d5eb39bfc4c72af3f1468349c64a52a7854092320e",
+    "maps": 120,
+    "sessions": 12,
+    "top_bot_kits": [
+      [
+        [
+          2,
+          4,
+          14
+        ],
+        339
+      ],
+      [
+        [
+          2,
+          26,
+          3
+        ],
+        24
+      ],
+      [
+        [
+          3,
+          37,
+          26
+        ],
+        5
+      ]
+    ],
+    "top_human_kits": [
+      [
+        [
+          4,
+          14,
+          2
+        ],
+        277
+      ],
+      [
+        [
+          26,
+          3,
+          2
+        ],
+        23
+      ],
+      [
+        [
+          3,
+          26,
+          2
+        ],
+        21
+      ]
+    ]
+  },
+  "lib_sha256": {
+    "libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+    "libbopl_sim.so": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a"
+  },
+  "recent": {
+    "agent_hash_values": 1,
+    "bot_kit_count": 3,
+    "counts": {
+      "bot_activations": 73,
+      "bot_already_down": 11,
+      "bot_bow_completed": 24,
+      "bot_multi": 68,
+      "bot_seat_2": 14,
+      "bot_win": 9,
+      "bot_with_slot_down": 73,
+      "human_activations": 69,
+      "human_already_down": 3,
+      "human_bow_censored": 4,
+      "human_bow_completed": 22,
+      "human_bow_gt_16": 19,
+      "human_bow_gt_32": 18,
+      "human_bow_gt_4": 20,
+      "human_bow_gt_64": 4,
+      "human_bow_jump_changed": 1,
+      "human_win": 5,
+      "human_with_slot_down": 69,
+      "journal": 14,
+      "sd_proxy": 0,
+      "stocks_0": 14,
+      "strict_end_match": 14,
+      "unique_1v1": 14
+    },
+    "human_kit_count": 2,
+    "journal_sha256": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+    "live_log": {
+      "completed": 14,
+      "decisions": 4144,
+      "first_rows": 14,
+      "frame_samples": 16504,
+      "incomplete_after_first_row": [],
+      "no_first_row": [
+        3,
+        14,
+        16
+      ],
+      "over_33ms": 1,
+      "starts": 17,
+      "worst_decision_ms": 3.24
+    },
+    "maps": 12,
+    "sessions": 1,
+    "top_bot_kits": [
+      [
+        [
+          4,
+          37,
+          26
+        ],
+        10
+      ],
+      [
+        [
+          16,
+          28,
+          14
+        ],
+        3
+      ],
+      [
+        [
+          37,
+          37,
+          26
+        ],
+        1
+      ]
+    ],
+    "top_human_kits": [
+      [
+        [
+          4,
+          2,
+          30
+        ],
+        11
+      ],
+      [
+        [
+          3,
+          2,
+          10
+        ],
+        3
+      ]
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 #
 #   Tools/play-vs-agent-mac.sh            # pick the opponent in the game
 #   Tools/play-vs-agent-mac.sh <policy-*.bin | mixed-v2-hard | ... | <name>.roster> [--kit a,b,c|random]
-#                              [--seed N] [--maps training|held-out|0,1,2] [--no-picker]
+#                              [--seed N] [--seat 1|2|random] [--maps training|held-out|0,1,2] [--no-picker]
 #
 # The opponents and their kits are chosen in the game (RlAgentPicker.cs: L3 adds,
 # hold L3 removes, right stick picks, R3 edits; Ins / Del / Tab or a click on the
@@ -40,8 +40,10 @@ PYTHON=${PYTHON:-python3}
 PLAYER_LOG="$HOME/Library/Logs/Johan Gronvall/BoplBattle/Player.log"
 
 AGENT="" KIT="" SEED="" MAPS=${BOPL_LEVEL_SET:-} PICKER=1
+SEAT=${BOPL_AGENT_SEAT:-}
 while [ $# -gt 0 ]; do
   case "$1" in
+    --seat) SEAT=${2:?--seat requires 1, 2 or random}; shift 2 ;;
     --seed) SEED=$2; shift 2 ;;
     --maps) MAPS=$2; shift 2 ;;
     --kit) KIT=$2; shift 2 ;;
@@ -50,6 +52,11 @@ while [ $# -gt 0 ]; do
     *) AGENT=$1; shift ;;
   esac
 done
+case "$SEAT" in
+  '') ;;
+  1|2|random) export BOPL_AGENT_SEAT=$SEAT ;;
+  *) echo "--seat must be 1, 2 or random (opposed local 1v1 only)" >&2; exit 2 ;;
+esac
 if [ -z "$AGENT" ] && [ $PICKER = 0 ]; then
   AGENT=${BOPL_AGENT_DEFAULT:-}
   [ -z "$AGENT" ] && [ -f "$HUMAN/default-agent" ] && AGENT=$(head -1 "$HUMAN/default-agent")
@@ -118,7 +125,7 @@ if [ -n "$MAPS" ]; then
   LEVELS=$("$PYTHON" "$ROOT/eval/map_set.py" levels "$MAPS") || { echo "bad --maps $MAPS" >&2; exit 2; }
   export BOPL_LEVEL_SET=$LEVELS
 fi
-echo "agent ${AGENT:-chosen in the game}${KIT:+ kit $KIT}  seed $SEED  maps ${MAPS:-all}${LEVELS:+ (levels $LEVELS)}  results $RESULTS"
+echo "agent ${AGENT:-chosen in the game}${KIT:+ kit $KIT}  seed $SEED${SEAT:+ bot seat $SEAT}  maps ${MAPS:-all}${LEVELS:+ (levels $LEVELS)}  results $RESULTS"
 [ -n "$AGENT" ] && echo "$AGENT" > "$HUMAN/last-agent"
 
 # Launch through `open` so the process joins the user's GUI session: a game
@@ -127,6 +134,8 @@ echo "agent ${AGENT:-chosen in the game}${KIT:+ kit $KIT}  seed $SEED  maps ${MA
 # variables; Mono finds the shim in Contents/Plugins without DYLD_LIBRARY_PATH.
 ENVARGS=(--env "BOPL_AGENT_SEED=$BOPL_AGENT_SEED"
          --env "BOPL_AGENT_RESULTS=$BOPL_AGENT_RESULTS" --env "BOPL_AGENT_ROSTER_LOG=$BOPL_AGENT_ROSTER_LOG")
+[ -n "${BOPL_DEMOLOG:-}" ] && ENVARGS+=(--env "BOPL_DEMOLOG=$BOPL_DEMOLOG")
+[ -n "$SEAT" ] && ENVARGS+=(--env "BOPL_AGENT_SEAT=$SEAT")
 [ -n "${BOPL_LEVEL_SET:-}" ] && ENVARGS+=(--env "BOPL_LEVEL_SET=$BOPL_LEVEL_SET")
 [ -n "$AGENT" ] && ENVARGS+=(--env "BOPL_AGENT=$AGENT")
 [ -n "$KIT" ] && ENVARGS+=(--env "BOPL_AGENT_KIT=$KIT")
@@ -135,5 +144,5 @@ ENVARGS=(--env "BOPL_AGENT_SEED=$BOPL_AGENT_SEED"
 [ -n "${BOPL_AGENT_SEARCH:-}" ] && ENVARGS+=(--env "BOPL_AGENT_SEARCH=$BOPL_AGENT_SEARCH")
 open -W -n -a "$APP" "${ENVARGS[@]}"
 STATUS=$?
-"$PYTHON" "$ROOT/Tools/play_vs_agent_results.py" "$RESULTS" ${AGENT:+--agent "$AGENT"} --game "$GAME" --library "$LIB" --out "$HUMAN" --player-log "$PLAYER_LOG" --roster-log "$ROSTER_LOG"
+"$PYTHON" "$ROOT/Tools/play_vs_agent_results.py" "$RESULTS" ${AGENT:+--agent "$AGENT"} --game "$GAME" --library "$LIB" --out "$HUMAN" ${SEAT:+--seat "$SEAT"} --player-log "$PLAYER_LOG" --roster-log "$ROSTER_LOG"
 exit $STATUS
