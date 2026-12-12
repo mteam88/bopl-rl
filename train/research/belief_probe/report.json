@@ -1,0 +1,768 @@
+{
+  "files": {
+    "eval/layout.py": "c61213e859ff3b51b9dd37933d33b6db55e31f61ba08a47100f421d17b4d073d",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+    "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-000000000.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-000000000.bin.json": "3872a0c5ad3a864e3ecfd62fb33c22f9375ec66b0e785119aeac71b8b58f9105",
+    "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-016384000.bin": "5017841f1e1e070c60b8a4915427831737c239552268a971263c16ae190ed7ce",
+    "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-016384000.bin.json": "e1cdfd19b260eafce41359d49336a60b58e2cf871536d4d31c1b1f703a898860",
+    "native/artifacts/rl/zero_ab/base0_12201/config.json": "42fb469dc946a8b5b38df9665324e25e6473207dfe0192b4b146e381916ed912",
+    "native/artifacts/rl/zero_ab/base0_12201/metrics.jsonl": "437bfdfba56bcfe85bc93fa75c6f2b430a79406a6ef79ad62e26b53278a1a2fb",
+    "native/artifacts/rl/zero_ab/base0_12201/result.json": "5c2b57ef80625482c277cf4e811bcd66f5463df3652969ed9706fdc21ce9028e",
+    "native/artifacts/rl/zero_ab/base0_12202/checkpoints/policy-000000000.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/zero_ab/base0_12202/checkpoints/policy-000000000.bin.json": "785bbeb580cf40b902799045e3ef719539aaca3f17dbdb958e1b1bd7d4650797",
+    "native/artifacts/rl/zero_ab/base0_12202/checkpoints/policy-016384000.bin": "10017cbd202e0fe5bdb199fa50fdbe07d703d78e9b91e893c1f5ebbceaeff96b",
+    "native/artifacts/rl/zero_ab/base0_12202/checkpoints/policy-016384000.bin.json": "1ee50d456fe46f463198ff070b5a0df5775db31a5240f6655d7c82be7f46ab22",
+    "native/artifacts/rl/zero_ab/base0_12202/config.json": "14e85ff3dd0cde6d3e8073a547331d8d0e65b31ecb5e0f0113197a2df6c36a83",
+    "native/artifacts/rl/zero_ab/base0_12202/metrics.jsonl": "4732de80f6f976856f5118f2452c178c9e719a61a7346e068e2e4a64154a75e1",
+    "native/artifacts/rl/zero_ab/base0_12202/result.json": "3b6cceac5e3a5b33a4871880cd7a20abc1abc86f34d560d0fbe02fb3b9101c31",
+    "native/artifacts/rl/zero_ab/base9_12201/checkpoints/policy-000000000.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/zero_ab/base9_12201/checkpoints/policy-000000000.bin.json": "2dba15eb1dae4e1832a7fc9bd7a3cc8e11baa778ac61df0756d2300fb62b7298",
+    "native/artifacts/rl/zero_ab/base9_12201/checkpoints/policy-016384000.bin": "bc15e7237976bfd6393b9e0932f78372a0b2ee32c34ac3fac81e2adca8d5ccea",
+    "native/artifacts/rl/zero_ab/base9_12201/checkpoints/policy-016384000.bin.json": "ddf4f89a43ab915289c8d15da1018c8215988af7e4713fb97ef19ed714d55685",
+    "native/artifacts/rl/zero_ab/base9_12201/config.json": "7756e6a10ebc354b8b56a723e96849560dd0c25217b070fc6cf1d3f2c3be13b4",
+    "native/artifacts/rl/zero_ab/base9_12201/metrics.jsonl": "fcd307ea8d38638ebc285895bd06de239dc3f7029d4520b9bdf7988a543a2781",
+    "native/artifacts/rl/zero_ab/base9_12201/result.json": "95137f821b9e62cc291cc57be34c08b8b774f72f6687eed2a5bb3953c9a47f4c",
+    "native/artifacts/rl/zero_ab/base9_12202/checkpoints/policy-000000000.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/zero_ab/base9_12202/checkpoints/policy-000000000.bin.json": "6e9ec45c9e805887b10bd39ca68fbe15f5a862b459cb30082679b7866c31a347",
+    "native/artifacts/rl/zero_ab/base9_12202/checkpoints/policy-016384000.bin": "0a560105c7142a978c1062aa98b88dd7c7f586d1d15922c36b0d71d93aeb0756",
+    "native/artifacts/rl/zero_ab/base9_12202/checkpoints/policy-016384000.bin.json": "83368131cd484b9ece3cc6f33488a7efcae1ed5f8629383d1e3e24f8c296e5e4",
+    "native/artifacts/rl/zero_ab/base9_12202/config.json": "032d52d8f05b0a5428ce41b8f7fc134752a389ec599dd48f2cbf3424ca702a68",
+    "native/artifacts/rl/zero_ab/base9_12202/metrics.jsonl": "08192ed49a46e6a9242976145fb6b493abf1218cfcc717087cb34d0b95a8c97d",
+    "native/artifacts/rl/zero_ab/base9_12202/result.json": "38543265ca25b8b9b51f1faf510f1afafebb8be592e60fd1001c830388681c84"
+  },
+  "logged_metrics": {
+    "base0_12201": {
+      "logged_norm_over_limit": 41,
+      "logged_updates": 51,
+      "mean": {
+        "clip_fraction": 0.002529168884982081,
+        "entropy_aim": 2.1381313754063025,
+        "entropy_buttons": 0.030451343376554696,
+        "entropy_hold": 1.6267296474380162e-07,
+        "gradient_norm": 2.1944344300849763,
+        "kl": 0.0003952018656384419
+      }
+    },
+    "base0_12202": {
+      "logged_norm_over_limit": 41,
+      "logged_updates": 51,
+      "mean": {
+        "clip_fraction": 0.0027054927138356016,
+        "entropy_aim": 2.1396599610646567,
+        "entropy_buttons": 0.031043818585720716,
+        "entropy_hold": 3.138191886798293e-10,
+        "gradient_norm": 2.186664758944044,
+        "kl": 0.00040635808773895765
+      }
+    },
+    "base9_12201": {
+      "logged_norm_over_limit": 43,
+      "logged_updates": 51,
+      "mean": {
+        "clip_fraction": 0.002139820495857766,
+        "entropy_aim": 2.135954375360526,
+        "entropy_buttons": 0.03249633220919207,
+        "entropy_hold": 4.671105017354331e-07,
+        "gradient_norm": 2.204839033239028,
+        "kl": 0.0003681571731302778
+      }
+    },
+    "base9_12202": {
+      "logged_norm_over_limit": 48,
+      "logged_updates": 51,
+      "mean": {
+        "clip_fraction": 0.0020959391817907055,
+        "entropy_aim": 2.1330867655137005,
+        "entropy_buttons": 0.032156699245759084,
+        "entropy_hold": 8.245362694364183e-12,
+        "gradient_norm": 2.2053181774475994,
+        "kl": 0.00033592737985172253
+      }
+    }
+  },
+  "manifest_sha256": "f0b3ccb50e66059b7703f4abc24f85b9f450613e65db837c44b1852e680b8111",
+  "native_binding_sha256": "13c9b65074f910e32cde4c1996f3e07427424825f84af08d4e5040edeba8ab2f",
+  "order": [
+    "base0_12201",
+    "base0_12202",
+    "base9_12201",
+    "base9_12202"
+  ],
+  "tensors": {
+    "actor": {
+      "changed_weights": [
+        77092,
+        80793,
+        81375,
+        81435
+      ],
+      "cosine_between_delays": [
+        0.04754451,
+        0.02380125
+      ],
+      "cosine_between_seeds": [
+        -0.01768297,
+        -0.00527373
+      ],
+      "move_pct": [
+        0.17853415,
+        0.17263206,
+        0.19207354,
+        0.17124763
+      ],
+      "size": 84480
+    },
+    "actor.aim": {
+      "changed_weights": [
+        67364,
+        71577,
+        71645,
+        71706
+      ],
+      "cosine_between_delays": [
+        0.06409508,
+        0.01378578
+      ],
+      "cosine_between_seeds": [
+        -0.02960883,
+        -0.01773295
+      ],
+      "move_pct": [
+        0.17633451,
+        0.16933416,
+        0.19191042,
+        0.16699811
+      ],
+      "size": 73728
+    },
+    "actor.buttons": {
+      "changed_weights": [
+        8192,
+        8192,
+        8192,
+        8192
+      ],
+      "cosine_between_delays": [
+        -0.10753114,
+        0.06926939
+      ],
+      "cosine_between_seeds": [
+        0.079013,
+        0.12626535
+      ],
+      "move_pct": [
+        0.21310952,
+        0.21766778,
+        0.2042815,
+        0.21215976
+      ],
+      "size": 8192
+    },
+    "actor.hold": {
+      "changed_weights": [
+        1536,
+        1024,
+        1538,
+        1537
+      ],
+      "cosine_between_delays": [
+        0.23666447,
+        0.44713775
+      ],
+      "cosine_between_seeds": [
+        -0.35737628,
+        -0.26724124
+      ],
+      "move_pct": [
+        0.09061693,
+        0.07480013,
+        0.127053,
+        0.17950052
+      ],
+      "size": 2560
+    },
+    "belief_b1": {
+      "changed_weights": [
+        65536,
+        65536,
+        65536,
+        65535
+      ],
+      "cosine_between_delays": [
+        0.11298499,
+        0.12891586
+      ],
+      "cosine_between_seeds": [
+        0.90458929,
+        0.29455132
+      ],
+      "move_pct": [
+        0.39559639,
+        0.40279561,
+        0.1712697,
+        0.18904641
+      ],
+      "size": 65536
+    },
+    "belief_b2": {
+      "changed_weights": [
+        6144,
+        6144,
+        6144,
+        6144
+      ],
+      "cosine_between_delays": [
+        0.06729924,
+        0.09799704
+      ],
+      "cosine_between_seeds": [
+        0.98383187,
+        0.63277069
+      ],
+      "move_pct": [
+        2.96820066,
+        2.97867359,
+        0.58320421,
+        0.63746696
+      ],
+      "offset_43_44_fraction": [
+        0.047458,
+        0.04728463,
+        0.01746468,
+        0.01474529
+      ],
+      "size": 6144
+    },
+    "critic_b1": {
+      "changed_weights": [
+        262126,
+        262130,
+        262133,
+        262134
+      ],
+      "cosine_between_delays": [
+        0.1062608,
+        0.14247331
+      ],
+      "cosine_between_seeds": [
+        0.38596802,
+        0.04166197
+      ],
+      "move_pct": [
+        0.09355357,
+        0.09466468,
+        0.07373564,
+        0.07609919
+      ],
+      "size": 262144
+    },
+    "critic_b2": {
+      "changed_weights": [
+        262094,
+        262097,
+        262092,
+        262099
+      ],
+      "cosine_between_delays": [
+        0.03032326,
+        0.10523134
+      ],
+      "cosine_between_seeds": [
+        0.51787609,
+        0.05453644
+      ],
+      "move_pct": [
+        0.10695893,
+        0.10973949,
+        0.07863891,
+        0.07853172
+      ],
+      "size": 262144
+    },
+    "critic_in": {
+      "changed_weights": [
+        286711,
+        286711,
+        286711,
+        286706
+      ],
+      "cosine_between_delays": [
+        0.10697515,
+        0.14336582
+      ],
+      "cosine_between_seeds": [
+        0.37610251,
+        0.04737417
+      ],
+      "move_pct": [
+        0.11090672,
+        0.11256042,
+        0.08901925,
+        0.0912058
+      ],
+      "size": 286720
+    },
+    "critic_out": {
+      "changed_weights": [
+        10752,
+        10752,
+        10752,
+        10752
+      ],
+      "cosine_between_delays": [
+        0.11218154,
+        0.24169055
+      ],
+      "cosine_between_seeds": [
+        0.61169694,
+        -0.09292839
+      ],
+      "move_pct": [
+        0.87321925,
+        0.88959372,
+        0.47307024,
+        0.49756872
+      ],
+      "size": 10752
+    },
+    "embedding": {
+      "changed_weights": [
+        2398,
+        2402,
+        2355,
+        2349
+      ],
+      "cosine_between_delays": [
+        0.07344208,
+        0.05780262
+      ],
+      "cosine_between_seeds": [
+        0.09654288,
+        -0.02563317
+      ],
+      "move_pct": [
+        0.12181628,
+        0.12491556,
+        0.1161389,
+        0.11261665
+      ],
+      "size": 2560
+    },
+    "ent_kv": {
+      "changed_weights": [
+        32766,
+        32768,
+        32767,
+        32768
+      ],
+      "cosine_between_delays": [
+        0.00402152,
+        -0.00343157
+      ],
+      "cosine_between_seeds": [
+        0.0394194,
+        -0.01807312
+      ],
+      "move_pct": [
+        0.14289509,
+        0.14345446,
+        0.13832538,
+        0.14180538
+      ],
+      "size": 32768
+    },
+    "ent_q": {
+      "changed_weights": [
+        32766,
+        32766,
+        32767,
+        32768
+      ],
+      "cosine_between_delays": [
+        0.01478542,
+        0.0032573
+      ],
+      "cosine_between_seeds": [
+        0.00558032,
+        -0.02287573
+      ],
+      "move_pct": [
+        0.13235227,
+        0.13214326,
+        0.13031303,
+        0.132111
+      ],
+      "size": 32768
+    },
+    "ent_q0": {
+      "changed_weights": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "cosine_between_delays": [
+        -0.07127732,
+        -0.04470156
+      ],
+      "cosine_between_seeds": [
+        0.06870986,
+        -0.24648408
+      ],
+      "move_pct": [
+        0.10714372,
+        0.09770493,
+        0.11639616,
+        0.11241591
+      ],
+      "size": 128
+    },
+    "entity_w1": {
+      "changed_weights": [
+        3008,
+        3008,
+        2944,
+        2944
+      ],
+      "cosine_between_delays": [
+        0.04136661,
+        0.00892932
+      ],
+      "cosine_between_seeds": [
+        0.09279093,
+        -0.0077001
+      ],
+      "move_pct": [
+        0.11481175,
+        0.11126925,
+        0.10631633,
+        0.10648738
+      ],
+      "size": 3008
+    },
+    "entity_w2": {
+      "changed_weights": [
+        8192,
+        8192,
+        8192,
+        8192
+      ],
+      "cosine_between_delays": [
+        0.01866645,
+        0.01028315
+      ],
+      "cosine_between_seeds": [
+        0.05390583,
+        -0.01704307
+      ],
+      "move_pct": [
+        0.16123794,
+        0.15565995,
+        0.15415049,
+        0.15379796
+      ],
+      "size": 8192
+    },
+    "ffn_in": {
+      "changed_weights": [
+        262142,
+        262143,
+        262142,
+        262141
+      ],
+      "cosine_between_delays": [
+        0.05921778,
+        0.06941478
+      ],
+      "cosine_between_seeds": [
+        0.19327999,
+        0.01137387
+      ],
+      "move_pct": [
+        0.21100117,
+        0.21085928,
+        0.18947791,
+        0.19050214
+      ],
+      "size": 262144
+    },
+    "ffn_out": {
+      "changed_weights": [
+        262056,
+        261969,
+        262052,
+        262057
+      ],
+      "cosine_between_delays": [
+        0.08635821,
+        0.10487609
+      ],
+      "cosine_between_seeds": [
+        0.50143591,
+        0.01410736
+      ],
+      "move_pct": [
+        0.14427377,
+        0.14464585,
+        0.10117949,
+        0.10363328
+      ],
+      "size": 262144
+    },
+    "flat": {
+      "changed_weights": [
+        123324,
+        123326,
+        122059,
+        122335
+      ],
+      "cosine_between_delays": [
+        0.00452723,
+        0.00321743
+      ],
+      "cosine_between_seeds": [
+        0.04078553,
+        -0.00338284
+      ],
+      "move_pct": [
+        0.17277091,
+        0.17144263,
+        0.16974762,
+        0.17077172
+      ],
+      "size": 132096
+    },
+    "fusion": {
+      "changed_weights": [
+        719664,
+        719789,
+        719812,
+        719801
+      ],
+      "cosine_between_delays": [
+        0.02604182,
+        0.0249342
+      ],
+      "cosine_between_seeds": [
+        0.05540598,
+        0.00222789
+      ],
+      "move_pct": [
+        0.11955099,
+        0.1203586,
+        0.11653831,
+        0.11694207
+      ],
+      "size": 720896
+    },
+    "mingru0": {
+      "changed_weights": [
+        786415,
+        786407,
+        786414,
+        786414
+      ],
+      "cosine_between_delays": [
+        0.0198365,
+        0.02388735
+      ],
+      "cosine_between_seeds": [
+        0.06619299,
+        0.00283052
+      ],
+      "move_pct": [
+        0.15617442,
+        0.15603419,
+        0.14965415,
+        0.15012546
+      ],
+      "size": 786432
+    },
+    "player_w1": {
+      "changed_weights": [
+        1791,
+        1792,
+        1789,
+        1787
+      ],
+      "cosine_between_delays": [
+        0.04258676,
+        0.005503
+      ],
+      "cosine_between_seeds": [
+        0.12930476,
+        0.07299711
+      ],
+      "move_pct": [
+        0.14680383,
+        0.1290581,
+        0.12735524,
+        0.12910768
+      ],
+      "size": 2048
+    },
+    "player_w2": {
+      "changed_weights": [
+        8189,
+        8187,
+        8187,
+        8166
+      ],
+      "cosine_between_delays": [
+        -0.0036881,
+        -0.00922207
+      ],
+      "cosine_between_seeds": [
+        0.08432115,
+        -0.0306721
+      ],
+      "move_pct": [
+        0.15210742,
+        0.14309441,
+        0.14394632,
+        0.14039357
+      ],
+      "size": 8192
+    },
+    "pre_ffn_in": {
+      "changed_weights": [
+        262142,
+        262141,
+        262136,
+        262141
+      ],
+      "cosine_between_delays": [
+        0.02571438,
+        0.02820517
+      ],
+      "cosine_between_seeds": [
+        0.04798519,
+        0.00472255
+      ],
+      "move_pct": [
+        0.16007868,
+        0.16017052,
+        0.15510329,
+        0.15612828
+      ],
+      "size": 262144
+    },
+    "pre_ffn_out": {
+      "changed_weights": [
+        262141,
+        262138,
+        262135,
+        262138
+      ],
+      "cosine_between_delays": [
+        0.02702721,
+        0.03008505
+      ],
+      "cosine_between_seeds": [
+        0.06855643,
+        0.00099333
+      ],
+      "move_pct": [
+        0.14136481,
+        0.14121541,
+        0.13484593,
+        0.13548616
+      ],
+      "size": 262144
+    },
+    "slime_w1": {
+      "changed_weights": [
+        2368,
+        2368,
+        2368,
+        2368
+      ],
+      "cosine_between_delays": [
+        0.03276262,
+        0.03917872
+      ],
+      "cosine_between_seeds": [
+        0.14385112,
+        0.02733805
+      ],
+      "move_pct": [
+        0.14077952,
+        0.14331572,
+        0.13385817,
+        0.13020873
+      ],
+      "size": 2688
+    },
+    "slime_w2": {
+      "changed_weights": [
+        8192,
+        8192,
+        8192,
+        8192
+      ],
+      "cosine_between_delays": [
+        -0.00032764,
+        0.03976542
+      ],
+      "cosine_between_seeds": [
+        0.10261187,
+        0.00797887
+      ],
+      "move_pct": [
+        0.16631291,
+        0.16849672,
+        0.16213071,
+        0.1572576
+      ],
+      "size": 8192
+    },
+    "slot_w1": {
+      "changed_weights": [
+        1088,
+        1088,
+        1088,
+        1088
+      ],
+      "cosine_between_delays": [
+        0.06103332,
+        0.01984636
+      ],
+      "cosine_between_seeds": [
+        0.25300526,
+        -0.07809113
+      ],
+      "move_pct": [
+        0.20322115,
+        0.21286131,
+        0.16869881,
+        0.17918009
+      ],
+      "size": 1088
+    },
+    "slot_w2": {
+      "changed_weights": [
+        8128,
+        8127,
+        8128,
+        8127
+      ],
+      "cosine_between_delays": [
+        0.07137395,
+        0.09693662
+      ],
+      "cosine_between_seeds": [
+        0.08404194,
+        0.00011981
+      ],
+      "move_pct": [
+        0.1596403,
+        0.16447383,
+        0.14787574,
+        0.14761131
+      ],
+      "size": 8192
+    }
+  }
+}

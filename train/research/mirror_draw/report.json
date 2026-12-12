@@ -1,0 +1,189 @@
+{
+  "14017": {
+    "arm_drift": {
+      "map": 0.00830078125,
+      "p0_slot0": 0.0031337738037109375,
+      "p0_slot1": 0.003902435302734375,
+      "p0_slot2": 0.004108428955078125,
+      "p1_slot0": 0.0044612884521484375,
+      "p1_slot1": 0.003864288330078125,
+      "p1_slot2": 0.0038204193115234375
+    },
+    "bank_by_learner_seat": {
+      "0": {
+        "forced": 65683,
+        "total": 131311
+      },
+      "1": {
+        "forced": 65340,
+        "total": 130833
+      }
+    },
+    "bank_forced": 131023,
+    "common_worlds_any_index": 66090,
+    "draws": 524288,
+    "forced": 262148,
+    "mirror_ordered_matches": 262154,
+    "mirrored_by": {
+      "bank_side": {
+        "groups": 8,
+        "high": 0.5057572803704155,
+        "low": 0.4973706738412621,
+        "max_abs_z": 2.0862655535751067,
+        "smallest": 32527
+      },
+      "first_intro_word_bin": {
+        "groups": 18,
+        "high": 0.5058434171062157,
+        "low": 0.4928419754777725,
+        "max_abs_z": 2.4462437533046844,
+        "smallest": 28811
+      },
+      "map": {
+        "groups": 111,
+        "high": 0.5222150676110754,
+        "low": 0.48075278015397777,
+        "max_abs_z": 3.0326618655869355,
+        "smallest": 4585
+      },
+      "p0_slot0": {
+        "groups": 35,
+        "high": 0.5109941364605544,
+        "low": 0.4872135503155098,
+        "max_abs_z": 3.1377645318056424,
+        "smallest": 14731
+      },
+      "p0_slot1": {
+        "groups": 35,
+        "high": 0.5095144579129139,
+        "low": 0.4920144946986982,
+        "max_abs_z": 2.312385207325467,
+        "smallest": 14767
+      },
+      "p0_slot2": {
+        "groups": 35,
+        "high": 0.5068947228851763,
+        "low": 0.49419657832941966,
+        "max_abs_z": 1.693577491652908,
+        "smallest": 14716
+      },
+      "worker": {
+        "groups": 128,
+        "high": 0.52392578125,
+        "low": 0.478271484375,
+        "max_abs_z": 3.0625,
+        "smallest": 4096
+      },
+      "world_low8": {
+        "groups": 256,
+        "high": 0.527027027027027,
+        "low": 0.4690721649484536,
+        "max_abs_z": 2.7244596551189986,
+        "smallest": 1910
+      }
+    },
+    "native_sha256": {
+      "mirror": "b131a4d2746b6afeef9576685156174ed77658a5880861c143c14b89915928ac",
+      "ordinary": "de2f6f2f8a20fc1aa9b8cbf8dc882cfa67f0b16897dfef3e769b284f820ea4ab"
+    },
+    "ordinary_ordered_matches": 10,
+    "same_index_maps": 5024,
+    "same_index_worlds": 287,
+    "self_forced": 131125
+  },
+  "14273": {
+    "arm_drift": {
+      "map": 0.008060455322265625,
+      "p0_slot0": 0.00453948974609375,
+      "p0_slot1": 0.0041599273681640625,
+      "p0_slot2": 0.0039768218994140625,
+      "p1_slot0": 0.0042743682861328125,
+      "p1_slot1": 0.003604888916015625,
+      "p1_slot2": 0.00385284423828125
+    },
+    "bank_by_learner_seat": {
+      "0": {
+        "forced": 65648,
+        "total": 130889
+      },
+      "1": {
+        "forced": 65457,
+        "total": 131255
+      }
+    },
+    "bank_forced": 131105,
+    "common_worlds_any_index": 65817,
+    "draws": 524288,
+    "forced": 262371,
+    "mirror_ordered_matches": 262380,
+    "mirrored_by": {
+      "bank_side": {
+        "groups": 8,
+        "high": 0.5034459417881977,
+        "low": 0.4971040117058895,
+        "max_abs_z": 1.2424902096646782,
+        "smallest": 32502
+      },
+      "first_intro_word_bin": {
+        "groups": 18,
+        "high": 0.505242395930655,
+        "low": 0.4944538958829534,
+        "max_abs_z": 1.9015940377258134,
+        "smallest": 28853
+      },
+      "map": {
+        "groups": 111,
+        "high": 0.5155451448040886,
+        "low": 0.4845230574857865,
+        "max_abs_z": 2.133124726587445,
+        "smallest": 4561
+      },
+      "p0_slot0": {
+        "groups": 35,
+        "high": 0.5077236573982777,
+        "low": 0.491652312177024,
+        "max_abs_z": 2.051154470726159,
+        "smallest": 14741
+      },
+      "p0_slot1": {
+        "groups": 35,
+        "high": 0.5116201192150559,
+        "low": 0.49409567015811595,
+        "max_abs_z": 2.839782163344361,
+        "smallest": 14755
+      },
+      "p0_slot2": {
+        "groups": 35,
+        "high": 0.5113311623579451,
+        "low": 0.49245696816641193,
+        "max_abs_z": 2.7799015680628893,
+        "smallest": 14686
+      },
+      "worker": {
+        "groups": 128,
+        "high": 0.518798828125,
+        "low": 0.481689453125,
+        "max_abs_z": 2.40625,
+        "smallest": 4096
+      },
+      "world_low8": {
+        "groups": 256,
+        "high": 0.5341645885286783,
+        "low": 0.47032640949554894,
+        "max_abs_z": 3.0595910277123415,
+        "smallest": 1918
+      }
+    },
+    "native_sha256": {
+      "mirror": "1d047642dc752866eb6422d6fb1e4b4ef614ba0bd9bc7317b66a9f2bf2167550",
+      "ordinary": "b1794f51fe3150ad785dc3b556673d05570f02e9ce846b797c00237166f4636d"
+    },
+    "ordinary_ordered_matches": 12,
+    "same_index_maps": 4946,
+    "same_index_worlds": 326,
+    "self_forced": 131266
+  },
+  "bank_side_all_flipped_reset_indices": 2017,
+  "bank_side_all_matched_reset_indices": 2079,
+  "disjoint_setup_calls_per_worker": 36864
+}
