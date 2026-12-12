@@ -50,6 +50,15 @@ int research_set_layout(BoplPuffer *env, int player, int layout) {
     research_reencode(env, player);
     return 0;
 }
+/* Select at reset, before the first decision. Changing rules during a latch
+ * would make the previous-action history inconsistent with the mask. */
+int research_set_actflags(BoplPuffer *env, int player, int flags) {
+    if (player<0 || player>=env->players || !bopl_actflags_valid(flags) ||
+        bopl_rl_state(env->world)->header.episode_ticks!=0) return -1;
+    bopl_set_actflags_of(env, player, flags);
+    bopl_write_mask(env, player);
+    return 0;
+}
 int research_get_layout(BoplPuffer *env, int player) { return player<0 || player>=env->players?-1:bopl_layout_of(env, player); }
 /* Select player p's v4 writer ablation bits (bopl_obs_v4.h BOPL4_ABLATE_*: the
  * checkpoint's v4_shape.ablate); mask < 0 restores the process default

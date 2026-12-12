@@ -80,6 +80,10 @@ class TeamEnvironment:
     def reset(self, seed, map_id):
         self.lib.research_reset(self.handle, seed, map_id); self.check()
 
+    def set_actflags(self, player, flags):
+        if self.lib.research_set_actflags(self.handle, player, int(flags)):
+            raise ValueError('Bad action rules or game already started')
+
     def set_layout(self, player, version, ablate):
         if self.lib.research_set_ablation(self.handle, player, int(ablate)) or self.lib.research_set_layout(self.handle, player, int(version)):
             raise ValueError('Bad observation layout selection')
@@ -149,7 +153,7 @@ def play_game(env, models, task):
     env.reset(task['seed'], task['map'])
     names = task['seats']
     for seat, name in enumerate(names):
-        env.set_layout(seat, models[name].layout, models[name].ablate)
+        models[name].attach(env, seat)
     rng = np.random.default_rng((task['seed'], task['map'], task['game'],
                                  int(hashlib.sha256('|'.join(names).encode()).hexdigest()[:8], 16)))
     actors = [(seats, actor(models[name], seats, rng))

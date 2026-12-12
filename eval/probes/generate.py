@@ -110,6 +110,7 @@ class Runner:
         generator = torch.Generator().manual_seed(game["seed"] * 7 + 3)
         for p in range(2):
             spec = CONTROLLERS[controllers[p]]
+            env.set_actflags(p, self.policy(controllers[p]).actflags if spec["kind"] == "checkpoint" else 0)
             if spec["kind"] == "scripted":
                 env.bot(p, *scripted_opponent(spec["name"]))
             elif spec["kind"] == "checkpoint":
@@ -166,7 +167,7 @@ class Runner:
                     opp_alive=float(live_state.players[o].flags & 1),
                     value_online=values[p])
                 rows["labels"].append(np.array([label.get(k, np.nan) for k in schema.LABELS], dtype=np.float32))
-                latched = int(not mask[p, layout.ACT_AIM + layout.ACT_BUTTONS:].all())
+                latched = int(layout.is_latched(mask[p]))
                 rows["meta"].append(np.array([game["game"], decision, p, controllers[p], controllers[o], game["map"], game["seed"],
                                               live_state.header.episode_ticks, actions[p, 0], actions[p, 1], actions[p, 2], latched,
                                               killer_row, killer_row_now, n_obs, n_now, dropped[p], dropped_now[p], 0, 0], dtype=np.int32))

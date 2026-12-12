@@ -15,6 +15,12 @@ all: $(OUT)/libbopl_rl.so $(OUT)/benchmark $(OUT)/coverage $(OUT)/record $(OUT)/
 # Standalone evaluation/extraction binding; does not require rebuilding CUDA.
 research: $(OUT)/libbopl_research.so
 
+gpu-eval: $(OUT)/libbopl_gpu_eval.so
+
+$(OUT)/libbopl_gpu_eval.so: eval/gpu_eval.c $(wildcard train/*.h) $(ABI)/bopl_rl.c $(ABI)/bopl_rl.h
+	mkdir -p $(OUT)
+	$(CC) -O3 -march=native -shared -fPIC $(INCLUDES) eval/gpu_eval.c $(ABI)/bopl_rl.c -lm -lpthread -ldl -o $@
+
 map-ab: $(OUT)/map_ab
 
 # `dotnet publish` refreshes publish/; the sibling native/ directory keeps whatever
@@ -431,7 +437,7 @@ $(OUT)/reset_profile: eval/reset_profile.c $(ABI)/bopl_rl.h $(OUT)/libbopl_rl.so
 $(OUT)/frame_profile: eval/frame_profile.c $(ABI)/bopl_rl.h $(OUT)/libbopl_rl.so
 	$(CC) $(CFLAGS) -std=gnu11 -I$(ABI) eval/frame_profile.c -L$(OUT) -lbopl_rl -Wl,-rpath,'$$ORIGIN' -o $@
 
-.PHONY: shim-search-check divergence-rate divergence-controls divergence-report ability-sweep all research map-ab map-sweep-3000 map-sweep-endgame bounds-ability-ab bounds-case-trace scale-boundary-ab sudden-death-chunk-ab sudden-death-publication-ab rust-ab-suite rust-ab-trace replay-ab replay-sweep replay-visible replay-selfcheck replay-roundtrip rust-q32 writer-bench env-bench env-interleave env-ilv-train encode-check encode-check-neg fwd-bench agent agent-mac agent-shadow-lib agent-shadow-lib-mac shadow-replay check-reward check-routing check-learner-first check-bank-kits style-check style-score style-rates style-rates-check
+.PHONY: shim-search-check divergence-rate divergence-controls divergence-report ability-sweep all research gpu-eval map-ab map-sweep-3000 map-sweep-endgame bounds-ability-ab bounds-case-trace scale-boundary-ab sudden-death-chunk-ab sudden-death-publication-ab rust-ab-suite rust-ab-trace replay-ab replay-sweep replay-visible replay-selfcheck replay-roundtrip rust-q32 writer-bench env-bench env-interleave env-ilv-train encode-check encode-check-neg fwd-bench agent agent-mac agent-shadow-lib agent-shadow-lib-mac shadow-replay check-reward check-routing check-learner-first check-bank-kits style-check style-score style-rates style-rates-check
 
 # Reward semantics on hand-built terminal states (eval/check_reward.c):
 # the five outcomes a match can have, and the incentive ordering between them.

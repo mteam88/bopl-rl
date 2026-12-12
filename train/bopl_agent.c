@@ -40,7 +40,7 @@ struct BoplAgent {
     void *policy; int hidden, layers, is_policy, aim_fourier, aim_ar;
     int layout;              /* the policy's observation layout, 3 or BOPL4_LAYOUT_VERSION (bopl_layout_v4.h) */
     int ablate;              /* the checkpoint's v4 writer bits, -1 = process default (v3, scripted) */
-    int actflags;            /* the checkpoint's BOPL_ACTFLAG_* bitmask (single_slot_only | no_idle_hold) */
+    int actflags;            /* the checkpoint's BOPL_ACTFLAG_* bitmask */
     float *rstate, *rnext, *decoder, *row;  /* decoder: BOPL_LOGITS game logits + value; row: the raw decoder row */
     uint64_t rng;
     int decision[3], decisions;
@@ -261,6 +261,7 @@ static int bopl_agent_open_policy(BoplAgent *a, const char *path, char *error, s
     a->actflags=0;
     if (bopl_json_int(j, "single_slot_only", &value) && value) a->actflags|=BOPL_ACTFLAG_SINGLE_SLOT;
     if (bopl_json_int(j, "no_idle_hold", &value) && value) a->actflags|=BOPL_ACTFLAG_NO_IDLE_HOLD;
+    if (bopl_json_int(j, "renewable_hold", &value) && value) a->actflags|=BOPL_ACTFLAG_RENEWABLE;
     free(json);
     if (a->aim_fourier<0 || a->aim_fourier>BOPL_AIM_MAX_HARMONICS || a->aim_ar<0 || a->aim_ar>1) {
         free(data); bopl_agent_error(error, capacity, "unsupported aim_fourier %d / aim_ar %d", a->aim_fourier, a->aim_ar); return -1;
@@ -454,39 +455,18 @@ static int bopl_sample_head(const float *logits, const unsigned char *mask, int 
     return last;
 }
 
-/* The action mask of the shim's player from the game's state. bopl_write_mask
- * (bopl_puffer.h) reads the bow slot of the controlling slime from
- * bopl_rl_state(env->world); the shim has no world (the game is the world), so
- * that rule silently never applied here: re-pressing the bow while it is held
- * (hold_run) was allowed, unlike training and the evaluator. Same rules, the
- * state passed in. */
+/* The shim receives the current state directly, without an env->world. */
 static void bopl_agent_write_mask(BoplAgent *a, const BoplRlState *state) {
     BoplPuffer *env=&a->env;
     int player=a->player;
     unsigned char *mask=env->mask_ptr[player];
-    memset(mask, 1, BOPL_LOGITS);
-    if (env->hold_left[player]>0) {
-        memset(mask+BOPL_ACT_AIM, 0, BOPL_ACT_BUTTONS+BOPL_ACT_HOLD);
-        mask[BOPL_ACT_AIM+env->held[player]]=1;
-        mask[BOPL_ACT_AIM+BOPL_ACT_BUTTONS]=1;
-        return;
+    memset(mask, 1, BOPL_ACT_AIM);
+    const BoplRlSlime *controller=NULL;
+    if (state && player<(int)state->header.player_count) {
+        const BoplRlPlayer *self=&state->players[player];
+        controller=bopl_controlling_slime(state, self->id, bopl_fix(self->x), bopl_fix(self->y));
     }
-    if (bopl_actflags_of(env, player)&BOPL_ACTFLAG_SINGLE_SLOT)
-        for (int b=0; b<BOPL_ACT_BUTTONS; b++) {
-            int ab=b&14;
-            if (ab&(ab-1)) mask[BOPL_ACT_AIM+b]=0;
-        }
-    if (!state || player>=(int)state->header.player_count) return;
-    const BoplRlPlayer *self=&state->players[player];
-    const BoplRlSlime *controller=bopl_controlling_slime(state, self->id, bopl_fix(self->x), bopl_fix(self->y));
-    if (!controller) return;
-    for (int slot=0; slot<3; slot++) {
-        if (!((controller->ability_flags[slot]&1) && controller->abilities[slot]==4)) continue;
-        int bow=slot+1;
-        if (env->hold_run[player][bow]>0)
-            for (int b=0; b<BOPL_ACT_BUTTONS; b++) if (b&(1<<bow)) mask[BOPL_ACT_AIM+b]=0;
-        return;
-    }
+    bopl_mask_controls(env, player, mask, bopl_bow_buttons_of(controller));
 }
 
 /* ---- decision-time search (bopl_agent_search) ---- */

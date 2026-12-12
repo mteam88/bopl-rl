@@ -82,7 +82,8 @@ void my_init(Env *env, Dict *kwargs) {
     if (!bopl_delay_valid(learner_delay)) { fprintf(stderr, "Bopl RL: bad learner_delay %d\n", learner_delay); abort(); }
     env->learner_delay=learner_delay+1;
     int learner_actflags=(option(kwargs, "single_slot_only", 0)?BOPL_ACTFLAG_SINGLE_SLOT:0)
-                        |(option(kwargs, "no_idle_hold", 0)?BOPL_ACTFLAG_NO_IDLE_HOLD:0);
+                        |(option(kwargs, "no_idle_hold", 0)?BOPL_ACTFLAG_NO_IDLE_HOLD:0)
+                        |(option(kwargs, "renewable_hold", 0)?BOPL_ACTFLAG_RENEWABLE:0);
     env->learner_actflags=learner_actflags+1;
     env->repeat=option(kwargs, "action_repeat", 4);
     env->random_maps=option(kwargs, "random_maps", 0);

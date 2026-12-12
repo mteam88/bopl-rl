@@ -202,6 +202,7 @@ def bench(path, budgets, iterations=200, workspace='/tmp/bopl-search-bench'):
     policy, meta = load(Path(path))
     env = environment.Environment(seed=5, map_id=3, limit=10800, delay=9)
     for side in (0, 1):
+        env.set_actflags(side, policy.actflags)
         env.set_layout(side, 4, ablate=writer_ablation(policy))
     handle = Handle(env, policy, rollouts=512)
     handle.configure(k=1, n=1, depth=1)

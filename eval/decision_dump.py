@@ -17,7 +17,7 @@ def decision(tick, logits, value, action, mask=None):
     aim, buttons, hold = [part.softmax(-1) for part in logits.split(layout.ACTION_SIZES)]
     if not (torch.isfinite(aim).all() and torch.isfinite(buttons).all() and torch.isfinite(hold).all()):
         raise ValueError('An action head has no allowed choice')
-    latched = mask is not None and not all(int(m) for m in mask[layout.ACT_AIM:])
+    latched = mask is not None and layout.is_latched(mask)
     return dict(t=int(tick), value=float(value), buttons=buttons.tolist(),
                 aim=aim.tolist(), hold=hold.tolist(), action=action.tolist(), latched=latched)
 

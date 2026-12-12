@@ -149,6 +149,7 @@ def main(argv=None):
         loadouts = resolve_loadouts(pool=POOL)
         with environment.Environment(seed=mine[0], limit=a.limit, delay=9, loadouts=loadouts) as env:
             for side in (0, 1):
+                env.set_actflags(side, policy.actflags)
                 env.set_layout(side, 4, ablate=writer_ablation(policy))
             handle = search_policy.Handle(env, policy, capacity, seed=mine[0])
             handle.configure(**budget)

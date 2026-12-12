@@ -106,6 +106,7 @@ def main():
                 env.bot(1 - task['side'], *scripted)
             for p in (0, 1):
                 model = models.get(sides[p])
+                env.set_actflags(p, model.actflags if model else 0)
                 env.set_layout(p, layout.layout_of(model.architecture) if model else 3,
                                ablate=writer_ablation(model) if model else -1)
             layouts = [env.layout_of(0), env.layout_of(1)]

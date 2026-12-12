@@ -297,6 +297,10 @@ class ArchitectureChangeTests(unittest.TestCase):
             arm_a.write_bytes(b'\x00')
             (d / 'arma.bin.json').write_text(_json.dumps(dict(config=dict(single_slot_only=1, no_idle_hold=1))))
             self.assertEqual(registry.action_flags(arm_a), 3)
+            direct = d / 'direct.bin'
+            direct.write_bytes(b'\x00')
+            (d / 'direct.bin.json').write_text(_json.dumps(dict(config=dict(single_slot_only=1, renewable_hold=1))))
+            self.assertEqual(registry.action_flags(direct), 5)
             # ActionFlagsBackend passes expected install values
             seen = []
             class FakeLib:
@@ -310,7 +314,8 @@ class ArchitectureChangeTests(unittest.TestCase):
             bk.load_frozen_bank(None, 0, snap)
             bk.load_frozen_bank(None, 1, leg)
             bk.load_frozen_bank(None, 2, arm_a)
-            self.assertEqual(seen, [(0, -1), (1, 0), (2, 3)])
+            bk.load_frozen_bank(None, 3, direct)
+            self.assertEqual(seen, [(0, -1), (1, 0), (2, 3), (3, 5)])
 
     def test_a_v3_checkpoint_is_refused_rather_than_guessed(self):
         with tempfile.TemporaryDirectory() as directory:

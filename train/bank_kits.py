@@ -138,10 +138,10 @@ class DelayBackend:
 
 
 class ActionFlagsBackend:
-    """Install each frozen member's trained action constraints (single_slot_only / no_idle_hold).
+    """Install each frozen member's trained action constraints.
 
     Members with a sidecar pass their exact bitmask (0 for legacy 16-button bots,
-    1/2/3 for constrained bots); sidecar-less snapshots from the current run pass
+    nonzero for constrained bots); sidecar-less snapshots from the current run pass
     -1 so the bank inherits the current run's learner_actflags.
     """
     def __init__(self, module, lib):

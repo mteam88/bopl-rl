@@ -43,6 +43,7 @@ typedef struct {
     uint32_t free_decisions[2];    /* [A, B] */
     uint32_t latched_decisions[2]; /* [A, B] */
     uint32_t hold_gt0[2];          /* [A, B] free decisions choosing hold > 0 */
+    uint32_t chords[2], starts[2], four_plus[2]; /* applied decisions with chords; per-ability runs started / reaching four decisions */
     uint32_t buttons[2][4];        /* [A, B] x [jump, slot0, slot1, slot2] */
     uint32_t neutral_aim[2];       /* [A, B] aim == 0 */
     uint32_t idle_max_dec[2];      /* [A, B] max consecutive decisions with no ability button */
@@ -65,6 +66,7 @@ typedef struct {
     uint32_t free_decisions[2];
     uint32_t latched_decisions[2];
     uint32_t hold_gt0[2];
+    uint32_t chords[2], starts[2], four_plus[2]; /* applied decisions with chords; per-ability runs started / reaching four decisions */
     uint32_t buttons[2][4];
     uint32_t neutral_aim[2];
     uint32_t idle_cur[2];
@@ -191,6 +193,9 @@ static void slot_start_task(GpuEvalPool *pool, int s, int task_idx) {
     memset(slot->free_decisions, 0, sizeof(slot->free_decisions));
     memset(slot->latched_decisions, 0, sizeof(slot->latched_decisions));
     memset(slot->hold_gt0, 0, sizeof(slot->hold_gt0));
+    memset(slot->chords, 0, sizeof(slot->chords));
+    memset(slot->starts, 0, sizeof(slot->starts));
+    memset(slot->four_plus, 0, sizeof(slot->four_plus));
     memset(slot->buttons, 0, sizeof(slot->buttons));
     memset(slot->neutral_aim, 0, sizeof(slot->neutral_aim));
     memset(slot->idle_cur, 0, sizeof(slot->idle_cur));
@@ -400,6 +405,12 @@ static void pool_run_step(GpuEvalPool *pool) {
                 if (env->hold_left[p] > 0) slot->hold_gt0[p]++;
             }
             uint16_t btns = env->held[p];
+            unsigned abilities = btns & 14u;
+            if (abilities & (abilities - 1)) slot->chords[p]++;
+            for (int b = 1; b < 4; b++) {
+                if (env->hold_run[p][b] == 1) slot->starts[p]++;
+                if (env->hold_run[p][b] == 4) slot->four_plus[p]++;
+            }
             for (int b = 0; b < 4; b++) {
                 if (btns & (1u << b)) slot->buttons[p][b]++;
             }
@@ -481,6 +492,9 @@ static void pool_run_step(GpuEvalPool *pool) {
                 rec.pre_sd_credited[k] = slot->pre_sd_credited[p];
                 rec.free_decisions[k] = slot->free_decisions[p];
                 rec.latched_decisions[k] = slot->latched_decisions[p];
+                rec.chords[k] = slot->chords[p];
+                rec.starts[k] = slot->starts[p];
+                rec.four_plus[k] = slot->four_plus[p];
                 rec.hold_gt0[k] = slot->hold_gt0[p];
                 for (int b = 0; b < 4; b++) rec.buttons[k][b] = slot->buttons[p][b];
                 rec.neutral_aim[k] = slot->neutral_aim[p];

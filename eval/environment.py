@@ -38,6 +38,7 @@ LIB.research_obs_size.restype = C.c_int
 LIB.research_obs_stride.restype = C.c_int
 LIB.research_obs_size_of.argtypes = [C.c_int]; LIB.research_obs_size_of.restype = C.c_int
 LIB.research_layout_v4.argtypes = [C.POINTER(C.c_int),C.c_int]; LIB.research_layout_v4.restype = C.c_int
+LIB.research_set_actflags.argtypes = [C.c_void_p,C.c_int,C.c_int]; LIB.research_set_actflags.restype = C.c_int
 LIB.research_set_layout.argtypes = [C.c_void_p,C.c_int,C.c_int]; LIB.research_set_layout.restype = C.c_int
 LIB.research_get_layout.argtypes = [C.c_void_p,C.c_int]; LIB.research_get_layout.restype = C.c_int
 LIB.research_set_ablation.argtypes = [C.c_void_p,C.c_int,C.c_int]; LIB.research_set_ablation.restype = C.c_int
@@ -184,6 +185,9 @@ class Environment:
     def _view(self):
         width=max(layout.obs_size_of(v) for v in self._layouts)
         self.obs=self._rows[:,:width]
+    def set_actflags(self,player,flags):
+        """Install checkpoint button/hold rules immediately after reset, persisting across games."""
+        if LIB.research_set_actflags(self.handle,player,int(flags)): raise ValueError('Bad action rules or game already started')
     def set_layout(self,player,version,ablate=None):
         """Encode player's row in observation layout `version` (3 or 4, layout.py) and, for
         v4, with writer ablation bits `ablate` (the checkpoint's v4_shape.ablate,

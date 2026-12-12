@@ -165,6 +165,8 @@ def main():
                 if scripted is not None: env.bot(1-task['side'],*scripted)
                 # Each side's row in its checkpoint's observation layout (a scripted or random
                 # opponent's row stays v3).
+                env.set_actflags(task['side'],policy.actflags)
+                env.set_actflags(1-task['side'],opponent.actflags if opponent is not None else 0)
                 env.set_layout(task['side'],layout.layout_of(policy.architecture),ablate=writer_ablation(policy))
                 env.set_layout(1-task['side'],layout.layout_of(opponent.architecture) if opponent is not None else 3,
                                ablate=writer_ablation(opponent) if opponent is not None else -1)
@@ -196,7 +198,9 @@ def main():
                     events.append(env.telemetry[task['side']].copy())
                     buttons=int(actions[task['side'],1])  # masked to the latched state while a hold is in force
                     for i in range(4): button_counts[i]+=bool(buttons&(1<<i))
-                    if mask[task['side'],layout.ACT_AIM+layout.ACT_BUTTONS:].all(): hold_counts[int(actions[task['side'],2])]+=1  # free decision (the hold head is unmasked; the button head may be arrow-release masked)
+                    # Only a locked button row is latched. Renewable duration is always fixed.
+                    if not layout.is_latched(mask[task['side']]):
+                        hold_counts[int(actions[task['side'],2])]+=1
                     else: latched_decisions+=1
                     decisions+=1
                     if task['save']:

@@ -39,6 +39,8 @@ def play(checkpoint, decisions, layout_version=None):
     policy, meta = native_policy.load(checkpoint)
     out = dict(obs_sha=[], rows=[], actions=[], states=[], ticks=[], first_obs=[])
     with Environment(seed=SEED_BASE, limit=7200, delay=9) as env:
+        for side in (0, 1):
+            env.set_actflags(side, policy.actflags)
         if layout_version is not None:
             env.set_layout(0, layout_version); env.set_layout(1, layout_version)
         for map_id in MAPS:

@@ -423,7 +423,7 @@ def trained_delay(path):
 def action_flags(path):
     """A checkpoint's trained BOPL_ACTFLAG_* bitmask from its sidecar, or None if no sidecar.
 
-    Bit 0 (1): single_slot_only; Bit 1 (2): no_idle_hold. Returns None for
+    Bit 0 (1): single_slot_only; Bit 1 (2): no_idle_hold; Bit 2 (4): renewable_hold. Returns None for
     sidecar-less self-play snapshots (so frozen banks inherit the run's flags),
     and 0 for legacy checkpoints with a sidecar that predates these keys.
     """
@@ -431,12 +431,8 @@ def action_flags(path):
     if not sidecar.is_file():
         return None
     cfg = json.loads(sidecar.read_text()).get('config') or {}
-    flags = 0
-    if cfg.get('single_slot_only'):
-        flags |= 1
-    if cfg.get('no_idle_hold'):
-        flags |= 2
-    return flags
+    import layout
+    return layout.action_flags(cfg)
 
 
 def policy_shape(path):

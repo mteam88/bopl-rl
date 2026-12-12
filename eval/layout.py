@@ -29,6 +29,12 @@ ENTITY_ABILITY_ID = ENTITY_FEATURES - 1
 COUNT_SCALE = 64
 TIMER_TICKS = 600
 
+def action_flags(config):
+    """Per-seat action rules from a checkpoint config (train/bopl_puffer.h)."""
+    return sum(bit for key, bit in (("single_slot_only", 1), ("no_idle_hold", 2), ("renewable_hold", 4))
+               if config.get(key))
+
+
 ACT_AIM = 256
 ACT_BUTTONS = 16
 ACT_HOLD = 5
@@ -39,6 +45,11 @@ HOLD_MAX = 16
 LOGITS = sum(ACTION_SIZES)
 DECODER = LOGITS + 1
 AIM_MAX_HARMONICS = 64
+
+
+def is_latched(mask):
+    """Only a singleton button mask implies a lock, not a fixed duration or slot constraint."""
+    return int(mask[ACT_AIM:ACT_AIM + ACT_BUTTONS].sum()) == 1
 
 
 def aim_block_width(harmonics):

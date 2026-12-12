@@ -167,8 +167,10 @@ int bopl_bank_delay[BOPL_MAX_BANKS];
  *   1 (SINGLE_SLOT): mask out multi-ability button chords (popcount(b & 14) > 1),
  *       leaving the 8 single-slot actions {idle, J, s1, J+s1, s2, J+s2, s3, J+s3}.
  *   2 (NO_IDLE_HOLD): ignore hold > 0 when no ability bit is pressed (idle / J),
- *       so latching only engages on real ability casts and never locks out idle/J. */
-enum { BOPL_ACTFLAG_SINGLE_SLOT=1, BOPL_ACTFLAG_NO_IDLE_HOLD=2, BOPL_ACTFLAG_MASK=3 };
+ *       so latching only engages on real ability casts and never locks out idle/J.
+ *   4 (RENEWABLE): choose buttons anew every decision, including a held Bow.
+ *       Repeated inputs keep holding; the duration head has singleton support. */
+enum { BOPL_ACTFLAG_SINGLE_SLOT=1, BOPL_ACTFLAG_NO_IDLE_HOLD=2, BOPL_ACTFLAG_RENEWABLE=4, BOPL_ACTFLAG_MASK=7 };
 int bopl_bank_actflags[BOPL_MAX_BANKS];
 unsigned long bopl_bank_kit_redraws;
 typedef struct { int valid, bot, gen, src; uint8_t base[6]; } BoplPin;
@@ -496,6 +498,7 @@ static void bopl_set_delay_of(BoplPuffer *env, int player, int ticks) {
 }
 static int bopl_actflags_valid(int flags) { return (flags&~BOPL_ACTFLAG_MASK)==0; }
 static int bopl_actflags_of(const BoplPuffer *env, int player) {
+    if (env->bot_select[player]) return 0;  /* Scripts own their hold schedule, not the replaced bank. */
     if (env->seat_actflags[player]) return env->seat_actflags[player]-1;
     if (env->banks && player!=env->side) {
         int b=__atomic_load_n(&bopl_bank_actflags[env->active_bank], __ATOMIC_RELAXED);
@@ -1323,14 +1326,19 @@ static void bopl_encode_privileged(BoplPuffer *env, const BoplRlState *now, cons
     bopl_controlling_bodies(now, bodies);
     bopl_encode_privileged_bodies(env, now, actions, bodies);
 }
+static int bopl_effective_hold(int flags, uint16_t buttons, int hold) {
+    if (flags&BOPL_ACTFLAG_RENEWABLE) return 0;
+    return ((flags&BOPL_ACTFLAG_NO_IDLE_HOLD) && !(buttons&14u))?0:hold;
+}
 /* Apply the hold head: a free button state adopts the head's buttons and
  * latches them for BOPL_HOLD_LENGTHS[hold] decisions; a latched one ignores
  * the button head. Returns the buttons to send; updates latch bookkeeping. */
 static uint16_t bopl_latch(BoplPuffer *env, int player, uint16_t buttons, int hold, int *fresh) {
-    if (env->hold_left[player]>0) { env->hold_left[player]--; *fresh=0; }
+    int flags=bopl_actflags_of(env, player);
+    if (!(flags&BOPL_ACTFLAG_RENEWABLE) && env->hold_left[player]>0) { env->hold_left[player]--; *fresh=0; }
     else {
         env->held[player]=buttons;
-        int eff_hold=((bopl_actflags_of(env, player)&BOPL_ACTFLAG_NO_IDLE_HOLD) && !(buttons&14u))?0:hold;
+        int eff_hold=bopl_effective_hold(flags, buttons, hold);
         env->hold_left[player]=BOPL_HOLD_LENGTHS[eff_hold]-1;
         *fresh=1;
     }
@@ -1351,6 +1359,30 @@ static uint16_t bopl_bow_buttons(const BoplPuffer *env, int player) {
     const BoplRlPlayer *self=&state->players[player];
     return bopl_bow_buttons_of(bopl_controlling_slime(state, self->id, bopl_fix(self->x), bopl_fix(self->y)));
 }
+/* Shared by the trainer, evaluators and world-less native player. Mask before
+ * sampling, so duration contributes exactly zero log-probability and entropy
+ * in renewable mode. Jump and aim are independent of the previous latch. */
+static void bopl_mask_controls(const BoplPuffer *env, int player, unsigned char *mask, uint16_t bows) {
+    int flags=bopl_actflags_of(env, player);
+    int renewable=flags&BOPL_ACTFLAG_RENEWABLE;
+    int locked=!renewable && env->hold_left[player]>0;
+    unsigned char *buttons=mask+BOPL_ACT_AIM, *duration=buttons+BOPL_ACT_BUTTONS;
+    memset(duration, !(locked || renewable), BOPL_ACT_HOLD);
+    duration[0]=1;
+    if (locked) {
+        memset(buttons, 0, BOPL_ACT_BUTTONS);
+        buttons[env->held[player]]=1;
+        return;
+    }
+    uint16_t release=0;
+    if (!renewable && bows) for (int bit=1; bit<=3; bit++)
+        if ((bows&(1u<<bit)) && env->hold_run[player][bit]>0) release|=(uint16_t)(1u<<bit);
+    memset(buttons, 1, BOPL_ACT_BUTTONS);
+    if (release || (flags&BOPL_ACTFLAG_SINGLE_SLOT)) for (int b=0; b<BOPL_ACT_BUTTONS; b++) {
+        int ab=b&14;
+        if ((b&release) || ((flags&BOPL_ACTFLAG_SINGLE_SLOT) && (ab&(ab-1)))) buttons[b]=0;
+    }
+}
 /* Publish the action mask for player i's next decision from its latch state.
  * bodies: every player's controlling slime in bopl_rl_state(env->world)
  * (bopl_controlling_bodies), or NULL to look the player's up there. */
@@ -1362,25 +1394,8 @@ static void bopl_write_mask_bodies(BoplPuffer *env, int player, const BoplRlSlim
         memset(mask, 1, BOPL_ACT_AIM);
         env->mask_aim_ready|=(uint16_t)(1u<<slot);
     }
-    memset(mask+BOPL_ACT_AIM, 1, BOPL_ACT_BUTTONS+BOPL_ACT_HOLD);
-    if (env->hold_left[player]>0) {
-        memset(mask+BOPL_ACT_AIM, 0, BOPL_ACT_BUTTONS+BOPL_ACT_HOLD);
-        mask[BOPL_ACT_AIM+env->held[player]]=1;
-        mask[BOPL_ACT_AIM+BOPL_ACT_BUTTONS]=1;
-    } else {
-        uint16_t bows=bodies?(player>=0 && player<BOPL_MAX_PLAYERS?bopl_bow_buttons_of(bodies[player]):0)
-                            :bopl_bow_buttons(env, player), latched=0;
-        for (int slot=0; slot<3; slot++) if ((bows&(1u<<(slot+1))) && env->hold_run[player][slot+1]>0)
-            latched|=(uint16_t)(1u<<(slot+1));
-        if (latched)
-            for (int b=0; b<BOPL_ACT_BUTTONS; b++)
-                if (b&latched) mask[BOPL_ACT_AIM+b]=0;
-        if (bopl_actflags_of(env, player)&BOPL_ACTFLAG_SINGLE_SLOT)
-            for (int b=0; b<BOPL_ACT_BUTTONS; b++) {
-                int ab=b&14;
-                if (ab&(ab-1)) mask[BOPL_ACT_AIM+b]=0;
-            }
-    }
+    uint16_t bows=bodies?bopl_bow_buttons_of(bodies[player]):bopl_bow_buttons(env, player);
+    bopl_mask_controls(env, player, mask, bows);
 }
 static void bopl_write_mask(BoplPuffer *env, int player) { bopl_write_mask_bodies(env, player, NULL); }
 static uint32_t bopl_side_random(BoplPuffer *env) {
@@ -1979,7 +1994,7 @@ static void bopl_step_begin_from(BoplPuffer *env, BoplStepPhase *phase, const Bo
             fprintf(stderr, "Invalid PufferLib action\n"); BOPL_RECOVER(); abort();
         }
         int raw_hold=(int)hold;
-        holds[i]=((bopl_actflags_of(env, i)&BOPL_ACTFLAG_NO_IDLE_HOLD) && !(((uint16_t)buttons)&14u))?0:raw_hold;
+        holds[i]=bopl_effective_hold(bopl_actflags_of(env, i), (uint16_t)buttons, raw_hold);
         actions[i].angle=(uint8_t)angle;
         actions[i].buttons=bopl_latch(env, i, (uint16_t)buttons, raw_hold, &fresh[i]);
         if ((!env->banks || i==env->side) && (actions[i].buttons&14u)) {

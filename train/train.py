@@ -324,7 +324,7 @@ RESUME_HYPERS = ('workers', 'buffers', 'banks', 'seed', 'encoder', 'hidden', 'la
                  'scripted_bots', 'scripted_level', 'scripted_roster', 'scripted_share_min',
                  'scripted_share_max', 'n_scripted', 'aim_fourier', 'aim_ar', 'v4_shape', 'loadouts',
                  'historical_every', 'team_every', 'style_sha256', 'optimizer', 'weight_decay', 'adam_lr',
-                 'single_slot_only', 'no_idle_hold', 'shared_actor', 'learner_delay')
+                 'single_slot_only', 'no_idle_hold', 'renewable_hold', 'shared_actor', 'learner_delay')
 # The entropy schedule is a pure function of these and the learner step,
 # recomputed every update, so a resume may change it; the change is recorded.
 RESUME_SCHEDULE = ('entropy', 'entropy_floor', 'entropy_half_life')
@@ -388,6 +388,7 @@ def recorded_hypers(config):
                 shared_actor=bool(config.get('shared_actor', False)),
                 learner_delay=config.get('learner_delay_ticks', config.get('observation_delay_ticks', 9)),
                 single_slot_only=int(config.get('single_slot_only', 0)),
+                renewable_hold=int(config.get('renewable_hold', 0)),
                 no_idle_hold=int(config.get('no_idle_hold', 0)))
 
 
@@ -693,6 +694,9 @@ def arguments():
     p.add_argument('--single-slot-only', type=int, choices=(0, 1), default=0,
                    help='mask out multi-ability button chords (popcount(b & 14) > 1) for the learner seat, '
                         'leaving the 8 single-slot actions {idle, J, s1, J+s1, s2, J+s2, s3, J+s3}')
+    p.add_argument('--renewable-hold', action='store_true',
+                   help='choose buttons every four ticks; repeat to keep holding (including Bow), '
+                        'switch or release immediately. Combine with --single-slot-only 1 for direct slot control.')
     p.add_argument('--no-idle-hold', type=int, choices=(0, 1), default=0,
                    help='ignore hold > 0 when no ability bit is pressed (idle / J) for the learner seat, '
                         'so latching only engages on real ability casts and never locks out idle/jump')
@@ -1260,6 +1264,7 @@ def main():
                        action_repeat=4, observation_delay=9, learner_delay=a.learner_delay, map=a.training_maps[0],
                        **(dict(single_slot_only=1) if a.single_slot_only else {}),
                        **(dict(no_idle_hold=1) if a.no_idle_hold else {}),
+                       **(dict(renewable_hold=1) if a.renewable_hold else {}),
                        # Four 31-bit chunks: binding options travel as doubles.
                        training_map_mask=map_chunks[0], training_map_mask_hi=map_chunks[1],
                        training_map_mask_2=map_chunks[2], training_map_mask_3=map_chunks[3],
@@ -1317,6 +1322,7 @@ def main():
                   **(dict(shared_actor=True) if a.shared_actor else {}),
                   **(dict(single_slot_only=1) if a.single_slot_only else {}),
                   **(dict(no_idle_hold=1) if a.no_idle_hold else {}),
+                  **(dict(renewable_hold=1) if a.renewable_hold else {}),
                   reward=dict(win=1, loss=-1, timeout=a.reward_timeout, kill=a.reward_kill, death=-a.reward_kill,
                               self_death=-a.reward_self_death),
                   entropy=a.entropy, entropy_floor=a.entropy_floor, entropy_head_scale=a.head_scale,
@@ -1509,7 +1515,7 @@ def main():
         # Low-delay exploiters play at their recorded trained delay when loaded into a frozen bank.
         backend = bank_kits.DelayBackend(backend, kit_lib or bank_kits.library(_C),
                                          run_delay=9, snapshot_delay=a.learner_delay)
-        # Members trained with single_slot_only / no_idle_hold keep their action rules in frozen banks.
+        # Members with action constraints keep their action rules in frozen banks.
         backend = bank_kits.ActionFlagsBackend(backend, kit_lib or bank_kits.library(_C))
         # A failed native bank load or snapshot write raises instead of training on (its size is set from
         # the initial checkpoint below).

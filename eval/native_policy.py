@@ -354,6 +354,7 @@ def load(path, device="cpu", metadata=None, library=LIBRARY):
                           meta["num_layers"], library=library, architecture=meta.get("architecture"),
                           aim_fourier=meta.get("aim_fourier", 0), aim_ar=meta.get("aim_ar", 0),
                           v4_shape=meta.get("v4_shape"))
+    policy.actflags = layout.action_flags(meta.get("config") or {})
     return policy, meta
 
 

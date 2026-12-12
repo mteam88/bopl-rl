@@ -32,7 +32,7 @@ trace=open(TRACE,'w') if TRACE else None
 for game, (seed, map_id, bot) in enumerate(GAMES):
     env = environment.Environment(seed, map_id, registry.EPISODE_TICKS, registry.DELAY,
                                   reward=dict(kill=0.288, timeout=-1.0, win=1, loss=-1, death=-0.288))
-    for p, m in enumerate(models): env.set_layout(p, m.layout, m.ablate)
+    for p, m in enumerate(models): m.attach(env, p)
     if bot: env.bot(1, bot, 2)
     rng = np.random.default_rng(seed)
     acts = [actor(m, [p], rng) for p, m in enumerate(models)]

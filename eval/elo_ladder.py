@@ -54,11 +54,13 @@ class Model:
         self.layout=layout.layout_of(self.meta.get('architecture'))
         from native_policy import writer_ablation
         self.ablate=writer_ablation(self.policy)
+        self.actflags=self.policy.actflags
 
     def attach(self,env,side):
         # The environment writes this player's row in the checkpoint's observation layout
         # (v3 or v4, layout.py) and v4 writer family (v4_shape.ablate), so v3 pool members
         # and v4 candidates of different families share a game.
+        env.set_actflags(side,self.actflags)
         env.set_layout(side,self.layout,ablate=self.ablate)
 
     def start(self,task,side,rng):
@@ -101,11 +103,14 @@ class Ensemble:
             # One observation row per seat: every member must read the layout and writer family it is written in.
             if (m.layout,m.ablate,m.policy.obs_size,m.policy.aim_ar)!=(first.layout,first.ablate,first.policy.obs_size,first.policy.aim_ar):
                 raise ValueError(f'ensemble members {first.path} and {m.path} read different observation rows or aim heads')
-        self.layout=first.layout; self.ablate=first.ablate
+            if m.actflags!=first.actflags:
+                raise ValueError('ensemble members require identical button and hold rules')
+        self.layout=first.layout; self.ablate=first.ablate; self.actflags=first.actflags
         self.sha256=hashlib.sha256('+'.join(m.sha256 for m in self.members).encode()).hexdigest()
         self.seconds=0.; self.decisions=0; self.lock=threading.Lock()
 
     def attach(self,env,side):
+        env.set_actflags(side,self.actflags)
         env.set_layout(side,self.layout,ablate=self.ablate)
 
     def start(self,task,side,rng):
@@ -163,6 +168,9 @@ def participant(name,spec,kind='candidate'):
 
 class Random:
     name='random'; kind='anchor'; step=None; sha256=None
+
+    def attach(self,env,side):
+        env.set_actflags(side,0)
 
     def start(self,task,side,rng):
         # No hold output: hold index 0 (length 1) leaves every decision's buttons free.

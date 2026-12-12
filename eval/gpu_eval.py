@@ -87,6 +87,9 @@ class GpuEvalDone(C.Structure):
         ("free_decisions", C.c_uint32 * 2),
         ("latched_decisions", C.c_uint32 * 2),
         ("hold_gt0", C.c_uint32 * 2),
+        ("chords", C.c_uint32 * 2),
+        ("starts", C.c_uint32 * 2),
+        ("four_plus", C.c_uint32 * 2),
         ("buttons", (C.c_uint32 * 4) * 2),
         ("neutral_aim", C.c_uint32 * 2),
         ("idle_max_dec", C.c_uint32 * 2),
@@ -169,7 +172,7 @@ class FastV4Actor:
         v4_shape = dict(meta.get("v4_shape") or {})
         self.ablate = int(v4_shape.get("ablate", 0))
         cfg = dict(meta.get("config") or {})
-        self.actflags = (1 if cfg.get("single_slot_only") else 0) | (2 if cfg.get("no_idle_hold") else 0)
+        self.actflags = layout.action_flags(cfg)
         self.device = torch.device(device)
         self.use_bf16 = bool(use_bf16 and self.device.type == "cuda")
 
@@ -601,6 +604,9 @@ def evaluate_matchup(
                             free_b=int(d.free_decisions[1]),
                             latched_b=int(d.latched_decisions[1]),
                             hold_gt0_b=int(d.hold_gt0[1]),
+                            chords_a=int(d.chords[0]), chords_b=int(d.chords[1]),
+                            starts_a=int(d.starts[0]), starts_b=int(d.starts[1]),
+                            four_plus_a=int(d.four_plus[0]), four_plus_b=int(d.four_plus[1]),
                             buttons_a=[int(d.buttons[0][i]) for i in range(4)],
                             buttons_b=[int(d.buttons[1][i]) for i in range(4)],
                             neutral_a=int(d.neutral_aim[0]),
