@@ -16,3 +16,9 @@
 ## Closure
 
 December 12, 2026, 15:54:56–16:10:04 ET, `bopl-br01-screen` invocation `3afe3061f5434c848a832fd07f85dfaf`. One reservation, 72 batches of 248, three boundary waits under the original GPU veto, 907.692 s wall (19.67 scored games/s including overhead). CPU verification succeeded. Plan pin `0fbc59b733772092a05581f0e4cdd20dec7a5ae501ca1c5eb758ecb85b5e5f7c`, summary SHA-256 `2353b26b6856e052fc69ceca2687e7738827ba932faa1ac6f286f47b08c4b0f1`, receipt `bd17d2402bafab92e614087db38ff71941a0da67d4163042284a95aac7f994cb`. [Reproduce](../broad_screen/README.md) then run [read.py](read.py) with the same CUDA-hidden interpreter and environment to regenerate the exploratory report. No partial reads or selection by endpoint.
+
+## Independent reconstruction
+
+A second implementation, importing no study code, regenerated the task schedule and allocation hash and reproduced the canonical summary byte for byte from all 72 raw batches. It matched all 17,856 rows, receipt hashes and participant identities. The exact difference was 455/11,904. All 12 paired block differences were positive. The exploratory opening split also checks out: through tick 600, B won 732 and lost 310; G 12881 won 901 and lost 298; G 13137 won 969 and lost 302 (5,952 starts each). That's more early wins, not a corresponding rise in early losses. These blocks share endpoints and are **not** 12 independent training replications.
+
+Every raw decision count matched ceil(ticks / 4), and each seat's free plus latched counts equalled that count. This is internal consistency, not simulator replay, independent GPU parity, or a measurement of delivered observation age. D0 and the writer routing still rest on the pinned launch and task construction.
