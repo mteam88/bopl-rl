@@ -1,0 +1,32 @@
+# Bopl generalist · research ledger
+
+**Open.** Target one frozen agent beating independently qualified competitive players in a disclosed, reproducible, offline 1v1 exhibition with both mirrored and freely chosen kits. No artificial observation delay; repeat, information access, hitstop, latency and version must be measured and disclosed. This is not a claim about every mode or an unrestricted player population. No candidate has cleared this bar. No live replacement.
+
+## Operating state · 2026-12-12 ET
+
+- PowerSpec Linux, local 5070 only. H01 started 02:10, invocation `498c743478da42dab338f18f309ba707`. At ~02:40 ET `legacy_12631` running, 491,814,912 learner decisions in 1,823 s, first of eight; no scores inspected. **Don't launch competing GPU tasks or change frozen inputs**. `train.sha256` digest `4b37742a3c21ad80e853945314d53786b005fab6e185bc00a1c0c1d877d00ee8`. Freeze also includes the panel inputs, IDs, versions and schedules in [frozen.json](train/research/horizon/frozen.json); keep evaluator and protocol from `29b26263` intact. No assumption of available paid credits based on historical bills.
+- T3 continuation `scheduled-task:5b0905a2-0443-4596-b5a1-2b411a3e1649` every four hours from Dec 12 06:33 ET through Dec 16 ET, same thread. **Interval, not self-expiring:** disable by that ID after Dec 16 or on stop/completion. Reconcile live state and latest ledger first; no duplicate runs, notifications or schedules. This is a research checkpoint, not automatic recovery. Local transient units won't survive reboot/Windows.
+
+```bash
+date -Is; D=native/artifacts/rl/horizon01
+systemctl --user is-active bopl-horizon01{,-guard}
+systemctl --user show bopl-horizon01 -p InvocationID -p Result
+journalctl --user -u bopl-horizon01 -u bopl-horizon01-guard -n 10 --no-pager
+cat "$D"/*/status.json; test ! -e "$D/PAUSE" || cat "$D/PAUSE"
+sha256sum "$D/train.sha256"; sha256sum --quiet -c "$D/train.sha256"; df -h .
+```
+
+- [Guard](train/research/horizon/guard.py) targets this invocation only, stops on nonfinite tracked losses, <16 GiB free or no new metrics/eval receipt for 15 min. Check actual progress and guard separately. `run.sh` holds `native/artifacts/rl/research-gpu.lock`. If interrupted, preserve PAUSE, logs and state. Check the last committed pool state, raw/EMA sidecars and hashes, optimizer, bank paths, roster, metrics and stale snapshots **before** restarting. Save is not atomic across these. Raw files beyond committed state may be silently reused on resume. Do not change or remove evidence. Document recovery; not bit-exact. Only when reconciled, recreate the same user service (`/bin/bash train/research/horizon/run.sh`, repo cwd, MemoryMax=16G RuntimeMaxSec=18h TimeoutStopSec=90 Nice=5) and guard (`/usr/bin/python3 train/research/horizon/guard.py NEW_INVOCATION_ID`, RuntimeMaxSec=18h). Runner skips completed and resumes saved arms; never run over an unknown partial output.
+
+## Decision queue
+
+1. **Dec 12:** [H01](train/research/horizon/PROTOCOL.md) `80474eeb`: fresh legacy/direct × discount, two matched seeds, 983.04M learner decisions each; final EMA only, automatic parity preflight and 47,616-game six-cell development panel. Counts: game steps = 4/3 learner, native global = 7/3 learner. Check recipe + initial weights across arms; log batch entity overflows (sampled last training forward, not a census). Don't score early. In parallel: fork proposal/ranking retests, measure long gaps and sudden-death dependence on existing zero-only development records, verify live controls, identify credible players and assess power.
+2. **Dec 12–13:** independently reproduce primary contrasts and audit guards, lower tails and interaction. Apply frozen gates, not best cell. A pass only earns replication. After locking results examine saved earlier rungs; four related configs can't justify aggressive sweep pruning. No pass → retain simpler baseline, preregister next falsifiable intervention from measured failures (opponent distribution, temporal exploration, representation or search). No gain from more varied buttons alone. Don't stack changes without controls.
+3. **Dec 13–16:** estimate power and compute using actual seed dispersion and throughput, preregister matched independent training seeds, new opponents and disjoint evaluation draws. Measure both per-decision and per-hour performance; reserve genuine holdouts, include an adaptive counterpolicy test before scaling. Revisit primary papers, current code and X; new independent challenges on method, implementation and outcome at each decision. Record failed runs too. No scaling by default.
+4. **Human track in parallel:** [qualification](docs/research/EXPERT_POOL.md), [audit](train/research/human_audit/README.md), [power analysis](train/research/human_power/README.md), [synthetic wiring](train/research/seat_runtime/README.md). Need dated results, organizer clearance, participants and consent, actual target-machine seat/input/timing verification, development vs confirmation separation, and locked player-level analysis **before** confirmation. No ranked/mod-undisclosed play. If insufficient eligibility, turnout, technical validity or power, report only a pilot. Never use recorded inputs as responsive rivals.
+
+## Evidence so far
+
+- [Zero delay](docs/ZERO_DELAY.md): short continuations did not clearly beat the same parent at zero. [24.576M pilots](docs/RENEWABLE_HOLDS.md): renewable lost to both committed baselines; slot-only advantage largely sudden death. [Learning audit](train/research/learn_audit/README.md): discount concern, not proof of a gradient bug. Keep negative results.
+- [Search](docs/research/BOPL_METHODS.md): corrected conditional aim prior, verified q32 proposals; oracle information and latency still disqualify it as a fair live result. [Proposal pilot](train/research/proposals/README.md): in 32 development games, 5,516 roots had multiple executable slots, native top four covered two at seven roots; forced diversity by construction is **not** a demonstrated better action. Ranking and independent retest pending.
+- 142B on Mac: 9/14 completed in one session, all P2, three other starts without a first row. Neither a human population sample nor timing/parity proof. Private instrumented Linux probe: two distinct trajectories repeated with virtual keyboard/pad; 1,930/1,930 decisions current, 7,720/7,720 packets match, D9 negative control detected. Not a strength test.
