@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/scratch_bridge/run.py", line 179, in <module>
+    main()
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/scratch_bridge/run.py", line 170, in main
+    launch(spec, pin, proof)
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/scratch_bridge/run.py", line 129, in launch
+    parity[str(path)] = h.preflight(path, m.BASE, base, pairs=124)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/horizon/panel.py", line 226, in preflight
+    result = gpu.evaluate_matchup(str(a), str(b), **kw)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/eval/gpu_eval.py", line 564, in evaluate_matchup
+    out_b, state_b = actor_b.act(obs_b, msk_b, state_b, temperature=temp_b, gen=gen_b)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/horizon/panel.py", line 219, in check
+    torch.testing.assert_close(got, want, atol=2e-4, rtol=2e-5)
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/venv/lib/python3.11/site-packages/torch/testing/_comparison.py", line 1689, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+Mismatched elements: 2 / 68696 (0.0%)
+Greatest absolute difference: 0.00025200843811035156 at index (0, 108) (up to 0.0002 allowed)
+Greatest relative difference: 0.00014596506662201136 at index (0, 107) (up to 2e-05 allowed)

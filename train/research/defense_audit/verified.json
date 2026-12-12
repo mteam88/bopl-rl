@@ -1,0 +1,508 @@
+{
+  "advance": true,
+  "by_ordered_kit": [
+    {
+      "arms": {
+        "base": {
+          "draws": 2,
+          "games": 992,
+          "late": 170,
+          "late_as_draw": 0.6577620967741935,
+          "late_rate": 0.17137096774193547,
+          "losses": 326,
+          "mean_ticks": 2075.9627016129034,
+          "score": 0.6703629032258065,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 664
+        },
+        "r12881": {
+          "draws": 5,
+          "games": 992,
+          "late": 26,
+          "late_as_draw": 0.8361895161290323,
+          "late_rate": 0.02620967741935484,
+          "losses": 162,
+          "mean_ticks": 837.3961693548387,
+          "score": 0.8341733870967742,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 825
+        },
+        "r13137": {
+          "draws": 3,
+          "games": 992,
+          "late": 26,
+          "late_as_draw": 0.8422379032258065,
+          "late_rate": 0.02620967741935484,
+          "losses": 156,
+          "mean_ticks": 845.4405241935484,
+          "score": 0.8412298387096774,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 833
+        }
+      },
+      "kit": [
+        9,
+        20,
+        2
+      ],
+      "minus_base": {
+        "pooled": {
+          "late_as_draw": 0.18145161290322587,
+          "late_rate": -0.14516129032258063,
+          "score": 0.16733870967741932,
+          "timeout_rate": 0.0
+        },
+        "r12881": {
+          "late_as_draw": 0.17842741935483875,
+          "late_rate": -0.14516129032258063,
+          "score": 0.16381048387096775,
+          "timeout_rate": 0.0
+        },
+        "r13137": {
+          "late_as_draw": 0.184475806451613,
+          "late_rate": -0.14516129032258063,
+          "score": 0.17086693548387089,
+          "timeout_rate": 0.0
+        }
+      }
+    },
+    {
+      "arms": {
+        "base": {
+          "draws": 8,
+          "games": 992,
+          "late": 91,
+          "late_as_draw": 0.6628024193548387,
+          "late_rate": 0.09173387096774194,
+          "losses": 332,
+          "mean_ticks": 1784.3064516129032,
+          "score": 0.6612903225806451,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 652
+        },
+        "r12881": {
+          "draws": 10,
+          "games": 992,
+          "late": 14,
+          "late_as_draw": 0.8346774193548387,
+          "late_rate": 0.014112903225806451,
+          "losses": 166,
+          "mean_ticks": 604.7399193548387,
+          "score": 0.8276209677419355,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 816
+        },
+        "r13137": {
+          "draws": 9,
+          "games": 992,
+          "late": 20,
+          "late_as_draw": 0.8175403225806451,
+          "late_rate": 0.020161290322580645,
+          "losses": 185,
+          "mean_ticks": 675.3407258064516,
+          "score": 0.8089717741935484,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 798
+        }
+      },
+      "kit": [
+        20,
+        6,
+        2
+      ],
+      "minus_base": {
+        "pooled": {
+          "late_as_draw": 0.1633064516129032,
+          "late_rate": -0.07459677419354839,
+          "score": 0.1570060483870968,
+          "timeout_rate": 0.0
+        },
+        "r12881": {
+          "late_as_draw": 0.171875,
+          "late_rate": -0.07762096774193548,
+          "score": 0.16633064516129037,
+          "timeout_rate": 0.0
+        },
+        "r13137": {
+          "late_as_draw": 0.15473790322580638,
+          "late_rate": -0.0715725806451613,
+          "score": 0.14768145161290325,
+          "timeout_rate": 0.0
+        }
+      }
+    },
+    {
+      "arms": {
+        "base": {
+          "draws": 0,
+          "games": 992,
+          "late": 119,
+          "late_as_draw": 0.704133064516129,
+          "late_rate": 0.11995967741935484,
+          "losses": 300,
+          "mean_ticks": 1959.913306451613,
+          "score": 0.6975806451612904,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 692
+        },
+        "r12881": {
+          "draws": 2,
+          "games": 992,
+          "late": 43,
+          "late_as_draw": 0.8301411290322581,
+          "late_rate": 0.04334677419354839,
+          "losses": 180,
+          "mean_ticks": 1174.3840725806451,
+          "score": 0.8175403225806451,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 810
+        },
+        "r13137": {
+          "draws": 2,
+          "games": 992,
+          "late": 58,
+          "late_as_draw": 0.8230846774193549,
+          "late_rate": 0.05846774193548387,
+          "losses": 188,
+          "mean_ticks": 1247.1512096774193,
+          "score": 0.8094758064516129,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 802
+        }
+      },
+      "kit": [
+        9,
+        37,
+        2
+      ],
+      "minus_base": {
+        "pooled": {
+          "late_as_draw": 0.12247983870967749,
+          "late_rate": -0.06905241935483872,
+          "score": 0.11592741935483863,
+          "timeout_rate": 0.0
+        },
+        "r12881": {
+          "late_as_draw": 0.12600806451612911,
+          "late_rate": -0.07661290322580645,
+          "score": 0.11995967741935476,
+          "timeout_rate": 0.0
+        },
+        "r13137": {
+          "late_as_draw": 0.11895161290322587,
+          "late_rate": -0.061491935483870976,
+          "score": 0.11189516129032251,
+          "timeout_rate": 0.0
+        }
+      }
+    },
+    {
+      "arms": {
+        "base": {
+          "draws": 5,
+          "games": 992,
+          "late": 104,
+          "late_as_draw": 0.6330645161290323,
+          "late_rate": 0.10483870967741936,
+          "losses": 364,
+          "mean_ticks": 1799.7247983870968,
+          "score": 0.6305443548387096,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 623
+        },
+        "r12881": {
+          "draws": 11,
+          "games": 992,
+          "late": 19,
+          "late_as_draw": 0.8004032258064516,
+          "late_rate": 0.019153225806451613,
+          "losses": 193,
+          "mean_ticks": 715.5625,
+          "score": 0.7998991935483871,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 788
+        },
+        "r13137": {
+          "draws": 11,
+          "games": 992,
+          "late": 20,
+          "late_as_draw": 0.8119959677419355,
+          "late_rate": 0.020161290322580645,
+          "losses": 185,
+          "mean_ticks": 729.2933467741935,
+          "score": 0.8079637096774194,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 796
+        }
+      },
+      "kit": [
+        20,
+        11,
+        2
+      ],
+      "minus_base": {
+        "pooled": {
+          "late_as_draw": 0.1731350806451613,
+          "late_rate": -0.08518145161290323,
+          "score": 0.17338709677419362,
+          "timeout_rate": 0.0
+        },
+        "r12881": {
+          "late_as_draw": 0.16733870967741937,
+          "late_rate": -0.08568548387096775,
+          "score": 0.1693548387096775,
+          "timeout_rate": 0.0
+        },
+        "r13137": {
+          "late_as_draw": 0.17893145161290325,
+          "late_rate": -0.08467741935483872,
+          "score": 0.17741935483870974,
+          "timeout_rate": 0.0
+        }
+      }
+    }
+  ],
+  "by_seat": [
+    {
+      "arms": {
+        "base": {
+          "draws": 6,
+          "games": 1984,
+          "late": 251,
+          "late_as_draw": 0.6648185483870968,
+          "late_rate": 0.12651209677419356,
+          "losses": 656,
+          "mean_ticks": 1930.1149193548388,
+          "score": 0.6678427419354839,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 1322
+        },
+        "r12881": {
+          "draws": 13,
+          "games": 1984,
+          "late": 50,
+          "late_as_draw": 0.8253528225806451,
+          "late_rate": 0.025201612903225805,
+          "losses": 351,
+          "mean_ticks": 834.0811491935484,
+          "score": 0.8198084677419355,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 1620
+        },
+        "r13137": {
+          "draws": 9,
+          "games": 1984,
+          "late": 69,
+          "late_as_draw": 0.8288810483870968,
+          "late_rate": 0.03477822580645161,
+          "losses": 346,
+          "mean_ticks": 883.6491935483871,
+          "score": 0.8233366935483871,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 1629
+        }
+      },
+      "minus_base": {
+        "pooled": {
+          "late_as_draw": 0.1622983870967742,
+          "late_rate": -0.09652217741935484,
+          "score": 0.15372983870967744,
+          "timeout_rate": 0.0
+        },
+        "r12881": {
+          "late_as_draw": 0.16053427419354838,
+          "late_rate": -0.10131048387096775,
+          "score": 0.15196572580645162,
+          "timeout_rate": 0.0
+        },
+        "r13137": {
+          "late_as_draw": 0.1640625,
+          "late_rate": -0.09173387096774195,
+          "score": 0.15549395161290325,
+          "timeout_rate": 0.0
+        }
+      },
+      "seat": 0
+    },
+    {
+      "arms": {
+        "base": {
+          "draws": 9,
+          "games": 1984,
+          "late": 233,
+          "late_as_draw": 0.6640625,
+          "late_rate": 0.11743951612903226,
+          "losses": 666,
+          "mean_ticks": 1879.8387096774193,
+          "score": 0.6620463709677419,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 1309
+        },
+        "r12881": {
+          "draws": 15,
+          "games": 1984,
+          "late": 52,
+          "late_as_draw": 0.8253528225806451,
+          "late_rate": 0.02620967741935484,
+          "losses": 350,
+          "mean_ticks": 831.9601814516129,
+          "score": 0.8198084677419355,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 1619
+        },
+        "r13137": {
+          "draws": 16,
+          "games": 1984,
+          "late": 55,
+          "late_as_draw": 0.8185483870967742,
+          "late_rate": 0.027721774193548387,
+          "losses": 368,
+          "mean_ticks": 864.9637096774194,
+          "score": 0.8104838709677419,
+          "timeout_rate": 0.0,
+          "timeouts": 0,
+          "wins": 1600
+        }
+      },
+      "minus_base": {
+        "pooled": {
+          "late_as_draw": 0.1578881048387097,
+          "late_rate": -0.09047379032258066,
+          "score": 0.1530997983870968,
+          "timeout_rate": 0.0
+        },
+        "r12881": {
+          "late_as_draw": 0.16129032258064513,
+          "late_rate": -0.09122983870967742,
+          "score": 0.15776209677419362,
+          "timeout_rate": 0.0
+        },
+        "r13137": {
+          "late_as_draw": 0.15448588709677424,
+          "late_rate": -0.08971774193548387,
+          "score": 0.1484375,
+          "timeout_rate": 0.0
+        }
+      },
+      "seat": 1
+    }
+  ],
+  "checks": {
+    "both_positive": true,
+    "late_as_draw_positive": true,
+    "lift_3pp": true,
+    "positive_lower": true
+  },
+  "games": 11904,
+  "maps": 124,
+  "overall": {
+    "arms": {
+      "base": {
+        "draws": 15,
+        "games": 3968,
+        "late": 484,
+        "late_as_draw": 0.6644405241935484,
+        "late_rate": 0.1219758064516129,
+        "losses": 1322,
+        "mean_ticks": 1904.976814516129,
+        "score": 0.6649445564516129,
+        "timeout_rate": 0.0,
+        "timeouts": 0,
+        "wins": 2631
+      },
+      "r12881": {
+        "draws": 28,
+        "games": 3968,
+        "late": 102,
+        "late_as_draw": 0.8253528225806451,
+        "late_rate": 0.025705645161290324,
+        "losses": 701,
+        "mean_ticks": 833.0206653225806,
+        "score": 0.8198084677419355,
+        "timeout_rate": 0.0,
+        "timeouts": 0,
+        "wins": 3239
+      },
+      "r13137": {
+        "draws": 25,
+        "games": 3968,
+        "late": 124,
+        "late_as_draw": 0.8237147177419355,
+        "late_rate": 0.03125,
+        "losses": 714,
+        "mean_ticks": 874.3064516129032,
+        "score": 0.8169102822580645,
+        "timeout_rate": 0.0,
+        "timeouts": 0,
+        "wins": 3229
+      }
+    },
+    "minus_base": {
+      "pooled": {
+        "late_as_draw": 0.16009324596774194,
+        "late_rate": -0.09349798387096775,
+        "score": 0.15341481854838712,
+        "timeout_rate": 0.0
+      },
+      "r12881": {
+        "late_as_draw": 0.16091229838709675,
+        "late_rate": -0.09627016129032258,
+        "score": 0.15486391129032262,
+        "timeout_rate": 0.0
+      },
+      "r13137": {
+        "late_as_draw": 0.15927419354838712,
+        "late_rate": -0.0907258064516129,
+        "score": 0.15196572580645162,
+        "timeout_rate": 0.0
+      }
+    }
+  },
+  "paired_by_map": {
+    "late_as_draw": {
+      "delta": 0.16009324596774194,
+      "lower95": 0.1469745259287618,
+      "sd": 0.08814377340538711,
+      "upper95": 0.17321196600672206
+    },
+    "late_rate": {
+      "delta": -0.09349798387096774,
+      "lower95": -0.10448589179129739,
+      "sd": 0.07382699402464646,
+      "upper95": -0.08251007595063808
+    },
+    "score": {
+      "delta": 0.1534148185483871,
+      "lower95": 0.13951353175679254,
+      "sd": 0.09340178533887436,
+      "upper95": 0.16731610533998165
+    },
+    "timeout_rate": {
+      "delta": 0.0,
+      "lower95": 0.0,
+      "sd": 0.0,
+      "upper95": 0.0
+    }
+  },
+  "pin": "9eb47b28ea869d55d18961ae81c08de4ef3515f27954ad220827469222b1289c",
+  "receipt_sha256": "8804cb6ab63d173eee24130ca22526e7ae5b99c1435a9f3c5abfde332aefc400",
+  "scored_sha256": "4579c7b4559d34c9b7581ea6646b05dbcaa838f6bc7310c748d8d3cb25067e7f",
+  "summary_sha256": "ef5a4726a82fa437ac9ee7ca03953b1ea0b7e4b96bc8629974221374a842e8ee"
+}

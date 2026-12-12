@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/bank_route/route.py", line 230, in <module>
+    main()
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/bank_route/route.py", line 189, in main
+    preflight.check_build()
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'preflight' has no attribute 'check_build'
+Traceback (most recent call last):
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/mirror_train/trial.py", line 390, in <module>
+    main()
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/mirror_train/trial.py", line 386, in main
+    launch(spec,short)
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/mirror_train/trial.py", line 333, in launch
+    supervise([PYTHON,'-B',R/'bank_route/route.py','--gpu',ROUTE],1000)
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/mirror_train/trial.py", line 276, in supervise
+    require(proc.returncode==0,f'worker exit {proc.returncode}: {cmd}')
+  File "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/response/run.py", line 60, in require
+    raise ValueError(reason)
+ValueError: worker exit 1: [PosixPath('/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/venv/bin/python'), '-B', PosixPath('/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/train/research/bank_route/route.py'), '--gpu', PosixPath('/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/bank-route-01')]
