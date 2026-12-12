@@ -1,0 +1,166 @@
+{
+  "actor": {
+    "trace": {
+      "button": 2140.23554587954,
+      "raw": 1977.8984135966284,
+      "state": 2204.419060936385
+    },
+    "vs_raw": {
+      "ci95": [
+        1.022338273568479,
+        1.163419639339629
+      ],
+      "ratio": 1.0820755662510069
+    },
+    "vs_state": {
+      "ci95": [
+        0.9277745036630427,
+        1.0147942352302954
+      ],
+      "ratio": 0.9708841589177779
+    }
+  },
+  "advance": false,
+  "elapsed": 277.79214942300314,
+  "ffn": {
+    "trace": {
+      "button": 10034.535218015475,
+      "raw": 9066.618248175258,
+      "state": 10377.780701904976
+    },
+    "vs_raw": {
+      "ci95": [
+        1.050219296675429,
+        1.199219470543836
+      ],
+      "ratio": 1.1067561182511483
+    },
+    "vs_state": {
+      "ci95": [
+        0.9243809479716645,
+        1.0035371694657071
+      ],
+      "ratio": 0.966924962692024
+    }
+  },
+  "fit": {
+    "cache": "0d11bb69d49f266898246689aba312173ed06ac11ca97503d51f47c6e96e7a71",
+    "parent": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "seed": 48801,
+    "tap": "1ec87dd688fa6d6efd251415b7c7edd43332d700bcedbd10d01a715ab3541f4f"
+  },
+  "fit_chord_counts": [
+    87231,
+    3595,
+    0,
+    1,
+    0,
+    0,
+    0,
+    79,
+    0,
+    52,
+    0,
+    202,
+    140,
+    325,
+    1475,
+    4436
+  ],
+  "fit_sd": 0.15750828593419233,
+  "gates": {
+    "actor_raw": false,
+    "actor_state": true,
+    "ffn": false,
+    "replay": false,
+    "upper_raw": false,
+    "upper_state": false
+  },
+  "meta": {
+    "games": 44,
+    "max_abs_error_y_actor": [
+      2.09808349609375e-05,
+      0.00079345703125
+    ],
+    "trailing_joint": 166,
+    "valid_seat_positions": 97208
+  },
+  "numpy": "2.4.6",
+  "pin": "60b339a3324c70ede10305300d4b078ec4251629a60df1fe6b7caf3a1f4c0afd",
+  "python": "3.11.15 (main, Jun 23 2026, 15:19:43) [Clang 22.1.3 ]",
+  "replay": {
+    "draws_per_pool": 64,
+    "mean_trace": {
+      "button": 0.005875584341872879,
+      "raw": 0.0054392905422180355,
+      "state": 0.00595013240216854
+    },
+    "pools": [
+      {
+        "max_inverse": 35.6485367311404,
+        "min_expected_count": 0.8976525527917878,
+        "trace": [
+          0.0047083600549040205,
+          0.004869054349039085,
+          0.004844390401183906
+        ],
+        "unseen_rows": 4
+      },
+      {
+        "max_inverse": 64.09075905132636,
+        "min_expected_count": 0.4992919490058335,
+        "trace": [
+          0.008527629530817425,
+          0.009313642876262063,
+          0.009270071510569015
+        ],
+        "unseen_rows": 5
+      },
+      {
+        "max_inverse": 59.175604398092446,
+        "min_expected_count": 0.5407633825710707,
+        "trace": [
+          0.0042880622915268075,
+          0.00452060315629777,
+          0.004457897876673516
+        ],
+        "unseen_rows": 6
+      },
+      {
+        "max_inverse": 54.58540859162887,
+        "min_expected_count": 0.5862372532447704,
+        "trace": [
+          0.004233110291623888,
+          0.005097229227075243,
+          0.004929977579065076
+        ],
+        "unseen_rows": 5
+      }
+    ],
+    "vs_raw": 1.0802115269019865,
+    "vs_state": 0.9874711930328656
+  },
+  "sources": {
+    "eval/layout.py": "c61213e859ff3b51b9dd37933d33b6db55e31f61ba08a47100f421d17b4d073d",
+    "train/research/actor_drift/probe.py": "be9064555a81640cb131796d1cb85fafeba77486efbe38cfd1d1c35a1a1411c3",
+    "train/research/bcv/PROTOCOL.md": "7df33310854d5a8275bdfb839b9810d11d60cc4f38294af71aa89b9383d33260",
+    "train/research/bcv/check.py": "1fc97b3fe8379203ddcbeef67220aa7d1c318fbee6a2656d0637dd3089168887",
+    "train/research/bcv/test_check.py": "b86d5205b952b02eb2e529a4479d8c4e8968fc77e5231773533448f527aa46ed",
+    "train/research/gradient_probe/probe.py": "722521d0dad760521a261da3cf9985f3f65cc3b449974bbbbe67f6613e1eb7a0",
+    "train/research/replay_mass/audit.py": "917eb1ca9e00ae996267fac1379cc97eb0de8a9d11eb1b439c4a2dc8a18a9082",
+    "train/research/reward_geometry/audit.py": "89bef8bbe9819e946bf38235fa80d31c6557e35d4cad61c4547a4c0560ebeea6"
+  },
+  "study": "BCV01",
+  "torch": "2.14.0+cu130",
+  "usage": [
+    11.112285,
+    9.128715,
+    2996188
+  ],
+  "validation": {
+    "cache": "6d833be99e7217d46efb77be0e180737b7ab9eb57ba641e0736a93bcb134c60c",
+    "parent": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "seed": 48802,
+    "tap": "e9722d86c4b88ad5c8f0a3c30ffb3f4c0d20dfb88f0632ebba3abd8413c05ae0"
+  }
+}
