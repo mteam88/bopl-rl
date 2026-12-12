@@ -203,7 +203,7 @@ def game_grams(d,terms,weights):
         for dst,values in zip(vecs,matrices(terms[:,part],y.numpy(),f.numpy(),actor)):
             dst[:,j] = values.reshape(3,-1)
     grams = [x@x.transpose(0,2,1) for x in vecs]
-    return grams,dict(games=len(blocks),trailing_joint=len(d['done'])-blocks[-1].stop,
+    return grams,dict(games=len(blocks),trailing_joint=int(len(d['done'])-blocks[-1].stop),
                       valid_seat_positions=int(valid(blocks[-1].stop).sum()*2),
                       max_abs_error_y_actor=err.tolist())
 

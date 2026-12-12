@@ -70,6 +70,13 @@ class Bcv(unittest.TestCase):
             np.testing.assert_allclose(head[k],gg.T@y)
             np.testing.assert_allclose(ff[k],(gg@w).T@f,atol=1e-12)
 
+    def test_game_meta_serializable(self):
+        d = dict(done=np.array([[1,1],[1,1],[0,0]]), h=np.zeros((3,2,512),np.float32),
+                 y=np.zeros((3,2,512),np.float32),raw=np.zeros((3,2,166),np.float32))
+        w = dict(actor=torch.zeros(165,512),ffn_in=torch.zeros(1,512),ffn_out=torch.zeros(512,1))
+        _,meta = c.game_grams(d,np.zeros((4,3,2,165)),w)
+        self.assertEqual(c.json.loads(c.json.dumps(meta))['trailing_joint'],1)
+
     def test_gram_trace_and_resampling(self):
         x = self.r.normal(size=(3,9,13)); gram = x@x.transpose(0,2,1)
         ids = self.r.integers(9,size=(10,9)); counts = np.array([np.bincount(i,minlength=9) for i in ids])

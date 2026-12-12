@@ -1,0 +1,3 @@
+# BCV01 execution record
+
+12 Dec 2026, 12:20 ET. The first execution (cd46fcc9, manifest `964da5ca48ced44924121a95e2b07c9d230f045bc6e1888590fdd6a6f0c5c7f8`) failed in the final JSON encoder with `TypeError: Object of type int64 is not JSON serializable`. No output was read; the original stdout is retained as `failed-964da5ca.empty` (zero bytes). No fit or gate information available to the operator. Approved one deterministic replay only after independent diff review of the serialization repair (`int` on trailing length and a synthetic test). Reviewed manifest `60b339a3324c70ede10305300d4b078ec4251629a60df1fe6b7caf3a1f4c0afd`; identical frozen inputs, estimator, splits, seeds and advancement criteria. Fresh exclusive output `repaired.json`. No further retries.
