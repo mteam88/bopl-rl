@@ -30,7 +30,7 @@ def patch(src, dst, pairs):
     dst.write_text(text)
 
 
-def build(tmp, frames=False, cadence=False):
+def build(tmp, frames=False, cadence=False, *, adapt_sources=None):
     linux = tmp / 'Linux'
     subprocess.run(['cp', '-aL', '--reflink=auto', GAME / 'Builds/Linux', linux], check=True)
     managed = linux / 'BoplBattle_Data/Managed'
@@ -72,9 +72,10 @@ def build(tmp, frames=False, cadence=False):
             if (ticks == 600) Time.captureFramerate = 10;
             if (ticks == 720) Time.captureFramerate = 60;
             Debug.Log($"CADENCE tick={ticks} frame={Time.frameCount}");''')])
+    extras = [probe] if adapt_sources is None else adapt_sources(tmp, sources)
     subprocess.run(['dotnet', compiler, '-noconfig', '-nostdlib+', '-target:library', '-unsafe+',
                     '-langversion:9.0', '-warn:0', '-out:' + str(managed / 'Assembly-CSharp.dll'),
-                    *refs, *sources, probe], cwd=tmp, check=True, stdout=sys.stderr)
+                    *refs, *sources, *extras], cwd=tmp, check=True, stdout=sys.stderr)
     # Compile a private instrumented copy of the native shim and trainer headers.
     (tmp / 'train').mkdir()
     for pattern in ('*.h', '*.c'):
