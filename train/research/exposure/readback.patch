@@ -1,0 +1,61 @@
+--- a/pufferlib.cu
++++ b/pufferlib.cu
+@@ -3285,9 +3285,10 @@
+ static bool bopl_load_bank_file(PuffeRL* pufferl, WeightBank* bank, const char* path);
+-extern "C" void pufferl_load_frozen_bank(PuffeRL* pufferl, int bank_idx, const char* path) {
++extern "C" bool pufferl_load_frozen_bank(PuffeRL* pufferl, int bank_idx, const char* path) {
+     if (bank_idx < 0 || bank_idx >= pufferl->num_frozen_banks) {
+         fprintf(stderr, "pufferl_load_frozen_bank: bank_idx %d out of range\n", bank_idx);
+-        return;
+-    }
+-    if (bopl_load_bank_file(pufferl, &pufferl->frozen_banks[bank_idx], path) && pufferl->br)
+-        pufferl->br->bank_dirty |= (1u << (1 + bank_idx));
++        return false;
++    }
++    if (!bopl_load_bank_file(pufferl, &pufferl->frozen_banks[bank_idx], path)) return false;
++    if (pufferl->br) pufferl->br->bank_dirty |= (1u << (1 + bank_idx));
++    return true;
+ }
+@@ -3326,3 +3327,4 @@
+     }
+-    cudaMemcpy(bank->master_weights.data, buf.data(), nbytes, cudaMemcpyHostToDevice);
++    if (cudaMemcpy(bank->master_weights.data, buf.data(), nbytes, cudaMemcpyHostToDevice) != cudaSuccess)
++        return false;
+     if (USE_BF16) {
+@@ -3331,5 +3333,5 @@
+             bank->param_puf.data, bank->master_weights.data, n);
+-    }
+-    cudaDeviceSynchronize();
+-    return true;
++        if (cudaGetLastError() != cudaSuccess) return false;
++    }
++    return cudaDeviceSynchronize() == cudaSuccess;
+ }
+--- a/bindings.cu
++++ b/bindings.cu
+@@ -450,3 +450,20 @@
+     if (pufferl.rollout_in_flight) throw std::runtime_error("load_frozen_bank: a rollout is in flight");
+-    pufferl_load_frozen_bank(&pufferl, bank_idx, path.c_str());
++    if (!pufferl_load_frozen_bank(&pufferl, bank_idx, path.c_str()))
++        throw std::runtime_error("load_frozen_bank failed: " + path);
++}
++
++py::bytes frozen_bank_bytes(py::object obj, int idx) {
++    PuffeRL& p = obj.cast<PuffeRL&>();
++    if (p.rollout_in_flight || idx < 0 || idx >= p.num_frozen_banks)
++        throw std::runtime_error("frozen_bank_bytes: invalid index or in-flight rollout");
++    WeightBank& b = p.frozen_banks[idx];
++    if (USE_BF16 || !b.master_weights.data || (void*)b.param_puf.data != (void*)b.master_weights.data ||
++        numel(b.master_weights.shape) != numel(b.param_puf.shape))
++        throw std::runtime_error("frozen_bank_bytes requires aliased FP32 weights");
++    std::vector<char> buf(numel(b.master_weights.shape) * sizeof(float));
++    if (cudaDeviceSynchronize() != cudaSuccess ||
++        cudaMemcpy(buf.data(), b.param_puf.data, buf.size(), cudaMemcpyDeviceToHost) != cudaSuccess ||
++        cudaDeviceSynchronize() != cudaSuccess)
++        throw std::runtime_error("frozen_bank_bytes: device read failed");
++    return py::bytes(buf.data(), buf.size());
+ }
+@@ -806,2 +823,3 @@
+     m.def("load_frozen_bank", &py_load_frozen_bank);
++    m.def("frozen_bank_bytes", &frozen_bank_bytes);
+     m.def("load_reference_bank", &py_load_reference_bank);
