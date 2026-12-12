@@ -1,0 +1,916 @@
+{
+  "receipt": {
+    "cpu_seconds": 4932.403420339,
+    "freeze": "33be9290df0ec64521b3af181b2e89b5809ea7aa31563859f8ae5cec24b7e17f",
+    "records": "ac7e7cbb48d636d10ab1d5ebdc4710c70acd3a768d85c938d8822c8d94d17c45"
+  },
+  "pin": "fc90864d1e8a449a8cb60518a10f3d5a4399ae791fefab77289959f1cf0e4026",
+  "screen": "replicated",
+  "stall_guard": "caution",
+  "all": {
+    "arms": {
+      "D": {
+        "games": 992,
+        "wld": [
+          581,
+          384,
+          27
+        ],
+        "timeout": 4,
+        "late": 257,
+        "mean_ticks": 3143.6512096774195,
+        "median_ticks": 1510.0,
+        "affected": 7,
+        "indices": [
+          58169,
+          22259,
+          22148,
+          22247
+        ],
+        "activations_per_k": 16.87018839381294,
+        "decisions": 780015,
+        "eligible": 124823,
+        "triggers": 124823,
+        "overrides": 66654,
+        "requested": [
+          69094,
+          71118,
+          73018
+        ],
+        "activated": [
+          4388,
+          4745,
+          4026
+        ],
+        "kills": 298,
+        "deaths": 407,
+        "overflow": 4908,
+        "shadow_overflow": 91576,
+        "steps": 2960858,
+        "terminals": 14124
+      },
+      "U": {
+        "games": 992,
+        "wld": [
+          356,
+          611,
+          25
+        ],
+        "timeout": 0,
+        "late": 150,
+        "mean_ticks": 2287.576612903226,
+        "median_ticks": 835.0,
+        "affected": 3,
+        "indices": [
+          14198,
+          14131,
+          14277,
+          14116
+        ],
+        "activations_per_k": 16.54735566421938,
+        "decisions": 567704,
+        "eligible": 56722,
+        "triggers": 56722,
+        "overrides": 42524,
+        "requested": [
+          48430,
+          50649,
+          50639
+        ],
+        "activated": [
+          3124,
+          3531,
+          2739
+        ],
+        "kills": 217,
+        "deaths": 637,
+        "overflow": 968,
+        "shadow_overflow": 13778,
+        "steps": 1327590,
+        "terminals": 12645
+      },
+      "R": {
+        "games": 992,
+        "wld": [
+          525,
+          443,
+          24
+        ],
+        "timeout": 2,
+        "late": 308,
+        "mean_ticks": 3525.923387096774,
+        "median_ticks": 1888.5,
+        "affected": 2,
+        "indices": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "activations_per_k": 10.217227539646341,
+        "decisions": 874797,
+        "eligible": 202666,
+        "triggers": 0,
+        "overrides": 0,
+        "requested": [
+          50160,
+          52973,
+          53661
+        ],
+        "activated": [
+          2950,
+          3383,
+          2605
+        ],
+        "kills": 276,
+        "deaths": 465,
+        "overflow": 1498,
+        "shadow_overflow": 0,
+        "steps": 0,
+        "terminals": 0
+      }
+    },
+    "effects": {
+      "D-R": {
+        "score": {
+          "delta": 0.05796370967741935,
+          "ci95": [
+            0.02721774193548387,
+            0.08820564516129033
+          ]
+        },
+        "cutoff_draw": {
+          "delta": 0.024193548387096774,
+          "ci95": [
+            -0.0010080645161290322,
+            0.04889112903225806
+          ]
+        },
+        "late": {
+          "delta": -0.05141129032258065,
+          "ci95": [
+            -0.07661290322580645,
+            -0.025201612903225805
+          ]
+        },
+        "timeout": {
+          "delta": 0.0020161290322580645,
+          "ci95": [
+            -0.0020161290322580645,
+            0.007056451612903226
+          ]
+        },
+        "better_equal_worse": [
+          174,
+          704,
+          114
+        ],
+        "seat_delta": [
+          0.025201612903225805,
+          0.0907258064516129
+        ],
+        "adverse_overflow_delta": 0.05493951612903226,
+        "opponent": {
+          "close-brawl": {
+            "n": 166,
+            "contribution": 0.005040322580645161
+          },
+          "generalist": {
+            "n": 496,
+            "contribution": 0.023185483870967742
+          },
+          "magnet-pull": {
+            "n": 164,
+            "contribution": 0.016129032258064516
+          },
+          "missile-curve": {
+            "n": 166,
+            "contribution": 0.013608870967741936
+          }
+        }
+      },
+      "D-U": {
+        "score": {
+          "delta": 0.22782258064516128,
+          "ci95": [
+            0.19657258064516128,
+            0.2590725806451613
+          ]
+        },
+        "cutoff_draw": {
+          "delta": 0.18346774193548387,
+          "ci95": [
+            0.15625,
+            0.21068548387096775
+          ]
+        },
+        "late": {
+          "delta": 0.10786290322580645,
+          "ci95": [
+            0.08266129032258064,
+            0.13205645161290322
+          ]
+        },
+        "timeout": {
+          "delta": 0.004032258064516129,
+          "ci95": [
+            0.0,
+            0.00909778225806415
+          ]
+        },
+        "better_equal_worse": [
+          291,
+          641,
+          60
+        ],
+        "seat_delta": [
+          0.20463709677419356,
+          0.25100806451612906
+        ],
+        "adverse_overflow_delta": 0.22278225806451613,
+        "opponent": {
+          "close-brawl": {
+            "n": 166,
+            "contribution": 0.034274193548387094
+          },
+          "generalist": {
+            "n": 496,
+            "contribution": 0.12852822580645162
+          },
+          "magnet-pull": {
+            "n": 164,
+            "contribution": 0.03528225806451613
+          },
+          "missile-curve": {
+            "n": 166,
+            "contribution": 0.029737903225806453
+          }
+        },
+        "first_split": {
+          "D_raw": {
+            "n": 289,
+            "contribution": 0.08971774193548387
+          },
+          "U_raw": {
+            "n": 162,
+            "contribution": 0.04233870967741935
+          },
+          "both_nonraw": {
+            "n": 318,
+            "contribution": 0.09576612903225806
+          },
+          "identical": {
+            "n": 223,
+            "contribution": 0.0
+          }
+        }
+      },
+      "U-R": {
+        "score": {
+          "delta": -0.16985887096774194,
+          "ci95": [
+            -0.20211693548387097,
+            -0.1376008064516129
+          ]
+        },
+        "cutoff_draw": {
+          "delta": -0.1592741935483871,
+          "ci95": [
+            -0.18800403225806453,
+            -0.13155241935483872
+          ]
+        },
+        "late": {
+          "delta": -0.1592741935483871,
+          "ci95": [
+            -0.19153225806451613,
+            -0.12701612903225806
+          ]
+        },
+        "timeout": {
+          "delta": -0.0020161290322580645,
+          "ci95": [
+            -0.005040322580645161,
+            0.0
+          ]
+        },
+        "better_equal_worse": [
+          73,
+          673,
+          246
+        ],
+        "seat_delta": [
+          -0.17943548387096775,
+          -0.16028225806451613
+        ],
+        "adverse_overflow_delta": -0.17086693548387097,
+        "opponent": {
+          "close-brawl": {
+            "n": 166,
+            "contribution": -0.029233870967741934
+          },
+          "generalist": {
+            "n": 496,
+            "contribution": -0.10534274193548387
+          },
+          "magnet-pull": {
+            "n": 164,
+            "contribution": -0.019153225806451613
+          },
+          "missile-curve": {
+            "n": 166,
+            "contribution": -0.016129032258064516
+          }
+        }
+      }
+    }
+  },
+  "generalist": {
+    "arms": {
+      "D": {
+        "games": 496,
+        "wld": [
+          339,
+          133,
+          24
+        ],
+        "timeout": 2,
+        "late": 193,
+        "mean_ticks": 4115.850806451613,
+        "median_ticks": 2408.5,
+        "affected": 4,
+        "indices": [
+          31689,
+          11042,
+          10888,
+          11107
+        ],
+        "activations_per_k": 14.004367795830028,
+        "decisions": 510555,
+        "eligible": 64726,
+        "triggers": 64726,
+        "overrides": 33037,
+        "requested": [
+          46199,
+          47915,
+          50227
+        ],
+        "activated": [
+          2534,
+          2431,
+          2185
+        ],
+        "kills": 193,
+        "deaths": 155,
+        "overflow": 1924,
+        "shadow_overflow": 22530,
+        "steps": 1540099,
+        "terminals": 5894
+      },
+      "U": {
+        "games": 496,
+        "wld": [
+          216,
+          265,
+          15
+        ],
+        "timeout": 0,
+        "late": 113,
+        "mean_ticks": 2975.3084677419356,
+        "median_ticks": 1308.5,
+        "affected": 2,
+        "indices": [
+          6569,
+          6711,
+          6747,
+          6652
+        ],
+        "activations_per_k": 14.25804266847274,
+        "decisions": 369125,
+        "eligible": 26679,
+        "triggers": 26679,
+        "overrides": 20110,
+        "requested": [
+          33330,
+          34675,
+          34856
+        ],
+        "activated": [
+          1808,
+          1925,
+          1530
+        ],
+        "kills": 136,
+        "deaths": 280,
+        "overflow": 374,
+        "shadow_overflow": 2,
+        "steps": 625531,
+        "terminals": 5595
+      },
+      "R": {
+        "games": 496,
+        "wld": [
+          319,
+          159,
+          18
+        ],
+        "timeout": 1,
+        "late": 202,
+        "mean_ticks": 4292.659274193548,
+        "median_ticks": 2838.0,
+        "affected": 2,
+        "indices": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "activations_per_k": 10.458923044562637,
+        "decisions": 532464,
+        "eligible": 93468,
+        "triggers": 0,
+        "overrides": 0,
+        "requested": [
+          35373,
+          36895,
+          37694
+        ],
+        "activated": [
+          1909,
+          2161,
+          1499
+        ],
+        "kills": 174,
+        "deaths": 176,
+        "overflow": 1498,
+        "shadow_overflow": 0,
+        "steps": 0,
+        "terminals": 0
+      }
+    },
+    "effects": {
+      "D-R": {
+        "score": {
+          "delta": 0.046370967741935484,
+          "ci95": [
+            0.006048387096774193,
+            0.08669354838709678
+          ]
+        },
+        "cutoff_draw": {
+          "delta": 0.006048387096774193,
+          "ci95": [
+            -0.019153225806451613,
+            0.03125
+          ]
+        },
+        "late": {
+          "delta": -0.018145161290322582,
+          "ci95": [
+            -0.05443548387096774,
+            0.018145161290322582
+          ]
+        },
+        "timeout": {
+          "delta": 0.0020161290322580645,
+          "ci95": [
+            -0.006048387096774193,
+            0.012096774193548387
+          ]
+        },
+        "better_equal_worse": [
+          80,
+          361,
+          55
+        ],
+        "seat_delta": [
+          -0.008064516129032258,
+          0.10080645161290322
+        ],
+        "adverse_overflow_delta": 0.04032258064516129,
+        "opponent": {
+          "generalist": {
+            "n": 496,
+            "contribution": 0.046370967741935484
+          }
+        }
+      },
+      "D-U": {
+        "score": {
+          "delta": 0.25705645161290325,
+          "ci95": [
+            0.21169354838709678,
+            0.3024193548387097
+          ]
+        },
+        "cutoff_draw": {
+          "delta": 0.18346774193548387,
+          "ci95": [
+            0.14919354838709678,
+            0.21774193548387097
+          ]
+        },
+        "late": {
+          "delta": 0.16129032258064516,
+          "ci95": [
+            0.12096774193548387,
+            0.20161290322580644
+          ]
+        },
+        "timeout": {
+          "delta": 0.004032258064516129,
+          "ci95": [
+            0.0,
+            0.012096774193548387
+          ]
+        },
+        "better_equal_worse": [
+          154,
+          322,
+          20
+        ],
+        "seat_delta": [
+          0.22782258064516128,
+          0.2862903225806452
+        ],
+        "adverse_overflow_delta": 0.24899193548387097,
+        "opponent": {
+          "generalist": {
+            "n": 496,
+            "contribution": 0.25705645161290325
+          }
+        },
+        "first_split": {
+          "D_raw": {
+            "n": 128,
+            "contribution": 0.09576612903225806
+          },
+          "U_raw": {
+            "n": 70,
+            "contribution": 0.04838709677419355
+          },
+          "both_nonraw": {
+            "n": 146,
+            "contribution": 0.11290322580645161
+          },
+          "identical": {
+            "n": 152,
+            "contribution": 0.0
+          }
+        }
+      },
+      "U-R": {
+        "score": {
+          "delta": -0.21068548387096775,
+          "ci95": [
+            -0.2560483870967742,
+            -0.1663306451612903
+          ]
+        },
+        "cutoff_draw": {
+          "delta": -0.1774193548387097,
+          "ci95": [
+            -0.21169354838709678,
+            -0.14415322580645162
+          ]
+        },
+        "late": {
+          "delta": -0.17943548387096775,
+          "ci95": [
+            -0.22580645161290322,
+            -0.13306451612903225
+          ]
+        },
+        "timeout": {
+          "delta": -0.0020161290322580645,
+          "ci95": [
+            -0.006048387096774193,
+            0.0
+          ]
+        },
+        "better_equal_worse": [
+          24,
+          341,
+          131
+        ],
+        "seat_delta": [
+          -0.23588709677419356,
+          -0.18548387096774194
+        ],
+        "adverse_overflow_delta": -0.2127016129032258,
+        "opponent": {
+          "generalist": {
+            "n": 496,
+            "contribution": -0.21068548387096775
+          }
+        }
+      }
+    }
+  },
+  "stress": {
+    "arms": {
+      "D": {
+        "games": 496,
+        "wld": [
+          242,
+          251,
+          3
+        ],
+        "timeout": 2,
+        "late": 64,
+        "mean_ticks": 2171.451612903226,
+        "median_ticks": 896.0,
+        "affected": 3,
+        "indices": [
+          26480,
+          11217,
+          11260,
+          11140
+        ],
+        "activations_per_k": 22.300155867290137,
+        "decisions": 269460,
+        "eligible": 60097,
+        "triggers": 60097,
+        "overrides": 33617,
+        "requested": [
+          22895,
+          23203,
+          22791
+        ],
+        "activated": [
+          1854,
+          2314,
+          1841
+        ],
+        "kills": 105,
+        "deaths": 252,
+        "overflow": 2984,
+        "shadow_overflow": 69046,
+        "steps": 1420759,
+        "terminals": 8230
+      },
+      "U": {
+        "games": 496,
+        "wld": [
+          140,
+          346,
+          10
+        ],
+        "timeout": 0,
+        "late": 37,
+        "mean_ticks": 1599.844758064516,
+        "median_ticks": 541.5,
+        "affected": 1,
+        "indices": [
+          7629,
+          7420,
+          7530,
+          7464
+        ],
+        "activations_per_k": 20.80280392186485,
+        "decisions": 198579,
+        "eligible": 30043,
+        "triggers": 30043,
+        "overrides": 22414,
+        "requested": [
+          15100,
+          15974,
+          15783
+        ],
+        "activated": [
+          1316,
+          1606,
+          1209
+        ],
+        "kills": 81,
+        "deaths": 357,
+        "overflow": 594,
+        "shadow_overflow": 13776,
+        "steps": 702059,
+        "terminals": 7050
+      },
+      "R": {
+        "games": 496,
+        "wld": [
+          206,
+          284,
+          6
+        ],
+        "timeout": 1,
+        "late": 106,
+        "mean_ticks": 2759.1875,
+        "median_ticks": 1182.5,
+        "affected": 0,
+        "indices": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "activations_per_k": 9.841294879547108,
+        "decisions": 342333,
+        "eligible": 109198,
+        "triggers": 0,
+        "overrides": 0,
+        "requested": [
+          14787,
+          16078,
+          15967
+        ],
+        "activated": [
+          1041,
+          1222,
+          1106
+        ],
+        "kills": 102,
+        "deaths": 289,
+        "overflow": 0,
+        "shadow_overflow": 0,
+        "steps": 0,
+        "terminals": 0
+      }
+    },
+    "effects": {
+      "D-R": {
+        "score": {
+          "delta": 0.06955645161290322,
+          "ci95": [
+            0.019153225806451613,
+            0.11995967741935484
+          ]
+        },
+        "cutoff_draw": {
+          "delta": 0.04233870967741935,
+          "ci95": [
+            -0.0030241935483870967,
+            0.08770161290322581
+          ]
+        },
+        "late": {
+          "delta": -0.0846774193548387,
+          "ci95": [
+            -0.12298387096774194,
+            -0.046370967741935484
+          ]
+        },
+        "timeout": {
+          "delta": 0.0020161290322580645,
+          "ci95": [
+            0.0,
+            0.006048387096774193
+          ]
+        },
+        "better_equal_worse": [
+          94,
+          343,
+          59
+        ],
+        "seat_delta": [
+          0.05846774193548387,
+          0.08064516129032258
+        ],
+        "adverse_overflow_delta": 0.06955645161290322,
+        "opponent": {
+          "close-brawl": {
+            "n": 166,
+            "contribution": 0.010080645161290322
+          },
+          "magnet-pull": {
+            "n": 164,
+            "contribution": 0.03225806451612903
+          },
+          "missile-curve": {
+            "n": 166,
+            "contribution": 0.02721774193548387
+          }
+        }
+      },
+      "D-U": {
+        "score": {
+          "delta": 0.19858870967741934,
+          "ci95": [
+            0.15120967741935484,
+            0.2469758064516129
+          ]
+        },
+        "cutoff_draw": {
+          "delta": 0.18346774193548387,
+          "ci95": [
+            0.1381048387096774,
+            0.2288306451612903
+          ]
+        },
+        "late": {
+          "delta": 0.05443548387096774,
+          "ci95": [
+            0.02620967741935484,
+            0.08266129032258064
+          ]
+        },
+        "timeout": {
+          "delta": 0.004032258064516129,
+          "ci95": [
+            0.0,
+            0.010080645161290322
+          ]
+        },
+        "better_equal_worse": [
+          137,
+          319,
+          40
+        ],
+        "seat_delta": [
+          0.1814516129032258,
+          0.2157258064516129
+        ],
+        "adverse_overflow_delta": 0.19657258064516128,
+        "opponent": {
+          "close-brawl": {
+            "n": 166,
+            "contribution": 0.06854838709677419
+          },
+          "magnet-pull": {
+            "n": 164,
+            "contribution": 0.07056451612903226
+          },
+          "missile-curve": {
+            "n": 166,
+            "contribution": 0.059475806451612906
+          }
+        },
+        "first_split": {
+          "D_raw": {
+            "n": 161,
+            "contribution": 0.08366935483870967
+          },
+          "U_raw": {
+            "n": 92,
+            "contribution": 0.036290322580645164
+          },
+          "both_nonraw": {
+            "n": 172,
+            "contribution": 0.07862903225806452
+          },
+          "identical": {
+            "n": 71,
+            "contribution": 0.0
+          }
+        }
+      },
+      "U-R": {
+        "score": {
+          "delta": -0.12903225806451613,
+          "ci95": [
+            -0.1774193548387097,
+            -0.08064516129032258
+          ]
+        },
+        "cutoff_draw": {
+          "delta": -0.14112903225806453,
+          "ci95": [
+            -0.18548387096774194,
+            -0.0967741935483871
+          ]
+        },
+        "late": {
+          "delta": -0.13911290322580644,
+          "ci95": [
+            -0.1774193548387097,
+            -0.10080645161290322
+          ]
+        },
+        "timeout": {
+          "delta": -0.0020161290322580645,
+          "ci95": [
+            -0.006048387096774193,
+            0.0
+          ]
+        },
+        "better_equal_worse": [
+          49,
+          332,
+          115
+        ],
+        "seat_delta": [
+          -0.12298387096774194,
+          -0.1350806451612903
+        ],
+        "adverse_overflow_delta": -0.12903225806451613,
+        "opponent": {
+          "close-brawl": {
+            "n": 166,
+            "contribution": -0.05846774193548387
+          },
+          "magnet-pull": {
+            "n": 164,
+            "contribution": -0.038306451612903226
+          },
+          "missile-curve": {
+            "n": 166,
+            "contribution": -0.03225806451612903
+          }
+        }
+      }
+    }
+  }
+}
