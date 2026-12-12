@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "assembly_markers": false,
+    "assets_contain_reference": true,
+    "explicit_zero_sidecar": false,
+    "installed_markers": false,
+    "launcher_markers": false,
+    "model_hash_matches": true,
+    "q32_installed": false,
+    "shim_contains_source_pin": true,
+    "shim_pin_matches_reference": false
+  },
+  "config": {
+    "action_repeat": null,
+    "learner_delay_ticks": 9,
+    "observation_delay_ticks": 9,
+    "renewable_hold": null,
+    "warmup_ticks": null
+  },
+  "markers": {
+    "assembly": {
+      "PolicyClock": false,
+      "ShadowBegin": true,
+      "bopl_agent_observation_delay": false,
+      "bopl_agent_set_map": true
+    },
+    "installed": {
+      "learner_delay_ticks": false,
+      "observation_delay_ticks": true,
+      "renewable_hold": false
+    },
+    "launcher": {
+      "--seat": false,
+      "BOPL_AGENT_SEAT": false,
+      "BOPL_AGENT_SHADOW": true
+    }
+  },
+  "sha256": {
+    "assembly": "354239f15d29a4fb592919e6bf6a0d852c1f7e73102424c5a4ffebb75e7214f7",
+    "assets": "7deaa4e185ffb1ff5450ca86f9c7f367147469f967212e80c5c3f33d84c3d3a0",
+    "bridge": "ae41f6b68b48e66a892175d192a9226b70eb1a4fe385e923b7291b691945bbb0",
+    "game": "3f740a1ff1dfeba847ea8feb1aac0fbe7393f1c5ec4ddae9da1438c9353ce6f0",
+    "installed": "37afa04ecc449de2a63640e90eaf5bf20751951f04aff0ec36e4bed32ac54e56",
+    "launcher": "361a54daf841706820a7b991230ae592a8390873dbd92389e79ec3352e1d95c5",
+    "model": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native": "8c49f5b47abcdfceeea15c17cf22d64645fb44fd17897b476bed05166dc560c3",
+    "pin": "3124ec9e1bb5e5b36b1c2171f59697a16ca9f530d6286a4416f561dc0256708f",
+    "q32": null,
+    "reference": "667ecf2e382709563dd0bc64cdac91768459ddb099f81b2f3a03bab1feb7e43d",
+    "sidecar": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+    "staged": "6282e4235c20dea43a720d09261b6d2819d0696cec8bfd068ee31fc980af1ed0"
+  },
+  "shim_source_pin": "d0562ac89d03d46f24f122a08f4f5366c675cc94a015a4ccaf7adc124af089b7",
+  "source": "830b5767ec129ed9781a2d8d7bdeda3d3c114b3e23d3d72a059a71cf8e79e461"
+}

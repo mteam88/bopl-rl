@@ -1,0 +1,809 @@
+{
+  "q32": {
+    "rounds": [
+      {
+        "both": 10,
+        "d0_angle": 10,
+        "d0_buttons": 91,
+        "d0_exact": 10,
+        "d0_ticks_exact": 38,
+        "d9_angle": 100,
+        "d9_buttons": 100,
+        "d9_exact": 100,
+        "d9_only": 90,
+        "d9_ticks_exact": 398,
+        "decisions": 100,
+        "exact_end": 1,
+        "expected_ticks": 398,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 0,
+        "rounds": 1,
+        "ticks": 398
+      },
+      {
+        "both": 99,
+        "d0_angle": 99,
+        "d0_buttons": 505,
+        "d0_exact": 99,
+        "d0_ticks_exact": 396,
+        "d9_angle": 560,
+        "d9_buttons": 560,
+        "d9_exact": 560,
+        "d9_only": 461,
+        "d9_ticks_exact": 2237,
+        "decisions": 560,
+        "exact_end": 1,
+        "expected_ticks": 2237,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 1,
+        "rounds": 1,
+        "ticks": 2237
+      },
+      {
+        "both": 58,
+        "d0_angle": 64,
+        "d0_buttons": 579,
+        "d0_exact": 58,
+        "d0_ticks_exact": 232,
+        "d9_angle": 683,
+        "d9_buttons": 683,
+        "d9_exact": 683,
+        "d9_only": 625,
+        "d9_ticks_exact": 2730,
+        "decisions": 683,
+        "exact_end": 1,
+        "expected_ticks": 2730,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 2,
+        "rounds": 1,
+        "ticks": 2730
+      },
+      {
+        "both": 21,
+        "d0_angle": 23,
+        "d0_buttons": 209,
+        "d0_exact": 22,
+        "d0_only": 1,
+        "d0_ticks_exact": 88,
+        "d9_angle": 236,
+        "d9_buttons": 255,
+        "d9_exact": 236,
+        "d9_only": 215,
+        "d9_ticks_exact": 944,
+        "decisions": 260,
+        "exact_end": 1,
+        "expected_ticks": 1039,
+        "first_miss_tick": {
+          "0": 4,
+          "9": 476
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "neither": 23,
+        "round": 4,
+        "rounds": 1,
+        "ticks": 1039
+      },
+      {
+        "both": 48,
+        "d0_angle": 53,
+        "d0_buttons": 314,
+        "d0_exact": 48,
+        "d0_ticks_exact": 192,
+        "d9_angle": 368,
+        "d9_buttons": 368,
+        "d9_exact": 368,
+        "d9_only": 320,
+        "d9_ticks_exact": 1469,
+        "decisions": 368,
+        "exact_end": 1,
+        "expected_ticks": 1469,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 5,
+        "rounds": 1,
+        "ticks": 1469
+      },
+      {
+        "both": 39,
+        "d0_angle": 41,
+        "d0_buttons": 193,
+        "d0_exact": 39,
+        "d0_ticks_exact": 156,
+        "d9_angle": 223,
+        "d9_buttons": 223,
+        "d9_exact": 223,
+        "d9_only": 184,
+        "d9_ticks_exact": 889,
+        "decisions": 223,
+        "exact_end": 1,
+        "expected_ticks": 889,
+        "first_miss_tick": {
+          "0": 12
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 12
+        },
+        "round": 6,
+        "rounds": 1,
+        "ticks": 889
+      },
+      {
+        "both": 38,
+        "d0_angle": 38,
+        "d0_buttons": 291,
+        "d0_exact": 38,
+        "d0_ticks_exact": 152,
+        "d9_angle": 291,
+        "d9_buttons": 328,
+        "d9_exact": 291,
+        "d9_only": 253,
+        "d9_ticks_exact": 1164,
+        "decisions": 329,
+        "exact_end": 1,
+        "expected_ticks": 1314,
+        "first_miss_tick": {
+          "0": 20,
+          "9": 904
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 20
+        },
+        "neither": 38,
+        "round": 7,
+        "rounds": 1,
+        "ticks": 1314
+      },
+      {
+        "both": 38,
+        "d0_angle": 41,
+        "d0_buttons": 251,
+        "d0_exact": 40,
+        "d0_only": 2,
+        "d0_ticks_exact": 160,
+        "d9_angle": 230,
+        "d9_buttons": 271,
+        "d9_exact": 230,
+        "d9_only": 192,
+        "d9_ticks_exact": 920,
+        "decisions": 277,
+        "exact_end": 1,
+        "expected_ticks": 1105,
+        "first_miss_tick": {
+          "0": 8,
+          "9": 796
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 8
+        },
+        "neither": 45,
+        "round": 8,
+        "rounds": 1,
+        "ticks": 1105
+      },
+      {
+        "both": 20,
+        "d0_angle": 23,
+        "d0_buttons": 177,
+        "d0_exact": 20,
+        "d0_ticks_exact": 80,
+        "d9_angle": 215,
+        "d9_buttons": 215,
+        "d9_exact": 215,
+        "d9_only": 195,
+        "d9_ticks_exact": 857,
+        "decisions": 215,
+        "exact_end": 1,
+        "expected_ticks": 857,
+        "first_miss_tick": {
+          "0": 8
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 8
+        },
+        "round": 9,
+        "rounds": 1,
+        "ticks": 857
+      },
+      {
+        "both": 23,
+        "d0_angle": 25,
+        "d0_buttons": 288,
+        "d0_exact": 23,
+        "d0_ticks_exact": 92,
+        "d9_angle": 334,
+        "d9_buttons": 334,
+        "d9_exact": 334,
+        "d9_only": 311,
+        "d9_ticks_exact": 1333,
+        "decisions": 334,
+        "exact_end": 1,
+        "expected_ticks": 1333,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 10,
+        "rounds": 1,
+        "ticks": 1333
+      },
+      {
+        "both": 15,
+        "d0_angle": 16,
+        "d0_buttons": 78,
+        "d0_exact": 15,
+        "d0_ticks_exact": 60,
+        "d9_angle": 92,
+        "d9_buttons": 99,
+        "d9_exact": 91,
+        "d9_only": 76,
+        "d9_ticks_exact": 364,
+        "decisions": 101,
+        "exact_end": 1,
+        "expected_ticks": 404,
+        "first_miss_tick": {
+          "0": 12,
+          "9": 352
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 12
+        },
+        "neither": 10,
+        "round": 11,
+        "rounds": 1,
+        "ticks": 404
+      },
+      {
+        "both": 16,
+        "d0_angle": 16,
+        "d0_buttons": 87,
+        "d0_exact": 16,
+        "d0_ticks_exact": 64,
+        "d9_angle": 104,
+        "d9_buttons": 104,
+        "d9_exact": 104,
+        "d9_only": 88,
+        "d9_ticks_exact": 413,
+        "decisions": 104,
+        "exact_end": 1,
+        "expected_ticks": 413,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 12,
+        "rounds": 1,
+        "ticks": 413
+      },
+      {
+        "both": 30,
+        "d0_angle": 38,
+        "d0_buttons": 369,
+        "d0_exact": 30,
+        "d0_ticks_exact": 120,
+        "d9_angle": 435,
+        "d9_buttons": 444,
+        "d9_exact": 435,
+        "d9_only": 405,
+        "d9_ticks_exact": 1738,
+        "decisions": 444,
+        "exact_end": 1,
+        "expected_ticks": 1774,
+        "first_miss_tick": {
+          "0": 4,
+          "9": 1140
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "neither": 9,
+        "round": 13,
+        "rounds": 1,
+        "ticks": 1774
+      },
+      {
+        "both": 7,
+        "d0_angle": 8,
+        "d0_buttons": 131,
+        "d0_exact": 7,
+        "d0_ticks_exact": 28,
+        "d9_angle": 146,
+        "d9_buttons": 146,
+        "d9_exact": 146,
+        "d9_only": 139,
+        "d9_ticks_exact": 581,
+        "decisions": 146,
+        "exact_end": 1,
+        "expected_ticks": 581,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 15,
+        "rounds": 1,
+        "ticks": 581
+      }
+    ],
+    "sim_identity": {
+      "catalog": "ca7a109fca7a109fca7a109fca7a109fca7a109fca7a109fca7a109fca7a109f",
+      "source": "c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5"
+    },
+    "totals": {
+      "both": 462,
+      "d0_angle": 495,
+      "d0_buttons": 3563,
+      "d0_exact": 465,
+      "d0_only": 3,
+      "d0_ticks_exact": 1858,
+      "d9_angle": 4017,
+      "d9_buttons": 4130,
+      "d9_exact": 4016,
+      "d9_only": 3554,
+      "d9_ticks_exact": 16037,
+      "decisions": 4144,
+      "exact_end": 14,
+      "neither": 125,
+      "rounds": 14,
+      "ticks": 16543
+    }
+  },
+  "replays": {
+    "assembly_sha256": [
+      null
+    ],
+    "catalog_hash": [
+      "ce6e268b47f035a03a001ca5bb4720d375aa5020e4e8372aad43e67f8e480c19"
+    ],
+    "game_sha256": [
+      "3f740a1ff1dfeba847ea8feb1aac0fbe7393f1c5ec4ddae9da1438c9353ce6f0"
+    ],
+    "library_sha256": [
+      "6282e4235c20dea43a720d09261b6d2819d0696cec8bfd068ee31fc980af1ed0"
+    ],
+    "source_hash": [
+      "830b5767ec129ed9781a2d8d7bdeda3d3c114b3e23d3d72a059a71cf8e79e461"
+    ]
+  },
+  "sha256": {
+    "native/artifacts/rl/human/20261211-204153/games.jsonl": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+    "native/artifacts/rl/libbopl_agent.so": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+    "native/artifacts/rl/libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+    "native/artifacts/rl/libbopl_sim.so": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+    "native/target-q32/release/libbopl_sim.so": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "train/research/mac_runtime/clock.py": "cd1cf121d7526e9b986a55e758df9faf3a9c606da2af762c03207102b080ad5f"
+  },
+  "training": {
+    "rounds": [
+      {
+        "both": 10,
+        "d0_angle": 10,
+        "d0_buttons": 91,
+        "d0_exact": 10,
+        "d0_ticks_exact": 38,
+        "d9_angle": 100,
+        "d9_buttons": 100,
+        "d9_exact": 100,
+        "d9_only": 90,
+        "d9_ticks_exact": 398,
+        "decisions": 100,
+        "exact_end": 1,
+        "expected_ticks": 398,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 0,
+        "rounds": 1,
+        "ticks": 398
+      },
+      {
+        "both": 99,
+        "d0_angle": 99,
+        "d0_buttons": 505,
+        "d0_exact": 99,
+        "d0_ticks_exact": 396,
+        "d9_angle": 556,
+        "d9_buttons": 560,
+        "d9_exact": 556,
+        "d9_only": 457,
+        "d9_ticks_exact": 2221,
+        "decisions": 560,
+        "exact_end": 1,
+        "expected_ticks": 2237,
+        "first_miss_tick": {
+          "0": 4,
+          "9": 776
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "neither": 4,
+        "round": 1,
+        "rounds": 1,
+        "ticks": 2237
+      },
+      {
+        "both": 58,
+        "d0_angle": 64,
+        "d0_buttons": 579,
+        "d0_exact": 58,
+        "d0_ticks_exact": 232,
+        "d9_angle": 681,
+        "d9_buttons": 683,
+        "d9_exact": 681,
+        "d9_only": 623,
+        "d9_ticks_exact": 2722,
+        "decisions": 683,
+        "exact_end": 1,
+        "expected_ticks": 2730,
+        "first_miss_tick": {
+          "0": 4,
+          "9": 1196
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "neither": 2,
+        "round": 2,
+        "rounds": 1,
+        "ticks": 2730
+      },
+      {
+        "both": 21,
+        "d0_angle": 23,
+        "d0_buttons": 209,
+        "d0_exact": 22,
+        "d0_only": 1,
+        "d0_ticks_exact": 88,
+        "d9_angle": 236,
+        "d9_buttons": 255,
+        "d9_exact": 236,
+        "d9_only": 215,
+        "d9_ticks_exact": 944,
+        "decisions": 260,
+        "exact_end": 1,
+        "expected_ticks": 1039,
+        "first_miss_tick": {
+          "0": 4,
+          "9": 476
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "neither": 23,
+        "round": 4,
+        "rounds": 1,
+        "ticks": 1039
+      },
+      {
+        "both": 48,
+        "d0_angle": 53,
+        "d0_buttons": 314,
+        "d0_exact": 48,
+        "d0_ticks_exact": 192,
+        "d9_angle": 368,
+        "d9_buttons": 368,
+        "d9_exact": 368,
+        "d9_only": 320,
+        "d9_ticks_exact": 1469,
+        "decisions": 368,
+        "exact_end": 1,
+        "expected_ticks": 1469,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 5,
+        "rounds": 1,
+        "ticks": 1469
+      },
+      {
+        "both": 39,
+        "d0_angle": 41,
+        "d0_buttons": 193,
+        "d0_exact": 39,
+        "d0_ticks_exact": 156,
+        "d9_angle": 223,
+        "d9_buttons": 223,
+        "d9_exact": 223,
+        "d9_only": 184,
+        "d9_ticks_exact": 889,
+        "decisions": 223,
+        "exact_end": 1,
+        "expected_ticks": 889,
+        "first_miss_tick": {
+          "0": 12
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 12
+        },
+        "round": 6,
+        "rounds": 1,
+        "ticks": 889
+      },
+      {
+        "both": 38,
+        "d0_angle": 38,
+        "d0_buttons": 291,
+        "d0_exact": 38,
+        "d0_ticks_exact": 152,
+        "d9_angle": 290,
+        "d9_buttons": 328,
+        "d9_exact": 290,
+        "d9_only": 252,
+        "d9_ticks_exact": 1160,
+        "decisions": 329,
+        "exact_end": 1,
+        "expected_ticks": 1314,
+        "first_miss_tick": {
+          "0": 20,
+          "9": 216
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 20
+        },
+        "neither": 39,
+        "round": 7,
+        "rounds": 1,
+        "ticks": 1314
+      },
+      {
+        "both": 38,
+        "d0_angle": 41,
+        "d0_buttons": 251,
+        "d0_exact": 40,
+        "d0_only": 2,
+        "d0_ticks_exact": 160,
+        "d9_angle": 230,
+        "d9_buttons": 271,
+        "d9_exact": 230,
+        "d9_only": 192,
+        "d9_ticks_exact": 920,
+        "decisions": 277,
+        "exact_end": 1,
+        "expected_ticks": 1105,
+        "first_miss_tick": {
+          "0": 8,
+          "9": 796
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 8
+        },
+        "neither": 45,
+        "round": 8,
+        "rounds": 1,
+        "ticks": 1105
+      },
+      {
+        "both": 20,
+        "d0_angle": 23,
+        "d0_buttons": 177,
+        "d0_exact": 20,
+        "d0_ticks_exact": 80,
+        "d9_angle": 215,
+        "d9_buttons": 215,
+        "d9_exact": 215,
+        "d9_only": 195,
+        "d9_ticks_exact": 857,
+        "decisions": 215,
+        "exact_end": 1,
+        "expected_ticks": 857,
+        "first_miss_tick": {
+          "0": 8
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 8
+        },
+        "round": 9,
+        "rounds": 1,
+        "ticks": 857
+      },
+      {
+        "both": 23,
+        "d0_angle": 25,
+        "d0_buttons": 288,
+        "d0_exact": 23,
+        "d0_ticks_exact": 92,
+        "d9_angle": 334,
+        "d9_buttons": 334,
+        "d9_exact": 334,
+        "d9_only": 311,
+        "d9_ticks_exact": 1333,
+        "decisions": 334,
+        "exact_end": 1,
+        "expected_ticks": 1333,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 10,
+        "rounds": 1,
+        "ticks": 1333
+      },
+      {
+        "both": 15,
+        "d0_angle": 16,
+        "d0_buttons": 78,
+        "d0_exact": 15,
+        "d0_ticks_exact": 60,
+        "d9_angle": 92,
+        "d9_buttons": 99,
+        "d9_exact": 91,
+        "d9_only": 76,
+        "d9_ticks_exact": 364,
+        "decisions": 101,
+        "exact_end": 1,
+        "expected_ticks": 404,
+        "first_miss_tick": {
+          "0": 12,
+          "9": 352
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 12
+        },
+        "neither": 10,
+        "round": 11,
+        "rounds": 1,
+        "ticks": 404
+      },
+      {
+        "both": 16,
+        "d0_angle": 16,
+        "d0_buttons": 87,
+        "d0_exact": 16,
+        "d0_ticks_exact": 64,
+        "d9_angle": 104,
+        "d9_buttons": 104,
+        "d9_exact": 104,
+        "d9_only": 88,
+        "d9_ticks_exact": 413,
+        "decisions": 104,
+        "exact_end": 1,
+        "expected_ticks": 413,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 12,
+        "rounds": 1,
+        "ticks": 413
+      },
+      {
+        "both": 30,
+        "d0_angle": 38,
+        "d0_buttons": 369,
+        "d0_exact": 30,
+        "d0_ticks_exact": 120,
+        "d9_angle": 435,
+        "d9_buttons": 444,
+        "d9_exact": 435,
+        "d9_only": 405,
+        "d9_ticks_exact": 1738,
+        "decisions": 444,
+        "exact_end": 1,
+        "expected_ticks": 1774,
+        "first_miss_tick": {
+          "0": 4,
+          "9": 1140
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "neither": 9,
+        "round": 13,
+        "rounds": 1,
+        "ticks": 1774
+      },
+      {
+        "both": 7,
+        "d0_angle": 8,
+        "d0_buttons": 131,
+        "d0_exact": 7,
+        "d0_ticks_exact": 28,
+        "d9_angle": 146,
+        "d9_buttons": 146,
+        "d9_exact": 146,
+        "d9_only": 139,
+        "d9_ticks_exact": 581,
+        "decisions": 146,
+        "exact_end": 1,
+        "expected_ticks": 581,
+        "first_miss_tick": {
+          "0": 4
+        },
+        "first_split": {
+          "match": "d9_only",
+          "tick": 4
+        },
+        "round": 15,
+        "rounds": 1,
+        "ticks": 581
+      }
+    ],
+    "sim_identity": {
+      "catalog": "ca7a109fca7a109fca7a109fca7a109fca7a109fca7a109fca7a109fca7a109f",
+      "source": "c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5"
+    },
+    "totals": {
+      "both": 462,
+      "d0_angle": 495,
+      "d0_buttons": 3563,
+      "d0_exact": 465,
+      "d0_only": 3,
+      "d0_ticks_exact": 1858,
+      "d9_angle": 4010,
+      "d9_buttons": 4130,
+      "d9_exact": 4009,
+      "d9_only": 3547,
+      "d9_ticks_exact": 16009,
+      "decisions": 4144,
+      "exact_end": 14,
+      "neither": 132,
+      "rounds": 14,
+      "ticks": 16543
+    }
+  }
+}

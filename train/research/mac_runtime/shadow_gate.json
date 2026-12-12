@@ -1,0 +1,36 @@
+{
+  "agent": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+  "cases": {
+    "830b5767ec129ed9781a2d8d7bdeda3d3c114b3e23d3d72a059a71cf8e79e461": {
+      "admitted": 0,
+      "example": "shadow refused: game source 830b5767ec129ed9781a2d8d7bdeda3d3c114b3e23d3d72a059a71cf8e79e461, shadow libbopl_sim.so reports c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5 (the Rust port's placeholder; it is checked against d0562ac89d03d46f24f122a08f4f5366c675cc94a015a4ccaf7adc124af089b7)",
+      "refused": 14,
+      "replays": {
+        "20261211-204153-r0-1675.rep": "1e1f26a5543eda18bf2a529e93a4eba8db99faf437a380a65abede29474e34aa",
+        "20261211-204153-r1-1676.rep": "3e8290126e1db5ebe30ac22887354b94b4037eadfc5f1144b02ed014886066a7",
+        "20261211-204153-r10-1685.rep": "d819beae4d8f28d5d223facd13cd283a8c415ecbdc4fbfc12e4757d081aa6d63",
+        "20261211-204153-r11-1686.rep": "b2cb24a240be1559fddee9b7d2ab9514a52febc8a4b84e3b65b8f4e68d1f107c",
+        "20261211-204153-r12-1687.rep": "c9b876a2d7dbba2530705a9b6f083e616d1f6d5f538ec2c0a2a2271ada57fbaa",
+        "20261211-204153-r13-1688.rep": "34eba1c0fdf8e94163f9d2a35d79acf03d3aff907d8120e0c68d027215a4c4fe",
+        "20261211-204153-r15-1690.rep": "3670310a2b1ce2843b2a5b3c4384116bd4c28dd7c5f12377359fc921cd9720ed",
+        "20261211-204153-r2-1677.rep": "81c5678ff47b5b5a6fc21dd3e7a2d6d0d7dd0fe96b20dd384f3b979f8412f68c",
+        "20261211-204153-r4-1679.rep": "503e92c180869621e0a4b47cc27458847194b17dea5b320e740f3607a7bb0eec",
+        "20261211-204153-r5-1680.rep": "9a23d7274c272c41eb5f10ab036e12ca83513d07b0b45253ddcdc584b6913378",
+        "20261211-204153-r6-1681.rep": "d77913ca1aaeb9c0d0f260d03fad3d0d050f3ea7f7e644d92327424b1f817033",
+        "20261211-204153-r7-1682.rep": "716d731dfe14ac4dfc58b04b27c3c4cc5fcee370041a7eb6a9bc21f28587ef21",
+        "20261211-204153-r8-1683.rep": "701a997734c6326feb7b76f9bdba55fea39218cc6c1b329dade2cda3a3340dfb",
+        "20261211-204153-r9-1684.rep": "5441c1720a14b7dee700823bcfd1153e8661cfa5ec9d1c946dd4f65289bd88ea"
+      }
+    },
+    "d0562ac89d03d46f24f122a08f4f5366c675cc94a015a4ccaf7adc124af089b7": {
+      "admitted": 1,
+      "example": "shadow tracking: map 0 seed 29862199 players 2 stocks 2 mode 0, libbopl_sim.so",
+      "refused": 0,
+      "replays": {
+        "20260911-115452-r0-600.rep": "db9af61ed5f48ee38f06ea058e569bbd2744bd0f4c3d78272e4fb482d506e6d8"
+      }
+    }
+  },
+  "probe": "a3e79e6f2a8c50ab232d8bf35370c726d74e7f7e1fa8dfadaaa614276f56441c",
+  "q32": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da"
+}
