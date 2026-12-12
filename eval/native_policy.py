@@ -209,10 +209,13 @@ class NativePolicy:
         """The raw decoder rows (batch, width + 1: aim block(s), buttons, hold, value) and the next state."""
         if observations.device.type != "cpu" or state.device.type != "cpu":
             raise ValueError("NativePolicy evaluates CPU tensors only")
-        if observations.ndim != 2 or observations.shape[1] < self.obs_size:
-            raise ValueError("Observation shape differs from native checkpoint")
-        if observations.shape[1] > self.obs_size:
+        # Mixed-layout environments pad game observations to a common stride.
+        # Do not silently truncate unrelated widths or custom linear inputs.
+        if (observations.ndim == 2 and observations.shape[1] == layout.OBS_STRIDE
+                and self.obs_size in (layout.OBS_SIZE, layout.V4_OBS_SIZE)):
             observations = observations[:, :self.obs_size]
+        if observations.ndim != 2 or observations.shape[1] != self.obs_size:
+            raise ValueError("Observation shape differs from native checkpoint")
         batch = observations.shape[0]
         if batch < 1 or tuple(state.shape) != (self.num_layers, batch, self.hidden):
             raise ValueError("Recurrent state shape differs from native checkpoint")

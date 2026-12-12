@@ -130,6 +130,16 @@ class NativePolicyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "finite native weights"):
                 load(path, metadata=meta)
 
+    def test_only_game_stride_is_accepted_as_padding(self):
+        for width in (OBS_SIZE, layout.V4_OBS_SIZE):
+            policy, _ = self.fixture(obs=width)
+            obs = torch.ones(2, layout.OBS_STRIDE)
+            state = policy.initial(2)
+            for actual, expected in zip(policy.step(obs, state), policy.step(obs[:, :width], state)):
+                torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+            with self.assertRaisesRegex(ValueError, "Observation shape"):
+                policy.step(obs[:, :width + 1], state)
+
     def test_rejects_bad_shapes_and_nonfinite_inputs(self):
         policy, weights = self.fixture()
         for obs, state in ((torch.zeros(1, 12), policy.initial(1)),
