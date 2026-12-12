@@ -5,7 +5,7 @@ any-3 kits and maps, both seats searched, and record what a distillation needs.
 
 One compressed .npz per game, DIR/g<seed>.npz:
 
-    obs        (T, 2, 4812) float16   both players' observation rows (layout v4), decision t
+    obs        (T, 2, D)    float16   full policy rows (D=meta.obs_size), decision t
     mask       (T, 2, 277)  uint8     the action mask the decision was sampled with (1 = allowed)
     cand       (T, 2, K, 8) float32   the search's candidates: aim, buttons, hold, visits, mean
                                       return, prior logp, chosen, return variance (search_policy.Handle.stats)
@@ -24,10 +24,11 @@ screen's candidates on every decision, and `labeled` (T, 2) bool marks the relab
 
 Everything a teacher-forced replay needs (the recurrent state is recomputed from obs
 in order), plus the search's per-candidate returns to build the improved-policy
-target (train/distill.py).
+target. The legacy train/distill.py reader accepts 4812-column records only.
+Zero delay; use a separate output directory for each condition.
 """
 import argparse
-import hashlib
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import sys
@@ -39,7 +40,6 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / 'league'), str(HERE.parent / 'native/tools')]
 import environment  # noqa: E402
-import layout  # noqa: E402
 from evaluation_protocol import resolve_loadouts  # noqa: E402
 from native_policy import load, writer_ablation  # noqa: E402
 import search_policy  # noqa: E402
@@ -59,14 +59,14 @@ def spread_of(stats):
     return float(q.max() - q.min()) if q.size else 0.0
 
 
-def record_game(env, handle, policy, seed, map_id, k, budget_text, checkpoint, screen=None, label=None, threshold=None):
+def record_game(env, handle, policy, seed, map_id, k, budget_text, checkpoint, weights_sha256, screen=None, label=None, threshold=None):
     env.reset(seed, map_id)
     env.bot(0, 0); env.bot(1, 0)
     handle.reset(seed)
     kits = env.loadouts
     obs, masks, cands, actions, values, rewards, screens, labeled = [], [], [], [], [], [], [], []
     while not env.ended:
-        row = env.rows[:, :layout.V4_OBS_SIZE].astype(np.float16)
+        row = env.rows[:, :policy.obs_size].astype(np.float16)
         mask = env.mask.copy().astype(np.uint8)
         act = np.zeros((2, 3), dtype=np.int16)
         cand = np.zeros((2, k, search_policy.STAT_WIDTH), dtype=np.float32)
@@ -106,7 +106,8 @@ def record_game(env, handle, policy, seed, map_id, k, budget_text, checkpoint, s
         outcome[:] = [1.0 if won[0] else -1.0, 1.0 if won[1] else -1.0]
     rewards[-1] += np.where(timeout, TRAINING_REWARD['timeout'], outcome)
     meta = dict(seed=seed, map=map_id, kits=kits, ticks=final['t'], timeout=timeout, outcome=outcome.tolist(),
-                budget=budget_text, checkpoint=str(checkpoint), decisions=len(obs))
+                budget=budget_text, checkpoint=str(checkpoint), decisions=len(obs),
+                delay=0, obs_size=policy.obs_size, weights_sha256=weights_sha256)
     out = dict(obs=np.stack(obs), mask=np.stack(masks), cand=np.stack(cands), action=np.stack(actions),
                root_value=np.stack(values), reward=np.stack(rewards), outcome=outcome)
     if label is not None:
@@ -133,32 +134,44 @@ def main(argv=None):
     league_games.configure(a.workspace)
     a.out.mkdir(parents=True, exist_ok=True)
     policy, meta = load(a.checkpoint.resolve())
+    ablate = writer_ablation(policy)
     budget = search_policy.parse_budget(a.budget)
     label = search_policy.parse_budget(a.label_budget) if a.label_budget else None
     capacity = max(budget['k'] * budget['n'], label['k'] * label['n'] if label else 0)
     if label and label['k'] != budget['k']:
         raise SystemExit('--label-budget must keep the screen\'s k')
     maps = maps_all()
+    condition = dict(delay=0, limit=a.limit, weights_sha256=meta['weights_sha256'], obs_size=policy.obs_size,
+                     ablate=ablate, actflags=policy.actflags, budget=budget, label=label,
+                     screen_spread=a.screen_spread if label else None)
+    manifest = a.out / 'condition.json'
+    if manifest.exists():
+        if json.loads(manifest.read_text()) != condition:
+            p.error('search condition changed; use a new --out')
+    elif any(a.out.glob('g*.npz')):
+        p.error('unversioned search records; use a new --out')
+    else:
+        with manifest.open('x') as f:
+            json.dump(condition, f, indent=2)
     seeds = [a.seed + i for i in range(a.games)]
     seeds = [s for s in seeds if not (a.out / f'g{s}.npz').exists()]
     lock = threading.Lock()
     done = dict(games=0, decisions=0, seconds=0.0, started=time.time())
-    log = (a.out / 'games.jsonl').open('a')
 
     def worker(mine):
         loadouts = resolve_loadouts(pool=POOL)
-        with environment.Environment(seed=mine[0], limit=a.limit, delay=9, loadouts=loadouts) as env:
+        with environment.Environment(seed=mine[0], limit=a.limit, delay=0, loadouts=loadouts) as env:
             for side in (0, 1):
                 env.set_actflags(side, policy.actflags)
-                env.set_layout(side, 4, ablate=writer_ablation(policy))
+                env.set_layout(side, 4, ablate=ablate)
             handle = search_policy.Handle(env, policy, capacity, seed=mine[0])
-            handle.configure(**budget)
             try:
+                handle.configure(**budget)
                 for seed in mine:
                     map_id = int(np.random.default_rng(seed).choice(maps))
                     t0 = time.time()
                     data, info = record_game(env, handle, policy, seed, map_id, budget['k'], a.budget, a.checkpoint,
-                                             screen=budget, label=label, threshold=a.screen_spread)
+                                             meta['weights_sha256'], screen=budget, label=label, threshold=a.screen_spread)
                     info['seconds'] = round(time.time() - t0, 1)
                     tmp = a.out / f'.g{seed}.npz.tmp'
                     with tmp.open('wb') as f:
@@ -175,12 +188,8 @@ def main(argv=None):
             finally:
                 handle.close()
 
-    threads = [threading.Thread(target=worker, args=(seeds[i::a.workers],)) for i in range(a.workers) if seeds[i::a.workers]]
-    for t in threads:
-        t.start()
-    for t in threads:
-        t.join()
-    log.close()
+    with (a.out / 'games.jsonl').open('a') as log, ThreadPoolExecutor(max_workers=a.workers) as pool:
+        list(pool.map(worker, (seeds[i::a.workers] for i in range(min(len(seeds), a.workers)))))
 
 
 if __name__ == '__main__':

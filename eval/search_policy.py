@@ -33,9 +33,11 @@ import elo_ladder  # noqa: E402
 import layout  # noqa: E402
 from native_policy import V4_SHAPE_KEYS, writer_ablation  # noqa: E402
 
-LIB.research_search_open.argtypes = [C.c_void_p, C.POINTER(C.c_float), C.c_long, C.c_int, C.c_int, C.c_int, C.c_int,
-                                     C.POINTER(C.c_int), C.c_int, C.c_uint64]
-LIB.research_search_open.restype = C.c_void_p
+if not hasattr(LIB, 'research_search_open_ext'):
+    raise RuntimeError('Search requires the extended v4/v5 binding; rebuild with make research')
+LIB.research_search_open_ext.argtypes = [C.c_void_p, C.POINTER(C.c_float), C.c_long, C.c_int, C.c_int, C.c_int, C.c_int,
+                                         C.POINTER(C.c_int), C.c_int, C.c_int, C.c_uint64]
+LIB.research_search_open_ext.restype = C.c_void_p
 LIB.research_search_configure.argtypes = [C.c_void_p, C.c_int, C.c_int, C.c_int, C.c_int, C.c_int, C.c_float, C.c_float, C.c_float,
                                           C.c_float, C.c_float]
 LIB.research_search_configure.restype = C.c_int
@@ -79,12 +81,13 @@ class Handle:
     """A C search handle over one environment and one checkpoint."""
     def __init__(self, env, policy, rollouts, seed=1):
         if policy.architecture != layout.V4_ARCHITECTURE:
-            raise ValueError('The search needs a v4 checkpoint')
-        shape = (C.c_int * 8)(*[int(policy.v4_shape[key]) for key in V4_SHAPE_KEYS])
+            raise ValueError('The search needs a layout-v4 checkpoint (v4 or v5)')
+        shape = (C.c_int * len(V4_SHAPE_KEYS))(*[int(policy.v4_shape[key]) for key in V4_SHAPE_KEYS])
         weights = np.ascontiguousarray(policy.weights, dtype=np.float32)
-        self.ptr = LIB.research_search_open(env.handle, weights.ctypes.data_as(C.POINTER(C.c_float)), weights.size,
-                                            policy.hidden, policy.num_layers, policy.aim_fourier, policy.aim_ar,
-                                            shape, rollouts, seed)
+        self.ptr = LIB.research_search_open_ext(
+            env.handle, weights.ctypes.data_as(C.POINTER(C.c_float)), weights.size,
+            policy.hidden, policy.num_layers, policy.aim_fourier, policy.aim_ar,
+            shape, len(shape), rollouts, seed)
         if not self.ptr:
             raise RuntimeError('Could not open the search')
         self.env = env
@@ -144,11 +147,20 @@ class Search(elo_ladder.Model):
         self.totals = {key: 0.0 for key in COUNTERS[:6]}
         self.games = 0
         self.open = []
+        self.random_opponent = False
 
     def attach(self, env, side):
         super().attach(env, side)
         # play_games runs one environment per worker thread; start() finds it here.
         self.local.env = env
+
+    def prepare_opponent(self, opponent):
+        # Every root and fork evaluates both seats through this one checkpoint.
+        # The random anchor never reads its row; learned opponents do.
+        self.random_opponent = isinstance(opponent, elo_ladder.Random)
+        writer = (getattr(opponent, 'layout', None), getattr(opponent, 'ablate', None))
+        if not self.random_opponent and writer != (self.layout, self.ablate):
+            raise ValueError('Search needs a random anchor or an opponent with the same observation writer')
 
     def _harvest(self, handle):
         counters = handle.counters()
@@ -174,6 +186,8 @@ class Search(elo_ladder.Model):
         env = getattr(self.local, 'env', None)
         if env is None:
             raise RuntimeError('Search.start before attach')
+        if self.random_opponent:
+            env.set_layout(1 - side, self.layout, ablate=self.ablate)
         handle = self.handle_for(env)
         self._harvest(handle)
         handle.reset(int(rng.integers(1, 2 ** 62)))
@@ -200,16 +214,21 @@ def bench(path, budgets, iterations=200, workspace='/tmp/bopl-search-bench'):
     import games as league_games
     league_games.configure(workspace)
     policy, meta = load(Path(path))
-    env = environment.Environment(seed=5, map_id=3, limit=10800, delay=9)
+    ablate = writer_ablation(policy)  # set form-body export before the first reset
+    env = environment.Environment(seed=5, map_id=3, limit=10800, delay=0)
     for side in (0, 1):
         env.set_actflags(side, policy.actflags)
-        env.set_layout(side, 4, ablate=writer_ablation(policy))
-    handle = Handle(env, policy, rollouts=512)
+        env.set_layout(side, 4, ablate=ablate)
+    handle = Handle(env, policy, rollouts=max(k * n for k, n, _, _ in budgets))
     handle.configure(k=1, n=1, depth=1)
     # Play 40 raw decisions first so the rows are a mid-game state.
     for _ in range(40):
+        if env.ended:
+            env.reset(5, 3); handle.reset(1)
         env.step(np.stack([handle.act(0), handle.act(1)]))
-    out = {}
+    if env.ended:
+        env.reset(5, 3); handle.reset(1)
+    out = dict(delay=0, weights_sha256=meta['weights_sha256'])
     out['fork_us'] = 1e6 * handle.bench(0, iterations)
     out['decision_step_us'] = 1e6 * handle.bench(1, iterations)
     out['forward_batch2_us_per_row'] = 1e6 * handle.bench(2, iterations) / 2
@@ -217,6 +236,7 @@ def bench(path, budgets, iterations=200, workspace='/tmp/bopl-search-bench'):
         out[f'forward_batch{batch}_us_per_row'] = 1e6 * handle.bench(4, max(iterations // batch, 5), batch)
     out['shadow_decision_us'] = 1e6 * handle.bench(3, iterations)
     for k, n, depth, halving in budgets:
+        env.reset(5, 3)
         handle.configure(k=k, n=n, depth=depth, halving=halving)
         handle.reset(7)
         t0 = time.perf_counter()

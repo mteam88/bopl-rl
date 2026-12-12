@@ -386,6 +386,13 @@ BoplSearch *research_search_open(BoplPuffer *env, const float *weights, long cou
                                  int aim_fourier, int aim_ar, const int *shape, int rollouts, uint64_t seed) {
     return bopl_search_open(env, weights, (size_t)count, hidden, layers, aim_fourier, aim_ar, shape, rollouts, seed);
 }
+/* The original entry point reads exactly eight shape ints. Keep its ABI for
+ * older callers; the extended binding never infers the size of this buffer. */
+BoplSearch *research_search_open_ext(BoplPuffer *env, const float *weights, long count, int hidden, int layers,
+                                     int aim_fourier, int aim_ar, const int *shape, int n_shape, int rollouts, uint64_t seed) {
+    if (count<=0) return NULL;
+    return bopl_search_open_ext(env, weights, (size_t)count, hidden, layers, aim_fourier, aim_ar, shape, n_shape, rollouts, seed);
+}
 int research_search_configure(BoplSearch *s, int k, int n, int depth, int halving, int search_latched,
                               float gamma, float kill, float timeout, float prior_mix, float value_scale) {
     return bopl_search_configure(s, k, n, depth, halving, search_latched, gamma, kill, timeout, prior_mix, value_scale);

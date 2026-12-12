@@ -17,7 +17,7 @@
  * Rollouts run on shadow BoplPuffer environments: a struct copy of the live
  * one whose world is a fork and whose delayed state copies, rows, masks and
  * latches are deep copies, stepped with the same begin/advance/finish
- * bookkeeping as training, so rollout observations (nine-tick delay, own
+ * bookkeeping as training, so rollout observations (configured delay, own
  * action tail), masks and rewards are exactly the trained ones. The game is
  * deterministic given the inputs (the fork copies the RNG stream), so all
  * search randomness comes from policy sampling.
@@ -276,7 +276,9 @@ static void bopl_search_forward_shadow(BoplSearch *s, BoplPuffer *sh, float *sta
     s->forwards_run+=s->players;
 }
 
-/* Gumbel-top-k over the joint masked prior of player `me` at the root. */
+/* Gumbel-top-k over P(buttons) P(aim | buttons) P(hold) at the root.
+ * root_logits holds combo 0. Decode each other legal combo from the same
+ * raw rows, not another recurrent step; keep root_logits for the opponents. */
 static int bopl_search_candidates(BoplSearch *s, int me, int k) {
     const float *row=s->root_logits+(size_t)me*BOPL_DECODER;
     const unsigned char *mask=s->env->action_mask+(size_t)me*BOPL_LOGITS;
@@ -288,6 +290,12 @@ static int bopl_search_candidates(BoplSearch *s, int me, int k) {
     int count=0, lowest=0;
     for (int b=0; b<BOPL_ACT_BUTTONS; b++) {
         if (!mask[BOPL_ACT_AIM+b]) continue;
+        if (s->aim_ar && b!=0) {
+            int combos[BOPL_MAX_PLAYERS]={0};
+            combos[me]=b;
+            bopl_policy_eval_game_logits(s->policy, s->root_rows, combos, s->logits);
+            bopl_search_log_softmax(s->logits+(size_t)me*BOPL_DECODER, mask, BOPL_ACT_AIM, la);
+        }
         for (int h=0; h<BOPL_ACT_HOLD; h++) {
             if (!mask[BOPL_ACT_AIM+BOPL_ACT_BUTTONS+h]) continue;
             float lbh=lb[b]+lh[h];
@@ -522,14 +530,14 @@ static double bopl_search_bench(BoplSearch *s, int what, int iterations, int bat
     }
     case 4: {
         if (batch<1) return -1;
-        void *policy=bopl_policy_eval_create_v4(s->weights, s->weight_count, batch, s->hidden, s->layers, s->aim_fourier, s->aim_ar, s->shape);
+        void *policy=bopl_policy_eval_create_v4_ext(s->weights, s->weight_count, batch, s->hidden, s->layers, s->aim_fourier, s->aim_ar, s->shape, 13, BOPL_OBS_STRIDE);
         if (!policy) return -1;
         int width=bopl_policy_eval_width(policy);
-        float *obs=calloc((size_t)batch*BOPL4_OBS_SIZE, sizeof(float)), *state=calloc((size_t)batch*s->layers*s->hidden, sizeof(float));
+        float *obs=calloc((size_t)batch*BOPL_OBS_STRIDE, sizeof(float)), *state=calloc((size_t)batch*s->layers*s->hidden, sizeof(float));
         float *next=calloc((size_t)batch*s->layers*s->hidden, sizeof(float)), *rows=calloc((size_t)batch*(width+1), sizeof(float));
         float *logits=calloc((size_t)batch*BOPL_DECODER, sizeof(float));
         if (!obs || !state || !next || !rows || !logits) { free(obs); free(state); free(next); free(rows); free(logits); bopl_policy_eval_close(policy); return -1; }
-        for (int b=0; b<batch; b++) memcpy(obs+(size_t)b*BOPL4_OBS_SIZE, s->env->observations, BOPL4_OBS_SIZE*sizeof(float));
+        for (int b=0; b<batch; b++) memcpy(obs+(size_t)b*BOPL_OBS_STRIDE, s->env->observations, BOPL_OBS_STRIDE*sizeof(float));
         t0=bopl_search_now();
         for (int i=0; i<iterations; i++) {
             bopl_policy_eval_step_raw(policy, obs, state, rows, next);

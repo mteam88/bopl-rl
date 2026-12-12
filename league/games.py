@@ -77,10 +77,11 @@ def matchup(ra, rb, maps, pairs, seed_base, start=0):
     return tasks
 
 
-def play(built, tasks, workers, seed_base, style=None, processes=False):
+def play(built, tasks, workers, seed_base, style=None, processes=False, *, delay=registry.DELAY):
     """Play tasks from `matchup` and check every game ran on the kits it was scheduled on.
     `style` (elo_ladder.play_games) measures a compiled style in every game without
-    changing it; `processes` plays in forked workers instead of threads (same games)."""
+    changing it; `processes` plays in forked workers instead of threads (same games).
+    Only unrated experiments may override the ledger's delay."""
     import elo_ladder
     from evaluation_protocol import DEFAULT_LOADOUT
     # The environment pins one [seat 0 | seat 1] row per task (play_games) out of a
@@ -97,7 +98,7 @@ def play(built, tasks, workers, seed_base, style=None, processes=False):
         loadouts = dict(mode='set', fixed=list(DEFAULT_LOADOUT), pool=[], lineups=[list(r) for r in lineups],
                         set_file=None, no_dup=False, mirror_share=0.0)
         games += elo_ladder.play_games(built, chunk, registry.EPISODE_TICKS, workers, seed_base,
-                                       delay=registry.DELAY, loadouts=loadouts, style=style,
+                                       delay=delay, loadouts=loadouts, style=style,
                                        **({'processes': True} if processes else {}))
     # lineup_ids is what the game actually played.
     for game in games:

@@ -74,6 +74,51 @@ static size_t setup_archive(const BoplRlConfig *c, const char *source, unsigned 
     return at<150?150:at;
 }
 
+/* Shim and research share the candidate sampler, so agreeing with each other
+ * cannot catch a broken prior. Independently decode the human evaluator's
+ * rows, replay the Gumbels and check every reported logp and the top-k set.
+ * The minimum selected score must dominate every unselected score. */
+static int check_candidates(const BoplSearch *s, int me, uint64_t rng, void *policy,
+                            const float *rows, long *checked, long *different) {
+    if (s->k<=1 || (!s->search_latched && s->env->hold_left[me]>0)) return s->cands ? -1 : 0;
+    const unsigned char *mask=s->env->action_mask+(size_t)me*BOPL_LOGITS;
+    float logits[BOPL_MAX_PLAYERS*BOPL_DECODER], aim[BOPL_ACT_AIM], zero[BOPL_ACT_AIM];
+    float buttons[BOPL_ACT_BUTTONS], hold[BOPL_ACT_HOLD];
+    bopl_policy_eval_game_logits(policy, rows, NULL, logits);
+    const float *row=logits+(size_t)me*BOPL_DECODER;
+    bopl_search_log_softmax(row, mask, BOPL_ACT_AIM, zero);
+    bopl_search_log_softmax(row+BOPL_ACT_AIM, mask+BOPL_ACT_AIM, BOPL_ACT_BUTTONS, buttons);
+    bopl_search_log_softmax(row+BOPL_ACT_AIM+BOPL_ACT_BUTTONS, mask+BOPL_ACT_AIM+BOPL_ACT_BUTTONS, BOPL_ACT_HOLD, hold);
+    int matched=0, legal=0;
+    float chosen_min=INFINITY, rejected_max=-INFINITY;
+    for (int b=0; b<BOPL_ACT_BUTTONS; b++) if (mask[BOPL_ACT_AIM+b]) {
+        int combos[BOPL_MAX_PLAYERS]={0}; combos[me]=b;
+        bopl_policy_eval_game_logits(policy, rows, combos, logits);
+        bopl_search_log_softmax(row, mask, BOPL_ACT_AIM, aim);
+        for (int h=0; h<BOPL_ACT_HOLD; h++) if (mask[BOPL_ACT_AIM+BOPL_ACT_BUTTONS+h]) {
+            for (int a=0; a<BOPL_ACT_AIM; a++) if (mask[a]) {
+                legal++;
+                float logp=aim[a]+(buttons[b]+hold[h]), g=logp+(float)bopl_search_gumbel(&rng);
+                int found=0;
+                for (int i=0; i<s->cands; i++) {
+                    const BoplSearchCand *c=&s->cand[i];
+                    if (c->buttons!=b || c->hold!=h || c->aim!=a) continue;
+                    if (found || c->prior!=logp || c->gumbel!=g) {
+                        fprintf(stderr, "candidate %d/%d/%d: prior %.9g vs %.9g, score %.9g vs %.9g\n",
+                                a,b,h,c->prior,logp,c->gumbel,g);
+                        return -1;
+                    }
+                    found=1; matched++; (*checked)++;
+                    if (fabsf(aim[a]-zero[a])>1e-4f) (*different)++;
+                }
+                if (found && g<chosen_min) chosen_min=g;
+                if (!found && g>rejected_max) rejected_max=g;
+            }
+        }
+    }
+    return matched==s->cands && matched==(legal<s->k?legal:s->k) && chosen_min>=rejected_max ? 0 : -1;
+}
+
 static int usage(void) {
     fprintf(stderr, "usage: shim_search_check <q32 libbopl_sim.so> <policy-*.bin> [--players P] [--budget B] [--episodes N] [--maps a,b] [--limit L] [--short L] [--seed S]\n");
     return 2;
@@ -118,6 +163,7 @@ int main(int argc, char **argv) {
     /* R: the research environment, every row v4 with the checkpoint's bits. */
     BoplPuffer *R=calloc(1, sizeof(BoplPuffer));
     R->players=P; R->num_agents=P; R->repeat=agent->repeat; R->observation_delay=agent->delay; R->no_autoreset=1; R->rng=base_seed;
+    bopl_set_actflags_of(R, me, agent->actflags);
     R->reward_kill=0.1f; R->reward_timeout=0; R->reward_self_death=0;
     bopl_rl_default_config(&R->config, (uint32_t)P);
     R->config.stocks=0; R->config.warmup_ticks=(uint32_t)agent->warmup;
@@ -130,12 +176,15 @@ int main(int argc, char **argv) {
     bopl_search_route(R);
     R->config.map=(uint32_t)maps[0]; R->config.max_episode_ticks=(uint32_t)limit;
     init(R); c_reset(R);
-    BoplSearch *search=bopl_search_open(R, agent->checkpoint, agent->checkpoint_count, agent->hidden, agent->layers,
-                                        agent->aim_fourier, agent->aim_ar, agent->shape, k*n, 1);
+    BoplSearch *search=bopl_search_open_ext(R, agent->checkpoint, agent->checkpoint_count, agent->hidden, agent->layers,
+                                        agent->aim_fourier, agent->aim_ar, agent->shape, 13, k*n, 1);
     if (!search || bopl_search_configure(search, k, n, depth, halving, latched, 0.995f, 0.2883693f, -1.0f, mix, scale)) { fprintf(stderr, "research search\n"); return 2; }
     /* The humans: the same checkpoint on their own rows, a batch-P evaluator. */
-    void *human=bopl_policy_eval_create_v4(agent->checkpoint, agent->checkpoint_count, P, agent->hidden, agent->layers,
-                                           agent->aim_fourier, agent->aim_ar, agent->shape);
+    void *human=bopl_policy_eval_create_v4_ext(agent->checkpoint, agent->checkpoint_count, P, agent->hidden, agent->layers,
+                                           agent->aim_fourier, agent->aim_ar, agent->shape, 13, BOPL_OBS_STRIDE);
+    if (!human) { fprintf(stderr, "human evaluator\n"); return 2; }
+    int obs_width=agent->shape[12]?BOPL4_OBS_TOTAL:BOPL4_OBS_SIZE;
+    long checked=0, different=0;
     int width=bopl_policy_eval_width(human);
     size_t hstate=(size_t)agent->layers*P*agent->hidden;
     float *hs=calloc(hstate, sizeof(float)), *hn=calloc(hstate, sizeof(float));
@@ -180,18 +229,27 @@ int main(int argc, char **argv) {
             int out_r[3]={0, 0, 0}, searched=0;
             if (decision) {
                 /* R decides: the agent by the research search, the humans by the policy (shortest hold). */
+                uint64_t prior_rng=search->rng;
                 double t0=now_seconds();
                 if (bopl_search_act(search, me, out_r, &searched)) { fprintf(stderr, "research search: %s\n", search->error); return 1; }
                 double dt=now_seconds()-t0; research_seconds+=dt; if (dt>research_max) research_max=dt;
                 bopl_policy_eval_step_raw(human, R->observations, hs, hrows, hn);
+                if (check_candidates(search, me, prior_rng, human, hrows, &checked, &different)) {
+                    fprintf(stderr, "episode %d tick %u: candidate prior/top-k mismatch\n", episode, e); return 1;
+                }
                 bopl_policy_eval_game_logits(human, hrows, NULL, hlogits);
                 float *sw=hs; hs=hn; hn=sw;
                 for (int p=0; p<P; p++) {
                     float *act=R->actions+(size_t)p*BOPL_NUM_ATNS;
                     if (p==me) { for (int h=0; h<3; h++) act[h]=(float)out_r[h]; continue; }
                     const float *row=hlogits+(size_t)p*BOPL_DECODER; const unsigned char *mask=R->action_mask+(size_t)p*BOPL_LOGITS;
-                    act[0]=(float)bopl_sample_head(row, mask, BOPL_ACT_AIM, &human_rng);
+                    if (!agent->aim_ar) act[0]=(float)bopl_sample_head(row, mask, BOPL_ACT_AIM, &human_rng);
                     act[1]=(float)bopl_sample_head(row+BOPL_ACT_AIM, mask+BOPL_ACT_AIM, BOPL_ACT_BUTTONS, &human_rng);
+                    if (agent->aim_ar) {
+                        int combos[BOPL_MAX_PLAYERS]={0}; combos[p]=(int)act[1];
+                        bopl_policy_eval_game_logits(human, hrows, combos, hlogits);
+                        act[0]=(float)bopl_sample_head(row, mask, BOPL_ACT_AIM, &human_rng);
+                    }
                     act[2]=0;
                 }
                 bopl_step_begin(R, &phase); open=1; ticks=0; sampled=0;
@@ -219,10 +277,10 @@ int main(int argc, char **argv) {
                     failed=1;
                 }
                 for (int p=0; p<P; p++) {
-                    if (memcmp(agent->env.observations+(size_t)p*BOPL_OBS_STRIDE, R->observations+(size_t)p*BOPL_OBS_STRIDE, BOPL4_OBS_SIZE*sizeof(float))) {
+                    if (memcmp(agent->env.observations+(size_t)p*BOPL_OBS_STRIDE, R->observations+(size_t)p*BOPL_OBS_STRIDE, obs_width*sizeof(float))) {
                         if (!row_diffs) {
                             const float *x=agent->env.observations+(size_t)p*BOPL_OBS_STRIDE, *y=R->observations+(size_t)p*BOPL_OBS_STRIDE;
-                            for (int f=0; f<BOPL4_OBS_SIZE; f++) if (memcmp(&x[f], &y[f], sizeof(float))) { fprintf(stderr, "episode %d tick %u: row %d feature %d shim %.9g research %.9g\n", episode, e, p, f, x[f], y[f]); break; }
+                            for (int f=0; f<obs_width; f++) if (memcmp(&x[f], &y[f], sizeof(float))) { fprintf(stderr, "episode %d tick %u: row %d feature %d shim %.9g research %.9g\n", episode, e, p, f, x[f], y[f]); break; }
                         }
                         row_diffs++; failed=1;
                     }
@@ -236,7 +294,7 @@ int main(int argc, char **argv) {
                  * nothing mapped) decides exactly as the plain raw shim: same
                  * own row, logits, value and choice. */
                 int out_f[3], out_w[3]; bopl_agent_decision(fallback, out_f); bopl_agent_decision(raw, out_w);
-                if (memcmp(raw->env.observations+(size_t)me*BOPL_OBS_STRIDE, fallback->env.observations+(size_t)me*BOPL_OBS_STRIDE, BOPL4_OBS_SIZE*sizeof(float))
+                if (memcmp(raw->env.observations+(size_t)me*BOPL_OBS_STRIDE, fallback->env.observations+(size_t)me*BOPL_OBS_STRIDE, obs_width*sizeof(float))
                     || memcmp(raw->decoder, fallback->decoder, BOPL_DECODER*sizeof(float)) || memcmp(out_f, out_w, sizeof(out_f))) {
                     if (!raw_diffs) fprintf(stderr, "episode %d tick %u: the fallen-back shim differs from the raw shim\n", episode, e);
                     raw_diffs++; failed=1;
@@ -277,6 +335,7 @@ int main(int argc, char **argv) {
     (void)capped_rollouts;
     qsort(shim_times, (size_t)shim_samples, sizeof(float), bopl_float_order);
     double p50=shim_samples?shim_times[(shim_samples-1)/2]:0, p95=shim_samples?shim_times[(long)((shim_samples-1)*0.95)]:0;
+    printf("verified %ld candidate priors and top-k membership; %ld conditional aim logps differ from combo zero by >1e-4\n", checked, different);
     printf("players %d budget %s: %ld decisions (%ld searched), %ld choice mismatches, %ld row diffs, %ld mask diffs, %ld raw-path diffs, %ld shadow failures, %ld truncated episodes\n",
            P, budget, decisions, searched_total, mismatches, row_diffs, mask_diffs, raw_diffs, shadow_bad, truncated);
     printf("shim tick at a decision (search + raw forward + encode): mean %.2f ms, p50 %.2f, p95 %.2f, max %.2f; research search mean %.2f ms, max %.2f\n",

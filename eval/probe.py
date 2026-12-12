@@ -30,7 +30,7 @@ from evaluation_protocol import DEFAULT_LOADOUT  # noqa: E402
 from telemetry import summarize  # noqa: E402
 
 
-def play(built, tasks, workers, seed_base, save, out):
+def play(built, tasks, workers, seed_base, save, out, *, delay=0):
     """games.play's loop with frames and telemetry kept. Tasks carry their pinned kit row."""
     from environment import Environment
     rows = sorted({tuple(t['kits']) for t in tasks})
@@ -42,7 +42,7 @@ def play(built, tasks, workers, seed_base, save, out):
 
     def run(bucket):
         results = []
-        with Environment(seed=seed_base + len(tasks), limit=registry.EPISODE_TICKS, delay=registry.DELAY,
+        with Environment(seed=seed_base + len(tasks), limit=registry.EPISODE_TICKS, delay=delay,
                          loadouts=loadouts) as env:
             for task in bucket:
                 env.configure_loadouts(dict(loadouts, lineups=[list(rows[index[tuple(task['kits'])]])]))
@@ -70,7 +70,7 @@ def play(built, tasks, workers, seed_base, save, out):
                 a_won, b_won = won[task['side']] and not timeout, won[1 - task['side']] and not timeout
                 me = final['players'][task['side']]
                 behavior = summarize(np.asarray(events))
-                result = dict(task, ticks=final['t'],
+                result = dict(task, ticks=final['t'], delay=delay,
                               outcome='draw' if timeout or a_won == b_won else ('a' if a_won else 'b'),
                               kills=me['kills'] - behavior['totals']['deaths_self'], deaths=me['deaths'],
                               lineup_ids=env.loadouts[0] + env.loadouts[1], behavior=behavior)
@@ -99,11 +99,11 @@ def dashboard(a, model, played, games_dir):
     (a.out / 'checkpoints').mkdir(exist_ok=True)
     config = dict(model.meta.get('config') or {}, schema=1, algorithm='recurrent PPO',
                   probe=dict(a=str(a.a), b=str(a.b), pairs=a.pairs, seed_base=a.seed_base,
-                                                                  temperature=a.temperature, search=a.search))
+                             delay=a.delay, temperature=a.temperature, search=a.search))
     atomic_json(a.out / 'config.json', config)
     atomic_json(a.out / 'status.json', dict(status='complete', pid=None, step=0, learner_steps=0, elapsed=0,
                                             matches=len(played), target_steps=0, target_learner_steps=0))
-    games = [dict(name=g['name'], opponent=Path(str(a.b)).stem, map=g['map'], seed=g['seed'], side=g['side'],
+    games = [dict(name=g['name'], delay=g['delay'], opponent=Path(str(a.b)).stem, map=g['map'], seed=g['seed'], side=g['side'],
                   save='visual' in g, win=g['outcome'] == 'a', timeout=g['outcome'] == 'draw', kills=g['kills'],
                   deaths=g['deaths'], ticks=g['ticks'], **{k: g[k] for k in ('replay', 'visual') if k in g})
              for g in played]
@@ -120,10 +120,13 @@ def main(argv=None):
     p.add_argument('--save', choices=('losses', 'all', 'none'), default='losses')
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--temperature', type=float, help="divide A's logits (all three heads) by this before sampling")
+    p.add_argument('--delay', type=int, choices=(0, 9), default=0, help='artificial delay in ticks (9: historical control)')
     p.add_argument('--search', help='play A through the decision-time search (eval/search_policy.py) with this '
                    'budget: k,n,depth[,h][,mix=M][,vs=V] (search_policy.parse_budget)')
     a = p.parse_args(argv)
 
+    if a.search and (a.delay or a.temperature is not None):
+        p.error('search requires zero delay and does not support temperature overrides')
     if a.search:
         import search_policy
         player = search_policy.Search('A', a.a.resolve(), 'candidate', **search_policy.parse_budget(a.search))
@@ -133,10 +136,8 @@ def main(argv=None):
              'B': elo_ladder.Random() if a.b == 'random' else elo_ladder.Model('B', Path(a.b).resolve(), 'candidate')}
     if a.temperature:
         built['A'].temperature = (a.temperature,) * 3
-    if a.search and a.b == 'random':
-        # The search models both players with A's checkpoint, so it needs B's row in A's layout too;
-        # the random anchor never reads its observation.
-        built['B'].attach = lambda env, side: env.set_layout(side, player.layout, ablate=player.ablate)
+    if a.search:
+        player.prepare_opponent(built['B'])
     games_dir = a.out / 'evaluations' / '000000000'
     games_dir.mkdir(parents=True, exist_ok=True)
     league_games.configure(a.out / 'workers')
@@ -149,7 +150,11 @@ def main(argv=None):
             chunks.append([]), rows.append(set())
         rows[-1].add(row)
         chunks[-1].append(task)
-    played = [g for chunk in chunks for g in play(built, chunk, a.workers, a.seed_base, a.save, games_dir)]
+    try:
+        played = [g for chunk in chunks for g in play(built, chunk, a.workers, a.seed_base, a.save, games_dir, delay=a.delay)]
+    finally:
+        if a.search:
+            player.finish()
     played.sort(key=lambda g: (g['seed'], g['side']))
     with open(a.out / 'games.jsonl', 'w') as f:
         for g in played:

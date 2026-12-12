@@ -9,7 +9,7 @@ replacement from POOL, the any-3 pool: every ability but 12 and Revival) and pla
 them side-swapped: A keeps the first kit in both seats, B the second. B may also be a
 league member by name; one that declares kits (registry.kits) plays them in turn, and a
 scripted bot skips space maps (registry.plays_map). Maps default to the rating
-condition's (league/games.py); --maps narrows them, ticks and reaction delay are fixed.
+condition's (league/games.py); --maps narrows them, delay defaults to zero (--delay 9 for legacy controls).
 Deterministic in --seed-base: two runs with the same seed play the same kits and maps,
 so successive checkpoints are measured on the same games.
 
@@ -66,12 +66,15 @@ def main(argv=None):
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--maps', default=registry.MAPS, help='map IDs, ranges or named sets (map_catalogue.parse_map_ids)')
     p.add_argument('--games-out', type=Path, help='write one JSON row per game here (overwritten)')
+    p.add_argument('--delay', type=int, choices=(0, 9), default=0, help='artificial delay in ticks (9: historical control)')
     p.add_argument('--search', help='play A through the decision-time search (eval/search_policy.py) with this '
                    'budget: k,n,depth[,h][,mix=M][,vs=V] (search_policy.parse_budget)')
     p.add_argument('--temperature-a', help='sample A\'s heads at this softmax temperature: one value or aim,buttons,hold '
                    '(raw models only; < 1 sharpens)')
     a = p.parse_args(argv)
 
+    if a.search and (a.delay or a.temperature_a is not None):
+        p.error('search requires zero delay and does not support temperature overrides')
     if a.search:
         import search_policy
         built = {'A': search_policy.Search('A', Path(a.a).resolve(), 'candidate', **search_policy.parse_budget(a.search))}
@@ -86,6 +89,8 @@ def main(argv=None):
         maps = [m for m in maps if registry.plays_map(member, m)]
     else:
         built['B'] = elo_ladder.participant('B', a.b)
+    if a.search:
+        built['A'].prepare_opponent(built['B'])
     if a.temperature_a:
         t = [float(v) for v in a.temperature_a.split(',')]
         built['A'].temperature = tuple(t * 3 if len(t) == 1 else t)
@@ -93,17 +98,21 @@ def main(argv=None):
     todo = tasks(a.pairs, a.seed_base, maps, b_kits)
     kit_of = {(t['seed'], t['side']): t['a_kit'] for t in todo}
     # Forked workers unless searching: the search keeps per-thread handles and timing totals.
-    played = league_games.play(built, todo, a.workers, a.seed_base, processes=not a.search and not a.threads)
+    try:
+        played = league_games.play(built, todo, a.workers, a.seed_base, processes=not a.search and not a.threads,
+                                   delay=a.delay)
+    finally:
+        if a.search:
+            built['A'].finish()
     if a.games_out:
         with open(a.games_out, 'w') as f:
             for g in sorted(played, key=lambda g: (g['seed'], g['side'])):
                 f.write(json.dumps(dict(a=str(a.a), b=str(a.b), seed_base=a.seed_base, pair=g['seed'] - a.seed_base,
                                         seed=g['seed'], map=g['map'], side=g['side'], kits=g['kits'], a_kit=g['a_kit'],
-                                        outcome=g['outcome'], draw_kind=g.get('draw_kind'), ticks=g['ticks'],
+                                        delay=a.delay, search=a.search, outcome=g['outcome'], draw_kind=g.get('draw_kind'), ticks=g['ticks'],
                                         deaths=g['deaths'], credited=g.get('credited'))) + '\n')
     search = None
     if a.search:
-        built['A'].finish()
         search = built['A'].summary()
         print(f"search {a.search}: {search['ms_per_decision']:.1f} ms per decision, "
               f"{search['rollouts_per_searched']:.1f} rollouts per searched decision, {search['games']} games")
@@ -124,7 +133,7 @@ def main(argv=None):
     boot = [rng.choice(pairs, pairs.size).mean() for _ in range(2000)]
     names = ability_names()
     row = dict(label=a.label or f'{a.a} vs {a.b}', a=str(a.a), b=str(a.b), seed_base=a.seed_base, maps=a.maps, search=search,
-               temperature_a=a.temperature_a, ensemble=ensemble,
+               delay=a.delay, temperature_a=a.temperature_a, ensemble=ensemble,
                games=len(played), score=float(pairs.mean()),
                ci=[float(np.quantile(boot, .025)), float(np.quantile(boot, .975))],
                draws=sum(g['outcome'] == 'draw' for g in played),
