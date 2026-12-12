@@ -1,0 +1,118 @@
+{
+  "seeds": [
+    27579,
+    30518,
+    38969,
+    30381,
+    38067,
+    38683
+  ],
+  "canary": 38315,
+  "tables": {
+    "27579": {
+      "sha256": "c3c85c83d1b10d043945c85e4569fada88aee32f20af1db89890f8960e9049a3",
+      "distinct": 256,
+      "repeat_rows": 17,
+      "historical_defenders": 12
+    },
+    "30518": {
+      "sha256": "0b46a66de65df855ab60be8839158c21cfa00333da4e6f882b1a7e380440e623",
+      "distinct": 255,
+      "repeat_rows": 23,
+      "historical_defenders": 13
+    },
+    "38969": {
+      "sha256": "c395131f9590ff68fa7028e9b35036f2eccc963e875419c6c15f02f570845a64",
+      "distinct": 256,
+      "repeat_rows": 21,
+      "historical_defenders": 20
+    },
+    "30381": {
+      "sha256": "421483e4a134a4a89c69855cbe588e1397568162398525d8cb3d1d899500201e",
+      "distinct": 256,
+      "repeat_rows": 22,
+      "historical_defenders": 19
+    },
+    "38067": {
+      "sha256": "03a06f1102a9cd37cc21da557b64bd805f27696c2156177f52d1167553069d71",
+      "distinct": 254,
+      "repeat_rows": 24,
+      "historical_defenders": 19
+    },
+    "38683": {
+      "sha256": "6883da7d9d5bc32f5e188897b7fe97bbcaa5819e633a7223cc966dd763e7c756",
+      "distinct": 256,
+      "repeat_rows": 22,
+      "historical_defenders": 14
+    },
+    "38315": {
+      "sha256": "da718801699e79ff777b7a8db40d5fd92faf9fc11974904ca281b7c8d3e430b1",
+      "distinct": 255,
+      "repeat_rows": 17,
+      "historical_defenders": 15
+    }
+  },
+  "shared_defenders": {
+    "27579/30518": 9,
+    "27579/38969": 10,
+    "27579/30381": 7,
+    "27579/38067": 9,
+    "27579/38683": 10,
+    "30518/38969": 9,
+    "30518/30381": 3,
+    "30518/38067": 6,
+    "30518/38683": 5,
+    "38969/30381": 4,
+    "38969/38067": 7,
+    "38969/38683": 5,
+    "30381/38067": 14,
+    "30381/38683": 10,
+    "38067/38683": 7
+  },
+  "workers": {
+    "initial_states": 2688,
+    "sha256": "dc1c954632e52a0a0ed7fa126402d4b2a07f1d4bf2365b9b1132b5bb677150ce",
+    "checked_against": [
+      115,
+      12201,
+      12202,
+      12631,
+      12632,
+      12881,
+      13137,
+      14017,
+      14273,
+      14529,
+      14785,
+      57371,
+      48801,
+      48802,
+      16403,
+      16659,
+      16915,
+      17171,
+      17427,
+      17683,
+      41017,
+      41273,
+      41529,
+      41785,
+      42041,
+      42297,
+      42553,
+      42809
+    ]
+  },
+  "streams": {
+    "streams": 22987,
+    "reserved_sha256": "397a18a2a79e552758cc487783fdb2e300e3a6b30a08a96bb8363656159df3ba",
+    "streams_sha256": "16ebbf24fcc294790cb55087cc9bfc1f3a4df4b181d3422bf853579f08359ef6"
+  },
+  "fixtures": "faaf341111f2abd0db29af10bc4a181d75a23714a260826ae741863c405d3fd8",
+  "lineage": [
+    0,
+    1,
+    6,
+    7
+  ]
+}
