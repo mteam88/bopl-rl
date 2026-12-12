@@ -11,7 +11,9 @@ export BOPL_RL_GAME=$A/libbopl_sim.so BOPL_RL_BOOTSTRAP=$PWD/native/fixtures/mov
 run() {
     local name=$1 seed=$2
     shift 2
-    if [[ -e "$D/${name}_$seed" || -e "$D/${name}_$seed.log" ]]; then
+    if [[ ${RESUME:-0} == 1 && -f "$D/${name}_$seed/pool/state.json" ]]; then
+        set -- "$@" --resume
+    elif [[ -e "$D/${name}_$seed" || -e "$D/${name}_$seed.log" ]]; then
         echo "Refusing to overwrite ${name}_$seed" >&2; exit 1
     fi
     echo "$(date -Is) $name $seed"
@@ -31,10 +33,11 @@ run() {
         --v4-full-rows 0 --v4-row-budget 6,12,18,8 --optimizer muon-adamw --learning-rate 0.0004852184640654399 \
         --adam-lr 0.0003 --weight-decay 0.00015 --vf-coef 0.5 --horizon 128 --learner-passes 1 --minibatch-div 4 \
         --reward-kill 0.2883693237829292 --reward-timeout -1 --style styles/offense_kill_12_fast.toml \
-        --style-fade-steps 1000000000000000000 --no-eval --no-in-run-rating --checkpoint-every 100000000 \
+        --style-fade-steps 1000000000000000000 --no-eval --no-in-run-rating --checkpoint-every "${CHECKPOINT_EVERY:-100000000}" \
         --entropy 0.008 --entropy-floor 0.001 --entropy-half-life 500000000 --entropy-head-scale 0.04,1.5,0.25 \
-        --entropy-free-rows 1 "$@" > "$D/${name}_$seed.log" 2>&1
+        --entropy-free-rows 1 "$@" >> "$D/${name}_$seed.log" 2>&1
 }
+if [[ ${BASH_SOURCE[0]} != "$0" ]]; then return; fi
 for seed in ${SEEDS:-12401 12402}; do
     for arm in ${ARMS:-direct legacy slot}; do
         case "$arm" in
