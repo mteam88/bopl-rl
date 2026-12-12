@@ -21,3 +21,7 @@ Steam patch 2.0.11 (December 11, 2023) announced automatic local replays; 2.2.2 
 
 - The [legacy inspector](../../native/tools/replay/Program.cs) reads compressed inputs. From repo root, `dotnet native/tools/replay/bin/Release/net8.0/replay.dll inspect native/fixtures/movement.rep` returned two players and 1,216 ticks on the local **fixture**, not a current retail submission. Reject decoding errors, incomplete players, unresolved abilities and non-duels. Validate builds, settings, catalog, tick traces and terminal outcome against the source before using converted labels.
 - [Training decoder](../../eval/replay_data.py) accepts only the [bridge's BOPLREP2 archive](../../bridge/ReplayArchive.cs) with checksum. Same suffix ≠ same format. No retail conversion parity established here.
+
+## Deliberate counterplay
+
+After the primary records close, run the separate [adaptive challenge](ADAPTIVE_CHALLENGE.md). Shared study and nominated matchups answer a different question from uncoached player series. Do not pool these results or use discovery players for confirmation.
