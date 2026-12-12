@@ -1,0 +1,226 @@
+{
+  "synthetic": true,
+  "claim": "runtime wiring only; no gameplay or strength claim",
+  "run": "/tmp/legacy-runtime-x_f2dwa9",
+  "world_seed": 25117179,
+  "sampler_seed": 1234,
+  "map": 0,
+  "warmup_ticks": 240,
+  "repeat": 4,
+  "provenance": {
+    "weights": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin",
+    "weights_sha256": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "original_sidecar": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json",
+    "original_sidecar_sha256": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+    "derived_sidecar_sha256": "da8dcae0eba1c007577154a45439baa9eed674941e7ff6795c4823f935574132",
+    "changed": {
+      "config.learner_delay_ticks": [
+        9,
+        0
+      ],
+      "config.observation_delay_ticks": [
+        9,
+        0
+      ]
+    },
+    "bytes_changed": 2,
+    "untouched_training_record": {
+      "observation_delay": 9,
+      "learner_delay": 9
+    },
+    "shim_reading": {
+      "delay": 0,
+      "repeat": 4,
+      "warmup": 240,
+      "limit": 10800,
+      "kit": [
+        2,
+        4,
+        14
+      ],
+      "action_flags": []
+    }
+  },
+  "fixed_launch": {
+    "accepted": {
+      "1": {
+        "assembly": "c4fda8cbda6ddc8a92ab447be731b666073d9e1d99f39e0dee20832c8a6b9a5a",
+        "game": "0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8",
+        "library": "42153fbcd015fce9fe399207bd8891d2dcc5e45db32093bff53acd3c13c1cf6c",
+        "model": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+        "shadow_library": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+        "sidecar": "da8dcae0eba1c007577154a45439baa9eed674941e7ff6795c4823f935574132"
+      },
+      "2": {
+        "assembly": "c4fda8cbda6ddc8a92ab447be731b666073d9e1d99f39e0dee20832c8a6b9a5a",
+        "game": "0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8",
+        "library": "42153fbcd015fce9fe399207bd8891d2dcc5e45db32093bff53acd3c13c1cf6c",
+        "model": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+        "shadow_library": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+        "sidecar": "da8dcae0eba1c007577154a45439baa9eed674941e7ff6795c4823f935574132"
+      }
+    },
+    "original_sidecar_refused": "fixed duel requires explicit learner_delay_ticks=0"
+  },
+  "originals_unchanged": true,
+  "sim_sha256": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+  "player_sha256": "0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8",
+  "instrumented_shim_sha256": "42153fbcd015fce9fe399207bd8891d2dcc5e45db32093bff53acd3c13c1cf6c",
+  "instrumented_assembly_sha256": "c4fda8cbda6ddc8a92ab447be731b666073d9e1d99f39e0dee20832c8a6b9a5a",
+  "host": {
+    "affinity": [
+      5
+    ],
+    "nice": 19,
+    "cuda": "",
+    "paused": [],
+    "disk_free": 64516136960,
+    "ram_available": 21720449024,
+    "cpu_busy": 0.059
+  },
+  "wall_seconds": 49,
+  "legs": [
+    {
+      "bot_seat": 1,
+      "synthetic_device": "keyboard",
+      "delay_ticks": 0,
+      "kit_request": "16,28,14",
+      "packets": 1035,
+      "decisions": 259,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "button_masks": {
+        "0": 548,
+        "1": 72,
+        "7": 4,
+        "14": 8,
+        "15": 403
+      },
+      "slots_per_packet": {
+        "0": 620,
+        "2": 4,
+        "3": 411
+      },
+      "multi_slot_packets": 415,
+      "first_multi_slot": [
+        [
+          200,
+          15
+        ],
+        [
+          204,
+          15
+        ],
+        [
+          208,
+          15
+        ],
+        [
+          212,
+          14
+        ],
+        [
+          216,
+          15
+        ]
+      ],
+      "fresh_hold_choices": {
+        "0": 259
+      },
+      "shadow_compared": 1036,
+      "endpoint_match": true,
+      "spawn": 0,
+      "bot_xy": [
+        -14.37871,
+        8.850175
+      ],
+      "production": {
+        "seat_verified": true,
+        "kit_verified": true,
+        "fixed_policy_verified": true
+      },
+      "trace_sha256": "a8b8bc31a91ec2648c92e7be06b6ebe26f1e9cba153c3a9f72bdf27929bf06cf",
+      "latch_sha256": "1583641337d8fa05a0f56f01240fc6ece5eeed70b3cc278dcd9066ae1143ed19",
+      "replay_sha256": "7a02ab781e4e3fdbbfe72a57632810d398b70968df4a328c77db28466bd6070c",
+      "results_sha256": "89b072c1a768b746d71b7f1538dab237e24ea6f578337d6e65533fd8a4008eeb",
+      "launch_manifest_sha256": "88239192bdd7788377940a5b02ac9ef7e4c364bd1ba83cc2a65123ed2d31c51a",
+      "player_log_sha256": "7c7a64f1e54cfede8d0dfeadf1322191648b341766d93ac79454dee63d1d5840"
+    },
+    {
+      "bot_seat": 2,
+      "synthetic_device": "keyboard",
+      "delay_ticks": 0,
+      "kit_request": "16,28,14",
+      "packets": 998,
+      "decisions": 250,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "button_masks": {
+        "0": 624,
+        "1": 68,
+        "7": 4,
+        "14": 8,
+        "15": 294
+      },
+      "slots_per_packet": {
+        "0": 692,
+        "2": 4,
+        "3": 302
+      },
+      "multi_slot_packets": 306,
+      "first_multi_slot": [
+        [
+          212,
+          14
+        ],
+        [
+          276,
+          15
+        ],
+        [
+          280,
+          15
+        ],
+        [
+          284,
+          15
+        ],
+        [
+          288,
+          15
+        ]
+      ],
+      "fresh_hold_choices": {
+        "0": 250
+      },
+      "shadow_compared": 999,
+      "endpoint_match": true,
+      "spawn": 1,
+      "bot_xy": [
+        12.72236,
+        8.658801
+      ],
+      "production": {
+        "seat_verified": true,
+        "kit_verified": true,
+        "fixed_policy_verified": true
+      },
+      "trace_sha256": "31ac4a5a97f553e0db35c52cedb7ae610b150b9d47202f28cf71d6bb9e6bfdf9",
+      "latch_sha256": "7b04e8251a62c744f97cb34a99ea168f2db3dac9d697484d7ad8e99db1f73232",
+      "replay_sha256": "de2e74bb85fbdea61654869a95f609da0eeffb02abd38ada7307838fda79a66f",
+      "results_sha256": "340921f3b08839ad4395589ef9788c98e843438a2707746216ff9ca2646339dd",
+      "launch_manifest_sha256": "7a8b7ce21737879d0b9ce8eadd203757c1a2f75972ce3d9373119ab249fc12e6",
+      "player_log_sha256": "5c093a338d4d7679b1d92243d0e51202a7d3a1236d80b5292438b61fc6a4c90f"
+    }
+  ]
+}

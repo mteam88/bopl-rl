@@ -1,0 +1,9 @@
+# BR01 Step 0 · prospective foreign-weight screen
+
+Design and synthetic tests only. No dispatch, authorization, model reads, game results or device allocation. Retire if the independently verified [DC01](../dc_run/README.md) panel does not return `replicate_g=true`. See [BR01](../proposals/BROAD_REPLICATION.md) for the separate replication question.
+
+- Twelve blocks of 124 worlds, first six iid concrete triples and last six distinct authored kits permuted independently. Each world runs both seat orders, all three pilots (B and both G endpoints) and both h256 rivals (K2/R2). 72 batches, 17,856 scored games. Unit temperatures, FP32, zero artificial delay on both seats, repeat four. Fixed catalogue and fixed opponents, not a random population or never-seen opponents.
+- `fingerprint()` hashes the native tasks including writer bits and both role-seed formulas for six additional unscored parity pilots and all scored batches. Expected `2bd592aa80b4a2d4ebb940be8eda2809690373ce18e8c219bca45baec9375898`. Stream check covers the enumerated DC01 reservations plus this design, not all prior RNG use. This hash is **not** a complete launch pin.
+- `score` takes `defense.panel.compact` records in exact batch and task order **after** separate raw validation. Extra, short, reordered, mismatched and invalid rows fail. Only a strictly positive pooled difference permits replication review. Maps, rivals, seats, strata, seeds and late-game sensitivity are descriptive. No inference, promotion or automatic release.
+
+CPU only, from the repository root with the research venv, one thread and CUDA hidden: `python -B train/research/broad_screen/test_fixture.py -v`; run `fixture.py` instead for the fingerprint. Before any use, add a separately reviewed adapter binding the upstream verified decision, artifacts, mixed-layout actors, inputs, exact parity, resource checks and immutable closure.
