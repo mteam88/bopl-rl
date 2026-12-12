@@ -1,0 +1,662 @@
+{
+  "counts": {
+    "creator_1_rows": 1744,
+    "creator_2_rows": 2298,
+    "decisions": 4144,
+    "dotnet_actor_diff": 923,
+    "dotnet_exact": 3328,
+    "dotnet_logits_diff": 1050,
+    "dotnet_q32_wire_equal": 13031,
+    "dotnet_ticks_exact": 13284,
+    "form_states": 277,
+    "q32_exact": 4144,
+    "q32_ticks_exact": 16543,
+    "stamped_exact": 4016,
+    "stamped_ticks_exact": 16037,
+    "states": 16557,
+    "training_exact": 4137,
+    "training_ticks_exact": 16515,
+    "zero_exact": 466,
+    "zero_ticks_exact": 1862
+  },
+  "identity": {
+    "dotnet": {
+      "catalog": "ce6e268b47f035a03a001ca5bb4720d375aa5020e4e8372aad43e67f8e480c19",
+      "source": "830b5767ec129ed9781a2d8d7bdeda3d3c114b3e23d3d72a059a71cf8e79e461"
+    },
+    "q32": {
+      "catalog": "ca7a109fca7a109fca7a109fca7a109fca7a109fca7a109fca7a109fca7a109f",
+      "source": "c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5"
+    },
+    "stamped": {
+      "catalog": "ca7a109fca7a109fca7a109fca7a109fca7a109fca7a109fca7a109fca7a109f",
+      "source": "c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5"
+    },
+    "training": {
+      "catalog": "ca7a109fca7a109fca7a109fca7a109fca7a109fca7a109fca7a109fca7a109f",
+      "source": "c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5c0debab5"
+    }
+  },
+  "rounds": [
+    {
+      "counts": {
+        "decisions": 100,
+        "dotnet_exact": 100,
+        "dotnet_q32_wire_equal": 399,
+        "dotnet_ticks_exact": 398,
+        "q32_exact": 100,
+        "q32_ticks_exact": 398,
+        "stamped_exact": 100,
+        "stamped_ticks_exact": 398,
+        "states": 399,
+        "training_exact": 100,
+        "training_ticks_exact": 398,
+        "zero_exact": 10,
+        "zero_ticks_exact": 38
+      },
+      "decisions": 100,
+      "first": {
+        "clock_split": 4,
+        "zero_miss": 4
+      },
+      "kit": [
+        16,
+        28,
+        14
+      ],
+      "map": 0,
+      "round": 0,
+      "ticks": 398
+    },
+    {
+      "counts": {
+        "creator_1_rows": 1093,
+        "decisions": 560,
+        "dotnet_actor_diff": 317,
+        "dotnet_exact": 287,
+        "dotnet_logits_diff": 444,
+        "dotnet_q32_wire_equal": 1145,
+        "dotnet_ticks_exact": 1148,
+        "q32_exact": 560,
+        "q32_ticks_exact": 2237,
+        "stamped_exact": 560,
+        "stamped_ticks_exact": 2237,
+        "states": 2238,
+        "training_exact": 556,
+        "training_ticks_exact": 2221,
+        "zero_exact": 99,
+        "zero_ticks_exact": 396
+      },
+      "decisions": 560,
+      "first": {
+        "clock_split": 4,
+        "dotnet_miss": 496,
+        "dotnet_obs_diff": 464,
+        "training_miss": 776,
+        "zero_miss": 4
+      },
+      "first_dotnet_diff": {
+        "dotnet": [
+          0.0
+        ],
+        "indices": [
+          1604
+        ],
+        "q32": [
+          1.0
+        ]
+      },
+      "kit": [
+        16,
+        28,
+        14
+      ],
+      "map": 14,
+      "round": 1,
+      "ticks": 2237
+    },
+    {
+      "counts": {
+        "creator_1_rows": 651,
+        "creator_2_rows": 2298,
+        "decisions": 683,
+        "dotnet_actor_diff": 606,
+        "dotnet_exact": 140,
+        "dotnet_logits_diff": 606,
+        "dotnet_q32_wire_equal": 298,
+        "dotnet_ticks_exact": 560,
+        "q32_exact": 683,
+        "q32_ticks_exact": 2730,
+        "stamped_exact": 683,
+        "stamped_ticks_exact": 2730,
+        "states": 2731,
+        "training_exact": 681,
+        "training_ticks_exact": 2722,
+        "zero_exact": 58,
+        "zero_ticks_exact": 232
+      },
+      "decisions": 683,
+      "first": {
+        "clock_split": 4,
+        "dotnet_miss": 308,
+        "dotnet_obs_diff": 308,
+        "training_miss": 1196,
+        "zero_miss": 4
+      },
+      "first_dotnet_diff": {
+        "dotnet": [
+          0.0
+        ],
+        "indices": [
+          1412
+        ],
+        "q32": [
+          1.0
+        ]
+      },
+      "kit": [
+        16,
+        28,
+        14
+      ],
+      "map": 95,
+      "round": 2,
+      "ticks": 2730
+    },
+    {
+      "counts": {
+        "decisions": 260,
+        "dotnet_exact": 260,
+        "dotnet_q32_wire_equal": 1040,
+        "dotnet_ticks_exact": 1039,
+        "form_states": 62,
+        "q32_exact": 260,
+        "q32_ticks_exact": 1039,
+        "stamped_exact": 236,
+        "stamped_ticks_exact": 944,
+        "states": 1040,
+        "training_exact": 260,
+        "training_ticks_exact": 1039,
+        "zero_exact": 20,
+        "zero_ticks_exact": 80
+      },
+      "decisions": 260,
+      "first": {
+        "clock_split": 4,
+        "form": 464,
+        "form_observed": 476,
+        "stamped_miss": 476,
+        "zero_miss": 4
+      },
+      "first_obs_changed": 83,
+      "first_obs_indices": [
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "map": 0,
+      "residual": {
+        "gap": 0.00012779486560199338,
+        "head": "aim",
+        "max_head_delta": 12.008377075195312,
+        "min_logit_delta": 0.00030475669475316103,
+        "predicted_prob": 0.1919116635590448,
+        "recorded": [
+          5,
+          0
+        ],
+        "stamped": [
+          4,
+          0
+        ],
+        "target_edge": 0.29923321779422285,
+        "target_prob": 0.2732613696653768,
+        "uniform": 0.29910542292862086
+      },
+      "round": 4,
+      "ticks": 1039
+    },
+    {
+      "counts": {
+        "decisions": 368,
+        "dotnet_exact": 368,
+        "dotnet_q32_wire_equal": 1470,
+        "dotnet_ticks_exact": 1469,
+        "q32_exact": 368,
+        "q32_ticks_exact": 1469,
+        "stamped_exact": 368,
+        "stamped_ticks_exact": 1469,
+        "states": 1470,
+        "training_exact": 368,
+        "training_ticks_exact": 1469,
+        "zero_exact": 48,
+        "zero_ticks_exact": 192
+      },
+      "decisions": 368,
+      "first": {
+        "clock_split": 4,
+        "zero_miss": 4
+      },
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "map": 76,
+      "round": 5,
+      "ticks": 1469
+    },
+    {
+      "counts": {
+        "decisions": 223,
+        "dotnet_exact": 223,
+        "dotnet_q32_wire_equal": 890,
+        "dotnet_ticks_exact": 889,
+        "q32_exact": 223,
+        "q32_ticks_exact": 889,
+        "stamped_exact": 223,
+        "stamped_ticks_exact": 889,
+        "states": 890,
+        "training_exact": 223,
+        "training_ticks_exact": 889,
+        "zero_exact": 39,
+        "zero_ticks_exact": 156
+      },
+      "decisions": 223,
+      "first": {
+        "clock_split": 12,
+        "zero_miss": 12
+      },
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "map": 13,
+      "round": 6,
+      "ticks": 889
+    },
+    {
+      "counts": {
+        "decisions": 329,
+        "dotnet_exact": 329,
+        "dotnet_q32_wire_equal": 1315,
+        "dotnet_ticks_exact": 1314,
+        "form_states": 122,
+        "q32_exact": 329,
+        "q32_ticks_exact": 1314,
+        "stamped_exact": 291,
+        "stamped_ticks_exact": 1164,
+        "states": 1315,
+        "training_exact": 328,
+        "training_ticks_exact": 1310,
+        "zero_exact": 38,
+        "zero_ticks_exact": 152
+      },
+      "decisions": 329,
+      "first": {
+        "clock_split": 20,
+        "form": 893,
+        "form_observed": 904,
+        "stamped_miss": 904,
+        "training_miss": 216,
+        "zero_miss": 20
+      },
+      "first_obs_changed": 91,
+      "first_obs_indices": [
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "map": 113,
+      "residual": {
+        "gap": 0.6757896491800797,
+        "head": "aim",
+        "max_head_delta": 6.012800216674805,
+        "min_logit_delta": 3.9404673348417196,
+        "predicted_prob": 0.07348845345905985,
+        "recorded": [
+          28,
+          15
+        ],
+        "stamped": [
+          153,
+          15
+        ],
+        "target_edge": 0.0007898811228484111,
+        "target_prob": 4.6101867725958135e-05,
+        "uniform": 0.6765795303029281
+      },
+      "round": 7,
+      "ticks": 1314
+    },
+    {
+      "counts": {
+        "decisions": 277,
+        "dotnet_exact": 277,
+        "dotnet_q32_wire_equal": 1106,
+        "dotnet_ticks_exact": 1105,
+        "form_states": 31,
+        "q32_exact": 277,
+        "q32_ticks_exact": 1105,
+        "stamped_exact": 230,
+        "stamped_ticks_exact": 920,
+        "states": 1106,
+        "training_exact": 277,
+        "training_ticks_exact": 1105,
+        "zero_exact": 43,
+        "zero_ticks_exact": 172
+      },
+      "decisions": 277,
+      "first": {
+        "clock_split": 8,
+        "form": 781,
+        "form_observed": 792,
+        "stamped_miss": 796,
+        "zero_miss": 8
+      },
+      "first_obs_changed": 115,
+      "first_obs_indices": [
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "map": 15,
+      "residual": {
+        "gap": 0.2753053486653054,
+        "head": "aim",
+        "max_head_delta": 5.253604888916016,
+        "min_logit_delta": 1.529029876308288,
+        "predicted_prob": 0.16513870588267765,
+        "recorded": [
+          59,
+          0
+        ],
+        "stamped": [
+          12,
+          0
+        ],
+        "target_edge": 0.9807627587070491,
+        "target_prob": 0.00951627136424838,
+        "uniform": 0.7054574100417437
+      },
+      "round": 8,
+      "ticks": 1105
+    },
+    {
+      "counts": {
+        "decisions": 215,
+        "dotnet_exact": 215,
+        "dotnet_q32_wire_equal": 858,
+        "dotnet_ticks_exact": 857,
+        "q32_exact": 215,
+        "q32_ticks_exact": 857,
+        "stamped_exact": 215,
+        "stamped_ticks_exact": 857,
+        "states": 858,
+        "training_exact": 215,
+        "training_ticks_exact": 857,
+        "zero_exact": 20,
+        "zero_ticks_exact": 80
+      },
+      "decisions": 215,
+      "first": {
+        "clock_split": 8,
+        "zero_miss": 8
+      },
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "map": 91,
+      "round": 9,
+      "ticks": 857
+    },
+    {
+      "counts": {
+        "decisions": 334,
+        "dotnet_exact": 334,
+        "dotnet_q32_wire_equal": 1334,
+        "dotnet_ticks_exact": 1333,
+        "q32_exact": 334,
+        "q32_ticks_exact": 1333,
+        "stamped_exact": 334,
+        "stamped_ticks_exact": 1333,
+        "states": 1334,
+        "training_exact": 334,
+        "training_ticks_exact": 1333,
+        "zero_exact": 23,
+        "zero_ticks_exact": 92
+      },
+      "decisions": 334,
+      "first": {
+        "clock_split": 4,
+        "zero_miss": 4
+      },
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "map": 69,
+      "round": 10,
+      "ticks": 1333
+    },
+    {
+      "counts": {
+        "decisions": 101,
+        "dotnet_exact": 101,
+        "dotnet_q32_wire_equal": 405,
+        "dotnet_ticks_exact": 404,
+        "form_states": 31,
+        "q32_exact": 101,
+        "q32_ticks_exact": 404,
+        "stamped_exact": 91,
+        "stamped_ticks_exact": 364,
+        "states": 405,
+        "training_exact": 101,
+        "training_ticks_exact": 404,
+        "zero_exact": 15,
+        "zero_ticks_exact": 60
+      },
+      "decisions": 101,
+      "first": {
+        "clock_split": 12,
+        "form": 342,
+        "form_observed": 352,
+        "stamped_miss": 352,
+        "zero_miss": 12
+      },
+      "first_obs_changed": 81,
+      "first_obs_indices": [
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "map": 97,
+      "residual": {
+        "gap": 0.47178199481385164,
+        "head": "buttons",
+        "max_head_delta": 3.1444740295410156,
+        "min_logit_delta": 1.1279758028151794,
+        "predicted_prob": 0.6153172201878316,
+        "recorded": [
+          254,
+          1
+        ],
+        "stamped": [
+          254,
+          0
+        ],
+        "target_edge": 0.6153172201878316,
+        "target_prob": 0.38468276472758617,
+        "uniform": 0.14353522537398
+      },
+      "round": 11,
+      "ticks": 404
+    },
+    {
+      "counts": {
+        "decisions": 104,
+        "dotnet_exact": 104,
+        "dotnet_q32_wire_equal": 414,
+        "dotnet_ticks_exact": 413,
+        "q32_exact": 104,
+        "q32_ticks_exact": 413,
+        "stamped_exact": 104,
+        "stamped_ticks_exact": 413,
+        "states": 414,
+        "training_exact": 104,
+        "training_ticks_exact": 413,
+        "zero_exact": 16,
+        "zero_ticks_exact": 64
+      },
+      "decisions": 104,
+      "first": {
+        "clock_split": 4,
+        "zero_miss": 4
+      },
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "map": 53,
+      "round": 12,
+      "ticks": 413
+    },
+    {
+      "counts": {
+        "decisions": 444,
+        "dotnet_exact": 444,
+        "dotnet_q32_wire_equal": 1775,
+        "dotnet_ticks_exact": 1774,
+        "form_states": 31,
+        "q32_exact": 444,
+        "q32_ticks_exact": 1774,
+        "stamped_exact": 435,
+        "stamped_ticks_exact": 1738,
+        "states": 1775,
+        "training_exact": 444,
+        "training_ticks_exact": 1774,
+        "zero_exact": 30,
+        "zero_ticks_exact": 120
+      },
+      "decisions": 444,
+      "first": {
+        "clock_split": 4,
+        "form": 1129,
+        "form_observed": 1140,
+        "stamped_miss": 1140,
+        "zero_miss": 4
+      },
+      "first_obs_changed": 136,
+      "first_obs_indices": [
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "map": 6,
+      "residual": {
+        "gap": 0.34955568945224536,
+        "head": "aim",
+        "max_head_delta": 13.593231201171875,
+        "min_logit_delta": 0.7303659010284326,
+        "predicted_prob": 0.1850699353996929,
+        "recorded": [
+          61,
+          0
+        ],
+        "stamped": [
+          59,
+          0
+        ],
+        "target_edge": 0.6631521918154788,
+        "target_prob": 0.16010847922935353,
+        "uniform": 0.31359650236323344
+      },
+      "round": 13,
+      "ticks": 1774
+    },
+    {
+      "counts": {
+        "decisions": 146,
+        "dotnet_exact": 146,
+        "dotnet_q32_wire_equal": 582,
+        "dotnet_ticks_exact": 581,
+        "q32_exact": 146,
+        "q32_ticks_exact": 581,
+        "stamped_exact": 146,
+        "stamped_ticks_exact": 581,
+        "states": 582,
+        "training_exact": 146,
+        "training_ticks_exact": 581,
+        "zero_exact": 7,
+        "zero_ticks_exact": 28
+      },
+      "decisions": 146,
+      "first": {
+        "clock_split": 4,
+        "zero_miss": 4
+      },
+      "kit": [
+        37,
+        37,
+        26
+      ],
+      "map": 0,
+      "round": 15,
+      "ticks": 581
+    }
+  ],
+  "sha256": {
+    "game/Assets/Resources/SimulationReference.txt": "667ecf2e382709563dd0bc64cdac91768459ddb099f81b2f3a03bab1feb7e43d",
+    "native/artifacts/rl/human/20261211-204153/games.jsonl": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+    "native/artifacts/rl/libbopl_agent.so": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+    "native/artifacts/rl/libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+    "native/artifacts/rl/libbopl_sim.so": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+    "native/target-q32/release/libbopl_sim.so": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "sim/Export/settings.json": "02497e7e44f52fb4a0e3e0c24ff02175059925786d7b01db8f0ee83b0aab92f8",
+    "sim/Native/bin/Release/net8.0/linux-x64/publish/BoplSimNative.so": "06a2408ed452dce6630b68dddf198d902d2fa9f5ef48a419d68c8c8346b8d5cd",
+    "train/research/clock_residual/probe.py": "3434c971b6347b42906bb9fd7ce1d4d75d94a8279194ba63fa226a75247a3f53",
+    "train/research/mac_runtime/clock.py": "cd1cf121d7526e9b986a55e758df9faf3a9c606da2af762c03207102b080ad5f"
+  }
+}

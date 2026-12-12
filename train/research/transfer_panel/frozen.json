@@ -1,0 +1,156 @@
+{
+  "base": {
+    "12631": 86910000,
+    "12632": 86920000
+  },
+  "inputs": {
+    "eval/evaluation_protocol.py": "d6421115136b9d206315fa89d154601a16746283c5e1cbd1027780d54e0ed4b7",
+    "eval/gpu_eval.py": "c6387a3bce2249adde28903430971f4016c2b32a827fe7cb1257493620be8b76",
+    "eval/layout.py": "c61213e859ff3b51b9dd37933d33b6db55e31f61ba08a47100f421d17b4d073d",
+    "eval/map_catalogue.py": "2bf551f771bc17228f3891e317c6709f79b4b090502f52196fa87794c485ac9f",
+    "eval/map_set.py": "b1b1cd75471ae2a3e5881f03cf4bd0ba171998aea1551bdf99d7f16821f894db",
+    "eval/policy_v4.py": "f2068d334f19ab045006eb67f6031c0011e1997ccffc11260bc11254af9e4e01",
+    "native/artifacts/rl/libbopl_gpu_eval.so": "0bfa151a37e3150d9c6150585d78d560414c0d9c1f73678228cec7fea51291fd",
+    "native/artifacts/rl/libbopl_sim.so": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "native/data/ability-coverage.json": "f53f922d9e268fe8a05c2d728d40813df3805e115342e5900ae74baa108b91fc",
+    "native/data/lineups-human-mix.txt": "4139a213b41af191b5b2bbd66b0b6a1077de1dac72c28363b9f1e0485be6f61c",
+    "native/data/map-sets.json": "1276e85f6cf08acb97ae306311911ff54c5b3e2447fc2814deade9abd04cb282",
+    "native/fixtures/movement.rep": "813fda56cec79199cb3930c12c081352c7f80d8f15483983d9ff8f1e7595e7eb"
+  },
+  "kits": [
+    [
+      26,
+      25,
+      7
+    ],
+    [
+      9,
+      27,
+      10
+    ],
+    [
+      18,
+      8,
+      28
+    ],
+    [
+      5,
+      2,
+      27
+    ]
+  ],
+  "legs_per_arm": 26784,
+  "numpy": "2.4.6",
+  "opponents": {
+    "drill-pin": {
+      "flags": 0,
+      "init": "s2",
+      "kits": [
+        [
+          26,
+          2,
+          2
+        ],
+        [
+          26,
+          14,
+          28
+        ],
+        [
+          26,
+          30,
+          3
+        ],
+        [
+          26,
+          2,
+          9
+        ]
+      ],
+      "learner_steps": 1500020736,
+      "lineup_sha256": "23939bb1f0f9308f42cc4263b477112a114fea6d1bb6550fae80604fe62c3ece",
+      "metadata_sha256": "acc6d55708846b74a899670f3cf467ce7582c2e4f18c00de383ff9223a32038d",
+      "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-drill-pin-w2-d5.bin",
+      "seed": 8205,
+      "sha256": "656461e5e9383314fea78f44170eb6565ce579d15a526d7983a94245962f6ae6",
+      "trained_delay": 5
+    },
+    "magnet-pull": {
+      "flags": 0,
+      "init": "s2",
+      "kits": [
+        [
+          30,
+          9,
+          2
+        ],
+        [
+          30,
+          17,
+          3
+        ],
+        [
+          30,
+          11,
+          2
+        ],
+        [
+          30,
+          28,
+          14
+        ]
+      ],
+      "learner_steps": 1500020736,
+      "lineup_sha256": "b6fc5aaf40c6adaab4c0798db1e51e9dd899e1393552f8483f31333fd01ba1a3",
+      "metadata_sha256": "90b8cf9570b6bc46ca1abe541423c58854865a2b412bc52faa20afb338eed9ea",
+      "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-magnet-pull-w2-d5.bin",
+      "seed": 8201,
+      "sha256": "5d5bcf3d90dac664c35deb8aaa9743cd1458db5756dbad1091c61d9bcc3f95a1",
+      "trained_delay": 5
+    },
+    "rewind-beam": {
+      "flags": 0,
+      "init": "s2",
+      "kits": [
+        [
+          31,
+          28,
+          14
+        ],
+        [
+          31,
+          8,
+          2
+        ],
+        [
+          31,
+          26,
+          28
+        ],
+        [
+          31,
+          14,
+          17
+        ]
+      ],
+      "learner_steps": 1500020736,
+      "lineup_sha256": "5e9a556a6b044d3f0bd73992b0ab57f650310407e419ce361145eebacd096e57",
+      "metadata_sha256": "2f5d459d911f52de08818f750897b8eed27187bf9ed990bc1fe3e59a4bd9ea21",
+      "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-rewind-beam-w2-d9.bin",
+      "seed": 8204,
+      "sha256": "892770fef4c0738d73db87aa44caab348a3ee2238810e6be41e83e396c9ed635",
+      "trained_delay": 9
+    },
+    "s2": {
+      "flags": 0,
+      "learner_steps": 12314198016,
+      "metadata_sha256": "e3c2785f6f63a539953ba172f07bf9f1a21009d9a3af577b1f4185133789f171",
+      "path": "native/artifacts/rl/v5_h512_s2/run/checkpoints/policy-16418930688-ema.bin",
+      "seed": 83,
+      "sha256": "fdd5252efd8236cfce95f2d99437fb3175e8032a29a59cd5def0a028ec8f6c0a",
+      "trained_delay": 9
+    }
+  },
+  "schedule_sha256": "1789985cf9aded2a6f9a73cff2605767519a5c3979f6bdba23fec1ee9e725830",
+  "torch": "2.14.0+cu130"
+}

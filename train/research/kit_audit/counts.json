@@ -1,0 +1,92 @@
+{
+  "schedule": {
+    "H01_random": {
+      "pairs": 2976,
+      "pairs_with_tile": 430,
+      "tiles": 468,
+      "both_have_tile": 24,
+      "same_order": 0,
+      "same_multiset": 1,
+      "pairs_with_partial": 22,
+      "time_stop": 9,
+      "revival": 13,
+      "duplicate_triples": 491,
+      "authored_triples": 17
+    },
+    "H01_mirror": {
+      "pairs": 2976,
+      "same_order": 2976,
+      "same_multiset": 2976,
+      "pairs_with_partial": 0,
+      "time_stop": 0,
+      "revival": 0,
+      "duplicate_triples": 324,
+      "authored_triples": 5952
+    },
+    "R01_generalist": {
+      "pairs": 124,
+      "same_order": 24,
+      "same_multiset": 124,
+      "pairs_with_partial": 0,
+      "time_stop": 0,
+      "revival": 0,
+      "duplicate_triples": 12,
+      "authored_triples": 248
+    },
+    "R01_stress": {
+      "pairs": 124,
+      "same_order": 0,
+      "same_multiset": 0,
+      "pairs_with_partial": 1,
+      "time_stop": 1,
+      "revival": 0,
+      "duplicate_triples": 12,
+      "authored_triples": 9,
+      "pairs_with_tile": 6,
+      "tiles": 6,
+      "both_have_tile": 0,
+      "changed_on_swap": 0
+    },
+    "T01_external": {
+      "pairs": 4464,
+      "same_order": 248,
+      "same_multiset": 1488,
+      "pairs_with_partial": 0,
+      "time_stop": 0,
+      "revival": 0,
+      "duplicate_triples": 0,
+      "authored_triples": 0
+    },
+    "T01_specialist_kit": {
+      "pairs": 8928,
+      "same_order": 0,
+      "same_multiset": 0,
+      "pairs_with_partial": 0,
+      "time_stop": 0,
+      "revival": 0,
+      "duplicate_triples": 744,
+      "authored_triples": 0
+    }
+  },
+  "controlled_base_draws": {
+    "draws_per_stream": 1024,
+    "streams": 128,
+    "matched_base_resets": 131072,
+    "pairs_with_tile": 14556,
+    "pairs_with_partial": 856,
+    "authored_triples": 78956,
+    "exactly_one_authored_pair": 516,
+    "external_triples": 117,
+    "same_order": 324,
+    "same_multiset": 1900,
+    "fixed_script_share_pins": {
+      "0.25": 6656,
+      "0.9": 23909
+    }
+  },
+  "binding_sha256": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+  "numpy": "2.4.6",
+  "map_spawners": 124,
+  "sim_sha256": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+  "extra_all_random_resets": 124
+}
