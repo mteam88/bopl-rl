@@ -2,7 +2,7 @@
 
 **Proposal, 2026-12-12. Nothing run, launched or scored for it.** Independent research-lead pass over [STATUS](../../../STATUS.md), the closed results and the trainer source.
 
-**Review status:** candidate design, not preregistered, not authorized. The allocation below is advocacy, not the project queue. Measure edit damage on development histories before assigning GPU hours. Require a matched B control and disjoint test draws. Score gains, not a button histogram, determine utility.
+**Review decision: hold, no GPU launch.** The [offline projection](../slot_projection/README.md) changed ready-press timing and aim; the [six-row fit](../slot_fit/README.md) failed its retention screen. In [native forks](../slot_fork/README.md), B already bypassed lower executable slots in 539/1,063 comparable windows. The allocation below is historical advocacy, not the queue. Before a different intervention, isolate slot utility at matched timing and aim and measure wins, not a histogram.
 
 ## Hypothesis
 

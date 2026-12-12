@@ -1,0 +1,292 @@
+{
+  "sc01": "afff6b6d825fa4750ca59d24d0e8aa1f367ba47ac54cf8a9775dc846e7d7bdcf",
+  "source": "31c4416888f4cd2b6b2e38df894b856478eb93439b589e37c2e5a59a149d8080",
+  "tapes": {
+    "48801": {
+      "all": {
+        "counts": {
+          "active_chords": {
+            "episodes": 49,
+            "largest": 108,
+            "n": 926
+          },
+          "comparable": {
+            "episodes": 48,
+            "largest": 37,
+            "n": 418
+          },
+          "maximal_creates": {
+            "episodes": 19,
+            "largest": 85,
+            "n": 158
+          },
+          "priority_miss_active": {
+            "episodes": 35,
+            "largest": 42,
+            "n": 246
+          },
+          "skipped_lower": {
+            "episodes": 45,
+            "largest": 24,
+            "n": 192
+          }
+        },
+        "episodes": 49,
+        "skip_equal_episode": 0.4754030348239906,
+        "skip_leave_one_out": [
+          0.4386422976501306,
+          0.4752475247524752
+        ]
+      },
+      "clean": {
+        "counts": {
+          "active_chords": {
+            "episodes": 49,
+            "largest": 108,
+            "n": 926
+          },
+          "comparable": {
+            "episodes": 48,
+            "largest": 37,
+            "n": 418
+          },
+          "maximal_creates": {
+            "episodes": 19,
+            "largest": 85,
+            "n": 158
+          },
+          "priority_miss_active": {
+            "episodes": 35,
+            "largest": 42,
+            "n": 246
+          },
+          "skipped_lower": {
+            "episodes": 45,
+            "largest": 24,
+            "n": 192
+          }
+        },
+        "episodes": 49,
+        "skip_equal_episode": 0.4754030348239906,
+        "skip_leave_one_out": [
+          0.4386422976501306,
+          0.4752475247524752
+        ]
+      },
+      "distinct_start_kit": {
+        "counts": {
+          "active_chords": {
+            "episodes": 49,
+            "largest": 108,
+            "n": 838
+          },
+          "comparable": {
+            "episodes": 48,
+            "largest": 37,
+            "n": 353
+          },
+          "maximal_creates": {
+            "episodes": 17,
+            "largest": 85,
+            "n": 152
+          },
+          "priority_miss_active": {
+            "episodes": 33,
+            "largest": 42,
+            "n": 236
+          },
+          "skipped_lower": {
+            "episodes": 43,
+            "largest": 19,
+            "n": 147
+          }
+        },
+        "episodes": 49,
+        "skip_equal_episode": 0.4542797137006694,
+        "skip_leave_one_out": [
+          0.4050632911392405,
+          0.4336283185840708
+        ]
+      },
+      "first_choice": {
+        "counts": {
+          "active_chords": {
+            "episodes": 47,
+            "largest": 1,
+            "n": 47
+          },
+          "comparable": {
+            "episodes": 48,
+            "largest": 1,
+            "n": 48
+          },
+          "maximal_creates": {
+            "episodes": 0,
+            "largest": 0,
+            "n": 0
+          },
+          "priority_miss_active": {
+            "episodes": 7,
+            "largest": 1,
+            "n": 7
+          },
+          "skipped_lower": {
+            "episodes": 17,
+            "largest": 1,
+            "n": 17
+          }
+        },
+        "episodes": 49,
+        "skip_equal_episode": 0.3541666666666667,
+        "skip_leave_one_out": [
+          0.3404255319148936,
+          0.3617021276595745
+        ]
+      },
+      "overflow": 0
+    },
+    "48802": {
+      "all": {
+        "counts": {
+          "active_chords": {
+            "episodes": 45,
+            "largest": 109,
+            "n": 1027
+          },
+          "comparable": {
+            "episodes": 43,
+            "largest": 61,
+            "n": 645
+          },
+          "maximal_creates": {
+            "episodes": 21,
+            "largest": 973,
+            "n": 1450
+          },
+          "priority_miss_active": {
+            "episodes": 31,
+            "largest": 42,
+            "n": 200
+          },
+          "skipped_lower": {
+            "episodes": 39,
+            "largest": 48,
+            "n": 347
+          }
+        },
+        "episodes": 45,
+        "skip_equal_episode": 0.5387729250814252,
+        "skip_leave_one_out": [
+          0.5074380165289256,
+          0.5606557377049181
+        ]
+      },
+      "clean": {
+        "counts": {
+          "active_chords": {
+            "episodes": 44,
+            "largest": 109,
+            "n": 1007
+          },
+          "comparable": {
+            "episodes": 42,
+            "largest": 61,
+            "n": 627
+          },
+          "maximal_creates": {
+            "episodes": 20,
+            "largest": 973,
+            "n": 1443
+          },
+          "priority_miss_active": {
+            "episodes": 30,
+            "largest": 42,
+            "n": 197
+          },
+          "skipped_lower": {
+            "episodes": 38,
+            "largest": 48,
+            "n": 336
+          }
+        },
+        "episodes": 44,
+        "skip_equal_episode": 0.5370505873188136,
+        "skip_leave_one_out": [
+          0.504258943781942,
+          0.5591216216216216
+        ]
+      },
+      "distinct_start_kit": {
+        "counts": {
+          "active_chords": {
+            "episodes": 44,
+            "largest": 109,
+            "n": 936
+          },
+          "comparable": {
+            "episodes": 43,
+            "largest": 61,
+            "n": 585
+          },
+          "maximal_creates": {
+            "episodes": 19,
+            "largest": 973,
+            "n": 1442
+          },
+          "priority_miss_active": {
+            "episodes": 28,
+            "largest": 42,
+            "n": 178
+          },
+          "skipped_lower": {
+            "episodes": 38,
+            "largest": 48,
+            "n": 322
+          }
+        },
+        "episodes": 45,
+        "skip_equal_episode": 0.5393083850162856,
+        "skip_leave_one_out": [
+          0.5174311926605505,
+          0.5763636363636364
+        ]
+      },
+      "first_choice": {
+        "counts": {
+          "active_chords": {
+            "episodes": 42,
+            "largest": 1,
+            "n": 42
+          },
+          "comparable": {
+            "episodes": 43,
+            "largest": 1,
+            "n": 43
+          },
+          "maximal_creates": {
+            "episodes": 0,
+            "largest": 0,
+            "n": 0
+          },
+          "priority_miss_active": {
+            "episodes": 2,
+            "largest": 1,
+            "n": 2
+          },
+          "skipped_lower": {
+            "episodes": 24,
+            "largest": 1,
+            "n": 24
+          }
+        },
+        "episodes": 45,
+        "skip_equal_episode": 0.5581395348837209,
+        "skip_leave_one_out": [
+          0.5476190476190477,
+          0.5714285714285714
+        ]
+      },
+      "overflow": 738
+    }
+  }
+}
