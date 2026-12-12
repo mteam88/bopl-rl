@@ -1,0 +1,775 @@
+{
+  "done": {
+    "cpu_seconds": 1660.415073292,
+    "freeze": "d1ada4a4581ed4f588bab6d4081105e55f2071a22a7e965cdc825cd2a3569cd7",
+    "records": "789316d26b12bb4b8efac40a2cc16fe863c0e7829fc4156a76a6546691b8d1b9"
+  },
+  "development": {
+    "ridge": 0.01,
+    "active_features": 2087,
+    "train": {
+      "roots": 6062,
+      "levels": [
+        0,
+        2,
+        8,
+        10,
+        15,
+        20,
+        35,
+        41,
+        48,
+        51,
+        60,
+        62,
+        64,
+        79,
+        88,
+        91,
+        97,
+        98,
+        100,
+        102,
+        112,
+        113,
+        122,
+        123
+      ],
+      "overrides": 3476,
+      "indices": [
+        2586,
+        1130,
+        1168,
+        1178
+      ],
+      "override_rate": 0.5734081161332893
+    },
+    "valid": {
+      "roots": 2103,
+      "levels": [
+        5,
+        14,
+        16,
+        21,
+        25,
+        47,
+        70,
+        90
+      ],
+      "overrides": 1138,
+      "indices": [
+        965,
+        381,
+        381,
+        376
+      ],
+      "override_rate": 0.54113171659534,
+      "paired": {
+        "S-R": {
+          "mean": -0.0315335276851092,
+          "streams": [
+            -0.03197764434953224,
+            -0.031089411020686204
+          ],
+          "by_level": [
+            -0.04107170897873692,
+            -0.004240817751304251,
+            -0.01403550908581703,
+            -0.11645224579059249,
+            -0.036344333672389685,
+            -0.028912084081302393,
+            -0.01409852206660514,
+            -0.08282894164162143
+          ],
+          "equal_level_mean": -0.042248020383546164
+        },
+        "P-R": {
+          "mean": -0.031156764726357495,
+          "streams": [
+            -0.03151637390029923,
+            -0.030797155552415786
+          ],
+          "by_level": [
+            -0.031547052386464026,
+            -0.022188574019202552,
+            -0.027147753793601723,
+            -0.05340774551677094,
+            -0.041099492600981266,
+            -0.03875389069739341,
+            -0.021619523994531663,
+            -0.0014668588089644709
+          ],
+          "equal_level_mean": -0.02965386147723876
+        },
+        "S-P": {
+          "mean": -0.00037676295875169966,
+          "streams": [
+            -0.0004612704492329808,
+            -0.0002922554682704314
+          ],
+          "by_level": [
+            -0.009524656592272897,
+            0.0179477562678983,
+            0.013112244707784692,
+            -0.06304450027382157,
+            0.004755158928591587,
+            0.009841806616091018,
+            0.007521001927926522,
+            -0.08136208283265696
+          ],
+          "equal_level_mean": -0.012594158906307412
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "map",
+    "maps": 124,
+    "seed": 81384999,
+    "resamples": 30000,
+    "family": "pooled score: S-R, P-R, S-P",
+    "method": "paired percentile",
+    "family_alpha": 0.05,
+    "interval_level": 0.9833333333333333,
+    "descriptive": "all ci95 intervals; not simultaneous"
+  },
+  "all": {
+    "arms": {
+      "R": {
+        "games": 496,
+        "score": 0.4576612903225806,
+        "wld": [
+          217,
+          259,
+          20
+        ],
+        "timeout": 8,
+        "timeout_rate": 0.016129032258064516,
+        "cutoff": 170,
+        "mean_ticks": 3825.1008064516127,
+        "median_ticks": 1967.0,
+        "games_with_eligibility": 410,
+        "games_with_override": 0,
+        "eligible_rate": 0.15057493550943332,
+        "override_per_eligible": 0.0,
+        "override_per_decision": 0.0,
+        "decisions": 474488,
+        "eligible": 71446,
+        "triggers": 0,
+        "overrides": 0,
+        "requested": [
+          29571,
+          31968,
+          32268
+        ],
+        "activated": [
+          1570,
+          1830,
+          1423
+        ],
+        "kills": 107,
+        "deaths": 271,
+        "overflow": 18990
+      },
+      "P": {
+        "games": 496,
+        "score": 0.32560483870967744,
+        "wld": [
+          155,
+          328,
+          13
+        ],
+        "timeout": 1,
+        "timeout_rate": 0.0020161290322580645,
+        "cutoff": 121,
+        "mean_ticks": 3067.9415322580644,
+        "median_ticks": 1012.5,
+        "games_with_eligibility": 410,
+        "games_with_override": 396,
+        "eligible_rate": 0.07230685156089897,
+        "override_per_eligible": 0.5721812434141201,
+        "override_per_decision": 0.04137262423347538,
+        "decisions": 380614,
+        "eligible": 27521,
+        "triggers": 27521,
+        "overrides": 15747,
+        "requested": [
+          23427,
+          25366,
+          25397
+        ],
+        "activated": [
+          1649,
+          1805,
+          1469
+        ],
+        "kills": 91,
+        "deaths": 340,
+        "overflow": 17200
+      },
+      "S": {
+        "games": 496,
+        "score": 0.3387096774193548,
+        "wld": [
+          161,
+          321,
+          14
+        ],
+        "timeout": 0,
+        "timeout_rate": 0.0,
+        "cutoff": 123,
+        "mean_ticks": 3046.719758064516,
+        "median_ticks": 1128.0,
+        "games_with_eligibility": 410,
+        "games_with_override": 391,
+        "eligible_rate": 0.09176387172900226,
+        "override_per_eligible": 0.518927490269569,
+        "override_per_decision": 0.04761879565374979,
+        "decisions": 377981,
+        "eligible": 34685,
+        "triggers": 34685,
+        "overrides": 17999,
+        "requested": [
+          23653,
+          26218,
+          26984
+        ],
+        "activated": [
+          1678,
+          1880,
+          1363
+        ],
+        "kills": 96,
+        "deaths": 336,
+        "overflow": 14040
+      }
+    },
+    "effects": {
+      "S-R": {
+        "score": {
+          "delta": -0.11895161290322581,
+          "ci98_33": [
+            -0.16733870967741934,
+            -0.07258064516129033
+          ]
+        },
+        "cutoff_draw": {
+          "delta": -0.1028225806451613,
+          "ci95": [
+            -0.13608870967741934,
+            -0.07056451612903226
+          ]
+        },
+        "late": {
+          "delta": -0.09475806451612903,
+          "ci95": [
+            -0.12701612903225806,
+            -0.0625
+          ]
+        },
+        "timeout": {
+          "delta": -0.016129032258064516,
+          "ci95": [
+            -0.03024193548387097,
+            -0.004032258064516129
+          ]
+        }
+      },
+      "P-R": {
+        "score": {
+          "delta": -0.13205645161290322,
+          "ci98_33": [
+            -0.1844758064516129,
+            -0.07862903225806452
+          ]
+        },
+        "cutoff_draw": {
+          "delta": -0.10685483870967742,
+          "ci95": [
+            -0.1431451612903226,
+            -0.06955645161290322
+          ]
+        },
+        "late": {
+          "delta": -0.09879032258064516,
+          "ci95": [
+            -0.1350806451612903,
+            -0.06451612903225806
+          ]
+        },
+        "timeout": {
+          "delta": -0.014112903225806451,
+          "ci95": [
+            -0.028225806451612902,
+            -0.004032258064516129
+          ]
+        }
+      },
+      "S-P": {
+        "score": {
+          "delta": 0.01310483870967742,
+          "ci98_33": [
+            -0.03225806451612903,
+            0.057459677419354836
+          ]
+        },
+        "cutoff_draw": {
+          "delta": 0.004032258064516129,
+          "ci95": [
+            -0.02620967741935484,
+            0.03528225806451613
+          ]
+        },
+        "late": {
+          "delta": 0.004032258064516129,
+          "ci95": [
+            -0.020161290322580645,
+            0.028225806451612902
+          ]
+        },
+        "timeout": {
+          "delta": -0.0020161290322580645,
+          "ci95": [
+            -0.006048387096774193,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "generalist": {
+    "arms": {
+      "R": {
+        "games": 248,
+        "score": 0.5,
+        "wld": [
+          115,
+          115,
+          18
+        ],
+        "timeout": 8,
+        "timeout_rate": 0.03225806451612903,
+        "cutoff": 128,
+        "mean_ticks": 5158.600806451613,
+        "median_ticks": 7118.5,
+        "games_with_eligibility": 200,
+        "games_with_override": 0,
+        "eligible_rate": 0.05600722673893405,
+        "override_per_eligible": 0.0,
+        "override_per_decision": 0.0,
+        "decisions": 319923,
+        "eligible": 17918,
+        "triggers": 0,
+        "overrides": 0,
+        "requested": [
+          20195,
+          22012,
+          22315
+        ],
+        "activated": [
+          1000,
+          1160,
+          936
+        ],
+        "kills": 56,
+        "deaths": 125,
+        "overflow": 11078
+      },
+      "P": {
+        "games": 248,
+        "score": 0.3487903225806452,
+        "wld": [
+          82,
+          157,
+          9
+        ],
+        "timeout": 1,
+        "timeout_rate": 0.004032258064516129,
+        "cutoff": 103,
+        "mean_ticks": 4547.072580645161,
+        "median_ticks": 3371.0,
+        "games_with_eligibility": 200,
+        "games_with_override": 192,
+        "eligible_rate": 0.03346677966462301,
+        "override_per_eligible": 0.5702479338842975,
+        "override_per_decision": 0.019084361957512296,
+        "decisions": 282011,
+        "eligible": 9438,
+        "triggers": 9438,
+        "overrides": 5382,
+        "requested": [
+          14010,
+          15576,
+          15589
+        ],
+        "activated": [
+          983,
+          1032,
+          874
+        ],
+        "kills": 44,
+        "deaths": 165,
+        "overflow": 8632
+      },
+      "S": {
+        "games": 248,
+        "score": 0.3951612903225806,
+        "wld": [
+          93,
+          145,
+          10
+        ],
+        "timeout": 0,
+        "timeout_rate": 0.0,
+        "cutoff": 105,
+        "mean_ticks": 4519.612903225807,
+        "median_ticks": 3059.0,
+        "games_with_eligibility": 200,
+        "games_with_override": 184,
+        "eligible_rate": 0.037801006029039276,
+        "override_per_eligible": 0.5719139297848245,
+        "override_per_decision": 0.021618921907887695,
+        "decisions": 280310,
+        "eligible": 10596,
+        "triggers": 10596,
+        "overrides": 6060,
+        "requested": [
+          14112,
+          15911,
+          16306
+        ],
+        "activated": [
+          903,
+          1011,
+          845
+        ],
+        "kills": 51,
+        "deaths": 155,
+        "overflow": 8770
+      }
+    },
+    "effects": {
+      "S-R": {
+        "score": {
+          "delta": -0.10483870967741936,
+          "ci95": [
+            -0.16129032258064516,
+            -0.05040322580645161
+          ]
+        },
+        "cutoff_draw": {
+          "delta": -0.04838709677419355,
+          "ci95": [
+            -0.0846774193548387,
+            -0.014112903225806451
+          ]
+        },
+        "late": {
+          "delta": -0.09274193548387097,
+          "ci95": [
+            -0.14516129032258066,
+            -0.04435483870967742
+          ]
+        },
+        "timeout": {
+          "delta": -0.03225806451612903,
+          "ci95": [
+            -0.06048387096774194,
+            -0.008064516129032258
+          ]
+        }
+      },
+      "P-R": {
+        "score": {
+          "delta": -0.15120967741935484,
+          "ci95": [
+            -0.20967741935483872,
+            -0.09274193548387097
+          ]
+        },
+        "cutoff_draw": {
+          "delta": -0.07258064516129033,
+          "ci95": [
+            -0.11290322580645161,
+            -0.034274193548387094
+          ]
+        },
+        "late": {
+          "delta": -0.10080645161290322,
+          "ci95": [
+            -0.1532258064516129,
+            -0.04838709677419355
+          ]
+        },
+        "timeout": {
+          "delta": -0.028225806451612902,
+          "ci95": [
+            -0.056451612903225805,
+            -0.008064516129032258
+          ]
+        }
+      },
+      "S-P": {
+        "score": {
+          "delta": 0.046370967741935484,
+          "ci95": [
+            -0.012096774193548387,
+            0.10483870967741936
+          ]
+        },
+        "cutoff_draw": {
+          "delta": 0.024193548387096774,
+          "ci95": [
+            -0.016129032258064516,
+            0.06451612903225806
+          ]
+        },
+        "late": {
+          "delta": 0.008064516129032258,
+          "ci95": [
+            -0.028225806451612902,
+            0.04435483870967742
+          ]
+        },
+        "timeout": {
+          "delta": -0.004032258064516129,
+          "ci95": [
+            -0.012096774193548387,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "stress": {
+    "arms": {
+      "R": {
+        "games": 248,
+        "score": 0.4153225806451613,
+        "wld": [
+          102,
+          144,
+          2
+        ],
+        "timeout": 0,
+        "timeout_rate": 0.0,
+        "cutoff": 42,
+        "mean_ticks": 2491.6008064516127,
+        "median_ticks": 1059.5,
+        "games_with_eligibility": 210,
+        "games_with_override": 0,
+        "eligible_rate": 0.3463138485426843,
+        "override_per_eligible": 0.0,
+        "override_per_decision": 0.0,
+        "decisions": 154565,
+        "eligible": 53528,
+        "triggers": 0,
+        "overrides": 0,
+        "requested": [
+          9376,
+          9956,
+          9953
+        ],
+        "activated": [
+          570,
+          670,
+          487
+        ],
+        "kills": 51,
+        "deaths": 146,
+        "overflow": 7912
+      },
+      "P": {
+        "games": 248,
+        "score": 0.3024193548387097,
+        "wld": [
+          73,
+          171,
+          4
+        ],
+        "timeout": 0,
+        "timeout_rate": 0.0,
+        "cutoff": 18,
+        "mean_ticks": 1588.8104838709678,
+        "median_ticks": 612.0,
+        "games_with_eligibility": 210,
+        "games_with_override": 204,
+        "eligible_rate": 0.18339198604504933,
+        "override_per_eligible": 0.5731902892219212,
+        "override_per_decision": 0.10511850552214436,
+        "decisions": 98603,
+        "eligible": 18083,
+        "triggers": 18083,
+        "overrides": 10365,
+        "requested": [
+          9417,
+          9790,
+          9808
+        ],
+        "activated": [
+          666,
+          773,
+          595
+        ],
+        "kills": 47,
+        "deaths": 175,
+        "overflow": 8568
+      },
+      "S": {
+        "games": 248,
+        "score": 0.28225806451612906,
+        "wld": [
+          68,
+          176,
+          4
+        ],
+        "timeout": 0,
+        "timeout_rate": 0.0,
+        "cutoff": 18,
+        "mean_ticks": 1573.8266129032259,
+        "median_ticks": 675.0,
+        "games_with_eligibility": 210,
+        "games_with_override": 207,
+        "eligible_rate": 0.24663410838426963,
+        "override_per_eligible": 0.49562040765494625,
+        "override_per_decision": 0.12223689733902592,
+        "decisions": 97671,
+        "eligible": 24089,
+        "triggers": 24089,
+        "overrides": 11939,
+        "requested": [
+          9541,
+          10307,
+          10678
+        ],
+        "activated": [
+          775,
+          869,
+          518
+        ],
+        "kills": 45,
+        "deaths": 181,
+        "overflow": 5270
+      }
+    },
+    "effects": {
+      "S-R": {
+        "score": {
+          "delta": -0.13306451612903225,
+          "ci95": [
+            -0.18951612903225806,
+            -0.07661290322580645
+          ]
+        },
+        "cutoff_draw": {
+          "delta": -0.15725806451612903,
+          "ci95": [
+            -0.21370967741935484,
+            -0.10080645161290322
+          ]
+        },
+        "late": {
+          "delta": -0.0967741935483871,
+          "ci95": [
+            -0.14516129032258066,
+            -0.05241935483870968
+          ]
+        },
+        "timeout": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "P-R": {
+        "score": {
+          "delta": -0.11290322580645161,
+          "ci95": [
+            -0.17540322580645162,
+            -0.05241935483870968
+          ]
+        },
+        "cutoff_draw": {
+          "delta": -0.14112903225806453,
+          "ci95": [
+            -0.19959677419354838,
+            -0.08266129032258064
+          ]
+        },
+        "late": {
+          "delta": -0.0967741935483871,
+          "ci95": [
+            -0.14516129032258066,
+            -0.05241935483870968
+          ]
+        },
+        "timeout": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "S-P": {
+        "score": {
+          "delta": -0.020161290322580645,
+          "ci95": [
+            -0.06653225806451613,
+            0.02620967741935484
+          ]
+        },
+        "cutoff_draw": {
+          "delta": -0.016129032258064516,
+          "ci95": [
+            -0.06048387096774194,
+            0.02620967741935484
+          ]
+        },
+        "late": {
+          "delta": 0.0,
+          "ci95": [
+            -0.03225806451612903,
+            0.03225806451612903
+          ]
+        },
+        "timeout": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "screen": {
+    "advance": {
+      "P": false,
+      "S": false
+    },
+    "criteria": {
+      "P": {
+        "positive_lower": false,
+        "at_least_4_5pp": false,
+        "positive_generalist": false,
+        "positive_stress": false,
+        "positive_cutoff_draw": false,
+        "timeout_increase_at_most_1pp": true
+      },
+      "S": {
+        "positive_lower": false,
+        "at_least_4_5pp": false,
+        "positive_generalist": false,
+        "positive_stress": false,
+        "positive_cutoff_draw": false,
+        "timeout_increase_at_most_1pp": true
+      }
+    },
+    "s_minus_p_upper_below_3pp": false,
+    "prior_competitive": false,
+    "interpretation": "neither advances; do not scale labels by default"
+  }
+}
