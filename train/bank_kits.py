@@ -115,18 +115,20 @@ class WriterBackend:
 class DelayBackend:
     """Install each frozen member's trained observation delay (0|1|5|9 ticks) on bank swap.
 
-    Low-delay exploiters (e.g. --learner-delay 5) record `learner_delay_ticks` in
-    their checkpoint sidecar. Loading them into a bank installs that delay for the
-    bank seat (bopl_bank_delay) so they play at their real trained reflexes against
-    a 9-tick Main. Standard 9-tick members pass -1 (inherit env default 9).
+    Sidecar-less self-play snapshots (including non-master initial weights)
+    use the current learner's delay. Legacy league members keep nine ticks.
+    Pass -1 to inherit the environment ring's default, not the learner's.
     """
-    def __init__(self, module, lib, run_delay=9):
+    def __init__(self, module, lib, run_delay=9, snapshot_delay=9):
         self.module, self.lib, self.run_delay = module, lib, int(run_delay)
+        self.snapshot_delay = int(snapshot_delay)
 
     def load_frozen_bank(self, trainer, bank, path):
         from league import registry
         delay = registry.trained_delay(path)
-        install_val = -1 if delay is None or delay == self.run_delay else int(delay)
+        if delay is None:
+            delay = self.snapshot_delay
+        install_val = -1 if delay == self.run_delay else int(delay)
         if self.lib.bopl_bank_delay_install(bank, install_val):
             raise ValueError(f'bank {bank}: bad delay {delay} for {path}')
         return self.module.load_frozen_bank(trainer, bank, path)

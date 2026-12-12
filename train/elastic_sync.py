@@ -219,6 +219,8 @@ class SyncServer:
         self.checkpoint_dir = Path(checkpoint_dir) if checkpoint_dir else None
         self.checkpoint_every_rounds = int(checkpoint_every_rounds)
         self.sidecar_template = sidecar_template
+        cfg = (sidecar_template or {}).get("config") or {}
+        self.learner_delay = cfg.get("learner_delay_ticks", cfg.get("observation_delay_ticks", 9))
         self.on_checkpoint = on_checkpoint
 
         self._lock = threading.Lock()
@@ -252,15 +254,21 @@ class SyncServer:
 
         # Optional pre-load from resume_state_path or init_weights_path
         if resume_state_path and Path(resume_state_path).is_file():
-            z = np.load(str(resume_state_path), allow_pickle=False)
-            self.w_global = z["w_global"].astype(np.float32).copy()
-            self.w_ema = z["w_ema"].astype(np.float64).copy()
-            if "outer_buf" in z and z["outer_buf"].size == self.w_global.size:
-                self.outer_buf = z["outer_buf"].astype(np.float32).copy()
-            self._round_sum = np.zeros_like(self.w_global, dtype=np.float32)
-            self.rounds_completed = int(z["rounds_completed"])
-            self.cur_round = self.rounds_completed + 1
-            self.global_steps = int(z["global_steps"])
+            with np.load(str(resume_state_path), allow_pickle=False) as z:
+                # Legacy elastic runs always used nine ticks. Never silently relabel a resumed run.
+                saved_delay = int(z.get("learner_delay_ticks", 9))
+                if sidecar_template is None:
+                    self.learner_delay = saved_delay
+                elif saved_delay != self.learner_delay:
+                    raise ValueError(f"Resuming delay {saved_delay} with {self.learner_delay}; use a new run tag")
+                self.w_global = z["w_global"].astype(np.float32).copy()
+                self.w_ema = z["w_ema"].astype(np.float64).copy()
+                if "outer_buf" in z and z["outer_buf"].size == self.w_global.size:
+                    self.outer_buf = z["outer_buf"].astype(np.float32).copy()
+                self._round_sum = np.zeros_like(self.w_global, dtype=np.float32)
+                self.rounds_completed = int(z["rounds_completed"])
+                self.cur_round = self.rounds_completed + 1
+                self.global_steps = int(z["global_steps"])
             if self.target_rounds > 0 and self.rounds_completed >= self.target_rounds:
                 self._done_all = True
         elif init_weights_path and Path(init_weights_path).is_file():
@@ -309,6 +317,7 @@ class SyncServer:
             w_global=w_live.astype(np.float32),
             w_ema=w_ema.astype(np.float64),
             outer_buf=(outer_buf.astype(np.float32) if outer_buf is not None else np.empty(0, dtype=np.float32)),
+            learner_delay_ticks=np.int64(self.learner_delay),
             rounds_completed=np.int64(rounds_done),
             global_steps=np.int64(g_steps),
         )
@@ -876,7 +885,7 @@ def _selftest() -> None:
             dtype="fp16s", outer_lr=0.7, outer_mom=0.85, hello_barrier=True,
             target_rounds=6, steps_per_worker_round=1_000_000,
             checkpoint_dir=ckpt_dir, checkpoint_every_rounds=3,
-            sidecar_template={"schema": 1, "config": {"weights": "live"}},
+            sidecar_template={"schema": 1, "config": {"weights": "live", "learner_delay_ticks": 0}},
         )
         t_srv = threading.Thread(target=srv.serve_forever, daemon=True)
         t_srv.start()
@@ -929,7 +938,16 @@ def _selftest() -> None:
             resume_state_path=ckpt_dir / "coord_state.npz", target_rounds=10,
         )
         assert srv2.rounds_completed == 6 and srv2.stats()["sha256"] == st["sha256"]
+        assert srv2.learner_delay == 0
         srv2.stop()
+        try:
+            SyncServer(host="127.0.0.1", port=0, world_size=4, token="preempttok",
+                       resume_state_path=ckpt_dir / "coord_state.npz",
+                       sidecar_template={"config": {"learner_delay_ticks": 9}})
+        except ValueError as exc:
+            assert "Resuming delay 0 with 9" in str(exc)
+        else:
+            raise AssertionError("Coordinator resumed with the wrong observation delay")
         print(f"SELFTEST preemption+rejoin+ckpt+resume PASS: sha256={st['sha256']} rounds={st['rounds_completed']} ckpts={len(st['checkpoints'])}")
 
 

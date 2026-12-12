@@ -324,7 +324,7 @@ RESUME_HYPERS = ('workers', 'buffers', 'banks', 'seed', 'encoder', 'hidden', 'la
                  'scripted_bots', 'scripted_level', 'scripted_roster', 'scripted_share_min',
                  'scripted_share_max', 'n_scripted', 'aim_fourier', 'aim_ar', 'v4_shape', 'loadouts',
                  'historical_every', 'team_every', 'style_sha256', 'optimizer', 'weight_decay', 'adam_lr',
-                 'single_slot_only', 'no_idle_hold')
+                 'single_slot_only', 'no_idle_hold', 'shared_actor', 'learner_delay')
 # The entropy schedule is a pure function of these and the learner step,
 # recomputed every update, so a resume may change it; the change is recorded.
 RESUME_SCHEDULE = ('entropy', 'entropy_floor', 'entropy_half_life')
@@ -385,6 +385,8 @@ def recorded_hypers(config):
                 historical_every=env.get('historical_every', 2), team_every=env.get('team_every', 0),
                 style_sha256=(config.get('style') or {}).get('sha256'), optimizer=config.get('optimizer', 'muon'),
                 weight_decay=config.get('weight_decay', 0.), adam_lr=config.get('adam_lr'),
+                shared_actor=bool(config.get('shared_actor', False)),
+                learner_delay=config.get('learner_delay_ticks', config.get('observation_delay_ticks', 9)),
                 single_slot_only=int(config.get('single_slot_only', 0)),
                 no_idle_hold=int(config.get('no_idle_hold', 0)))
 
@@ -682,9 +684,12 @@ def arguments():
     p.add_argument('--style-fade-steps', type=int,
                    help="learner steps the style fade is measured over (default --steps); the league loop sets "
                         "the exploiter's timeout so the fade stays monotonic as --resume grows --steps")
-    p.add_argument('--learner-delay', type=int, choices=(0, 1, 5, 9), default=9,
-                   help='learner observation delay in ticks (0, 1, 5, or 9; default 9 = human delay; '
-                        'use 5 for faster-reflex exploiters while frozen opponents stay at their own trained delay)')
+    p.add_argument('--learner-delay', type=int, choices=(0, 1, 5, 9),
+                   help='learner observation delay in ticks (default 0; resume inherits the recorded delay). '
+                        'Frozen opponents retain their trained delays.')
+    p.add_argument('--shared-actor', action='store_true',
+                   help='add Adam residuals shared across chords by jump/slot bits and conditional aim '
+                        '(v4, separate critic, aim-ar 1, aim-fourier 4, muon-adamw)')
     p.add_argument('--single-slot-only', type=int, choices=(0, 1), default=0,
                    help='mask out multi-ability button chords (popcount(b & 14) > 1) for the learner seat, '
                         'leaving the 8 single-slot actions {idle, J, s1, J+s1, s2, J+s2, s3, J+s3}')
@@ -718,6 +723,8 @@ def arguments():
     p.add_argument('--sync-token', default='',
                    help='Shared auth token for elastic sync server (falls back to BOPL_SYNC_TOKEN env var)')
     a = p.parse_args()
+    if not a.resume and a.learner_delay is None:
+        a.learner_delay = 0
     a.style = [Path(x) for part in a.style for x in part.split(',') if x]
     a.style_program = a.style_sha256 = None
     if a.style:
@@ -789,6 +796,8 @@ def arguments():
         p.error('v4-full-rows must be 0, 1 or four positive row caps P,S,E,L')
     if not (math.isfinite(a.weight_decay) and a.weight_decay >= 0):
         p.error('weight-decay must be finite and >= 0')
+    if a.shared_actor and not (a.optimizer == 'muon-adamw' and a.aim_ar and a.aim_fourier == 4 and a.v4_critic_dim):
+        p.error('--shared-actor requires muon-adamw, --aim-ar 1, --aim-fourier 4 and separate critic')
     if a.optimizer == 'muon-adamw':
         if a.encoder != 'v4':
             p.error('--optimizer muon-adamw names v4 tensors; it needs --encoder v4')
@@ -1019,6 +1028,8 @@ def main():
         previous_config = json.loads((output/'config.json').read_text())
         previous_learner_steps = previous_config['learner_steps']   # config.update below replaces it
         recorded = recorded_hypers(previous_config)
+        if a.learner_delay is None:
+            a.learner_delay = recorded['learner_delay']
         for name in RESUME_HYPERS:
             if recorded[name] != getattr(a, name):
                 raise SystemExit(f'--resume: {name} was {recorded[name]!r}, now {getattr(a, name)!r}; only --steps '
@@ -1154,7 +1165,7 @@ def main():
     sources = [puffer_dir/name for name in ('bopl_puffer.h', 'bopl_style.h', 'binding.c', 'bopl_rollout.cu', 'bopl_rollout_v4.cu', 'bopl_set_encoder.cu',
                                            'bopl_aim.h', 'bopl_layout.h', 'bopl_v4.cu', 'bopl_obs_v4.h', 'bopl_layout_v4.h',
                                            'bopl_rows_v4.h', 'bopl_rays_v4.h', 'bopl_rays_v4.cu', 'bopl_obs_pack.h',
-                                           'pufferlib-bopl.patch')] + [ROOT/'sim/abi/bopl_rl.c']
+                                           'bopl_shared_actor.cuh', 'pufferlib-bopl.patch')] + [ROOT/'sim/abi/bopl_rl.c']
     stale = [path.name for path in sources if path.exists() and path.stat().st_mtime > binding.stat().st_mtime]
     if stale:
         raise RuntimeError(f'pufferlib._C ({binding}) is older than {stale}; run train/build.py --device cuda')
@@ -1204,6 +1215,8 @@ def main():
                                                               aim_ar=a.aim_ar, **a.v4_shape)]
         args['train'].update(adam=2, adam_regs=sum(1 << i for i, name in enumerate(names) if name in ADAMW_TENSORS),
                              adam_lr_scale=a.adam_lr/a.learning_rate)
+        if a.shared_actor:
+            args['train']['shared_actor_reg'] = names.index('actor')
     if a.weight_decay:
         args['train'].update(weight_decay=a.weight_decay)
     if a.gae_lambda is not None:
@@ -1297,7 +1310,11 @@ def main():
                   training_maps=a.training_maps, evaluation_maps=a.evaluation_maps,
                   heldout_maps=a.heldout_maps, episode_ticks=a.episode_ticks, stocks=a.stocks,
                   loadouts=a.loadouts,
-                  observation_delay_ticks=9, learner_delay_ticks=a.learner_delay, telemetry_schema=1,
+                  # Older players read observation_delay_ticks, not the per-seat override.
+                  # The mixed-delay training ring remains 9 in args['env'].
+                  observation_delay_ticks=0 if a.learner_delay == 0 else 9,
+                  learner_delay_ticks=a.learner_delay, telemetry_schema=1,
+                  **(dict(shared_actor=True) if a.shared_actor else {}),
                   **(dict(single_slot_only=1) if a.single_slot_only else {}),
                   **(dict(no_idle_hold=1) if a.no_idle_hold else {}),
                   reward=dict(win=1, loss=-1, timeout=a.reward_timeout, kill=a.reward_kill, death=-a.reward_kill,
@@ -1490,7 +1507,8 @@ def main():
             # Each frozen member writes its own rows (a v4.1 member in a v4.2 run).
             backend = bank_kits.WriterBackend(backend, kit_lib or bank_kits.library(_C), v4_shape['ablate'])
         # Low-delay exploiters play at their recorded trained delay when loaded into a frozen bank.
-        backend = bank_kits.DelayBackend(backend, kit_lib or bank_kits.library(_C), run_delay=9)
+        backend = bank_kits.DelayBackend(backend, kit_lib or bank_kits.library(_C),
+                                         run_delay=9, snapshot_delay=a.learner_delay)
         # Members trained with single_slot_only / no_idle_hold keep their action rules in frozen banks.
         backend = bank_kits.ActionFlagsBackend(backend, kit_lib or bank_kits.library(_C))
         # A failed native bank load or snapshot write raises instead of training on (its size is set from

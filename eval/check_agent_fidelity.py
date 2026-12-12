@@ -61,7 +61,7 @@ def check_sim(args):
         limit = agent.max_episode_ticks
         for round_index, map_id in enumerate(maps):
             seed = args.seed + round_index
-            with Environment(seed=seed, map_id=map_id, limit=limit, delay=9) as env:
+            with Environment(seed=seed, map_id=map_id, limit=limit, delay=agent.observation_delay) as env:
                 # The research environment draws the episode seed from its stream: init() scrambles
                 # env->rng once (LCG), then bopl_draw_config takes bopl_random (xorshift32). The shim
                 # takes the episode seed directly (the game's seed), so replicate that draw here.

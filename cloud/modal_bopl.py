@@ -118,6 +118,7 @@ def _source_hash(app_root: Path) -> str:
         "train/*.h",
         "train/*.c",
         "train/*.cu",
+        "train/*.cuh",
         "train/pufferlib-*.patch",
         "train/build.py",
         "train/bopl.ini",
@@ -2573,6 +2574,7 @@ def elastic_train_coordinator(
     ckpt_every_steps: int,
     eval_every_steps: int,
     eval_gpu: str,
+    learner_delay: int,
     single_slot_only: int,
     no_idle_hold: int,
     addr_q: modal.Queue,
@@ -2597,11 +2599,13 @@ def elastic_train_coordinator(
 
     sidecar_p = Path(init_ckpt + ".json")
     sidecar_template = json.loads(sidecar_p.read_text()) if sidecar_p.is_file() else {"schema": 1, "config": {}}
-    if isinstance(sidecar_template.get("config"), dict):
-        if single_slot_only:
-            sidecar_template["config"]["single_slot_only"] = 1
-        if no_idle_hold:
-            sidecar_template["config"]["no_idle_hold"] = 1
+    # The initialization checkpoint need not have the workers' observation delay.
+    config = sidecar_template.setdefault("config", {})
+    config.update(learner_delay_ticks=learner_delay, observation_delay_ticks=learner_delay)
+    if single_slot_only:
+        config["single_slot_only"] = 1
+    if no_idle_hold:
+        config["no_idle_hold"] = 1
 
     resume_state = ckpt_dir / "coord_state.npz"
     next_eval_steps = eval_every_steps if eval_every_steps > 0 else 0
@@ -2702,6 +2706,7 @@ def elastic_train_worker(
     mb_div: int,
     hidden: int,
     ffn: int,
+    learner_delay: int,
     single_slot_only: int,
     no_idle_hold: int,
     lr: float,
@@ -2762,6 +2767,7 @@ def elastic_train_worker(
         "--entropy-half-life", str(entropy_half_life),
         "--entropy-head-scale", head_scale, "--entropy-free-rows", "1",
         "--checkpoint-every", "100000000000", "--metrics-every", "200000000",
+        "--learner-delay", str(learner_delay),
         "--sync-server", sync_server,
         "--sync-rank", str(rank),
         "--sync-world", str(world_size),
@@ -2952,6 +2958,7 @@ def main(
     outer_mom: float = 0.0,
     lr: float = 0.00024,
     adam_lr: float = 0.00012,
+    learner_delay: int = 0,
     single_slot_only: int = 0,
     no_idle_hold: int = 0,
     ckpt_every: int = 5_000_000_000,
@@ -3270,6 +3277,8 @@ def main(
         print(f"Saved eval -> {out_local}", flush=True)
 
     elif mode == "train-elastic":
+        if learner_delay not in (0, 9):
+            raise SystemExit("train-elastic requires --learner-delay 0 or 9")
         # Production Elastic Multi-Container Streaming DiLoCo scale-up run (body + optional cosine cooldown)
         head_scale_body = "0.015,1.8,0.25" if single_slot_only else "0.015,1.5,0.20"
         head_scale_anneal = "0.015,1.4,0.20" if single_slot_only else "0.015,1.2,0.20"
@@ -3309,7 +3318,8 @@ def main(
                     workers_per_gpu=workers, sync_every=sync_every, dtype=sync_dtype,
                     outer_lr=outer_lr, outer_mom=outer_mom, ema_decay=ema_d,
                     ckpt_every_steps=ckpt_every, eval_every_steps=eval_every,
-                    eval_gpu=gpu, single_slot_only=single_slot_only, no_idle_hold=no_idle_hold,
+                    eval_gpu=gpu, learner_delay=learner_delay,
+                    single_slot_only=single_slot_only, no_idle_hold=no_idle_hold,
                     addr_q=addr_q,
                 )
                 host, port = addr_q.get(timeout=240)
@@ -3324,7 +3334,7 @@ def main(
                         rank=r, world_size=world, sync_server=sync_addr, token=token,
                         gpu_label=gpu, cpus=cpu, init_ckpt=phase_init,
                         workers=workers, mb_div=mb_div, hidden=hidden, ffn=ffn,
-                        single_slot_only=single_slot_only, no_idle_hold=no_idle_hold,
+                        learner_delay=learner_delay, single_slot_only=single_slot_only, no_idle_hold=no_idle_hold,
                         lr=lr, adam_lr=adam_lr, anneal_lr=anneal, min_lr_ratio=min_lr,
                         schedule_steps_per_worker=sched_per_worker,
                         entropy=ent, entropy_floor=ent_floor, entropy_half_life=max(1, ent_hl // world),
@@ -3347,7 +3357,7 @@ def main(
             "hidden": hidden, "ffn": ffn, "workers": workers, "mb_div": mb_div,
             "sync_every": sync_every, "sync_dtype": sync_dtype, "sync_mode": sync_mode,
             "outer_lr": outer_lr, "outer_mom": outer_mom, "init_ckpt": init_ckpt,
-            "single_slot_only": single_slot_only, "no_idle_hold": no_idle_hold,
+            "learner_delay": learner_delay, "single_slot_only": single_slot_only, "no_idle_hold": no_idle_hold,
         }
         steps_per_global_round = world * sync_every * (workers * 3 // 2) * 128
         cur_ckpt = init_ckpt

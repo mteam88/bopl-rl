@@ -20,9 +20,11 @@ being reorganized into and why.
 - One action every four 60 Hz simulation ticks: 15 decisions per second.
 - Each action contains one of 256 stick encodings and one of 16 combinations of
   jump, dash, arrow and platform buttons. Buttons remain held between decisions.
-- World observations are nine ticks old (150 ms). Sampling at phase 3 of a
-  four-tick decision and retaining two samples gives exactly nine ticks of age.
-  The reset observation fills the delay buffer until history exists.
+- New learners see the current world at each decision (zero artificial delay).
+  Resumes and frozen opponents retain their recorded delay. Use `--learner-delay 9`
+  for the old 150 ms control. GPU evaluation follows each checkpoint unless
+  overridden; the historical league rating stays fixed at nine ticks. See
+  [the zero-delay experiment](ZERO_DELAY.md).
 - The previous action is provided immediately: a player knows what they pressed.
 - All players' loadouts and cooldowns are public, including during invisibility.
 - An invisible opponent's coordinates and body hierarchy are omitted only while

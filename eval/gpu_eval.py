@@ -1,7 +1,7 @@
 """Fast continuous-slot GPU-batched evaluator for native Bopl checkpoints (.bin) and C bots.
 
 Uses eval/gpu_eval.c (compiled straight against train/bopl_puffer.h) so observations,
-masks, latching, 9-tick delay, scripted/search bots, and v4.2 kill credit are 100%
+masks, latching, per-seat delay, scripted/search bots, and v4.2 kill credit are 100%
 identical to training, with zero batch tail-wait and full compatibility with
 eval/failure_atlas.py, eval/kill_rate.py, eval/paired.py, and league/rating.py.
 
@@ -428,6 +428,17 @@ def build_schedule(
     return meta_rows, c_tasks
 
 
+def resolve_delay(participant, override=None, common=None):
+    """Per-seat override > common override > trained delay > legacy default."""
+    meta = getattr(participant.get('actor'), 'meta', None) or {}
+    cfg = meta.get('config') or {}
+    for value in (override, common, cfg.get('learner_delay_ticks'), cfg.get('observation_delay_ticks'), 9):
+        if value is not None:
+            if value not in (0, 1, 5, 9):
+                raise ValueError(f'Unsupported observation delay: {value}')
+            return int(value)
+
+
 def evaluate_matchup(
     spec_a: str,
     spec_b: str,
@@ -440,7 +451,7 @@ def evaluate_matchup(
     n_slots: int = 256,
     n_threads: int = 12,
     max_ticks: int = 10800,
-    delay_ticks: int = 9,
+    delay_ticks: int | None = None,
     delay_a: int | None = None,
     delay_b: int | None = None,
     device: str = "cuda",
@@ -470,8 +481,8 @@ def evaluate_matchup(
         if a_kits is None and pa["name"] not in ("uniform-easy", "uniform-medium", "uniform-hard"):
             a_kits = [list(DEFAULT_LOADOUT)]
 
-    eff_delay_a = delay_ticks if delay_a is None else int(delay_a)
-    eff_delay_b = delay_ticks if delay_b is None else int(delay_b)
+    eff_delay_a = resolve_delay(pa, delay_a, delay_ticks)
+    eff_delay_b = resolve_delay(pb, delay_b, delay_ticks)
     ring_delay = 9 if (eff_delay_a != 0 or eff_delay_b != 0) else 0
     meta_rows, c_tasks = build_schedule(
         pairs=pairs,
@@ -615,7 +626,8 @@ def evaluate_matchup(
             for r in rows:
                 f.write(json.dumps(r) + "\n")
 
-    return summarize_rows(rows, label=f"{pa['name']} vs {pb['name']}", elapsed_s=elapsed)
+    summary = summarize_rows(rows, label=f"{pa['name']} vs {pb['name']}", elapsed_s=elapsed)
+    return dict(summary, delay_a=eff_delay_a, delay_b=eff_delay_b)
 
 
 def summarize_rows(rows: list[dict[str, Any]], label: str = "", elapsed_s: float = 0.0) -> dict[str, Any]:
@@ -719,8 +731,8 @@ def main() -> int:
     p.add_argument("--max-ticks", type=int, default=10800)
     p.add_argument("--temp-a", default="1.0")
     p.add_argument("--temp-b", default="1.0")
-    p.add_argument("--delay-a", type=int, choices=(0, 1, 5, 9), default=9, help="Observation delay for A in ticks (0, 1, 5, 9)")
-    p.add_argument("--delay-b", type=int, choices=(0, 1, 5, 9), default=9, help="Observation delay for B in ticks (0, 1, 5, 9)")
+    p.add_argument("--delay-a", type=int, choices=(0, 1, 5, 9), help="Override A’s trained observation delay in ticks")
+    p.add_argument("--delay-b", type=int, choices=(0, 1, 5, 9), help="Override B’s trained observation delay in ticks")
     p.add_argument("--fp32", action="store_true")
     p.add_argument("--device", default="cuda")
     p.add_argument("--games-out", type=Path, default=None)

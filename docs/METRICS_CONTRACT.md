@@ -231,9 +231,9 @@ For each saved game, write `<game>.mind.json.gz` next to the `.rep`:
  ]}
 ```
 
-`t` is the game tick of the action decision; note the policy's world
-observation is delayed 9 ticks (own action-history is immediate), which the
-native evaluator labels in metadata — keep that in mind when reading V(s).
+`t` is the game tick of the action decision. Subtract the native evaluator's
+`observation_delay_ticks` to locate the world observation (zero for new learners,
+nine for legacy controls; own action history is immediate).
 `value` is V(s) from the learner's critic; probabilities are post-softmax.
 Aim encoding: index 0 is "no joystick direction" (rendered apart, in gray);
 indices 1..255 map to `(index-1)*360/255` degrees. `aim_bins` may be 256 or

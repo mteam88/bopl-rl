@@ -10,6 +10,7 @@ train/research/check_trainer_fixes_gpu.sh cover it.
 import contextlib
 import importlib.util
 import io
+import json
 import math
 from pathlib import Path
 import sys
@@ -162,6 +163,13 @@ class Arguments(unittest.TestCase):
         self.assertEqual(train.schedule_fixes(a), train.DEFAULT_FIXES)
         self.assertEqual((train.prio_beta(a, BETA0, 10), train.lr_progress(a, 10)), (-1.0, -1.0))
 
+    def test_actor_and_delay(self):
+        self.assertEqual(self.parse().learner_delay, 0)
+        self.assertIsNone(self.parse('--resume').learner_delay)
+        self.assertEqual(self.parse('--learner-delay', '9').learner_delay, 9)
+        self.assertFalse(self.parse().shared_actor)
+        self.rejects('--shared-actor')
+
     def test_validation(self):
         self.rejects('--prio-beta-fix', '1', '--prio-beta-const', '0.5')
         self.rejects('--prio-beta-const', '1.5')
@@ -171,6 +179,35 @@ class Arguments(unittest.TestCase):
         self.rejects('--v4-full-rows', '6,12,0,8')
         self.assertEqual(self.parse('--v4-full-rows', '6,12,48,8').v4_full_rows, '6,12,48,8')
         self.assertEqual(self.parse('--anneal-lr-fix', '1', '--schedule-steps', '9').schedule_steps, 9)
+
+
+class ObservationDelay(unittest.TestCase):
+    def test_bank_swaps(self):
+        installed = []
+        lib = types.SimpleNamespace(bopl_bank_delay_install=lambda bank, d: installed.append(d))
+        backend = train.bank_kits.DelayBackend(CheckedBackend.Native(), lib, snapshot_delay=0)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'snapshot.bin'
+            for cfg in (None, {}, {'observation_delay_ticks': 9, 'learner_delay_ticks': 0},
+                        {'learner_delay_ticks': 5}, {'learner_delay_ticks': 9}):
+                if cfg is not None:
+                    Path(str(path) + '.json').write_text(json.dumps({'config': cfg}))
+                backend.load_frozen_bank(None, 0, str(path))
+        self.assertEqual(installed, [0, -1, 0, 5, -1])
+
+    def test_gpu_delay_follows_seat(self):
+        import gpu_eval
+        cfg = {'learner_delay_ticks': 0, 'observation_delay_ticks': 9}
+        player = {'kind': 'model', 'actor': types.SimpleNamespace(meta={'config': cfg})}
+        self.assertEqual(gpu_eval.resolve_delay(player), 0)
+        self.assertEqual(gpu_eval.resolve_delay(player, common=5), 5)
+        self.assertEqual(gpu_eval.resolve_delay(player, override=0, common=9), 0)
+        self.assertEqual(gpu_eval.resolve_delay({'kind': 'bot'}), 9)
+        self.assertEqual(gpu_eval.resolve_delay({'kind': 'model', 'actor': object()}), 9)
+        with self.assertRaises(ValueError):
+            gpu_eval.resolve_delay(player, override=3)
+        _, tasks = gpu_eval.build_schedule(1, 123, [0], delay_a=0, delay_b=9)
+        self.assertEqual([list(t.delay) for t in tasks], [[0, 9], [9, 0]])
 
 
 class CheckedBackend(unittest.TestCase):

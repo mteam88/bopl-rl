@@ -76,6 +76,8 @@ class Agent:
     @property
     def warmup_ticks(self): return self.lib.bopl_agent_warmup_ticks(self.handle)
     @property
+    def observation_delay(self): return self.lib.bopl_agent_observation_delay(self.handle)
+    @property
     def max_episode_ticks(self): return self.lib.bopl_agent_max_episode_ticks(self.handle)
     @property
     def decisions(self): return self.lib.bopl_agent_decisions(self.handle)

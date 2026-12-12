@@ -247,6 +247,8 @@ static int bopl_agent_open_policy(BoplAgent *a, const char *path, char *error, s
     if (length%sizeof(float)) { free(data); free(json); bopl_agent_error(error, capacity, "checkpoint size %zu is not float32", length); return -1; }
     /* The training configuration the checkpoint carries. */
     if (bopl_json_int(j, "observation_delay_ticks", &value)) a->delay=(int)value;
+    /* A zero-delay learner may have trained with a nine-tick ring for frozen opponents. */
+    if (bopl_json_int(j, "learner_delay_ticks", &value) && value==0) a->delay=0;
     if (bopl_json_int(j, "action_repeat", &value)) a->repeat=(int)value;
     if (bopl_json_int(j, "warmup_ticks", &value)) a->warmup=(int)value;
     if (bopl_json_int(j, "max_episode_ticks", &value)) a->limit=(int)value;

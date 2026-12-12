@@ -409,13 +409,15 @@ def writer_ablate(path):
 
 
 def trained_delay(path):
-    """A checkpoint's trained learner observation delay (0, 1, 5, 9) from its sidecar, or None."""
+    """Trained delay (legacy default 9), or None for a sidecar-less snapshot."""
     sidecar = Path(str(path) + '.json')
     if not sidecar.is_file():
         return None
     cfg = json.loads(sidecar.read_text()).get('config') or {}
-    val = cfg.get('learner_delay_ticks', cfg.get('observation_delay_ticks'))
-    return int(val) if val is not None else None
+    for key in ('learner_delay_ticks', 'observation_delay_ticks'):
+        if cfg.get(key) is not None:
+            return int(cfg[key])
+    return 9
 
 
 def action_flags(path):

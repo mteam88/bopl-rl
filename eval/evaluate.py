@@ -105,7 +105,7 @@ def main():
         kit=list(run_kits[np.random.default_rng(task['seed']).integers(len(run_kits))])
         row=kit+list(DEFAULT_LOADOUT) if task['side']==0 else list(DEFAULT_LOADOUT)+kit
         return dict(loadouts,mode='set',lineups=[row],set_file=None,mirror_share=0.)
-    observation_delay=config.get('observation_delay_ticks',9)
+    observation_delay=0 if config.get('learner_delay_ticks') == 0 else config.get('observation_delay_ticks',9)
     if set(args.heldout_maps)&set(config['training_maps']):
         raise ValueError('A held-out map was used for training')
     tasks,group_keys=schedule(args.evaluation_maps,args.heldout_maps,frozen,args.games_per_opponent,
