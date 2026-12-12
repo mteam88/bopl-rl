@@ -1,0 +1,546 @@
+{
+  "games": [
+    {
+      "after_activation": {
+        "longer_sum": 0.0,
+        "n": 0,
+        "repeat_max": null,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 0.0
+      },
+      "all": {
+        "longer_sum": 2.495654223933353e-21,
+        "n": 100,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 2.495654223933353e-21
+      },
+      "other_release": {
+        "longer_sum": 0.0,
+        "n": 0,
+        "repeat_max": null,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 0.0
+      },
+      "round": 0,
+      "unchanged_buttons": {
+        "longer_sum": 2.495654223933353e-21,
+        "n": 100,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 2.495654223933353e-21
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 0.0,
+        "n": 0,
+        "repeat_max": null,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 0.0
+      },
+      "all": {
+        "longer_sum": 2.252645070440694e-21,
+        "n": 560,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 2.252645070440694e-21
+      },
+      "other_release": {
+        "longer_sum": 0.0,
+        "n": 0,
+        "repeat_max": null,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 0.0
+      },
+      "round": 1,
+      "unchanged_buttons": {
+        "longer_sum": 2.252645070440694e-21,
+        "n": 560,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 2.252645070440694e-21
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 0.0,
+        "n": 0,
+        "repeat_max": null,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 0.0
+      },
+      "all": {
+        "longer_sum": 2.3002863331940216e-16,
+        "n": 683,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 2.3002863331940216e-16
+      },
+      "other_release": {
+        "longer_sum": 0.0,
+        "n": 0,
+        "repeat_max": null,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 0.0
+      },
+      "round": 2,
+      "unchanged_buttons": {
+        "longer_sum": 2.3002863331940216e-16,
+        "n": 683,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 2.3002863331940216e-16
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 1.0942160724109068e-29,
+        "n": 2,
+        "repeat_max": 0.9999999999824842,
+        "repeat_over_half": 1,
+        "repeat_sum": 0.9999999999824842,
+        "tv_sum": 0.9999999999824842
+      },
+      "all": {
+        "longer_sum": 4.209546774759917e-17,
+        "n": 260,
+        "repeat_max": 1.0,
+        "repeat_over_half": 5,
+        "repeat_sum": 4.999150656093054,
+        "tv_sum": 4.999150656093054
+      },
+      "other_release": {
+        "longer_sum": 1.5302831147153013e-21,
+        "n": 7,
+        "repeat_max": 1.0,
+        "repeat_over_half": 4,
+        "repeat_sum": 3.999150656110569,
+        "tv_sum": 3.999150656110569
+      },
+      "round": 4,
+      "unchanged_buttons": {
+        "longer_sum": 4.209393746447351e-17,
+        "n": 251,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 4.209393746447351e-17
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 7.14642247655057e-25,
+        "n": 3,
+        "repeat_max": 0.999999890935182,
+        "repeat_over_half": 2,
+        "repeat_sum": 1.9772818388113726,
+        "tv_sum": 1.9772818388113726
+      },
+      "all": {
+        "longer_sum": 6.678834962077323e-23,
+        "n": 368,
+        "repeat_max": 1.0,
+        "repeat_over_half": 9,
+        "repeat_sum": 8.984126249799738,
+        "tv_sum": 8.984126249799738
+      },
+      "other_release": {
+        "longer_sum": 3.683927400807244e-23,
+        "n": 9,
+        "repeat_max": 1.0,
+        "repeat_over_half": 7,
+        "repeat_sum": 7.006844410988366,
+        "tv_sum": 7.006844410988366
+      },
+      "round": 5,
+      "unchanged_buttons": {
+        "longer_sum": 2.923443336504572e-23,
+        "n": 356,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 2.923443336504572e-23
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 9.337149439906308e-27,
+        "n": 4,
+        "repeat_max": 0.9999999999995135,
+        "repeat_over_half": 2,
+        "repeat_sum": 1.9999999999811713,
+        "tv_sum": 1.9999999999811713
+      },
+      "all": {
+        "longer_sum": 2.748654274143216e-22,
+        "n": 223,
+        "repeat_max": 0.9999999999998579,
+        "repeat_over_half": 3,
+        "repeat_sum": 3.0307446239556333,
+        "tv_sum": 3.0307446239556333
+      },
+      "other_release": {
+        "longer_sum": 1.3983085022713957e-29,
+        "n": 4,
+        "repeat_max": 0.9999999999998579,
+        "repeat_over_half": 1,
+        "repeat_sum": 1.030744623974462,
+        "tv_sum": 1.030744623974462
+      },
+      "round": 6,
+      "unchanged_buttons": {
+        "longer_sum": 2.748560762817967e-22,
+        "n": 215,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 2.748560762817967e-22
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 1.8184558851222738e-26,
+        "n": 3,
+        "repeat_max": 2.981873976942287e-09,
+        "repeat_over_half": 0,
+        "repeat_sum": 2.9819147231100167e-09,
+        "tv_sum": 2.9819147231100167e-09
+      },
+      "all": {
+        "longer_sum": 4.543979260991727e-16,
+        "n": 329,
+        "repeat_max": 1.0,
+        "repeat_over_half": 6,
+        "repeat_sum": 5.744929158886585,
+        "tv_sum": 5.744929158886586
+      },
+      "other_release": {
+        "longer_sum": 4.380460021297407e-24,
+        "n": 9,
+        "repeat_max": 1.0,
+        "repeat_over_half": 6,
+        "repeat_sum": 5.7449291559046705,
+        "tv_sum": 5.7449291559046705
+      },
+      "round": 7,
+      "unchanged_buttons": {
+        "longer_sum": 4.543979217005281e-16,
+        "n": 317,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 4.543979217005281e-16
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 3.449384845029335e-33,
+        "n": 1,
+        "repeat_max": 0.01626716435200062,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.01626716435200062,
+        "tv_sum": 0.01626716435200062
+      },
+      "all": {
+        "longer_sum": 1.467014842892203e-23,
+        "n": 277,
+        "repeat_max": 1.0,
+        "repeat_over_half": 6,
+        "repeat_sum": 6.016267164354847,
+        "tv_sum": 6.016267164354847
+      },
+      "other_release": {
+        "longer_sum": 8.202526582576891e-27,
+        "n": 7,
+        "repeat_max": 1.0,
+        "repeat_over_half": 6,
+        "repeat_sum": 6.000000000002847,
+        "tv_sum": 6.000000000002847
+      },
+      "round": 8,
+      "unchanged_buttons": {
+        "longer_sum": 1.4661945898890068e-23,
+        "n": 269,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 1.4661945898890068e-23
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 5.40902095281752e-25,
+        "n": 3,
+        "repeat_max": 0.9978229756382777,
+        "repeat_over_half": 2,
+        "repeat_sum": 1.9632571064256807,
+        "tv_sum": 1.9632571064256807
+      },
+      "all": {
+        "longer_sum": 2.204809854542083e-19,
+        "n": 215,
+        "repeat_max": 0.9999999999999925,
+        "repeat_over_half": 7,
+        "repeat_sum": 6.963299728327072,
+        "tv_sum": 6.963299728327072
+      },
+      "other_release": {
+        "longer_sum": 9.928721538363911e-21,
+        "n": 8,
+        "repeat_max": 0.9999999999999925,
+        "repeat_over_half": 5,
+        "repeat_sum": 5.000042621901391,
+        "tv_sum": 5.000042621901391
+      },
+      "round": 9,
+      "unchanged_buttons": {
+        "longer_sum": 2.1055172301374912e-19,
+        "n": 204,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 2.1055172301374912e-19
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 2.7160528674298404e-23,
+        "n": 3,
+        "repeat_max": 8.541949968468652e-10,
+        "repeat_over_half": 0,
+        "repeat_sum": 8.541949968468922e-10,
+        "tv_sum": 8.541949968468922e-10
+      },
+      "all": {
+        "longer_sum": 7.707851352958951e-22,
+        "n": 334,
+        "repeat_max": 1.0,
+        "repeat_over_half": 5,
+        "repeat_sum": 4.991784506148114,
+        "tv_sum": 4.991784506148114
+      },
+      "other_release": {
+        "longer_sum": 9.490052025261844e-23,
+        "n": 7,
+        "repeat_max": 1.0,
+        "repeat_over_half": 5,
+        "repeat_sum": 4.991784505293919,
+        "tv_sum": 4.991784505293919
+      },
+      "round": 10,
+      "unchanged_buttons": {
+        "longer_sum": 6.4872408636897825e-22,
+        "n": 324,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 6.4872408636897825e-22
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 1.691517084756739e-27,
+        "n": 1,
+        "repeat_max": 8.772933618271232e-15,
+        "repeat_over_half": 0,
+        "repeat_sum": 8.772933618271232e-15,
+        "tv_sum": 8.772933618271232e-15
+      },
+      "all": {
+        "longer_sum": 9.773224005925817e-21,
+        "n": 101,
+        "repeat_max": 0.9999999999974796,
+        "repeat_over_half": 2,
+        "repeat_sum": 2.000000120928433,
+        "tv_sum": 2.000000120928433
+      },
+      "other_release": {
+        "longer_sum": 2.1631372543495345e-21,
+        "n": 3,
+        "repeat_max": 0.9999999999974796,
+        "repeat_over_half": 2,
+        "repeat_sum": 2.000000120928424,
+        "tv_sum": 2.000000120928424
+      },
+      "round": 11,
+      "unchanged_buttons": {
+        "longer_sum": 7.610085060059197e-21,
+        "n": 97,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 7.610085060059197e-21
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 1.1201811842699748e-32,
+        "n": 1,
+        "repeat_max": 0.06088831873080802,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.06088831873080802,
+        "tv_sum": 0.06088831873080802
+      },
+      "all": {
+        "longer_sum": 7.886205928643431e-22,
+        "n": 104,
+        "repeat_max": 0.9999999999999991,
+        "repeat_over_half": 3,
+        "repeat_sum": 3.061019019593468,
+        "tv_sum": 3.061019019593468
+      },
+      "other_release": {
+        "longer_sum": 7.799385139240838e-22,
+        "n": 5,
+        "repeat_max": 0.9999999999999991,
+        "repeat_over_half": 3,
+        "repeat_sum": 3.00013070086266,
+        "tv_sum": 3.00013070086266
+      },
+      "round": 12,
+      "unchanged_buttons": {
+        "longer_sum": 8.682078929057501e-24,
+        "n": 98,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 8.682078929057501e-24
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 4.853106202823527e-23,
+        "n": 3,
+        "repeat_max": 0.999956308733267,
+        "repeat_over_half": 1,
+        "repeat_sum": 0.9999566323747696,
+        "tv_sum": 0.9999566323747696
+      },
+      "all": {
+        "longer_sum": 6.246139110439854e-20,
+        "n": 444,
+        "repeat_max": 1.0,
+        "repeat_over_half": 11,
+        "repeat_sum": 10.81525881363414,
+        "tv_sum": 10.81525881363414
+      },
+      "other_release": {
+        "longer_sum": 1.3362595409462843e-22,
+        "n": 13,
+        "repeat_max": 1.0,
+        "repeat_over_half": 10,
+        "repeat_sum": 9.81530218125937,
+        "tv_sum": 9.81530218125937
+      },
+      "round": 13,
+      "unchanged_buttons": {
+        "longer_sum": 6.227923408827568e-20,
+        "n": 428,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 6.227923408827568e-20
+      }
+    },
+    {
+      "after_activation": {
+        "longer_sum": 0.0,
+        "n": 0,
+        "repeat_max": null,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 0.0
+      },
+      "all": {
+        "longer_sum": 5.4772748479924e-23,
+        "n": 146,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 5.4772748479924e-23
+      },
+      "other_release": {
+        "longer_sum": 0.0,
+        "n": 0,
+        "repeat_max": null,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 0.0
+      },
+      "round": 15,
+      "unchanged_buttons": {
+        "longer_sum": 5.4772748479924e-23,
+        "n": 146,
+        "repeat_max": 0.0,
+        "repeat_over_half": 0,
+        "repeat_sum": 0.0,
+        "tv_sum": 5.4772748479924e-23
+      }
+    }
+  ],
+  "sampled_checks_per_arm": 224,
+  "sha256": {
+    "eval/agent_shim.py": "91deaab5cf2d00e7048150aedb1723279b3a2ba3352c7e3aa30caaf39c83b835",
+    "native/artifacts/rl/human/20261211-204153/games.jsonl": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+    "native/artifacts/rl/libbopl_agent.so": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+    "native/artifacts/rl/libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+    "native/target-q32/release/libbopl_sim.so": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "train/bopl_agent.c": "144c003b1ea5ce3afb38417b2ad72ce0700a89c0553a109580856bde9ff71e1c",
+    "train/bopl_aim.h": "979aff3204aef146042930f4c2000435396da6bdd5379e5fe25449947955919d",
+    "train/bopl_puffer.h": "dd70c8948ee6bf2c2d21d22c4a8d2caa9f7a9a823e30ca37f8b206393f50c36f",
+    "train/policy_eval.c": "5e9f66a356863aa5dda3509ca5dc04bb7f875fde6394fd82b2c28b7332a37f10",
+    "train/research/action_support/probe.py": "34eb7ccfaeba9c46b893e0800ab7c53e60ffc1c080ac7f7e903d4bc58b4381b8",
+    "train/research/action_support/support.c": "23cbf4785d66d8971da7830c96702ae2b098ce93313f58d44347d84b9445bed8",
+    "train/research/mac_runtime/clock.py": "cd1cf121d7526e9b986a55e758df9faf3a9c606da2af762c03207102b080ad5f",
+    "train/research/renew_chords/check.py": "0fa67644da131801b84ec6da4c297964e794f30c9e39341f1a5aface520acaa7"
+  },
+  "total": {
+    "after_activation": {
+      "longer_sum": 7.697635922765829e-23,
+      "n": 24,
+      "repeat_max": 0.9999999999995135,
+      "repeat_over_half": 8,
+      "repeat_sum": 8.017651064494405,
+      "tv_sum": 8.017651064494405
+    },
+    "all": {
+      "longer_sum": 7.268214615684349e-16,
+      "n": 4144,
+      "repeat_max": 1.0,
+      "repeat_over_half": 57,
+      "repeat_sum": 56.60658004172108,
+      "tv_sum": 56.60658004172109
+    },
+    "other_release": {
+      "longer_sum": 1.4671834846239115e-20,
+      "n": 72,
+      "repeat_max": 1.0,
+      "repeat_over_half": 49,
+      "repeat_sum": 48.58892897722668,
+      "tv_sum": 48.58892897722668
+    },
+    "unchanged_buttons": {
+      "longer_sum": 7.268067127572295e-16,
+      "n": 4048,
+      "repeat_max": 0.0,
+      "repeat_over_half": 0,
+      "repeat_sum": 0.0,
+      "tv_sum": 7.268067127572295e-16
+    }
+  }
+}
