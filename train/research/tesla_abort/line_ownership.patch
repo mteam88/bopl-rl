@@ -1,0 +1,122 @@
+--- a/native/src/rollout/mod.rs
++++ b/native/src/rollout/mod.rs
+@@ -1545,7 +1545,9 @@
+     /// pass-end DestroyImmediate (Updater.cs:285-296, 338-343).
+     pub destroy_ran: bool,
+     pub line_hierarchy_base: u32,
+-    pub line_appended: u32,
++    /// A connected endpoint need not own a line (SimpleSparkNode.cs:190-213).
++    /// Only ConnectToPartner's caller queues a prefab; Deactivate cancels it.
++    pub pending_line_tick: Option<u32>,
+     pub line_entity: Option<usize>,
+     /// The lightning's FixTransform, which UpdateLightningLine sets. Its box
+     /// is the row, which takes this pose only at Init and DetPhysics' sync.
+@@ -9559,7 +9561,7 @@
+             if line.pending {
+                 true
+             } else {
+-                entities[line.entity].flags = E_REMOVED;
++                entities[line.entity].flags = removed_flags(entities[line.entity].flags);
+                 false
+             }
+         });
+@@ -16471,6 +16473,14 @@
+     }
+ 
+     fn destroy_tesla_line(&mut self, node_index: usize, deferred: bool) {
++        let node = &mut self.tesla_nodes[node_index];
++        if node.pending_line_tick.take().is_none() && node.line_entity.is_none() {
++            return; // An endpoint's default hierarchy base is not a line owner.
++        }
++        let (owner, row) = (node.line_hierarchy_base, node.line_entity);
++        // DestroyFix takes every member, even before Init (Updater.cs:89-109).
++        // For a deferred node this already runs in its closing callback.
++        self.destroy_fix(owner, None, row);
+         self.sync_tesla_line(node_index);
+         if let Some(entity) = self.tesla_nodes[node_index].line_entity.take() {
+             self.entities[entity].owner = 0;
+@@ -17585,7 +17595,7 @@
+         self.tesla_nodes[node_index].orb_enter_left = 0;
+         self.tesla_nodes[child_index].orb_enter_left = 0;
+         self.tesla_nodes[node_index].line_hierarchy_base = hierarchy_base;
+-        self.tesla_nodes[node_index].line_appended = self.tick + 1;
++        self.tesla_nodes[node_index].pending_line_tick = Some(self.tick + 1);
+         self.tesla_nodes[node_index].line_entity = None;
+         self.tesla_nodes[node_index].line_start_extents = data.tesla.lightning_extents;
+         self.tesla_nodes[node_index].flicker_time = Fix::ZERO;
+@@ -17637,6 +17647,7 @@
+             inverse_mass: -Fix::ONE.raw(),
+             ..CEntity::default()
+         }, Vec2::new((Fix::ONE / start.x).abs(), (Fix::ONE / start.y).abs()));
++        self.tesla_nodes[node_index].pending_line_tick = None;
+         self.tesla_nodes[node_index].line_entity = Some(entity);
+     }
+ 
+@@ -17793,11 +17804,18 @@
+             }
+             if !self.tesla_nodes[node_index].connected {
+                 self.tesla_nodes[node_index].lethal = false;
+-            } else if self.tesla_nodes[node_index].child.is_some() {
+-                // UpdateLightningLine at the parent's turn, from the FixTransforms
+-                // as the older updatables left them: a Portal younger than the
+-                // node has not yet moved its child (SimpleSparkNode.cs:246-254).
+-                self.update_tesla_line_geometry(node_index, data);
++            } else if self.tesla_nodes[node_index].pending_line_tick.is_some()
++                || self.tesla_nodes[node_index].line_entity.is_some()
++            {
++                if self.tesla_nodes[node_index].child.is_none() {
++                    // A null child destroys only the line, not the orb or the
++                    // connection (SimpleSparkNode.cs:245-254).
++                    self.destroy_tesla_line(node_index, false);
++                } else {
++                    // Update at the parent's turn, before a younger Portal moves
++                    // the child, using the pose older updatables left it.
++                    self.update_tesla_line_geometry(node_index, data);
++                }
+             }
+             self.tesla_orb_step(node_index);
+         }
+@@ -18319,9 +18337,9 @@
+         for engine in &self.engines {
+             drop_destroyed(engine.active, engine.entity);
+         }
+-        for node in &self.tesla_nodes {
+-            drop_destroyed(node.active, node.entity);
+-        }
++        // Leave Tesla circles to RemoveDestroyedColliders: it rebuilds their
++        // composite and preserves IsDestroyed for the closing unlink. A
++        // PlaceSparkNode eviction earlier this pass is not a prior casualty.
+         self.black_holes_update(data, dt, 0..u32::MAX);
+     }
+ 
+@@ -20674,6 +20692,7 @@
+         node.radius *= (Fix::ONE / node.scale) * node.scale;
+         node.body = child_body;
+         node.connected = false;
++        node.pending_line_tick = None;
+         node.lethal = false;
+         node.enter_ticks = 0;
+         node.orb_ticks = 0;
+@@ -21739,10 +21758,11 @@
+             }
+         }
+         for (index, node) in self.tesla_nodes.iter().enumerate() {
++            // Init precedes the owner's missing-child check in UpdateSim.
+             if !node.macho_carried
+                 && node.connected
+-                && node.child.is_some()
+-                && pending_since(node.active, node.line_entity.is_some(), node.line_appended)
++                && let Some(appended) = node.pending_line_tick
++                && pending_since(node.active, node.line_entity.is_some(), appended)
+             {
+                 pending.push((spawned(node.line_hierarchy_base), PendingObject::TeslaLine, index));
+             }
+@@ -21825,7 +21845,7 @@
+             || self.missile_explosions.iter().any(|explosion| waiting(explosion.active, explosion.registered))
+             || self.revival_marker_pool.iter().any(|marker| waiting(marker.active, marker.registered))
+             || self.teleport_marker_pool.iter().any(|marker| waiting(marker.active, marker.registered))
+-            || self.tesla_nodes.iter().any(|node| waiting(node.active, node.line_entity.is_some()))
++            || self.tesla_nodes.iter().any(|node| node.active && node.pending_line_tick.is_some())
+             || self.grenade_explosions.iter().any(|explosion| waiting(explosion.active, explosion.registered))
+             || self.smoke_clouds.iter().any(|cloud| waiting(cloud.active, cloud.registered))
+             || self.smoke_explosions.iter().any(|explosion| waiting(explosion.active, explosion.registered))
