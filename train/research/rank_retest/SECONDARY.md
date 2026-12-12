@@ -1,0 +1,3 @@
+# Descriptive diagnostics only
+
+2026-12-12, after launch and before the first read of any study outcome. The primary is unchanged. Separate lagged losing-seat roots with all eight ranking endpoints nonterminal, so no win/loss was seen by search. This does **not** remove kill/death shaping or other privileged information. Report losing-seat splits by clock at root and menu-change diagnostics. For each menu show a cross-fitted check of possible repeatable signal: select by net wins on test stream A, evaluate on B, then reverse, breaking ties in menu order. This is an additional hindsight analysis, *not* a trained policy or a causal ceiling, and a small sample need not reveal all achievable value.

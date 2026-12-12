@@ -1,0 +1,1075 @@
+{
+  "pilot_sha256": "f7371a2ce8159478105edf9755156805f0b2e420be60f903cd3a8fb82cfb8cc3",
+  "games": 32,
+  "decided": 29,
+  "roots": 529,
+  "decisions": 33050,
+  "overflow": 0,
+  "results": {
+    "loser": {
+      "games": 29,
+      "counts": {
+        "roots": 145,
+        "streams": 290,
+        "post": 60,
+        "no_baseline": 0,
+        "raw_cast": 4,
+        "distinct_selected": 93,
+        "distinct_menu": 145,
+        "ranking_terminal": 67,
+        "raw.changed": 0,
+        "raw.changed_slot_bits": 0,
+        "raw.requests_slot": 45,
+        "raw.loss": 221,
+        "raw.kills": 7,
+        "raw.deaths": 229,
+        "raw.net": -217,
+        "raw.ongoing": 62,
+        "native.changed": 74,
+        "native.changed_slot_bits": 13,
+        "native.requests_slot": 38,
+        "native.loss": 214,
+        "native.kills": 6,
+        "native.deaths": 221,
+        "native.net": -210,
+        "diverse.changed": 77,
+        "diverse.changed_slot_bits": 77,
+        "diverse.requests_slot": 104,
+        "diverse.loss": 190,
+        "diverse.kills": 15,
+        "diverse.deaths": 195,
+        "diverse.net": -176,
+        "diverse.ongoing": 83,
+        "native.uniform_net": -213.75,
+        "native.best_hindsight_net": -196,
+        "native.can_beat_raw": 14,
+        "native.beats_raw": 7,
+        "native.worse_than_raw": 2,
+        "native.crossfit_net": -207,
+        "diverse.uniform_net": -201.0,
+        "diverse.best_hindsight_net": -137,
+        "diverse.can_beat_raw": 44,
+        "diverse.beats_raw": 25,
+        "diverse.worse_than_raw": 5,
+        "diverse.crossfit_net": -162,
+        "diverse-native.better": 35,
+        "diverse-native.worse": 8,
+        "native-raw.better": 9,
+        "native-raw.worse": 2,
+        "diverse-raw.better": 40,
+        "diverse-raw.worse": 6,
+        "native.ongoing": 69,
+        "diverse.draw": 3,
+        "diverse.win": 14,
+        "raw.win": 4,
+        "native.win": 4,
+        "raw.draw": 3,
+        "native.draw": 3
+      },
+      "contrasts": {
+        "diverse-native": {
+          "delta": 0.11724137931034483,
+          "ci95": [
+            0.03870967741935484,
+            0.19666666666666666
+          ],
+          "nonzero_games": 16,
+          "resamples": 5000
+        },
+        "kills.diverse-native": {
+          "delta": 0.03103448275862069,
+          "ci95": [
+            0.0035714285714285713,
+            0.06666666666666667
+          ],
+          "nonzero_games": 4,
+          "resamples": 5000
+        },
+        "native-raw": {
+          "delta": 0.02413793103448276,
+          "ci95": [
+            0.0,
+            0.04838709677419355
+          ],
+          "nonzero_games": 9,
+          "resamples": 5000
+        },
+        "kills.native-raw": {
+          "delta": -0.0034482758620689655,
+          "ci95": [
+            -0.010714285714285714,
+            0.0
+          ],
+          "nonzero_games": 1,
+          "resamples": 5000
+        },
+        "native-uniform": {
+          "delta": 0.01293103448275862,
+          "ci95": [
+            -0.009166666666666667,
+            0.036290322580645164
+          ],
+          "nonzero_games": 14,
+          "resamples": 5000
+        },
+        "native.crossfit-raw": {
+          "delta": 0.034482758620689655,
+          "ci95": [
+            0.00625,
+            0.07142857142857142
+          ],
+          "nonzero_games": 7,
+          "resamples": 5000
+        },
+        "diverse-raw": {
+          "delta": 0.1413793103448276,
+          "ci95": [
+            0.06451612903225806,
+            0.2206896551724138
+          ],
+          "nonzero_games": 19,
+          "resamples": 5000
+        },
+        "kills.diverse-raw": {
+          "delta": 0.027586206896551724,
+          "ci95": [
+            0.0034482758620689655,
+            0.06206896551724138
+          ],
+          "nonzero_games": 4,
+          "resamples": 5000
+        },
+        "diverse-uniform": {
+          "delta": 0.08620689655172414,
+          "ci95": [
+            0.027678571428571427,
+            0.15431419334975363
+          ],
+          "nonzero_games": 24,
+          "resamples": 5000
+        },
+        "diverse.crossfit-raw": {
+          "delta": 0.1896551724137931,
+          "ci95": [
+            0.11290322580645161,
+            0.275
+          ],
+          "nonzero_games": 17,
+          "resamples": 5000
+        }
+      }
+    },
+    "winner": {
+      "games": 29,
+      "counts": {
+        "roots": 145,
+        "streams": 290,
+        "post": 60,
+        "no_baseline": 0,
+        "raw_cast": 1,
+        "distinct_selected": 79,
+        "distinct_menu": 145,
+        "ranking_terminal": 57,
+        "raw.changed": 0,
+        "raw.changed_slot_bits": 0,
+        "raw.requests_slot": 52,
+        "raw.loss": 11,
+        "raw.kills": 84,
+        "raw.deaths": 12,
+        "raw.net": 204,
+        "raw.ongoing": 63,
+        "native.changed": 73,
+        "native.changed_slot_bits": 4,
+        "native.requests_slot": 50,
+        "native.loss": 8,
+        "native.kills": 84,
+        "native.deaths": 9,
+        "native.net": 207,
+        "native.ongoing": 66,
+        "diverse.changed": 38,
+        "diverse.changed_slot_bits": 37,
+        "diverse.requests_slot": 78,
+        "diverse.loss": 6,
+        "diverse.kills": 87,
+        "diverse.deaths": 7,
+        "diverse.net": 202,
+        "diverse.ongoing": 75,
+        "native.uniform_net": 190.0,
+        "native.best_hindsight_net": 210,
+        "native.can_beat_raw": 4,
+        "native.beats_raw": 2,
+        "native.worse_than_raw": 0,
+        "native.crossfit_net": 207,
+        "diverse.uniform_net": 153.25,
+        "diverse.best_hindsight_net": 229,
+        "diverse.can_beat_raw": 17,
+        "diverse.beats_raw": 4,
+        "diverse.worse_than_raw": 8,
+        "diverse.crossfit_net": 213,
+        "diverse-native.better": 5,
+        "diverse-native.worse": 10,
+        "native-raw.better": 4,
+        "native-raw.worse": 1,
+        "diverse-raw.better": 8,
+        "diverse-raw.worse": 10,
+        "raw.win": 215,
+        "native.win": 215,
+        "diverse.win": 208,
+        "raw.draw": 1,
+        "native.draw": 1,
+        "diverse.draw": 1
+      },
+      "contrasts": {
+        "diverse-native": {
+          "delta": -0.017241379310344827,
+          "ci95": [
+            -0.05333333333333334,
+            0.016129032258064516
+          ],
+          "nonzero_games": 10,
+          "resamples": 5000
+        },
+        "kills.diverse-native": {
+          "delta": 0.010344827586206896,
+          "ci95": [
+            -0.010344827586206896,
+            0.03333333333333333
+          ],
+          "nonzero_games": 5,
+          "resamples": 5000
+        },
+        "native-raw": {
+          "delta": 0.010344827586206896,
+          "ci95": [
+            0.0,
+            0.026923076923076925
+          ],
+          "nonzero_games": 2,
+          "resamples": 5000
+        },
+        "kills.native-raw": {
+          "delta": 0.0,
+          "ci95": [
+            -0.01,
+            0.01
+          ],
+          "nonzero_games": 2,
+          "resamples": 5000
+        },
+        "native-uniform": {
+          "delta": 0.05862068965517241,
+          "ci95": [
+            0.029464285714285714,
+            0.08981481481481482
+          ],
+          "nonzero_games": 13,
+          "resamples": 5000
+        },
+        "native.crossfit-raw": {
+          "delta": 0.010344827586206896,
+          "ci95": [
+            -0.009375,
+            0.041379310344827586
+          ],
+          "nonzero_games": 2,
+          "resamples": 5000
+        },
+        "diverse-raw": {
+          "delta": -0.006896551724137931,
+          "ci95": [
+            -0.04666666666666667,
+            0.03666666666666667
+          ],
+          "nonzero_games": 9,
+          "resamples": 5000
+        },
+        "kills.diverse-raw": {
+          "delta": 0.010344827586206896,
+          "ci95": [
+            -0.010344827586206896,
+            0.03333333333333333
+          ],
+          "nonzero_games": 5,
+          "resamples": 5000
+        },
+        "diverse-uniform": {
+          "delta": 0.16810344827586207,
+          "ci95": [
+            0.08964593596059113,
+            0.25666666666666665
+          ],
+          "nonzero_games": 28,
+          "resamples": 5000
+        },
+        "diverse.crossfit-raw": {
+          "delta": 0.03103448275862069,
+          "ci95": [
+            -0.0064516129032258064,
+            0.07777777777777778
+          ],
+          "nonzero_games": 8,
+          "resamples": 5000
+        }
+      }
+    },
+    "uniform": {
+      "games": 32,
+      "counts": {
+        "roots": 128,
+        "streams": 256,
+        "post": 6,
+        "no_baseline": 0,
+        "raw_cast": 2,
+        "distinct_selected": 102,
+        "distinct_menu": 128,
+        "ranking_terminal": 6,
+        "raw.changed": 0,
+        "raw.changed_slot_bits": 0,
+        "raw.requests_slot": 15,
+        "raw.ongoing": 231,
+        "raw.kills": 14,
+        "raw.deaths": 13,
+        "raw.net": 3,
+        "native.changed": 92,
+        "native.changed_slot_bits": 4,
+        "native.requests_slot": 11,
+        "native.ongoing": 231,
+        "native.kills": 14,
+        "native.deaths": 13,
+        "native.net": 3,
+        "diverse.changed": 61,
+        "diverse.changed_slot_bits": 61,
+        "diverse.requests_slot": 71,
+        "diverse.ongoing": 230,
+        "diverse.kills": 16,
+        "diverse.deaths": 12,
+        "diverse.net": 6,
+        "native.uniform_net": 3.0,
+        "native.best_hindsight_net": 6,
+        "native.can_beat_raw": 1,
+        "native.beats_raw": 0,
+        "native.worse_than_raw": 0,
+        "native.crossfit_net": 6,
+        "diverse.uniform_net": -6.25,
+        "diverse.best_hindsight_net": 15,
+        "diverse.can_beat_raw": 6,
+        "diverse.beats_raw": 5,
+        "diverse.worse_than_raw": 4,
+        "diverse.crossfit_net": 12,
+        "diverse-native.better": 6,
+        "diverse-native.worse": 5,
+        "native-raw.better": 0,
+        "native-raw.worse": 0,
+        "diverse-raw.better": 6,
+        "diverse-raw.worse": 5,
+        "diverse.loss": 8,
+        "raw.win": 12,
+        "native.win": 12,
+        "diverse.win": 14,
+        "raw.loss": 9,
+        "native.loss": 9,
+        "raw.draw": 4,
+        "native.draw": 4,
+        "diverse.draw": 4
+      },
+      "contrasts": {
+        "diverse-native": {
+          "delta": 0.01171875,
+          "ci95": [
+            -0.02734375,
+            0.0625
+          ],
+          "nonzero_games": 8,
+          "resamples": 5000
+        },
+        "kills.diverse-native": {
+          "delta": 0.0078125,
+          "ci95": [
+            -0.0078125,
+            0.02734375
+          ],
+          "nonzero_games": 3,
+          "resamples": 5000
+        },
+        "native-raw": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "nonzero_games": 0,
+          "resamples": 5000
+        },
+        "kills.native-raw": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "nonzero_games": 0,
+          "resamples": 5000
+        },
+        "native-uniform": {
+          "delta": 0.0,
+          "ci95": [
+            -0.021484375,
+            0.0146484375
+          ],
+          "nonzero_games": 6,
+          "resamples": 5000
+        },
+        "native.crossfit-raw": {
+          "delta": 0.01171875,
+          "ci95": [
+            0.0,
+            0.03515625
+          ],
+          "nonzero_games": 1,
+          "resamples": 5000
+        },
+        "diverse-raw": {
+          "delta": 0.01171875,
+          "ci95": [
+            -0.02734375,
+            0.0625
+          ],
+          "nonzero_games": 8,
+          "resamples": 5000
+        },
+        "kills.diverse-raw": {
+          "delta": 0.0078125,
+          "ci95": [
+            -0.0078125,
+            0.02734375
+          ],
+          "nonzero_games": 3,
+          "resamples": 5000
+        },
+        "diverse-uniform": {
+          "delta": 0.0478515625,
+          "ci95": [
+            0.0068359375,
+            0.09765625
+          ],
+          "nonzero_games": 18,
+          "resamples": 5000
+        },
+        "diverse.crossfit-raw": {
+          "delta": 0.03515625,
+          "ci95": [
+            0.0,
+            0.078125
+          ],
+          "nonzero_games": 3,
+          "resamples": 5000
+        }
+      }
+    },
+    "cast": {
+      "games": 32,
+      "counts": {
+        "roots": 120,
+        "streams": 240,
+        "post": 22,
+        "no_baseline": 0,
+        "raw_cast": 120,
+        "distinct_selected": 77,
+        "distinct_menu": 120,
+        "ranking_terminal": 8,
+        "raw.changed": 0,
+        "raw.changed_slot_bits": 0,
+        "raw.requests_slot": 120,
+        "raw.ongoing": 196,
+        "raw.kills": 14,
+        "raw.deaths": 30,
+        "raw.net": -9,
+        "native.changed": 97,
+        "native.changed_slot_bits": 59,
+        "native.requests_slot": 63,
+        "native.ongoing": 193,
+        "native.kills": 15,
+        "native.deaths": 31,
+        "native.net": -8,
+        "diverse.changed": 86,
+        "diverse.changed_slot_bits": 85,
+        "diverse.requests_slot": 89,
+        "diverse.ongoing": 204,
+        "diverse.kills": 15,
+        "diverse.deaths": 22,
+        "diverse.net": 0,
+        "native.uniform_net": -11.25,
+        "native.best_hindsight_net": 7,
+        "native.can_beat_raw": 11,
+        "native.beats_raw": 5,
+        "native.worse_than_raw": 5,
+        "native.crossfit_net": 0,
+        "diverse.uniform_net": -10.0,
+        "diverse.best_hindsight_net": 17,
+        "diverse.can_beat_raw": 15,
+        "diverse.beats_raw": 10,
+        "diverse.worse_than_raw": 6,
+        "diverse.crossfit_net": 7,
+        "diverse-native.better": 9,
+        "diverse-native.worse": 3,
+        "native-raw.better": 8,
+        "native-raw.worse": 7,
+        "diverse-raw.better": 16,
+        "diverse-raw.worse": 9,
+        "raw.win": 14,
+        "native.win": 16,
+        "diverse.win": 15,
+        "raw.loss": 23,
+        "native.loss": 24,
+        "diverse.loss": 15,
+        "raw.draw": 7,
+        "native.draw": 7,
+        "diverse.draw": 6
+      },
+      "contrasts": {
+        "diverse-native": {
+          "delta": 0.03333333333333333,
+          "ci95": [
+            0.008064516129032258,
+            0.06837606837606838
+          ],
+          "nonzero_games": 5,
+          "resamples": 5000
+        },
+        "kills.diverse-native": {
+          "delta": 0.0,
+          "ci95": [
+            -0.012295081967213115,
+            0.012605042016806723
+          ],
+          "nonzero_games": 2,
+          "resamples": 5000
+        },
+        "native-raw": {
+          "delta": 0.004166666666666667,
+          "ci95": [
+            -0.03225806451612903,
+            0.043478260869565216
+          ],
+          "nonzero_games": 9,
+          "resamples": 5000
+        },
+        "kills.native-raw": {
+          "delta": 0.004166666666666667,
+          "ci95": [
+            0.0,
+            0.01293103448275862
+          ],
+          "nonzero_games": 1,
+          "resamples": 5000
+        },
+        "native-uniform": {
+          "delta": 0.013541666666666667,
+          "ci95": [
+            -0.01616620234090272,
+            0.04701161202185788
+          ],
+          "nonzero_games": 17,
+          "resamples": 5000
+        },
+        "native.crossfit-raw": {
+          "delta": 0.0375,
+          "ci95": [
+            0.008064516129032258,
+            0.0782608695652174
+          ],
+          "nonzero_games": 4,
+          "resamples": 5000
+        },
+        "diverse-raw": {
+          "delta": 0.0375,
+          "ci95": [
+            -0.012195121951219513,
+            0.09047721674876845
+          ],
+          "nonzero_games": 12,
+          "resamples": 5000
+        },
+        "kills.diverse-raw": {
+          "delta": 0.004166666666666667,
+          "ci95": [
+            -0.008547008547008548,
+            0.01834862385321101
+          ],
+          "nonzero_games": 3,
+          "resamples": 5000
+        },
+        "diverse-uniform": {
+          "delta": 0.041666666666666664,
+          "ci95": [
+            0.008695652173913044,
+            0.07609027041357366
+          ],
+          "nonzero_games": 22,
+          "resamples": 5000
+        },
+        "diverse.crossfit-raw": {
+          "delta": 0.06666666666666667,
+          "ci95": [
+            0.019681194635826772,
+            0.12612612612612611
+          ],
+          "nonzero_games": 8,
+          "resamples": 5000
+        }
+      }
+    },
+    "loser_nonterminal": {
+      "games": 28,
+      "counts": {
+        "roots": 78,
+        "streams": 156,
+        "post": 34,
+        "no_baseline": 0,
+        "raw_cast": 3,
+        "distinct_selected": 66,
+        "distinct_menu": 78,
+        "ranking_terminal": 0,
+        "raw.changed": 0,
+        "raw.changed_slot_bits": 0,
+        "raw.requests_slot": 18,
+        "raw.loss": 97,
+        "raw.kills": 4,
+        "raw.deaths": 104,
+        "raw.net": -95,
+        "raw.ongoing": 55,
+        "native.changed": 62,
+        "native.changed_slot_bits": 9,
+        "native.requests_slot": 13,
+        "native.loss": 90,
+        "native.kills": 3,
+        "native.deaths": 96,
+        "native.net": -88,
+        "diverse.changed": 53,
+        "diverse.changed_slot_bits": 53,
+        "diverse.requests_slot": 58,
+        "diverse.loss": 80,
+        "diverse.kills": 8,
+        "diverse.deaths": 84,
+        "diverse.net": -72,
+        "diverse.ongoing": 66,
+        "native.uniform_net": -90.75,
+        "native.best_hindsight_net": -74,
+        "native.can_beat_raw": 14,
+        "native.beats_raw": 7,
+        "native.worse_than_raw": 2,
+        "native.crossfit_net": -85,
+        "diverse.uniform_net": -84.0,
+        "diverse.best_hindsight_net": -40,
+        "diverse.can_beat_raw": 32,
+        "diverse.beats_raw": 17,
+        "diverse.worse_than_raw": 4,
+        "diverse.crossfit_net": -61,
+        "diverse-native.better": 20,
+        "diverse-native.worse": 7,
+        "native-raw.better": 9,
+        "native-raw.worse": 2,
+        "diverse-raw.better": 25,
+        "diverse-raw.worse": 5,
+        "native.ongoing": 62,
+        "diverse.draw": 2,
+        "diverse.win": 8,
+        "raw.win": 2,
+        "native.win": 2,
+        "raw.draw": 2,
+        "native.draw": 2
+      },
+      "contrasts": {
+        "diverse-native": {
+          "delta": 0.10256410256410256,
+          "ci95": [
+            0.0,
+            0.2039543180133431
+          ],
+          "nonzero_games": 14,
+          "resamples": 5000
+        },
+        "kills.diverse-native": {
+          "delta": 0.03205128205128205,
+          "ci95": [
+            0.0,
+            0.07247801660967249
+          ],
+          "nonzero_games": 3,
+          "resamples": 5000
+        },
+        "native-raw": {
+          "delta": 0.04487179487179487,
+          "ci95": [
+            0.0,
+            0.09259259259259259
+          ],
+          "nonzero_games": 9,
+          "resamples": 5000
+        },
+        "kills.native-raw": {
+          "delta": -0.00641025641025641,
+          "ci95": [
+            -0.02054794520547945,
+            0.0
+          ],
+          "nonzero_games": 1,
+          "resamples": 5000
+        },
+        "native-uniform": {
+          "delta": 0.017628205128205128,
+          "ci95": [
+            -0.022731274007682458,
+            0.061123826291079625
+          ],
+          "nonzero_games": 14,
+          "resamples": 5000
+        },
+        "native.crossfit-raw": {
+          "delta": 0.0641025641025641,
+          "ci95": [
+            0.01109649122807018,
+            0.13187003968253966
+          ],
+          "nonzero_games": 7,
+          "resamples": 5000
+        },
+        "diverse-raw": {
+          "delta": 0.14743589743589744,
+          "ci95": [
+            0.0472972972972973,
+            0.24712805114296782
+          ],
+          "nonzero_games": 17,
+          "resamples": 5000
+        },
+        "kills.diverse-raw": {
+          "delta": 0.02564102564102564,
+          "ci95": [
+            -0.007692307692307693,
+            0.0687553879310344
+          ],
+          "nonzero_games": 4,
+          "resamples": 5000
+        },
+        "diverse-uniform": {
+          "delta": 0.07692307692307693,
+          "ci95": [
+            0.0016020569620253165,
+            0.15476359577922075
+          ],
+          "nonzero_games": 23,
+          "resamples": 5000
+        },
+        "diverse.crossfit-raw": {
+          "delta": 0.21794871794871795,
+          "ci95": [
+            0.11109307359307359,
+            0.3310832748332748
+          ],
+          "nonzero_games": 15,
+          "resamples": 5000
+        }
+      }
+    },
+    "loser_pre": {
+      "games": 17,
+      "counts": {
+        "roots": 85,
+        "streams": 170,
+        "post": 0,
+        "no_baseline": 0,
+        "raw_cast": 3,
+        "distinct_selected": 65,
+        "distinct_menu": 85,
+        "ranking_terminal": 41,
+        "raw.changed": 0,
+        "raw.changed_slot_bits": 0,
+        "raw.requests_slot": 15,
+        "raw.ongoing": 50,
+        "raw.kills": 7,
+        "raw.deaths": 117,
+        "raw.net": -109,
+        "native.changed": 48,
+        "native.changed_slot_bits": 4,
+        "native.requests_slot": 13,
+        "native.ongoing": 52,
+        "native.kills": 6,
+        "native.deaths": 114,
+        "native.net": -107,
+        "diverse.changed": 50,
+        "diverse.changed_slot_bits": 50,
+        "diverse.requests_slot": 60,
+        "diverse.ongoing": 62,
+        "diverse.kills": 15,
+        "diverse.deaths": 94,
+        "diverse.net": -77,
+        "native.uniform_net": -107.75,
+        "native.best_hindsight_net": -99,
+        "native.can_beat_raw": 8,
+        "native.beats_raw": 3,
+        "native.worse_than_raw": 1,
+        "native.crossfit_net": -107,
+        "diverse.uniform_net": -99.75,
+        "diverse.best_hindsight_net": -50,
+        "diverse.can_beat_raw": 32,
+        "diverse.beats_raw": 19,
+        "diverse.worse_than_raw": 4,
+        "diverse.crossfit_net": -70,
+        "diverse-native.better": 29,
+        "diverse-native.worse": 6,
+        "native-raw.better": 3,
+        "native-raw.worse": 1,
+        "diverse-raw.better": 30,
+        "diverse-raw.worse": 5,
+        "raw.loss": 113,
+        "native.loss": 111,
+        "diverse.loss": 91,
+        "diverse.draw": 3,
+        "diverse.win": 14,
+        "raw.win": 4,
+        "native.win": 4,
+        "raw.draw": 3,
+        "native.draw": 3
+      },
+      "contrasts": {
+        "diverse-native": {
+          "delta": 0.17647058823529413,
+          "ci95": [
+            0.05,
+            0.3
+          ],
+          "nonzero_games": 12,
+          "resamples": 5000
+        },
+        "kills.diverse-native": {
+          "delta": 0.052941176470588235,
+          "ci95": [
+            0.007142857142857143,
+            0.11178308823529386
+          ],
+          "nonzero_games": 4,
+          "resamples": 5000
+        },
+        "native-raw": {
+          "delta": 0.011764705882352941,
+          "ci95": [
+            -0.011111111111111112,
+            0.03333333333333333
+          ],
+          "nonzero_games": 4,
+          "resamples": 5000
+        },
+        "kills.native-raw": {
+          "delta": -0.0058823529411764705,
+          "ci95": [
+            -0.01875,
+            0.0
+          ],
+          "nonzero_games": 1,
+          "resamples": 5000
+        },
+        "native-uniform": {
+          "delta": 0.004411764705882353,
+          "ci95": [
+            -0.0175,
+            0.025
+          ],
+          "nonzero_games": 8,
+          "resamples": 5000
+        },
+        "native.crossfit-raw": {
+          "delta": 0.011764705882352941,
+          "ci95": [
+            -0.013333333333333334,
+            0.042105263157894736
+          ],
+          "nonzero_games": 3,
+          "resamples": 5000
+        },
+        "diverse-raw": {
+          "delta": 0.18823529411764706,
+          "ci95": [
+            0.06842105263157895,
+            0.30714285714285716
+          ],
+          "nonzero_games": 13,
+          "resamples": 5000
+        },
+        "kills.diverse-raw": {
+          "delta": 0.047058823529411764,
+          "ci95": [
+            0.00625,
+            0.10526315789473684
+          ],
+          "nonzero_games": 4,
+          "resamples": 5000
+        },
+        "diverse-uniform": {
+          "delta": 0.1338235294117647,
+          "ci95": [
+            0.04218544407894737,
+            0.23970588235294119
+          ],
+          "nonzero_games": 16,
+          "resamples": 5000
+        },
+        "diverse.crossfit-raw": {
+          "delta": 0.22941176470588234,
+          "ci95": [
+            0.12142857142857143,
+            0.33847222222222206
+          ],
+          "nonzero_games": 13,
+          "resamples": 5000
+        }
+      }
+    },
+    "loser_post": {
+      "games": 12,
+      "counts": {
+        "roots": 60,
+        "streams": 120,
+        "post": 60,
+        "no_baseline": 0,
+        "raw_cast": 1,
+        "distinct_selected": 28,
+        "distinct_menu": 60,
+        "ranking_terminal": 26,
+        "raw.changed": 0,
+        "raw.changed_slot_bits": 0,
+        "raw.requests_slot": 30,
+        "raw.loss": 108,
+        "raw.kills": 0,
+        "raw.deaths": 112,
+        "raw.net": -108,
+        "raw.ongoing": 12,
+        "native.changed": 26,
+        "native.changed_slot_bits": 9,
+        "native.requests_slot": 25,
+        "native.loss": 103,
+        "native.kills": 0,
+        "native.deaths": 107,
+        "native.net": -103,
+        "diverse.changed": 27,
+        "diverse.changed_slot_bits": 27,
+        "diverse.requests_slot": 44,
+        "diverse.loss": 99,
+        "diverse.kills": 0,
+        "diverse.deaths": 101,
+        "diverse.net": -99,
+        "diverse.ongoing": 21,
+        "native.uniform_net": -106.0,
+        "native.best_hindsight_net": -97,
+        "native.can_beat_raw": 6,
+        "native.beats_raw": 4,
+        "native.worse_than_raw": 1,
+        "native.crossfit_net": -100,
+        "diverse.uniform_net": -101.25,
+        "diverse.best_hindsight_net": -87,
+        "diverse.can_beat_raw": 12,
+        "diverse.beats_raw": 6,
+        "diverse.worse_than_raw": 1,
+        "diverse.crossfit_net": -92,
+        "diverse-native.better": 6,
+        "diverse-native.worse": 2,
+        "native-raw.better": 6,
+        "native-raw.worse": 1,
+        "diverse-raw.better": 10,
+        "diverse-raw.worse": 1,
+        "native.ongoing": 17
+      },
+      "contrasts": {
+        "diverse-native": {
+          "delta": 0.03333333333333333,
+          "ci95": [
+            -0.0125,
+            0.09090909090909091
+          ],
+          "nonzero_games": 4,
+          "resamples": 5000
+        },
+        "kills.diverse-native": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "nonzero_games": 0,
+          "resamples": 5000
+        },
+        "native-raw": {
+          "delta": 0.041666666666666664,
+          "ci95": [
+            -0.007708333333333328,
+            0.09333333333333334
+          ],
+          "nonzero_games": 5,
+          "resamples": 5000
+        },
+        "kills.native-raw": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "nonzero_games": 0,
+          "resamples": 5000
+        },
+        "native-uniform": {
+          "delta": 0.025,
+          "ci95": [
+            -0.022062908496732026,
+            0.075
+          ],
+          "nonzero_games": 6,
+          "resamples": 5000
+        },
+        "native.crossfit-raw": {
+          "delta": 0.06666666666666667,
+          "ci95": [
+            0.01,
+            0.14166666666666666
+          ],
+          "nonzero_games": 4,
+          "resamples": 5000
+        },
+        "diverse-raw": {
+          "delta": 0.075,
+          "ci95": [
+            0.008333333333333333,
+            0.15627232142857111
+          ],
+          "nonzero_games": 6,
+          "resamples": 5000
+        },
+        "kills.diverse-raw": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "nonzero_games": 0,
+          "resamples": 5000
+        },
+        "diverse-uniform": {
+          "delta": 0.01875,
+          "ci95": [
+            -0.028846153846153848,
+            0.07292067307692303
+          ],
+          "nonzero_games": 8,
+          "resamples": 5000
+        },
+        "diverse.crossfit-raw": {
+          "delta": 0.13333333333333333,
+          "ci95": [
+            0.025,
+            0.26153846153846155
+          ],
+          "nonzero_games": 4,
+          "resamples": 5000
+        }
+      }
+    }
+  }
+}
