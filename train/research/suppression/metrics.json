@@ -1,0 +1,391 @@
+{
+  "jsonl_sha256": "36769f71f4de9f08f95fc7e89842a49d9aacdffc8bf724c4b5293c027f5c9677",
+  "all": {
+    "arms": {
+      "raw": {
+        "games": 248,
+        "roles": 496,
+        "score": 0.5,
+        "wld_roles": [
+          237,
+          237,
+          22
+        ],
+        "cutoff_draw_score": 0.5,
+        "cutoff": 117,
+        "timeout": 3,
+        "mean_ticks": 4650.2862903225805,
+        "median_ticks": 4737.5,
+        "overflow": 5692,
+        "blocked": 0,
+        "changed_histories": 0,
+        "slot_activations": [
+          1815,
+          2102,
+          1642
+        ],
+        "deaths": [
+          126,
+          119,
+          17,
+          0
+        ]
+      },
+      "off": {
+        "games": 496,
+        "roles": 496,
+        "score": 0.07358870967741936,
+        "wld_roles": [
+          35,
+          458,
+          3
+        ],
+        "cutoff_draw_score": 0.3024193548387097,
+        "cutoff": 258,
+        "timeout": 0,
+        "mean_ticks": 4787.0262096774195,
+        "median_ticks": 7100.0,
+        "overflow": 1356,
+        "blocked": 137374,
+        "changed_histories": 491,
+        "slot_activations": [
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          329,
+          138,
+          0,
+          2
+        ]
+      },
+      "wait": {
+        "games": 496,
+        "roles": 496,
+        "score": 0.28830645161290325,
+        "wld_roles": [
+          133,
+          343,
+          20
+        ],
+        "cutoff_draw_score": 0.3024193548387097,
+        "cutoff": 258,
+        "timeout": 6,
+        "mean_ticks": 5041.219758064516,
+        "median_ticks": 7095.5,
+        "overflow": 4222,
+        "blocked": 129925,
+        "changed_histories": 450,
+        "slot_activations": [
+          373,
+          380,
+          311
+        ],
+        "deaths": [
+          220,
+          140,
+          4,
+          2
+        ]
+      }
+    },
+    "effects": {
+      "off_minus_raw": {
+        "delta": -0.4264112903225806,
+        "ci95": [
+          -0.4485887096774194,
+          -0.4022177419354839
+        ],
+        "maps_neg_zero_pos": [
+          119,
+          5,
+          0
+        ]
+      },
+      "wait_minus_raw": {
+        "delta": -0.21169354838709678,
+        "ci95": [
+          -0.24899193548387097,
+          -0.17137096774193547
+        ],
+        "maps_neg_zero_pos": [
+          86,
+          28,
+          10
+        ]
+      },
+      "wait_minus_off": {
+        "delta": 0.21471774193548387,
+        "ci95": [
+          0.1774193548387097,
+          0.2540322580645161
+        ],
+        "maps_neg_zero_pos": [
+          2,
+          44,
+          78
+        ]
+      }
+    }
+  },
+  "any3": {
+    "arms": {
+      "raw": {
+        "games": 124,
+        "roles": 248,
+        "score": 0.5,
+        "wld_roles": [
+          122,
+          122,
+          4
+        ],
+        "cutoff_draw_score": 0.5,
+        "cutoff": 49,
+        "timeout": 0,
+        "mean_ticks": 4058.0241935483873,
+        "median_ticks": 2637.5,
+        "overflow": 1304,
+        "blocked": 0,
+        "changed_histories": 0,
+        "slot_activations": [
+          947,
+          959,
+          820
+        ],
+        "deaths": [
+          69,
+          61,
+          5,
+          0
+        ]
+      },
+      "off": {
+        "games": 248,
+        "roles": 248,
+        "score": 0.10887096774193548,
+        "wld_roles": [
+          26,
+          220,
+          2
+        ],
+        "cutoff_draw_score": 0.2963709677419355,
+        "cutoff": 122,
+        "timeout": 0,
+        "mean_ticks": 4648.806451612903,
+        "median_ticks": 6769.0,
+        "overflow": 1236,
+        "blocked": 83878,
+        "changed_histories": 244,
+        "slot_activations": [
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          172,
+          57,
+          0,
+          1
+        ]
+      },
+      "wait": {
+        "games": 248,
+        "roles": 248,
+        "score": 0.3004032258064516,
+        "wld_roles": [
+          73,
+          172,
+          3
+        ],
+        "cutoff_draw_score": 0.2963709677419355,
+        "cutoff": 122,
+        "timeout": 0,
+        "mean_ticks": 4715.116935483871,
+        "median_ticks": 6769.0,
+        "overflow": 1304,
+        "blocked": 80670,
+        "changed_histories": 229,
+        "slot_activations": [
+          157,
+          146,
+          109
+        ],
+        "deaths": [
+          122,
+          60,
+          1,
+          1
+        ]
+      }
+    },
+    "effects": {
+      "off_minus_raw": {
+        "delta": -0.3911290322580645,
+        "ci95": [
+          -0.42943548387096775,
+          -0.35080645161290325
+        ],
+        "maps_neg_zero_pos": [
+          100,
+          22,
+          2
+        ]
+      },
+      "wait_minus_raw": {
+        "delta": -0.19959677419354838,
+        "ci95": [
+          -0.24601814516129028,
+          -0.15120967741935484
+        ],
+        "maps_neg_zero_pos": [
+          54,
+          66,
+          4
+        ]
+      },
+      "wait_minus_off": {
+        "delta": 0.19153225806451613,
+        "ci95": [
+          0.14112903225806453,
+          0.24193548387096775
+        ],
+        "maps_neg_zero_pos": [
+          3,
+          73,
+          48
+        ]
+      }
+    }
+  },
+  "mirror": {
+    "arms": {
+      "raw": {
+        "games": 124,
+        "roles": 248,
+        "score": 0.5,
+        "wld_roles": [
+          115,
+          115,
+          18
+        ],
+        "cutoff_draw_score": 0.5,
+        "cutoff": 68,
+        "timeout": 3,
+        "mean_ticks": 5242.548387096775,
+        "median_ticks": 7243.5,
+        "overflow": 4388,
+        "blocked": 0,
+        "changed_histories": 0,
+        "slot_activations": [
+          868,
+          1143,
+          822
+        ],
+        "deaths": [
+          57,
+          58,
+          12,
+          0
+        ]
+      },
+      "off": {
+        "games": 248,
+        "roles": 248,
+        "score": 0.038306451612903226,
+        "wld_roles": [
+          9,
+          238,
+          1
+        ],
+        "cutoff_draw_score": 0.3084677419354839,
+        "cutoff": 136,
+        "timeout": 0,
+        "mean_ticks": 4925.245967741936,
+        "median_ticks": 7122.5,
+        "overflow": 120,
+        "blocked": 53496,
+        "changed_histories": 247,
+        "slot_activations": [
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          157,
+          81,
+          0,
+          1
+        ]
+      },
+      "wait": {
+        "games": 248,
+        "roles": 248,
+        "score": 0.2762096774193548,
+        "wld_roles": [
+          60,
+          171,
+          17
+        ],
+        "cutoff_draw_score": 0.3084677419354839,
+        "cutoff": 136,
+        "timeout": 6,
+        "mean_ticks": 5367.322580645161,
+        "median_ticks": 7249.0,
+        "overflow": 2918,
+        "blocked": 49255,
+        "changed_histories": 221,
+        "slot_activations": [
+          216,
+          234,
+          202
+        ],
+        "deaths": [
+          98,
+          80,
+          3,
+          1
+        ]
+      }
+    },
+    "effects": {
+      "off_minus_raw": {
+        "delta": -0.46169354838709675,
+        "ci95": [
+          -0.4879032258064516,
+          -0.4314516129032258
+        ],
+        "maps_neg_zero_pos": [
+          117,
+          5,
+          2
+        ]
+      },
+      "wait_minus_raw": {
+        "delta": -0.22379032258064516,
+        "ci95": [
+          -0.2782258064516129,
+          -0.16532258064516128
+        ],
+        "maps_neg_zero_pos": [
+          68,
+          44,
+          12
+        ]
+      },
+      "wait_minus_off": {
+        "delta": 0.23790322580645162,
+        "ci95": [
+          0.18548387096774194,
+          0.29435483870967744
+        ],
+        "maps_neg_zero_pos": [
+          0,
+          73,
+          51
+        ]
+      }
+    }
+  },
+  "primary": "material deficit"
+}
