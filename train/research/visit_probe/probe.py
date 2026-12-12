@@ -412,6 +412,26 @@ def frames_evidence(tmp, session, row, record):
                 **{key: ledger[key] for key in ('Frames', 'ZeroTickFrames', 'MultiTickFrames', 'MultiDecisionFrames')})
 
 
+def check_journal(row, raw):
+    """Check the fixed-policy projection even when batch mode precludes a live frame verdict."""
+    copied = ('seed agent seat_request duel_seat duel_match base_seed ability_spawns observed_sudden_death '
+              'game_ended hitstop_clock timing shadow shadow_compared shadow_report search kit_choice '
+              'agent_index agent_player bots agents winner_team allied players warmup_ticks level_ticks '
+              'decisions stocks game_mode source_hash catalog_hash failed round time').split()
+    expected = {key: raw[key] for key in copied}
+    human, = (i for i, player in enumerate(raw['players']) if not player['agent'])
+    agent, = (player for player in raw['players'] if player['agent'])
+    player = raw['players'][human]
+    expected.update(a='human', b=raw['agent_id'], side=human, ticks=raw['episode_ticks'], map=raw['level'],
+                    agent_kit=raw['kit'], replay_source=raw['replay'], human_keyboard=[player['keyboard']],
+                    human_abilities=[player['abilities']], agent_abilities=agent['abilities'], roster=None,
+                    outcome='draw' if raw['draw'] or raw['winner'] is None else ('a' if raw['human_won'] else 'b'))
+    for key in ('bot', 'bot_kind', 'bot_rating'):
+        expected[key] = raw.get(key)
+    for key, value in expected.items():
+        require(key in row and rec.same(row[key], value), f'journal mismatch: {key}')
+
+
 def verify_leg(tmp, plan, leg):
     """One leg to the legacy smoke's standard, by its own verify, then the shared archive and the frame stream."""
     seat, session, d, out = leg['bot_seat'], session_of(plan, leg), leg_dir(tmp, leg), tmp / 'archive'
@@ -419,6 +439,7 @@ def verify_leg(tmp, plan, leg):
     with adapted(leg['seed']):
         checked = smoke.verify(tmp, seat)  # record, production verdict, log, every packet, latch, q32 replay
     g, = [json.loads(line) for line in (d / 'results.raw.jsonl').read_text().splitlines() if line.strip()]
+    check_journal(row, g)
     hashes = {key: smoke.sha256(path) for key, path in dict(plan_paths(tmp), model=d / 'policy.bin',
                                                            sidecar=d / 'policy.bin.json').items()}
     require(hashes == plan['files'], 'staged inputs differ from the plan')

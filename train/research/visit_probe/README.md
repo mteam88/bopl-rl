@@ -29,7 +29,7 @@ The plan is `visit_audit/1`, purpose `development`, one pair on map 0, stocks 0,
 
 ### What a pass consists of
 
-1. **Each leg to the legacy smoke's standard**, by its own unmodified `verify`: bridge record, production's seat / kit / fixed-policy verdict, log, every shim packet on the replay wire, the hold latch, q32 replay endpoint (including winner flags for integrity, not scoring). Both player exits and archive steps must succeed. Only then is `legs.closed` created exclusively, binding the start marker, plan and two sessions. Rechecking cannot rehabilitate an incomplete launch, even if the player crashed after writing a clean journal. This is a local process receipt, not a signature.
+1. **Each leg to the legacy smoke's standard**, by its own unmodified `verify`: bridge record, production's seat / kit / fixed-policy verdict, log, every shim packet on the replay wire, the hold latch, q32 replay endpoint (including winner flags for integrity, not scoring). Independently compare the projected round fields in the shared journal to the original bridge result with JSON type equality, including the derived outcome and nested players. A batch refusal must not mask a journal error. Both player exits and archive steps must succeed. Only then is `legs.closed` created exclusively, binding the start marker, plan and two sessions. Rechecking cannot rehabilitate an incomplete launch, even if the player crashed after writing a clean journal. This is a local process receipt, not a signature.
 2. **Frames**: one `start` and one `frames` row, marked batch and capture; production's `verify_trace`, recomputed, objects with `batch, capture or focus` and nothing earlier, and the archived status says the same. Interval counts are reported; durations are not.
 3. **Reconciler signature, exact**: legs, pairs, attempts, summary and problems must equal the expected report field for field. Both sessions attributed by seed, one attempt each, nothing unaccounted. `reconciled: true` or exit 0 is a failure of this probe.
 4. **Plan controls**: 14 wrong plans (seats swapped, other map, either kit, device, rounds, stocks, seed, each of six file hashes) are reconciled against the genuine archive. Each must draw its own named refusal, so the checks that passed in step 3 are shown to be live on real records, not vacuous.
@@ -70,7 +70,7 @@ Repo root. Tests first; they start nothing.
 pin=(taskset -c 5 nice -n 19 env CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
      PYTHONDONTWRITEBYTECODE=1 native/artifacts/rl/venv/bin/python -B)
 d=train/research/visit_probe
-"${pin[@]}" -m unittest discover -s "$d" -v                 # 22 synthetic tests
+"${pin[@]}" -m unittest discover -s "$d" -v                 # 23 synthetic tests
 
 # Only after separate release. Use a fresh output directory; no retry after reservation.
 out=$(mktemp -d /tmp/visit-control-XXXXXXXX)
@@ -84,12 +84,13 @@ run=(systemd-run --user --wait --pipe --working-directory="$PWD" -p AllowedCPUs=
 
 The run directory (about 0.6 GiB) holds instrumented binaries. Never ship it; remove it after review.
 
-## Tested (22 tests, CPU, synthetic)
+## Tested (23 tests, CPU, synthetic)
 
 A stand-in player writes made-up bridge output; the **production archiver**, the legacy smoke's `verify` and `reconcile.py` then run unmodified on it. The pinned weights, sidecar and q32 are replaced by made-up bytes, and the replay decoder by a fake, so no checkpoint, capture, artifact or library is read.
 
 - **Clean pair**: verdict as frozen; 14 plan controls fire; one shared archive with unique session files and nothing raw left; each launch sees the pinned plan, the marker and production's freeze on disk first, a private offline command line, an exact environment with no inherited variable, and its own seed and session. Re-evaluation and the command line agree.
 - **21 single faults on the second leg**, each failing for its named reason: nine-tick clock, unforced seat, the legacy seed, another level, shadow desync, search in record or log, a packet not on the wire, an exception after spawning, quit before the frame closed, missing stream, bad decision phase, frames of another seed, live-flagged frames, forged stored frame flag, stamped before the plan, a second round start, a stray session, an edited archived log, raw results left behind, a dead player. First-leg faults too.
+- **11 journal-only faults** on leg two: missing decisions or null search, changed clock types, hashes, ticks, coupled shadow count, winners, keyboard type or outcome. Each fails with the offending column.
 - **No retry**: a dead launch stays on record and blocks a second attempt; a nonzero exit after closing a round cannot pass re-evaluation; an altered marker or exit receipt fails; a pause, low artifact headroom or a busy host stops between legs; an exhausted wall budget launches nothing.
 - **Plan**: accepted by the reconciler, frozen once and read-only; wrong, malformed or re-pinned rewritten plans refused; a staged file changed after the freeze launches nothing.
 - **Signature**: 11 single-field departures and every accepted-archive shape rejected. A live-flagged copy of the same layout reconciles and is rejected as not this proof. A plan control whose refusal is suppressed is caught.

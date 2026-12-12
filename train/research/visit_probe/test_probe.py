@@ -428,6 +428,31 @@ class Visit(Synthetic):
             self.assertEqual(probe.main(['legs', str(tmp / 'archive'), '--plan-sha256', pin]), 2)
         self.assertIn('not the pinned plan', err.getvalue())
 
+    def test_batch_refusal_does_not_mask_journal_drift(self):
+        tmp, pin, _, report = self.visit()
+        journal = tmp / 'archive/games.jsonl'
+        clean = journal.read_bytes()
+        for key, edit in (
+                ('decisions', lambda r: r.pop('decisions')),
+                ('search', lambda r: r.pop('search')),
+                ('game_mode', lambda r: r.update(game_mode=False)),
+                ('level_ticks', lambda r: r.update(level_ticks=float(r['level_ticks']))),
+                ('source_hash', lambda r: r.update(source_hash='wrong')),
+                ('catalog_hash', lambda r: r.update(catalog_hash='wrong')),
+                ('ticks', lambda r: r.update(ticks=r['ticks']+1)),
+                ('shadow_compared', lambda r: r.update(ticks=r['ticks']+1, shadow_compared=r['shadow_compared']+1)),
+                ('players', lambda r: [p.update(won_round=not p['won_round']) for p in r['players']]),
+                ('human_keyboard', lambda r: r.update(human_keyboard=[1])),
+                ('outcome', lambda r: r.update(outcome='draw'))):
+            with self.subTest(key=key):
+                rows = [json.loads(line) for line in clean.splitlines()]
+                edit(rows[1])
+                journal.write_text(''.join(json.dumps(row) + '\n' for row in rows))
+                with self.assertRaisesRegex(ValueError, 'journal mismatch: ' + key):
+                    probe.evaluate(tmp, pin)
+        journal.write_bytes(clean)
+        self.assertEqual(probe.evaluate(tmp, pin), report)
+
     def test_report_carries_no_outcome(self):
         def keys(x):
             if isinstance(x, dict):
