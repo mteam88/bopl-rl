@@ -1,0 +1,38 @@
+{
+  "libs": {
+    "libbopl_sim.so": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+    "libbopl_policy_eval.so": "18d233ee4ff3ea2e5bed1da497d9749190688db5c8791f82f9077b5dbd87e4a0"
+  },
+  "source_sha": "08a0103b642067ec649901059f5d809a834682614f0c7974617fd054c2f5763b",
+  "numpy": "2.4.6",
+  "cpu_s": 8.989502277,
+  "panels": {
+    "12401": {
+      "weights": "51622122e4b6bf7bfdbd7f8c2c77515c5a01b4ddeebb7958b6223a2f209689fe",
+      "sidecar": "b4330480f2d9913d517a518d5a9548c60340806a001aacfa800dbda4696c82b2",
+      "roots": 6,
+      "source_steps": 302,
+      "source_s": 0.2070805140000005,
+      "replayed_steps": 3624,
+      "reset_s": 0.201363492999999,
+      "restarts": 72,
+      "suffix_steps": 4608,
+      "suffix_s": 3.3020647080000005,
+      "exact_replays": 12
+    },
+    "12402": {
+      "weights": "835df424a28a69f30afa8c1b565bd82e07b0af21d7032c2f880b7426fe0c7bdf",
+      "sidecar": "618d9c4287be9211ab477abcd7453223e958c1fde301160bb94c580594d17549",
+      "roots": 6,
+      "source_steps": 379,
+      "source_s": 0.28437096800000017,
+      "replayed_steps": 4548,
+      "reset_s": 0.24454945199998956,
+      "restarts": 72,
+      "suffix_steps": 4608,
+      "suffix_s": 3.58887825800001,
+      "exact_replays": 12
+    }
+  }
+}
