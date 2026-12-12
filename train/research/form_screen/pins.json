@@ -1,0 +1,19 @@
+{
+  "eval/agent_shim.py": "91deaab5cf2d00e7048150aedb1723279b3a2ba3352c7e3aa30caaf39c83b835",
+  "eval/environment.py": "780509301e6ab9fc3567deef17be8717b64ba068071207f471ba5000bcf814b6",
+  "eval/layout.py": "c61213e859ff3b51b9dd37933d33b6db55e31f61ba08a47100f421d17b4d073d",
+  "eval/replay_data.py": "af4aeaf2e6b6df77b82f3b6e1137d077b6e7a9dddcdbde6cc9ede1710f640ece",
+  "native/artifacts/rl/libbopl_agent.so": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+  "native/artifacts/rl/libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+  "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+  "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+  "native/artifacts/rl/v5_h512_s2/run/checkpoints/policy-16418930688-ema.bin": "fdd5252efd8236cfce95f2d99437fb3175e8032a29a59cd5def0a028ec8f6c0a",
+  "native/artifacts/rl/v5_h512_s2/run/checkpoints/policy-16418930688-ema.bin.json": "e3c2785f6f63a539953ba172f07bf9f1a21009d9a3af577b1f4185133789f171",
+  "native/fixtures/movement.rep": "813fda56cec79199cb3930c12c081352c7f80d8f15483983d9ff8f1e7595e7eb",
+  "native/target-q32/release/libbopl_sim.so": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+  "native/tools/reference.py": "058f336a6c0c6be650abd330025e9a1b37dc547dccb3e4e9f4bd573a65befbb7",
+  "train/research/clock_residual/probe.py": "3434c971b6347b42906bb9fd7ce1d4d75d94a8279194ba63fa226a75247a3f53",
+  "train/research/form_screen/README.md": "118c329acaa73875f0e5be63ae4890e2829e97d2bde39a450572711bd1456d41",
+  "train/research/form_screen/screen.py": "e0b33153860c1b7781fd67b20039b85114ed43fc3e2656901054eadad09d07a4",
+  "train/research/mac_runtime/clock.py": "cd1cf121d7526e9b986a55e758df9faf3a9c606da2af762c03207102b080ad5f"
+}
