@@ -1,0 +1,61 @@
+{
+  "config": {
+    "action_repeat": null,
+    "learner_delay_ticks": 0,
+    "observation_delay_ticks": 0,
+    "renewable_hold": 1,
+    "single_slot_only": 1,
+    "warmup_ticks": null
+  },
+  "joystick_candidates": [
+    {
+      "name": "Keychron Keychron Link",
+      "readable": true,
+      "virtual_path": false
+    }
+  ],
+  "requested": {
+    "bot_seats": [
+      1,
+      2
+    ],
+    "frames": true,
+    "kit": "16,28,14",
+    "rl_map": 0,
+    "unity_level": 0
+  },
+  "scope": "static only; no loaded code, pilot, or physical input verified",
+  "sha256": {
+    "assembly": "a45fa61f4b6f04d63330d6a9b52c8b03b6a89692d5dc0aaf26d1d077d59ff1ca",
+    "game": "0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8",
+    "launcher": "70ccd311c83fc447bac25fee3f177e03da8fa4c0409c2cd06a47c0956f8aa508",
+    "library": "727761800e48e55bcf480b199d834aa9d85de54a8030c48c4e72458259e6cbf5",
+    "model": "51622122e4b6bf7bfdbd7f8c2c77515c5a01b4ddeebb7958b6223a2f209689fe",
+    "resources": "90845a7f84b9ab62ef997f498948ed851ed245f9a955418d0d3dfc838a1041de",
+    "shadow_library": null,
+    "sidecar": "b4330480f2d9913d517a518d5a9548c60340806a001aacfa800dbda4696c82b2"
+  },
+  "static_blockers": [
+    "missing shadow_library",
+    "assembly lacks bopl_agent_set_map",
+    "assembly lacks RlDuelSeats",
+    "assembly lacks BOPL_AGENT_SEAT",
+    "assembly lacks TryLaunchKit",
+    "assembly lacks PolicyClock",
+    "assembly lacks bopl_agent_observation_delay",
+    "assembly lacks RlFrameStream",
+    "assembly lacks BOPL_AGENT_FRAMES",
+    "assembly lacks ShadowBegin",
+    "launcher lacks --maps",
+    "launcher lacks --frames",
+    "launcher lacks --freeze-launch",
+    "launcher lacks --verify-launch",
+    "launcher lacks --shadow-library",
+    "shim lacks export bopl_agent_set_map",
+    "shim lacks export bopl_shadow_begin",
+    "shim lacks export bopl_shadow_check_bytes",
+    "shim lacks marker learner_delay_ticks",
+    "shim lacks marker single_slot_only",
+    "shim lacks marker renewable_hold"
+  ]
+}

@@ -1,0 +1,25 @@
+# B01 · Are the scratch learners closing the gap to 142B?
+
+Prospective, **after [H01](../horizon/PROTOCOL.md) closes and is audited**. No selection of a best arm, rung or seed. This diagnostic cannot override H01 or the [J01](../deshape/PROTOCOL.md) conditional rule. No extrapolating a learning curve from two points. A positive slope with a large remaining deficit is not parity; show both numbers before allocating more scratch compute.
+
+* A: all four H01 recipes × seeds 12631 and 12632 × EMA after 491,520,000 and 983,040,000 learner decisions (physical checkpoint 655,360,000 and 1,310,720,000). B: the same frozen 142B EMA throughout. D0 both seats, four-tick repeat, unit temperatures, FP32 without TF32, Rust training sim with form bodies on, ability spawns off, 240 neutral ticks, stocks 0. Not q32, a visibility test, human opponents or a general rating.
+* For each seed and map draw two matchups: `iid` = two independent triples with replacement from the 35 concrete abilities, `same` = two distinct orders of the same authored multiset (5–6 maps per multiset per seed). Play both seats with kits following policies, then exchange **ordered kits between policies** for both seats on a fresh world. These are reciprocal assignments, not four independent kit draws. Equal weights. 124 maps × 2 cells × 2 assignments × 2 seats × 16 actors = **15,872 games**.
+* `seed` in a compact row is the training block, not raw task seed. The eight batches of scenarios use bases 192000000 + 1000 × (4 × seed index + 2 × cell index + assignment). Task seed = base + shuffled pair index; world seed = first xorshift32 draw. Role sampler seeds = 13 × base + 1 and 17 × base + 2; 248 fixed slots. Pair scenarios across arms/rungs, not realized trajectories. Keep native flags 5 on direct/directlong only, 0 otherwise, writer 112 both seats.
+* Score wins 1, draws ½, losses 0. `gap` = score − .50 (positive favors scratch), `growth` = final − mid. Report all recipes, seeds, kit cells, seats, W/L/D, late and timeout counts. Rescore each leg at ≥6,960 ticks as a draw for sensitivity; this is a clock proxy. Keep all outcomes. Approximate simultaneous 95% intervals on 12 pooled contrasts (both gaps and growth × four recipes): average within each map first, including both training blocks; mean ± Φ⁻¹(1−.05/24) × sample SD / √124. Fixed catalogue maps may be related; these are scenario sensitivity intervals for these policies, not training uncertainty. The two training blocks have overlapping worker RNG streams and different evaluation draws. Differences between blocks mix training and scenario variation. Cells and individual blocks are descriptive. An interval crossing zero is inconclusive, not equivalence. No advancement gate or automatic launch.
+
+## Contract
+
+From the repo root, CPU only:
+
+```sh
+export CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+P=native/artifacts/rl/venv/bin/python D=train/research/scratch_bridge
+nice -n15 taskset -c 9 "$P" -B "$D/fixture.py"
+nice -n15 taskset -c 9 "$P" -B -m unittest discover -s "$D" -v
+```
+
+`fixture.fingerprint()` binds schedules including C tasks and expected actor paths, **not actual candidate weights**. A runner must first verify closed H01 logs, receipts and checkpoint generations, pin source, environment and all weight/sidecar hashes (B `fixture.BASE_ID`), check actual actor flags and D0, and preflight each pairing on separate seeds. For each `(name,label,a,b,kw)` from `fixture.batches()`, preserve the unique raw JSONL and its digest. Check returned delays, counts and receipts. Only after closure, feed `fixture.compact(label,row)` for every row of `fixture.validated(data,a,b,kw)` into `score.score(rows)` in one pass. Compact checks direct controls; task metadata alone cannot prove the actor flags. Tests synthesize outcomes and never read models or play games.
+
+## Runner
+
+`run.py check` on CPU freezes code, data, evaluator, historical actors and future paths only. Record the resulting `PIN` before H01 scores. Only after H01, Tch01 and D01 gate close and pass review, consider a one-shot GPU reservation. From the repo root as above, set `PYTHONNOUSERSITE=1 RAYON_NUM_THREADS=1 NVIDIA_TF32_OVERRIDE=0` and clear inherited BOPL overrides. Run `CUDA_VISIBLE_DEVICES=0 "$P" -B "$D/run.py" run --pin "$PIN"` in an isolated unit (16 GiB memory, 80 min wall). Requires exclusive GPU lock and idle device, 28 GiB disk, 1h evaluation budget and 10 min block alarms. Reconcile upstream receipts, all ten merged logs and both EMA generations (compare the final unrounded pool EMA to the checkpoint; only a sidecar checksum survives at midpoint); check all 16 CUDA pairings with bases 193000000 + 1000 × index before playing. Preserve partials, no automatic resume or retries. Only after `native/artifacts/rl/bridge01/summary.json`, verify on CPU via `"$P" -B "$D/run.py" verify --pin "$PIN"`. Review all estimates, including late sensitivity and seed heterogeneity. The log scan cannot rule out silent device failures.
