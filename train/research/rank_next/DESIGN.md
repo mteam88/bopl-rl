@@ -1,6 +1,6 @@
 # Does changing the menu win whole games? Proposed CPU screen, 2026-12-12
 
-**Not scored or preregistered.** Only run if a spare CPU is available after live parity work. The [pilot](../rank_retest/README.md) estimated +0.117 **net wins**, not +11.7 points of match win rate: at 290 retrospectively selected losing-seat endpoints, seven losses became wins but 25 became unresolved. Repeated search may merely defer death, waste cooldowns, or fail when the opponent isn't the ranker's own policy. Test the whole intervention from spawn to terminal, not only games where the condition fires.
+**Original proposal; superseded for execution by [PROTOCOL](PROTOCOL.md).** Only run if a spare CPU is available after live parity work. The [pilot](../rank_retest/README.md) estimated +0.117 **net wins**, not +11.7 points of match win rate: at 290 retrospectively selected losing-seat endpoints, seven losses became wins but 25 became unresolved. Repeated search may merely defer death, waste cooldowns, or fail when the opponent isn't the ranker's own policy. Test the whole intervention from spawn to terminal, not only games where the condition fires.
 
 ## Fixed contrast
 
