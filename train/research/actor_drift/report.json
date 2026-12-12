@@ -1,0 +1,353 @@
+{
+  "decisions": 4144,
+  "delay": 0,
+  "form_body": 0,
+  "learner_steps": 12288000,
+  "masked_button_decisions": 96,
+  "max_abs_error": {
+    "actor_row": 7.761917299831111e-05,
+    "aim_openers": 0.00016025800941577018,
+    "shim_parent_buttons_hold": 0.000213623046875
+  },
+  "metrics": {
+    "12201": {
+      "full": {
+        "button_argmax_flips": 116,
+        "button_kl": 0.07289531419511855,
+        "button_tv": 0.028954287069303412,
+        "conditional_aim_kl": 0.138002998551959,
+        "joint_tv": 0.12003897527380328,
+        "non_tap": 1.2289671094056846e-19
+      },
+      "head_only": {
+        "button_argmax_flips": 8,
+        "button_kl": 0.0003160190335501805,
+        "button_tv": 0.0023195552696067554,
+        "conditional_aim_kl": 0.0003829337277094367,
+        "joint_tv": 0.010115244606413155,
+        "non_tap": 1.6918019023162466e-19
+      },
+      "trunk_only": {
+        "button_argmax_flips": 110,
+        "button_kl": 0.06665970036236914,
+        "button_tv": 0.027766756241351567,
+        "conditional_aim_kl": 0.13711941366165187,
+        "joint_tv": 0.1176610003358707,
+        "non_tap": 1.269689705073374e-19
+      }
+    },
+    "12202": {
+      "full": {
+        "button_argmax_flips": 85,
+        "button_kl": 0.041290941725911814,
+        "button_tv": 0.021755062272107984,
+        "conditional_aim_kl": 0.0873613603571958,
+        "joint_tv": 0.10319668152016481,
+        "non_tap": 2.6260045294626325e-19
+      },
+      "head_only": {
+        "button_argmax_flips": 11,
+        "button_kl": 0.0003258649697737726,
+        "button_tv": 0.0023551043767324298,
+        "conditional_aim_kl": 0.00019609002108862857,
+        "joint_tv": 0.00699965092060492,
+        "non_tap": 1.8624070093962116e-19
+      },
+      "trunk_only": {
+        "button_argmax_flips": 79,
+        "button_kl": 0.037641161659360725,
+        "button_tv": 0.02048058845743575,
+        "conditional_aim_kl": 0.08630788536784571,
+        "joint_tv": 0.10076030358028082,
+        "non_tap": 2.4958224647082794e-19
+      }
+    }
+  },
+  "numpy": "2.4.6",
+  "parent_non_tap": 1.7539162433654883e-19,
+  "python": "3.11.15",
+  "repeat": 4,
+  "rounds": [
+    {
+      "button_tv": [
+        [
+          0.00962232,
+          0.00920914,
+          0.00085193
+        ],
+        [
+          0.01200609,
+          0.01079122,
+          0.00138676
+        ]
+      ],
+      "decisions": 100,
+      "round": 0
+    },
+    {
+      "button_tv": [
+        [
+          0.01852523,
+          0.01800087,
+          0.00144234
+        ],
+        [
+          0.01610239,
+          0.0151771,
+          0.00189599
+        ]
+      ],
+      "decisions": 560,
+      "round": 1
+    },
+    {
+      "button_tv": [
+        [
+          0.0218172,
+          0.02089489,
+          0.00205017
+        ],
+        [
+          0.02702526,
+          0.02539334,
+          0.00255173
+        ]
+      ],
+      "decisions": 683,
+      "round": 2
+    },
+    {
+      "button_tv": [
+        [
+          0.03434583,
+          0.0324742,
+          0.00196426
+        ],
+        [
+          0.02352874,
+          0.02092663,
+          0.00234537
+        ]
+      ],
+      "decisions": 260,
+      "round": 4
+    },
+    {
+      "button_tv": [
+        [
+          0.04208493,
+          0.04001498,
+          0.00334331
+        ],
+        [
+          0.027316,
+          0.02528878,
+          0.0034628
+        ]
+      ],
+      "decisions": 368,
+      "round": 5
+    },
+    {
+      "button_tv": [
+        [
+          0.05737805,
+          0.05497377,
+          0.00381427
+        ],
+        [
+          0.03612304,
+          0.03357835,
+          0.00365766
+        ]
+      ],
+      "decisions": 223,
+      "round": 6
+    },
+    {
+      "button_tv": [
+        [
+          0.02665867,
+          0.02587578,
+          0.00300251
+        ],
+        [
+          0.01824886,
+          0.01691257,
+          0.00261599
+        ]
+      ],
+      "decisions": 329,
+      "round": 7
+    },
+    {
+      "button_tv": [
+        [
+          0.01679169,
+          0.01534652,
+          0.00156689
+        ],
+        [
+          0.01010507,
+          0.00978308,
+          0.00107827
+        ]
+      ],
+      "decisions": 277,
+      "round": 8
+    },
+    {
+      "button_tv": [
+        [
+          0.05319981,
+          0.05064194,
+          0.00126995
+        ],
+        [
+          0.03415567,
+          0.03237027,
+          0.00145046
+        ]
+      ],
+      "decisions": 215,
+      "round": 9
+    },
+    {
+      "button_tv": [
+        [
+          0.04027225,
+          0.03962261,
+          0.00417112
+        ],
+        [
+          0.03154035,
+          0.03001734,
+          0.00357835
+        ]
+      ],
+      "decisions": 334,
+      "round": 10
+    },
+    {
+      "button_tv": [
+        [
+          0.03051615,
+          0.02945487,
+          0.00068768
+        ],
+        [
+          0.01357229,
+          0.01346002,
+          0.0015822
+        ]
+      ],
+      "decisions": 101,
+      "round": 11
+    },
+    {
+      "button_tv": [
+        [
+          0.02864005,
+          0.02768017,
+          0.00210662
+        ],
+        [
+          0.01079994,
+          0.0095343,
+          0.00141295
+        ]
+      ],
+      "decisions": 104,
+      "round": 12
+    },
+    {
+      "button_tv": [
+        [
+          0.02029927,
+          0.01900532,
+          0.00245501
+        ],
+        [
+          0.01111666,
+          0.01132423,
+          0.00188059
+        ]
+      ],
+      "decisions": 444,
+      "round": 13
+    },
+    {
+      "button_tv": [
+        [
+          0.02158986,
+          0.02182698,
+          0.00178646
+        ],
+        [
+          0.02151273,
+          0.02106786,
+          0.00211258
+        ]
+      ],
+      "decisions": 146,
+      "round": 15
+    }
+  ],
+  "seeds": [
+    12201,
+    12202
+  ],
+  "sha256": {
+    "eval/agent_shim.py": "91deaab5cf2d00e7048150aedb1723279b3a2ba3352c7e3aa30caaf39c83b835",
+    "eval/environment.py": "780509301e6ab9fc3567deef17be8717b64ba068071207f471ba5000bcf814b6",
+    "eval/evaluation_protocol.py": "d6421115136b9d206315fa89d154601a16746283c5e1cbd1027780d54e0ed4b7",
+    "eval/layout.py": "c61213e859ff3b51b9dd37933d33b6db55e31f61ba08a47100f421d17b4d073d",
+    "eval/map_catalogue.py": "2bf551f771bc17228f3891e317c6709f79b4b090502f52196fa87794c485ac9f",
+    "eval/map_set.py": "b1b1cd75471ae2a3e5881f03cf4bd0ba171998aea1551bdf99d7f16821f894db",
+    "eval/native_policy.py": "1d28422be25a8949eb883505d7995cb1dc6473727b3ef0f47de69b7b9990f953",
+    "eval/replay_data.py": "af4aeaf2e6b6df77b82f3b6e1137d077b6e7a9dddcdbde6cc9ede1710f640ece",
+    "eval/telemetry.py": "0ff8fccef18a25bbd67ca2226f9574423c3f86ee1dcb5c4d787cf2a58e30321d",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r0-1675.rep": "1e1f26a5543eda18bf2a529e93a4eba8db99faf437a380a65abede29474e34aa",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r1-1676.rep": "3e8290126e1db5ebe30ac22887354b94b4037eadfc5f1144b02ed014886066a7",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r10-1685.rep": "d819beae4d8f28d5d223facd13cd283a8c415ecbdc4fbfc12e4757d081aa6d63",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r11-1686.rep": "b2cb24a240be1559fddee9b7d2ab9514a52febc8a4b84e3b65b8f4e68d1f107c",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r12-1687.rep": "c9b876a2d7dbba2530705a9b6f083e616d1f6d5f538ec2c0a2a2271ada57fbaa",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r13-1688.rep": "34eba1c0fdf8e94163f9d2a35d79acf03d3aff907d8120e0c68d027215a4c4fe",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r15-1690.rep": "3670310a2b1ce2843b2a5b3c4384116bd4c28dd7c5f12377359fc921cd9720ed",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r2-1677.rep": "81c5678ff47b5b5a6fc21dd3e7a2d6d0d7dd0fe96b20dd384f3b979f8412f68c",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r4-1679.rep": "503e92c180869621e0a4b47cc27458847194b17dea5b320e740f3607a7bb0eec",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r5-1680.rep": "9a23d7274c272c41eb5f10ab036e12ca83513d07b0b45253ddcdc584b6913378",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r6-1681.rep": "d77913ca1aaeb9c0d0f260d03fad3d0d050f3ea7f7e644d92327424b1f817033",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r7-1682.rep": "716d731dfe14ac4dfc58b04b27c3c4cc5fcee370041a7eb6a9bc21f28587ef21",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r8-1683.rep": "701a997734c6326feb7b76f9bdba55fea39218cc6c1b329dade2cda3a3340dfb",
+    "native/artifacts/rl/human/20261211-204153/20261211-204153-r9-1684.rep": "5441c1720a14b7dee700823bcfd1153e8661cfa5ec9d1c946dd4f65289bd88ea",
+    "native/artifacts/rl/human/20261211-204153/games.jsonl": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+    "native/artifacts/rl/libbopl_agent.so": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+    "native/artifacts/rl/libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+    "native/artifacts/rl/menu00/x01.so": "fac43bf7487d92d36bd8d15397ed3198b1d5d1b30c9c7a14432e7c837040ce23",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-000000000.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-000000000.bin.json": "3872a0c5ad3a864e3ecfd62fb33c22f9375ec66b0e785119aeac71b8b58f9105",
+    "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-016384000.bin": "5017841f1e1e070c60b8a4915427831737c239552268a971263c16ae190ed7ce",
+    "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-016384000.bin.json": "e1cdfd19b260eafce41359d49336a60b58e2cf871536d4d31c1b1f703a898860",
+    "native/artifacts/rl/zero_ab/base0_12202/checkpoints/policy-000000000.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/zero_ab/base0_12202/checkpoints/policy-000000000.bin.json": "785bbeb580cf40b902799045e3ef719539aaca3f17dbdb958e1b1bd7d4650797",
+    "native/artifacts/rl/zero_ab/base0_12202/checkpoints/policy-016384000.bin": "10017cbd202e0fe5bdb199fa50fdbe07d703d78e9b91e893c1f5ebbceaeff96b",
+    "native/artifacts/rl/zero_ab/base0_12202/checkpoints/policy-016384000.bin.json": "1ee50d456fe46f463198ff070b5a0df5775db31a5240f6655d7c82be7f46ab22",
+    "native/fixtures/movement.rep": "813fda56cec79199cb3930c12c081352c7f80d8f15483983d9ff8f1e7595e7eb",
+    "native/target-q32/release/libbopl_sim.so": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "native/tools/reference.py": "058f336a6c0c6be650abd330025e9a1b37dc547dccb3e4e9f4bd573a65befbb7",
+    "train/bopl_aim.h": "979aff3204aef146042930f4c2000435396da6bdd5379e5fe25449947955919d",
+    "train/research/actor_drift/probe.py": "be9064555a81640cb131796d1cb85fafeba77486efbe38cfd1d1c35a1a1411c3",
+    "train/research/mac_runtime/clock.py": "cd1cf121d7526e9b986a55e758df9faf3a9c606da2af762c03207102b080ad5f",
+    "train/research/rank_transfer/proxy.c": "a785a498ff9266e7d6a90693363364710fcdb70202dd5691fb0670aa44aec859",
+    "train/research/rank_transfer/proxy.py": "c47b3f270f7a014ecf947f83ec99b4d3996920b4c0dfd58823762c9676405027"
+  },
+  "swaps": [
+    "full",
+    "trunk_only",
+    "head_only"
+  ],
+  "ticks": 16543,
+  "torch": "2.14.0+cu130"
+}

@@ -1,0 +1,2910 @@
+{
+  "receipt": {
+    "pin": "303e514eab18f866004ef17051f8a9dfff5e8ff784548b48cd9ad1baabcc84cb",
+    "sha256": "42cf8639a0a199d3cb6bce16ceadc5e68fde2d5539dca3ad317401cbc075d359",
+    "cpu": 934.581272343,
+    "lag_present": 47931,
+    "lag_crosschecked": 42200,
+    "decisions": 407472
+  },
+  "maps": 124,
+  "games": 496,
+  "empty_games": 74,
+  "sampled": 16181,
+  "eligible": 33964,
+  "seed": 81673999,
+  "draws": 10000,
+  "method": "Exploratory; paired whole-map percentile, pointwise 95%",
+  "terminal_h1": {
+    "all": {
+      "equal_game": {
+        "override": {
+          "mean": 0.002105410406090037,
+          "ci95": [
+            0.0005158615268679248,
+            0.004146960251497151
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0005751145199392468,
+          "ci95": [
+            3.150201612903226e-05,
+            0.001451812344142517
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0003190507222765287,
+          "ci95": [
+            0.0,
+            0.0008824807211903985
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.0007592283221047818,
+          "ci95": [
+            2.5485480915410977e-05,
+            0.0019067080638009621
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.0007567637546889166,
+          "ci95": [
+            5.3967162516088254e-05,
+            0.0018862553893265956
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.0003611360558238135,
+          "ci95": [
+            0.00015785294544664216,
+            0.0006233023908339268
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.00017205717818867034,
+          "ci95": [
+            2.72739492321959e-05,
+            0.0003818389368293545
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 5.888587916617595e-05,
+          "ci95": [
+            0.0,
+            0.00016342395959231877
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.00018989202082734876,
+          "ci95": [
+            1.7889079086908583e-05,
+            0.0004393442969017306
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.00022345379791463267,
+          "ci95": [
+            3.659642281958995e-05,
+            0.00049403854566502
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 22,
+        "roots": 11,
+        "games": 11,
+        "maps": 11,
+        "A_to_B": 11,
+        "B_to_A": 11,
+        "better": 8,
+        "worse": 0,
+        "tied": 14,
+        "signed_sum": 10
+      }
+    },
+    "generalist": {
+      "equal_game": {
+        "override": {
+          "mean": 0.0035881750977517107,
+          "ci95": [
+            0.00042957294721407624,
+            0.007651085578567936
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0007331378299120235,
+          "ci95": [
+            0.0,
+            0.00219941348973607
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0004887585532746823,
+          "ci95": [
+            0.0,
+            0.0014662756598240467
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.0009751322284570276,
+          "ci95": [
+            5.914329461032344e-06,
+            0.0028889031145794045
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.0009751322284570276,
+          "ci95": [
+            5.914329461032344e-06,
+            0.0028889031145794045
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.0004713854112328291,
+          "ci95": [
+            9.377987110469764e-05,
+            0.0009887648591893128
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0001738828029907842,
+          "ci95": [
+            0.0,
+            0.0006010864651070794
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0001159218686605228,
+          "ci95": [
+            0.0,
+            0.0004007243100713863
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.00022797907473154428,
+          "ci95": [
+            9.940035482313502e-07,
+            0.0007808856030503914
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.00022797907473154428,
+          "ci95": [
+            9.940035482313502e-07,
+            0.0007808856030503914
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 10,
+        "roots": 5,
+        "games": 5,
+        "maps": 5,
+        "A_to_B": 5,
+        "B_to_A": 5,
+        "better": 2,
+        "worse": 0,
+        "tied": 8,
+        "signed_sum": 4
+      }
+    },
+    "stress": {
+      "equal_game": {
+        "override": {
+          "mean": 0.0006226457144283626,
+          "ci95": [
+            0.0001382993936831899,
+            0.0012409621341865583
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0004170912099664701,
+          "ci95": [
+            0.0,
+            0.0010048917324257075
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.00014934289127837514,
+          "ci95": [
+            0.0,
+            0.00044802867383512545
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.0005433244157525359,
+          "ci95": [
+            1.0386109352111815e-06,
+            0.0013497211449723502
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.0005383952809208056,
+          "ci95": [
+            1.0386109352111815e-06,
+            0.0012953163287548442
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.0003046812394265871,
+          "ci95": [
+            8.553305095641725e-05,
+            0.0006150599858056775
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0001711223399519188,
+          "ci95": [
+            0.0,
+            0.0004143636374845613
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 2.9679755438815183e-05,
+          "ci95": [
+            0.0,
+            0.00010335082445322797
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.00017038898040325223,
+          "ci95": [
+            7.133812814391231e-07,
+            0.00044480187403366086
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.0002211365628532794,
+          "ci95": [
+            7.133812814391231e-07,
+            0.0005343074107074882
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 12,
+        "roots": 6,
+        "games": 6,
+        "maps": 6,
+        "A_to_B": 6,
+        "B_to_A": 6,
+        "better": 6,
+        "worse": 0,
+        "tied": 6,
+        "signed_sum": 6
+      }
+    }
+  },
+  "terminal_h3": {
+    "all": {
+      "equal_game": {
+        "override": {
+          "mean": 0.007707698616052305,
+          "ci95": [
+            0.004050376791430593,
+            0.012722305168723781
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.00577220165033186,
+          "ci95": [
+            0.002339017137824478,
+            0.010773189871594696
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0033523512823039735,
+          "ci95": [
+            0.0011380673343795013,
+            0.006701576712767763
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.007240098841463771,
+          "ci95": [
+            0.002644052194957501,
+            0.014355905093623278
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.007523862176255631,
+          "ci95": [
+            0.0031113440272103957,
+            0.013945381660925378
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.0023285224796843716,
+          "ci95": [
+            0.0015393693392549538,
+            0.0033025939806567567
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0015480545577670475,
+          "ci95": [
+            0.0008836296367157662,
+            0.0023533612487983387
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0008392771267616692,
+          "ci95": [
+            0.0004367487899026499,
+            0.0013248510213678879
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.00164059138964411,
+          "ci95": [
+            0.0009095240500609282,
+            0.0025485413149225486
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.0020020494056345014,
+          "ci95": [
+            0.0011529894723603983,
+            0.0030323373179928156
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 119,
+        "roots": 64,
+        "games": 50,
+        "maps": 41,
+        "A_to_B": 60,
+        "B_to_A": 59,
+        "better": 71,
+        "worse": 0,
+        "tied": 48,
+        "signed_sum": 75
+      }
+    },
+    "generalist": {
+      "equal_game": {
+        "override": {
+          "mean": 0.0073700656190250555,
+          "ci95": [
+            0.0036646333902919195,
+            0.011814450781992203
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.005070338980579716,
+          "ci95": [
+            0.0019790288775277955,
+            0.008976364228313313
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0031179384760147565,
+          "ci95": [
+            0.0010607293179224465,
+            0.005706692513113849
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.0053537880030320555,
+          "ci95": [
+            0.002007199569402294,
+            0.009507540080562371
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.006769156513749339,
+          "ci95": [
+            0.0027368435663582377,
+            0.011815400017437479
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.003465429925230395,
+          "ci95": [
+            0.0018869780384303517,
+            0.005542103700340968
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0025389606155451225,
+          "ci95": [
+            0.0011291029922764647,
+            0.004380483564562281
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.001578982640700168,
+          "ci95": [
+            0.0006830856866246857,
+            0.0027224322325030753
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.002499407634851297,
+          "ci95": [
+            0.0010172126357027612,
+            0.004603761965592169
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.0033233529325996333,
+          "ci95": [
+            0.0015057771246499727,
+            0.005661419443076573
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 61,
+        "roots": 32,
+        "games": 23,
+        "maps": 21,
+        "A_to_B": 31,
+        "B_to_A": 30,
+        "better": 39,
+        "worse": 0,
+        "tied": 22,
+        "signed_sum": 43
+      }
+    },
+    "stress": {
+      "equal_game": {
+        "override": {
+          "mean": 0.008045331613079557,
+          "ci95": [
+            0.0023674689650222593,
+            0.01762232722881722
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.006474064320084004,
+          "ci95": [
+            0.0011100564866627215,
+            0.01568747524287776
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.00358676408859319,
+          "ci95": [
+            0.0002806045009477255,
+            0.009500516816447918
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.009126409679895487,
+          "ci95": [
+            0.0013276105473881182,
+            0.022633495980120395
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.008278567838761923,
+          "ci95": [
+            0.0014100883795718103,
+            0.020051899524999833
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.001746352172558098,
+          "ci95": [
+            0.0009537550007766918,
+            0.0028570482530162707
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0010406464250734574,
+          "ci95": [
+            0.0004380052440523444,
+            0.0019083685698994433
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0004604999554803668,
+          "ci95": [
+            0.00011869163858002835,
+            0.0009588876124789215
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.001200821803125854,
+          "ci95": [
+            0.000481383009744501,
+            0.0022249367381341357
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.0013254563521596131,
+          "ci95": [
+            0.0005558949575563135,
+            0.002426945208826299
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 58,
+        "roots": 32,
+        "games": 27,
+        "maps": 23,
+        "A_to_B": 29,
+        "B_to_A": 29,
+        "better": 32,
+        "worse": 0,
+        "tied": 26,
+        "signed_sum": 32
+      }
+    }
+  },
+  "terminal_h6": {
+    "all": {
+      "equal_game": {
+        "override": {
+          "mean": 0.01648245911435077,
+          "ci95": [
+            0.010679496245853452,
+            0.023328691056590026
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.013572608442545297,
+          "ci95": [
+            0.007920090515491298,
+            0.02026260909990265
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.007177180106189896,
+          "ci95": [
+            0.0038013761817667553,
+            0.011224552909490777
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.0141862244934,
+          "ci95": [
+            0.0072205944690625695,
+            0.02238532907507057
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.01720468481994664,
+          "ci95": [
+            0.01000233750449327,
+            0.025628460560572146
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.005972086253091508,
+          "ci95": [
+            0.004424665910890297,
+            0.00783065162118393
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.005294208573784006,
+          "ci95": [
+            0.003914667709328228,
+            0.006954507145586732
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0025762572135201974,
+          "ci95": [
+            0.0018466635162201264,
+            0.003473754678990941
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.004861096442896328,
+          "ci95": [
+            0.003457168656666554,
+            0.0065267775152328044
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.006609250279834459,
+          "ci95": [
+            0.004882959074270985,
+            0.008672731609334954
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 292,
+        "roots": 162,
+        "games": 93,
+        "maps": 66,
+        "A_to_B": 147,
+        "B_to_A": 145,
+        "better": 255,
+        "worse": 5,
+        "tied": 32,
+        "signed_sum": 254
+      },
+      "selecting": {
+        "draw->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 4
+        },
+        "loss->draw": {
+          "comparisons": 2,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 1,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 1,
+          "tied": 1,
+          "signed_sum": -1
+        },
+        "loss->open": {
+          "comparisons": 246,
+          "roots": 133,
+          "games": 78,
+          "maps": 59,
+          "A_to_B": 124,
+          "B_to_A": 122,
+          "better": 221,
+          "worse": 1,
+          "tied": 24,
+          "signed_sum": 220
+        },
+        "loss->win": {
+          "comparisons": 5,
+          "roots": 3,
+          "games": 3,
+          "maps": 3,
+          "A_to_B": 3,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 1,
+          "signed_sum": 8
+        },
+        "open->win": {
+          "comparisons": 35,
+          "roots": 22,
+          "games": 19,
+          "maps": 14,
+          "A_to_B": 17,
+          "B_to_A": 18,
+          "better": 26,
+          "worse": 3,
+          "tied": 6,
+          "signed_sum": 23
+        }
+      },
+      "scoring": {
+        "draw->draw": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 0,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "signed_sum": 0
+        },
+        "draw->loss": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 1,
+          "B_to_A": 0,
+          "better": 0,
+          "worse": 1,
+          "tied": 0,
+          "signed_sum": -1
+        },
+        "draw->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 4
+        },
+        "loss->loss": {
+          "comparisons": 12,
+          "roots": 11,
+          "games": 11,
+          "maps": 10,
+          "A_to_B": 6,
+          "B_to_A": 6,
+          "better": 0,
+          "worse": 0,
+          "tied": 12,
+          "signed_sum": 0
+        },
+        "loss->open": {
+          "comparisons": 221,
+          "roots": 112,
+          "games": 71,
+          "maps": 57,
+          "A_to_B": 110,
+          "B_to_A": 111,
+          "better": 221,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 221
+        },
+        "loss->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 8
+        },
+        "open->loss": {
+          "comparisons": 4,
+          "roots": 4,
+          "games": 4,
+          "maps": 3,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 0,
+          "worse": 4,
+          "tied": 0,
+          "signed_sum": -4
+        },
+        "open->open": {
+          "comparisons": 17,
+          "roots": 17,
+          "games": 15,
+          "maps": 13,
+          "A_to_B": 10,
+          "B_to_A": 7,
+          "better": 0,
+          "worse": 0,
+          "tied": 17,
+          "signed_sum": 0
+        },
+        "open->win": {
+          "comparisons": 26,
+          "roots": 13,
+          "games": 13,
+          "maps": 10,
+          "A_to_B": 13,
+          "B_to_A": 13,
+          "better": 26,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 26
+        },
+        "win->win": {
+          "comparisons": 2,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 1,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 0,
+          "tied": 2,
+          "signed_sum": 0
+        }
+      },
+      "joint": {
+        "draw->win / draw->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 4
+        },
+        "loss->draw / draw->loss": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 1,
+          "B_to_A": 0,
+          "better": 0,
+          "worse": 1,
+          "tied": 0,
+          "signed_sum": -1
+        },
+        "loss->draw / loss->loss": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 0,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "signed_sum": 0
+        },
+        "loss->open / draw->draw": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 0,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "signed_sum": 0
+        },
+        "loss->open / loss->loss": {
+          "comparisons": 11,
+          "roots": 10,
+          "games": 10,
+          "maps": 9,
+          "A_to_B": 6,
+          "B_to_A": 5,
+          "better": 0,
+          "worse": 0,
+          "tied": 11,
+          "signed_sum": 0
+        },
+        "loss->open / loss->open": {
+          "comparisons": 221,
+          "roots": 112,
+          "games": 71,
+          "maps": 57,
+          "A_to_B": 110,
+          "B_to_A": 111,
+          "better": 221,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 221
+        },
+        "loss->open / open->loss": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 0,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 1,
+          "tied": 0,
+          "signed_sum": -1
+        },
+        "loss->open / open->open": {
+          "comparisons": 12,
+          "roots": 12,
+          "games": 10,
+          "maps": 10,
+          "A_to_B": 8,
+          "B_to_A": 4,
+          "better": 0,
+          "worse": 0,
+          "tied": 12,
+          "signed_sum": 0
+        },
+        "loss->win / loss->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 8
+        },
+        "loss->win / open->open": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 1,
+          "B_to_A": 0,
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "signed_sum": 0
+        },
+        "open->win / open->loss": {
+          "comparisons": 3,
+          "roots": 3,
+          "games": 3,
+          "maps": 2,
+          "A_to_B": 2,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 3,
+          "tied": 0,
+          "signed_sum": -3
+        },
+        "open->win / open->open": {
+          "comparisons": 4,
+          "roots": 4,
+          "games": 4,
+          "maps": 3,
+          "A_to_B": 1,
+          "B_to_A": 3,
+          "better": 0,
+          "worse": 0,
+          "tied": 4,
+          "signed_sum": 0
+        },
+        "open->win / open->win": {
+          "comparisons": 26,
+          "roots": 13,
+          "games": 13,
+          "maps": 10,
+          "A_to_B": 13,
+          "B_to_A": 13,
+          "better": 26,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 26
+        },
+        "open->win / win->win": {
+          "comparisons": 2,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 1,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 0,
+          "tied": 2,
+          "signed_sum": 0
+        }
+      },
+      "improved": {
+        "comparisons": 255,
+        "roots": 129,
+        "games": 80,
+        "maps": 62,
+        "A_to_B": 127,
+        "B_to_A": 128,
+        "better": 255,
+        "worse": 0,
+        "tied": 0,
+        "signed_sum": 259
+      },
+      "worsened": {
+        "comparisons": 5,
+        "roots": 5,
+        "games": 5,
+        "maps": 4,
+        "A_to_B": 3,
+        "B_to_A": 2,
+        "better": 0,
+        "worse": 5,
+        "tied": 0,
+        "signed_sum": -5
+      }
+    },
+    "generalist": {
+      "equal_game": {
+        "override": {
+          "mean": 0.017140281290016154,
+          "ci95": [
+            0.009537670499400427,
+            0.02649910612191476
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.012549249774731921,
+          "ci95": [
+            0.0050818424973260706,
+            0.021747985823591255
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.006725347423411426,
+          "ci95": [
+            0.0021392331664482657,
+            0.012329169993024854
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.012187802735690237,
+          "ci95": [
+            0.003950388651236143,
+            0.020930562646377434
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.016526969809004893,
+          "ci95": [
+            0.006784736856232998,
+            0.02849626403641018
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.0072365132150930276,
+          "ci95": [
+            0.004448591258086468,
+            0.010863219050648097
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.006420079116675361,
+          "ci95": [
+            0.003825214443582644,
+            0.009755430202616426
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0032716230510635826,
+          "ci95": [
+            0.0017426452711515558,
+            0.005289210960496222
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.005803957641270073,
+          "ci95": [
+            0.003238451264259719,
+            0.009098432783915018
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.008326341734492707,
+          "ci95": [
+            0.0049925373765311535,
+            0.012646829765069601
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 132,
+        "roots": 73,
+        "games": 37,
+        "maps": 33,
+        "A_to_B": 65,
+        "B_to_A": 67,
+        "better": 116,
+        "worse": 5,
+        "tied": 11,
+        "signed_sum": 115
+      },
+      "selecting": {
+        "draw->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 4
+        },
+        "loss->draw": {
+          "comparisons": 2,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 1,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 1,
+          "tied": 1,
+          "signed_sum": -1
+        },
+        "loss->open": {
+          "comparisons": 113,
+          "roots": 61,
+          "games": 32,
+          "maps": 31,
+          "A_to_B": 55,
+          "B_to_A": 58,
+          "better": 102,
+          "worse": 1,
+          "tied": 10,
+          "signed_sum": 101
+        },
+        "loss->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 8
+        },
+        "open->win": {
+          "comparisons": 9,
+          "roots": 6,
+          "games": 6,
+          "maps": 4,
+          "A_to_B": 5,
+          "B_to_A": 4,
+          "better": 6,
+          "worse": 3,
+          "tied": 0,
+          "signed_sum": 3
+        }
+      },
+      "scoring": {
+        "draw->draw": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 0,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "signed_sum": 0
+        },
+        "draw->loss": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 1,
+          "B_to_A": 0,
+          "better": 0,
+          "worse": 1,
+          "tied": 0,
+          "signed_sum": -1
+        },
+        "draw->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 4
+        },
+        "loss->loss": {
+          "comparisons": 5,
+          "roots": 4,
+          "games": 4,
+          "maps": 4,
+          "A_to_B": 1,
+          "B_to_A": 4,
+          "better": 0,
+          "worse": 0,
+          "tied": 5,
+          "signed_sum": 0
+        },
+        "loss->open": {
+          "comparisons": 102,
+          "roots": 51,
+          "games": 30,
+          "maps": 29,
+          "A_to_B": 51,
+          "B_to_A": 51,
+          "better": 102,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 102
+        },
+        "loss->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 8
+        },
+        "open->loss": {
+          "comparisons": 4,
+          "roots": 4,
+          "games": 4,
+          "maps": 3,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 0,
+          "worse": 4,
+          "tied": 0,
+          "signed_sum": -4
+        },
+        "open->open": {
+          "comparisons": 5,
+          "roots": 5,
+          "games": 5,
+          "maps": 5,
+          "A_to_B": 3,
+          "B_to_A": 2,
+          "better": 0,
+          "worse": 0,
+          "tied": 5,
+          "signed_sum": 0
+        },
+        "open->win": {
+          "comparisons": 6,
+          "roots": 3,
+          "games": 3,
+          "maps": 2,
+          "A_to_B": 3,
+          "B_to_A": 3,
+          "better": 6,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 6
+        }
+      },
+      "joint": {
+        "draw->win / draw->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 4
+        },
+        "loss->draw / draw->loss": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 1,
+          "B_to_A": 0,
+          "better": 0,
+          "worse": 1,
+          "tied": 0,
+          "signed_sum": -1
+        },
+        "loss->draw / loss->loss": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 0,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "signed_sum": 0
+        },
+        "loss->open / draw->draw": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 0,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "signed_sum": 0
+        },
+        "loss->open / loss->loss": {
+          "comparisons": 4,
+          "roots": 3,
+          "games": 3,
+          "maps": 3,
+          "A_to_B": 1,
+          "B_to_A": 3,
+          "better": 0,
+          "worse": 0,
+          "tied": 4,
+          "signed_sum": 0
+        },
+        "loss->open / loss->open": {
+          "comparisons": 102,
+          "roots": 51,
+          "games": 30,
+          "maps": 29,
+          "A_to_B": 51,
+          "B_to_A": 51,
+          "better": 102,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 102
+        },
+        "loss->open / open->loss": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 0,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 1,
+          "tied": 0,
+          "signed_sum": -1
+        },
+        "loss->open / open->open": {
+          "comparisons": 5,
+          "roots": 5,
+          "games": 5,
+          "maps": 5,
+          "A_to_B": 3,
+          "B_to_A": 2,
+          "better": 0,
+          "worse": 0,
+          "tied": 5,
+          "signed_sum": 0
+        },
+        "loss->win / loss->win": {
+          "comparisons": 4,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 2,
+          "B_to_A": 2,
+          "better": 4,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 8
+        },
+        "open->win / open->loss": {
+          "comparisons": 3,
+          "roots": 3,
+          "games": 3,
+          "maps": 2,
+          "A_to_B": 2,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 3,
+          "tied": 0,
+          "signed_sum": -3
+        },
+        "open->win / open->win": {
+          "comparisons": 6,
+          "roots": 3,
+          "games": 3,
+          "maps": 2,
+          "A_to_B": 3,
+          "B_to_A": 3,
+          "better": 6,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 6
+        }
+      },
+      "improved": {
+        "comparisons": 116,
+        "roots": 58,
+        "games": 32,
+        "maps": 30,
+        "A_to_B": 58,
+        "B_to_A": 58,
+        "better": 116,
+        "worse": 0,
+        "tied": 0,
+        "signed_sum": 120
+      },
+      "worsened": {
+        "comparisons": 5,
+        "roots": 5,
+        "games": 5,
+        "maps": 4,
+        "A_to_B": 3,
+        "B_to_A": 2,
+        "better": 0,
+        "worse": 5,
+        "tied": 0,
+        "signed_sum": -5
+      }
+    },
+    "stress": {
+      "equal_game": {
+        "override": {
+          "mean": 0.015824636938685386,
+          "ci95": [
+            0.007878205341596944,
+            0.026666349116878058
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.014595967110358668,
+          "ci95": [
+            0.006812515268826776,
+            0.025269619066146203
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.007629012788968366,
+          "ci95": [
+            0.0031837411439690124,
+            0.014374150361294281
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.016184646251109755,
+          "ci95": [
+            0.00620742719775903,
+            0.03117757148356043
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.017882399830888386,
+          "ci95": [
+            0.008327531528929863,
+            0.03138036945500381
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.005324617687650254,
+          "ci95": [
+            0.003607680890881563,
+            0.007706113484609906
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.00471768987623542,
+          "ci95": [
+            0.003192886679870986,
+            0.006754603748007148
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0022201848306769956,
+          "ci95": [
+            0.0014330864187437364,
+            0.0032597315970640302
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.004378290392513687,
+          "ci95": [
+            0.0028109449626842883,
+            0.0063875474520359195
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.0057299881521753375,
+          "ci95": [
+            0.003887346501018363,
+            0.00818057456934653
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 160,
+        "roots": 89,
+        "games": 56,
+        "maps": 43,
+        "A_to_B": 82,
+        "B_to_A": 78,
+        "better": 139,
+        "worse": 0,
+        "tied": 21,
+        "signed_sum": 139
+      },
+      "selecting": {
+        "loss->open": {
+          "comparisons": 133,
+          "roots": 72,
+          "games": 46,
+          "maps": 38,
+          "A_to_B": 69,
+          "B_to_A": 64,
+          "better": 119,
+          "worse": 0,
+          "tied": 14,
+          "signed_sum": 119
+        },
+        "loss->win": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 1,
+          "B_to_A": 0,
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "signed_sum": 0
+        },
+        "open->win": {
+          "comparisons": 26,
+          "roots": 16,
+          "games": 13,
+          "maps": 10,
+          "A_to_B": 12,
+          "B_to_A": 14,
+          "better": 20,
+          "worse": 0,
+          "tied": 6,
+          "signed_sum": 20
+        }
+      },
+      "scoring": {
+        "loss->loss": {
+          "comparisons": 7,
+          "roots": 7,
+          "games": 7,
+          "maps": 6,
+          "A_to_B": 5,
+          "B_to_A": 2,
+          "better": 0,
+          "worse": 0,
+          "tied": 7,
+          "signed_sum": 0
+        },
+        "loss->open": {
+          "comparisons": 119,
+          "roots": 61,
+          "games": 41,
+          "maps": 35,
+          "A_to_B": 59,
+          "B_to_A": 60,
+          "better": 119,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 119
+        },
+        "open->open": {
+          "comparisons": 12,
+          "roots": 12,
+          "games": 10,
+          "maps": 8,
+          "A_to_B": 7,
+          "B_to_A": 5,
+          "better": 0,
+          "worse": 0,
+          "tied": 12,
+          "signed_sum": 0
+        },
+        "open->win": {
+          "comparisons": 20,
+          "roots": 10,
+          "games": 10,
+          "maps": 8,
+          "A_to_B": 10,
+          "B_to_A": 10,
+          "better": 20,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 20
+        },
+        "win->win": {
+          "comparisons": 2,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 1,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 0,
+          "tied": 2,
+          "signed_sum": 0
+        }
+      },
+      "joint": {
+        "loss->open / loss->loss": {
+          "comparisons": 7,
+          "roots": 7,
+          "games": 7,
+          "maps": 6,
+          "A_to_B": 5,
+          "B_to_A": 2,
+          "better": 0,
+          "worse": 0,
+          "tied": 7,
+          "signed_sum": 0
+        },
+        "loss->open / loss->open": {
+          "comparisons": 119,
+          "roots": 61,
+          "games": 41,
+          "maps": 35,
+          "A_to_B": 59,
+          "B_to_A": 60,
+          "better": 119,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 119
+        },
+        "loss->open / open->open": {
+          "comparisons": 7,
+          "roots": 7,
+          "games": 5,
+          "maps": 5,
+          "A_to_B": 5,
+          "B_to_A": 2,
+          "better": 0,
+          "worse": 0,
+          "tied": 7,
+          "signed_sum": 0
+        },
+        "loss->win / open->open": {
+          "comparisons": 1,
+          "roots": 1,
+          "games": 1,
+          "maps": 1,
+          "A_to_B": 1,
+          "B_to_A": 0,
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "signed_sum": 0
+        },
+        "open->win / open->open": {
+          "comparisons": 4,
+          "roots": 4,
+          "games": 4,
+          "maps": 3,
+          "A_to_B": 1,
+          "B_to_A": 3,
+          "better": 0,
+          "worse": 0,
+          "tied": 4,
+          "signed_sum": 0
+        },
+        "open->win / open->win": {
+          "comparisons": 20,
+          "roots": 10,
+          "games": 10,
+          "maps": 8,
+          "A_to_B": 10,
+          "B_to_A": 10,
+          "better": 20,
+          "worse": 0,
+          "tied": 0,
+          "signed_sum": 20
+        },
+        "open->win / win->win": {
+          "comparisons": 2,
+          "roots": 2,
+          "games": 2,
+          "maps": 2,
+          "A_to_B": 1,
+          "B_to_A": 1,
+          "better": 0,
+          "worse": 0,
+          "tied": 2,
+          "signed_sum": 0
+        }
+      },
+      "improved": {
+        "comparisons": 139,
+        "roots": 71,
+        "games": 48,
+        "maps": 39,
+        "A_to_B": 69,
+        "B_to_A": 70,
+        "better": 139,
+        "worse": 0,
+        "tied": 0,
+        "signed_sum": 139
+      },
+      "worsened": {
+        "comparisons": 0,
+        "roots": 0,
+        "games": 0,
+        "maps": 0,
+        "A_to_B": 0,
+        "B_to_A": 0,
+        "better": 0,
+        "worse": 0,
+        "tied": 0,
+        "signed_sum": 0
+      }
+    }
+  },
+  "critic_h6": {
+    "all": {
+      "equal_game": {
+        "override": {
+          "mean": 0.48366741116749223,
+          "ci95": [
+            0.4495923250539119,
+            0.5170190609395909
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.012834979837425013,
+          "ci95": [
+            0.00688192352202462,
+            0.01964266779589957
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.016425479189222575,
+          "ci95": [
+            0.009838270232144461,
+            0.02468324019640251
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.032154305597939616,
+          "ci95": [
+            0.022938727078964532,
+            0.0431095663295976
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.016847387960557764,
+          "ci95": [
+            0.009285147302456555,
+            0.025521641584729304
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.652279803615593,
+          "ci95": [
+            0.6362907035953437,
+            0.666410199808993
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.005141703347662231,
+          "ci95": [
+            0.0037270029051405577,
+            0.006835237411257685
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.005326105091665687,
+          "ci95": [
+            0.00412127296630298,
+            0.006813832899998037
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.01941752715512903,
+          "ci95": [
+            0.01668380976270483,
+            0.022678689638318917
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.0065924715628151425,
+          "ci95": [
+            0.004798592610768098,
+            0.008727488906981594
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 20197,
+        "roots": 11213,
+        "games": 393,
+        "maps": 118,
+        "A_to_B": 10095,
+        "B_to_A": 10102,
+        "better": 268,
+        "worse": 25,
+        "tied": 19904,
+        "signed_sum": 246
+      }
+    },
+    "generalist": {
+      "equal_game": {
+        "override": {
+          "mean": 0.4310622211687973,
+          "ci95": [
+            0.38079577670259884,
+            0.4812067133071675
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.013002592701722727,
+          "ci95": [
+            0.005504237009668554,
+            0.022248418315410287
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.019867239068363886,
+          "ci95": [
+            0.010183116902721018,
+            0.03219144817487286
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.030097418883466856,
+          "ci95": [
+            0.019396179636176628,
+            0.041556682816420415
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.01796937901366373,
+          "ci95": [
+            0.008070223636270657,
+            0.029886701343815724
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.6276143551121544,
+          "ci95": [
+            0.607701622089613,
+            0.643968930908765
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.006462191358024691,
+          "ci95": [
+            0.0038782056496295915,
+            0.00976687493425676
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.00648483234799745,
+          "ci95": [
+            0.004425410287460818,
+            0.00920271903068758
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.020674040180622744,
+          "ci95": [
+            0.016489670583675634,
+            0.02602690357586232
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.008663841129875435,
+          "ci95": [
+            0.005273588635778136,
+            0.01304185460325866
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 8028,
+        "roots": 4443,
+        "games": 181,
+        "maps": 92,
+        "A_to_B": 4004,
+        "B_to_A": 4024,
+        "better": 119,
+        "worse": 7,
+        "tied": 7902,
+        "signed_sum": 116
+      }
+    },
+    "stress": {
+      "equal_game": {
+        "override": {
+          "mean": 0.5362726011661871,
+          "ci95": [
+            0.4920163697455395,
+            0.5786496685720713
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.012667366973127299,
+          "ci95": [
+            0.004200222764012048,
+            0.023582334185521903
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.012983719310081276,
+          "ci95": [
+            0.006021825199895281,
+            0.023255565482790227
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.03421119231241239,
+          "ci95": [
+            0.022071498312199383,
+            0.05121646462748544
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.015725396907451797,
+          "ci95": [
+            0.005233172121168995,
+            0.029528466283262274
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.6649101120781765,
+          "ci95": [
+            0.6445475861553596,
+            0.6816443019332734
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0044655278915501735,
+          "ci95": [
+            0.0028797647986583868,
+            0.006543249456500126
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.004732761627044194,
+          "ci95": [
+            0.0032486534311824537,
+            0.00662080507807225
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.01877411103816578,
+          "ci95": [
+            0.015377504665848193,
+            0.023155814021641453
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.005531796077091366,
+          "ci95": [
+            0.0035887529447983526,
+            0.008056561565492124
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 12169,
+        "roots": 6770,
+        "games": 212,
+        "maps": 107,
+        "A_to_B": 6091,
+        "B_to_A": 6078,
+        "better": 149,
+        "worse": 18,
+        "tied": 12002,
+        "signed_sum": 130
+      }
+    }
+  },
+  "accrued_h6": {
+    "all": {
+      "equal_game": {
+        "override": {
+          "mean": 0.023039321595264024,
+          "ci95": [
+            0.016120851982344697,
+            0.0311775420818826
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.013755420142494094,
+          "ci95": [
+            0.008056816223663447,
+            0.020488367090891642
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.007246034512871924,
+          "ci95": [
+            0.0038600403168424367,
+            0.01132182358176107
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.014852681274149909,
+          "ci95": [
+            0.007904897964461312,
+            0.022964200937553223
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.018011599671165918,
+          "ci95": [
+            0.010799927678519608,
+            0.026512231902021767
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.00858468709515958,
+          "ci95": [
+            0.006471051922777946,
+            0.01119190156364821
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.005323651513367095,
+          "ci95": [
+            0.00393288559983241,
+            0.006996658521236687
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0025972659777018796,
+          "ci95": [
+            0.0018669823523933622,
+            0.003491187278386503
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.00505504123561166,
+          "ci95": [
+            0.003626689561116691,
+            0.006756812448341125
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.006855282628806309,
+          "ci95": [
+            0.005078272508850288,
+            0.008985252347906852
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 440,
+        "roots": 240,
+        "games": 120,
+        "maps": 78,
+        "A_to_B": 222,
+        "B_to_A": 218,
+        "better": 259,
+        "worse": 6,
+        "tied": 175,
+        "signed_sum": 256
+      }
+    },
+    "generalist": {
+      "equal_game": {
+        "override": {
+          "mean": 0.02581089694258075,
+          "ci95": [
+            0.016426495340715035,
+            0.03671855491453032
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.012773264111649484,
+          "ci95": [
+            0.00529474926620116,
+            0.022002911026962745
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0067836511548502385,
+          "ci95": [
+            0.002185621284965472,
+            0.012383139084473867
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.013193058666664776,
+          "ci95": [
+            0.0048500121143749166,
+            0.021892206260047495
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.017720483996726308,
+          "ci95": [
+            0.007877914892001665,
+            0.029685116342136796
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.010775979177534341,
+          "ci95": [
+            0.0071234820087531575,
+            0.01563776956937578
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.006463549817423057,
+          "ci95": [
+            0.0038752319497442848,
+            0.009798644225531467
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0032725286906624936,
+          "ci95": [
+            0.001760998880501937,
+            0.005255997989087562
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.006097808813974258,
+          "ci95": [
+            0.003482293651450837,
+            0.00942823903046439
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.008689666907295748,
+          "ci95": [
+            0.005294623877534159,
+            0.013123177288145722
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 205,
+        "roots": 111,
+        "games": 51,
+        "maps": 45,
+        "A_to_B": 103,
+        "B_to_A": 102,
+        "better": 117,
+        "worse": 5,
+        "tied": 83,
+        "signed_sum": 116
+      }
+    },
+    "stress": {
+      "equal_game": {
+        "override": {
+          "mean": 0.020267746247947298,
+          "ci95": [
+            0.011502264944028636,
+            0.03171563478625405
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0147375761733387,
+          "ci95": [
+            0.006953059561290855,
+            0.025455035804465415
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0077084178708936085,
+          "ci95": [
+            0.0032514127051766484,
+            0.014456641116993778
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.01651230388163504,
+          "ci95": [
+            0.006512419219316605,
+            0.031477712124412166
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.018302715345605534,
+          "ci95": [
+            0.008680872786096533,
+            0.03181151933292534
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.007462603508147093,
+          "ci95": [
+            0.005103139780821353,
+            0.010680942256138502
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.004739949692814531,
+          "ci95": [
+            0.003218656888438049,
+            0.006796888742229016
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.002251487697741371,
+          "ci95": [
+            0.001457621447894353,
+            0.0033051458844080756
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.004521076642684644,
+          "ci95": [
+            0.002926078680722283,
+            0.006569613766937746
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.005915958972356058,
+          "ci95": [
+            0.004029202056581126,
+            0.008458643790636362
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 235,
+        "roots": 129,
+        "games": 69,
+        "maps": 52,
+        "A_to_B": 119,
+        "B_to_A": 116,
+        "better": 142,
+        "worse": 1,
+        "tied": 92,
+        "signed_sum": 140
+      }
+    }
+  },
+  "raw_loss_gate_h6": {
+    "all": {
+      "equal_game": {
+        "override": {
+          "mean": 0.013640790573895051,
+          "ci95": [
+            0.008445932502590299,
+            0.019991622526639583
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.012456413621444158,
+          "ci95": [
+            0.007413013806246621,
+            0.018657441734934437
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0067437850585293216,
+          "ci95": [
+            0.00365662010607167,
+            0.010635655523051128
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.01276090201589072,
+          "ci95": [
+            0.006880395382951327,
+            0.020439974295348554
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.015773521522719214,
+          "ci95": [
+            0.009353723716664951,
+            0.023676743913273353
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.005116170798492522,
+          "ci95": [
+            0.0037683528786747887,
+            0.006776408189739368
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.0046276020197856555,
+          "ci95": [
+            0.00338298031943984,
+            0.0061490794607069205
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0022620458426569306,
+          "ci95": [
+            0.0015943967858460632,
+            0.003079849623610861
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.003927367146542641,
+          "ci95": [
+            0.00279538607400162,
+            0.0052832750101833685
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.0058263604272652285,
+          "ci95": [
+            0.00426351521814491,
+            0.007739479678197866
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 253,
+        "roots": 138,
+        "games": 79,
+        "maps": 60,
+        "A_to_B": 128,
+        "B_to_A": 125,
+        "better": 225,
+        "worse": 2,
+        "tied": 26,
+        "signed_sum": 227
+      },
+      "raw_losses": {
+        "comparisons": 2349,
+        "roots": 1186,
+        "games": 300,
+        "maps": 118,
+        "A_to_B": 1177,
+        "B_to_A": 1172,
+        "better": 225,
+        "worse": 2,
+        "tied": 2122,
+        "signed_sum": 227
+      },
+      "directions": 32362
+    },
+    "generalist": {
+      "equal_game": {
+        "override": {
+          "mean": 0.01423084291204692,
+          "ci95": [
+            0.00762075001295611,
+            0.02279944112749567
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.012832015697837955,
+          "ci95": [
+            0.006569397146962369,
+            0.021208889460860872
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.006936259472507205,
+          "ci95": [
+            0.003156017570792765,
+            0.012005809229975965
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.012268965444800876,
+          "ci95": [
+            0.006545056170316819,
+            0.019052843532716687
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.016338888327000985,
+          "ci95": [
+            0.0083655494018289,
+            0.026947753044797504
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.006671394105372978,
+          "ci95": [
+            0.004131085034804868,
+            0.009986371610040535
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.006115784211441488,
+          "ci95": [
+            0.0037389274511150346,
+            0.009202718065079102
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.003097740248072799,
+          "ci95": [
+            0.001680331756996546,
+            0.004966267119868239
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.005236310257820864,
+          "ci95": [
+            0.003068354355965761,
+            0.008007306242457555
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.007765149525113286,
+          "ci95": [
+            0.004747054811005851,
+            0.011672023754994569
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 119,
+        "roots": 65,
+        "games": 33,
+        "maps": 32,
+        "A_to_B": 58,
+        "B_to_A": 61,
+        "better": 106,
+        "worse": 2,
+        "tied": 11,
+        "signed_sum": 108
+      },
+      "raw_losses": {
+        "comparisons": 1121,
+        "roots": 566,
+        "games": 143,
+        "maps": 87,
+        "A_to_B": 562,
+        "B_to_A": 559,
+        "better": 106,
+        "worse": 2,
+        "tied": 1013,
+        "signed_sum": 108
+      },
+      "directions": 13230
+    },
+    "stress": {
+      "equal_game": {
+        "override": {
+          "mean": 0.013050738235743174,
+          "ci95": [
+            0.0059660489248624955,
+            0.02334714991483046
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.012080811545050356,
+          "ci95": [
+            0.0052460541973204915,
+            0.02239550008668465
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.006551310644551439,
+          "ci95": [
+            0.0023634515315520944,
+            0.013229126494265048
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.013252838586980552,
+          "ci95": [
+            0.004233490253668256,
+            0.02781769082221588
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.015208154718437448,
+          "ci95": [
+            0.006544731075469672,
+            0.028387334404261548
+          ]
+        }
+      },
+      "exposure": {
+        "override": {
+          "mean": 0.004319795654883804,
+          "ci95": [
+            0.0028968117970661865,
+            0.006256513409080498
+          ]
+        },
+        "signed_vs_raw": {
+          "mean": 0.003865556272816312,
+          "ci95": [
+            0.0025355746222882262,
+            0.005625644749449504
+          ]
+        },
+        "signed_vs_matched_uniform": {
+          "mean": 0.0018341161368830327,
+          "ci95": [
+            0.0011300803352516492,
+            0.0027641920725350933
+          ]
+        },
+        "q_vs_raw": {
+          "mean": 0.003257103427108839,
+          "ci95": [
+            0.0020319235056183295,
+            0.004773082288785837
+          ]
+        },
+        "accrued_vs_raw": {
+          "mean": 0.004833574735721806,
+          "ci95": [
+            0.00318577505859021,
+            0.007010356920572487
+          ]
+        }
+      },
+      "overrides": {
+        "comparisons": 134,
+        "roots": 73,
+        "games": 46,
+        "maps": 38,
+        "A_to_B": 70,
+        "B_to_A": 64,
+        "better": 119,
+        "worse": 0,
+        "tied": 15,
+        "signed_sum": 119
+      },
+      "raw_losses": {
+        "comparisons": 1228,
+        "roots": 620,
+        "games": 157,
+        "maps": 96,
+        "A_to_B": 615,
+        "B_to_A": 613,
+        "better": 119,
+        "worse": 0,
+        "tied": 1109,
+        "signed_sum": 119
+      },
+      "directions": 19132
+    }
+  },
+  "terminal_minus_critic_h6": {
+    "all": {
+      "override": {
+        "mean": -0.46718495205314153,
+        "ci95": [
+          -0.5007250622204368,
+          -0.43359560375614925
+        ]
+      },
+      "signed_vs_raw": {
+        "mean": 0.0007376286051202832,
+        "ci95": [
+          -0.0003475156785511737,
+          0.0024128449952488533
+        ]
+      },
+      "signed_vs_matched_uniform": {
+        "mean": -0.009248299083032688,
+        "ci95": [
+          -0.015454925028551838,
+          -0.004396873617920232
+        ]
+      },
+      "q_vs_raw": {
+        "mean": -0.01796808110453962,
+        "ci95": [
+          -0.02209222138496376,
+          -0.014260471958947725
+        ]
+      },
+      "accrued_vs_raw": {
+        "mean": 0.00035729685938887636,
+        "ci95": [
+          -0.0013182350300012633,
+          0.002614171126891887
+        ]
+      }
+    },
+    "generalist": {
+      "override": {
+        "mean": -0.4139219398787813,
+        "ci95": [
+          -0.4631689925067789,
+          -0.36484746195024764
+        ]
+      },
+      "signed_vs_raw": {
+        "mean": -0.00045334292699080576,
+        "ci95": [
+          -0.001174529082904784,
+          7.533090813464233e-05
+        ]
+      },
+      "signed_vs_matched_uniform": {
+        "mean": -0.013141891644952462,
+        "ci95": [
+          -0.02466656579812304,
+          -0.004800268671625914
+        ]
+      },
+      "q_vs_raw": {
+        "mean": -0.017909616147776617,
+        "ci95": [
+          -0.023734637336687223,
+          -0.012741927258443902
+        ]
+      },
+      "accrued_vs_raw": {
+        "mean": -0.0014424092046588374,
+        "ci95": [
+          -0.0033319443299148765,
+          -0.00011015960625151568
+        ]
+      }
+    },
+    "stress": {
+      "override": {
+        "mean": -0.5204479642275017,
+        "ci95": [
+          -0.5619978266247374,
+          -0.476421790724089
+        ]
+      },
+      "signed_vs_raw": {
+        "mean": 0.0019286001372313722,
+        "ci95": [
+          -2.0157885979416e-05,
+          0.005168888306941784
+        ]
+      },
+      "signed_vs_matched_uniform": {
+        "mean": -0.005354706521112909,
+        "ci95": [
+          -0.009381615329264372,
+          -0.002055986730884496
+        ]
+      },
+      "q_vs_raw": {
+        "mean": -0.018026546061302624,
+        "ci95": [
+          -0.023538869646093266,
+          -0.013088710296677217
+        ]
+      },
+      "accrued_vs_raw": {
+        "mean": 0.0021570029234365905,
+        "ci95": [
+          -0.0003007719189489079,
+          0.006218001449269942
+        ]
+      }
+    }
+  },
+  "terminal_minus_accrued_h6": {
+    "all": {
+      "override": {
+        "mean": -0.006556862480913252,
+        "ci95": [
+          -0.009504215311163348,
+          -0.004130145829895086
+        ]
+      },
+      "signed_vs_raw": {
+        "mean": -0.0001828116999487967,
+        "ci95": [
+          -0.000494431643625192,
+          1.9201228878648227e-05
+        ]
+      },
+      "signed_vs_matched_uniform": {
+        "mean": -6.885440668202764e-05,
+        "ci95": [
+          -0.00015050963261648744,
+          -3.6327324948799244e-06
+        ]
+      },
+      "q_vs_raw": {
+        "mean": -0.0006664567807499117,
+        "ci95": [
+          -0.001661294389540417,
+          -7.945743663482237e-05
+        ]
+      },
+      "accrued_vs_raw": {
+        "mean": -0.0008069148512192788,
+        "ci95": [
+          -0.0017127631297956809,
+          -0.000189217447968461
+        ]
+      }
+    },
+    "generalist": {
+      "override": {
+        "mean": -0.008670615652564596,
+        "ci95": [
+          -0.014117574668427543,
+          -0.004166036200059344
+        ]
+      },
+      "signed_vs_raw": {
+        "mean": -0.00022401433691756272,
+        "ci95": [
+          -0.0006720430107526881,
+          0.0
+        ]
+      },
+      "signed_vs_matched_uniform": {
+        "mean": -5.830373143881207e-05,
+        "ci95": [
+          -0.00017521371367767527,
+          2.1001344086021544e-05
+        ]
+      },
+      "q_vs_raw": {
+        "mean": -0.0010052559309745423,
+        "ci95": [
+          -0.002930509150486779,
+          9.916491571702703e-05
+        ]
+      },
+      "accrued_vs_raw": {
+        "mean": -0.001193514187721413,
+        "ci95": [
+          -0.0029754845367874387,
+          -0.00010038814166510233
+        ]
+      }
+    },
+    "stress": {
+      "override": {
+        "mean": -0.004443109309261913,
+        "ci95": [
+          -0.006916037372287167,
+          -0.0024747154999229908
+        ]
+      },
+      "signed_vs_raw": {
+        "mean": -0.00014160906298003073,
+        "ci95": [
+          -0.0004656898041474654,
+          7.200460829493088e-05
+        ]
+      },
+      "signed_vs_matched_uniform": {
+        "mean": -7.940508192524322e-05,
+        "ci95": [
+          -0.00020681323604710702,
+          1.2000768049155144e-05
+        ]
+      },
+      "q_vs_raw": {
+        "mean": -0.0003276576305252812,
+        "ci95": [
+          -0.0006559418421300898,
+          -7.065307365448118e-05
+        ]
+      },
+      "accrued_vs_raw": {
+        "mean": -0.00042031551471714487,
+        "ci95": [
+          -0.0009166853790263088,
+          -5.277804908294565e-05
+        ]
+      }
+    }
+  },
+  "terminal_minus_raw_loss_gate_h6": {
+    "all": {
+      "override": {
+        "mean": 0.002841668540455723,
+        "ci95": [
+          0.0009992703925935193,
+          0.005194961936530148
+        ]
+      },
+      "signed_vs_raw": {
+        "mean": 0.0011161948211011396,
+        "ci95": [
+          -0.0010477463567474163,
+          0.003423899961518071
+        ]
+      },
+      "signed_vs_matched_uniform": {
+        "mean": 0.000433395047660573,
+        "ci95": [
+          -0.0007807389732647259,
+          0.0015383974478421108
+        ]
+      },
+      "q_vs_raw": {
+        "mean": 0.001425322477509282,
+        "ci95": [
+          -0.0015839906703678582,
+          0.004369331084028493
+        ]
+      },
+      "accrued_vs_raw": {
+        "mean": 0.0014311632972274205,
+        "ci95": [
+          -0.0012825472607762003,
+          0.00422841755035193
+        ]
+      }
+    },
+    "generalist": {
+      "override": {
+        "mean": 0.0029094383779692335,
+        "ci95": [
+          0.00044802867383512545,
+          0.006362007168458781
+        ]
+      },
+      "signed_vs_raw": {
+        "mean": -0.0002827659231060353,
+        "ci95": [
+          -0.0037269863532135624,
+          0.0025148079042276073
+        ]
+      },
+      "signed_vs_matched_uniform": {
+        "mean": -0.00021091204909578002,
+        "ci95": [
+          -0.002413719695451814,
+          0.0015140679148393035
+        ]
+      },
+      "q_vs_raw": {
+        "mean": -8.11627091106396e-05,
+        "ci95": [
+          -0.005403104295963372,
+          0.004595006634917563
+        ]
+      },
+      "accrued_vs_raw": {
+        "mean": 0.00018808148200390553,
+        "ci95": [
+          -0.00436952813752212,
+          0.004506118424823447
+        ]
+      }
+    },
+    "stress": {
+      "override": {
+        "mean": 0.002773898702942213,
+        "ci95": [
+          0.0005137784843843552,
+          0.006429878559992527
+        ]
+      },
+      "signed_vs_raw": {
+        "mean": 0.0025151555653083147,
+        "ci95": [
+          0.0003213025749391183,
+          0.006179674408999525
+        ]
+      },
+      "signed_vs_matched_uniform": {
+        "mean": 0.0010777021444169257,
+        "ci95": [
+          0.00014163697174293576,
+          0.002424226575238868
+        ]
+      },
+      "q_vs_raw": {
+        "mean": 0.002931807664129204,
+        "ci95": [
+          0.0004988873471604744,
+          0.006518832828183523
+        ]
+      },
+      "accrued_vs_raw": {
+        "mean": 0.0026742451124509353,
+        "ci95": [
+          0.00034553278099630247,
+          0.006340872844769681
+        ]
+      }
+    }
+  }
+}
