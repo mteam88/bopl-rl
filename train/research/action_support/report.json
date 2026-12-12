@@ -1,0 +1,256 @@
+{
+  "archive": {
+    "bot": {
+      "activation_phase_0": 1264,
+      "activation_phase_1": 116,
+      "activation_phase_2": 136,
+      "activation_phase_3": 136,
+      "activations": 1652,
+      "aim_error_r2": 0,
+      "aim_error_r4": 0,
+      "bow_slot_at_decision": 808,
+      "buttons_floor_r2": 0,
+      "buttons_floor_r4": 0,
+      "censored": 33,
+      "completed_runs": 775,
+      "decisions": 76763,
+      "direct": 68548,
+      "free": 0,
+      "free_edges": 775,
+      "higher_bits": 0,
+      "legacy": 0,
+      "legacy_edges": 775,
+      "multi_ticks": 68548,
+      "over32": 340,
+      "packet_floor_r2": 0,
+      "packet_floor_r4": 0,
+      "press_phase_0": 6458,
+      "release_phase_0": 6175,
+      "single_committed": 68548,
+      "ticks": 306521
+    },
+    "bot_sources": {
+      "archer-hard": {
+        "completed_runs": 11,
+        "games": 7,
+        "over32": 4
+      },
+      "evasive-hard": {
+        "completed_runs": 7,
+        "games": 4,
+        "over32": 4
+      },
+      "evasive-v2-hard": {
+        "completed_runs": 27,
+        "games": 11,
+        "over32": 25
+      },
+      "hashed_policy": {
+        "completed_runs": 630,
+        "games": 267,
+        "over32": 273
+      },
+      "mixed-hard": {
+        "completed_runs": 8,
+        "games": 4,
+        "over32": 2
+      },
+      "mixed-v2-hard": {
+        "completed_runs": 53,
+        "games": 25,
+        "over32": 26
+      },
+      "pursuer-hard": {
+        "completed_runs": 12,
+        "games": 9,
+        "over32": 6
+      },
+      "unhashed_remote": {
+        "completed_runs": 27,
+        "games": 10,
+        "over32": 0
+      }
+    },
+    "distinct_policy_hashes": 17,
+    "excludes": "e39b76f5366023c56871d4c2672820ed48553cb544327f76e78444313248ad15",
+    "game": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "human": {
+      "activation_phase_0": 326,
+      "activation_phase_1": 318,
+      "activation_phase_2": 321,
+      "activation_phase_3": 327,
+      "activations": 1292,
+      "aim_error_r2": 58913,
+      "aim_error_r4": 90855,
+      "bow_slot_at_decision": 540,
+      "buttons_floor_r2": 3348,
+      "buttons_floor_r4": 6614,
+      "censored": 12,
+      "completed_runs": 528,
+      "decisions": 76763,
+      "direct": 6616,
+      "free": 6614,
+      "free_edges": 528,
+      "higher_bits": 727,
+      "legacy": 8819,
+      "legacy_edges": 102,
+      "multi_ticks": 6,
+      "over32": 431,
+      "packet_floor_r2": 60637,
+      "packet_floor_r4": 93829,
+      "press_phase_0": 345,
+      "press_phase_1": 338,
+      "press_phase_2": 329,
+      "press_phase_3": 345,
+      "release_phase_0": 298,
+      "release_phase_1": 312,
+      "release_phase_2": 298,
+      "release_phase_3": 348,
+      "single_committed": 8821,
+      "ticks": 306521
+    },
+    "journal": "c55f22707eb7ffb41682f2d5eb39bfc4c72af3f1468349c64a52a7854092320e",
+    "replay_set": "21753983999c9c80289878d95ced4f94e9e7d25e64f4ef0fc007e5d0bfa94bf8",
+    "trials": {
+      "admitted": 337,
+      "end_mismatch": 34
+    }
+  },
+  "recent": {
+    "bot": {
+      "activation_phase_0": 63,
+      "activation_phase_1": 7,
+      "activation_phase_2": 1,
+      "activation_phase_3": 2,
+      "activations": 73,
+      "aim_error_r2": 0,
+      "aim_error_r4": 0,
+      "bow_slot_at_decision": 24,
+      "buttons_floor_r2": 0,
+      "buttons_floor_r4": 0,
+      "completed_runs": 24,
+      "decisions": 4144,
+      "direct": 1718,
+      "forced_fixes": 0,
+      "free": 0,
+      "free_edges": 24,
+      "higher_bits": 0,
+      "hold_all": {
+        "banned": 0,
+        "n": 24,
+        "prob_longest": [
+          1.351784971016915e-75,
+          2.1162967763858522e-61,
+          4.291865498354693e-54
+        ],
+        "prob_not_tap": [
+          1.5397610773851825e-36,
+          1.2890404898732833e-26,
+          6.300815016541222e-23
+        ],
+        "tap_certain": 24
+      },
+      "legacy": 0,
+      "legacy_edges": 24,
+      "multi_ticks": 1718,
+      "over32": 0,
+      "packet_floor_r2": 0,
+      "packet_floor_r4": 0,
+      "press_phase_0": 278,
+      "release_phase_0": 261,
+      "single_committed": 1718,
+      "ticks": 16543
+    },
+    "bot_sources": {
+      "hashed_policy": {
+        "completed_runs": 24,
+        "games": 14,
+        "over32": 0
+      }
+    },
+    "distinct_policy_hashes": 1,
+    "excludes": null,
+    "game": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "human": {
+      "activation_phase_0": 17,
+      "activation_phase_1": 16,
+      "activation_phase_2": 19,
+      "activation_phase_3": 17,
+      "activations": 69,
+      "aim_error_r2": 2549,
+      "aim_error_r4": 4066,
+      "bow_slot_at_decision": 26,
+      "buttons_floor_r2": 187,
+      "buttons_floor_r4": 375,
+      "censored": 4,
+      "completed_runs": 22,
+      "decisions": 4144,
+      "direct": 375,
+      "forced_fixes": 182,
+      "free": 375,
+      "free_edges": 22,
+      "higher_bits": 0,
+      "hold_all": {
+        "banned": 0,
+        "n": 22,
+        "prob_longest": [
+          1.422293912150608e-92,
+          1.0064386841845945e-75,
+          9.830468478368895e-63
+        ],
+        "prob_not_tap": [
+          1.704400900510324e-43,
+          6.942008700225881e-35,
+          1.6319727780426404e-27
+        ],
+        "tap_certain": 22
+      },
+      "hold_over32": {
+        "banned": 0,
+        "n": 18,
+        "prob_longest": [
+          1.422293912150608e-92,
+          1.2052978568460918e-76,
+          9.830468478368895e-63
+        ],
+        "prob_not_tap": [
+          1.704400900510324e-43,
+          6.942008700225881e-35,
+          1.6319727780426404e-27
+        ],
+        "tap_certain": 18
+      },
+      "legacy": 471,
+      "legacy_edges": 5,
+      "multi_ticks": 0,
+      "over32": 18,
+      "packet_floor_r2": 2645,
+      "packet_floor_r4": 4243,
+      "press_phase_0": 16,
+      "press_phase_1": 16,
+      "press_phase_2": 18,
+      "press_phase_3": 19,
+      "release_phase_0": 14,
+      "release_phase_1": 19,
+      "release_phase_2": 15,
+      "release_phase_3": 17,
+      "single_committed": 471,
+      "ticks": 16543
+    },
+    "journal": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+    "replay_set": "5305ebd9373265b97331b3f5b40aa98ad5fe2f1d7783c28c735cccc756df9a3d",
+    "shim": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+    "sidecar": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+    "trials": {
+      "admitted": 14
+    },
+    "weights": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e"
+  },
+  "research": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+  "sources": {
+    "train/bopl_agent.c": "144c003b1ea5ce3afb38417b2ad72ce0700a89c0553a109580856bde9ff71e1c",
+    "train/bopl_puffer.h": "dd70c8948ee6bf2c2d21d22c4a8d2caa9f7a9a823e30ca37f8b206393f50c36f",
+    "train/research/action_support/probe.py": "34eb7ccfaeba9c46b893e0800ab7c53e60ffc1c080ac7f7e903d4bc58b4381b8",
+    "train/research/action_support/support.c": "23cbf4785d66d8971da7830c96702ae2b098ce93313f58d44347d84b9445bed8"
+  }
+}
