@@ -1,0 +1,14 @@
+{
+  "pin": "a897b967c4e6ee98ce4fa2dafb1401d636d0ef17646f2097565becbc75da2e3f",
+  "source": {
+    "cpu": 371.30277450399996,
+    "games": "ba838fb54f915f51cd4704f8ffe6eded895ca0011eb71d191b205b31a1838ada",
+    "manifest": "2084e005495c996339be646db6bc873399badc7ed6fa8b93447de49bf639bfad",
+    "pin": "e3ab1aaac2b956e256ca32f4895e2c63d0fbe829701a63c31e3494f2e71c7a1b"
+  },
+  "code": "61f5c3345148546f59b1ba44f4f1c9c8a847337abc472e7b2c8cba3b86eb97af",
+  "cpu": 392.547674868,
+  "games": 496,
+  "decisions": 407472,
+  "roots": 33964
+}
