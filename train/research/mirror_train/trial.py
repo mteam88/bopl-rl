@@ -18,6 +18,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 R = HERE.parent
 sys.path.insert(0,str(R))
+from exposure.build_private import PRIVATE
 from mirror_train import deals
 from response import run as rsp
 from response.run import A, ROOT, PYTHON, canonical, digest, expect, read, require
@@ -31,9 +32,8 @@ LEARNER, PHYSICAL, PADDED = 24576, 32768, 57344
 UPDATES, SHORT = 16000, 100
 STEPS = LEARNER*UPDATES
 FINAL = f'train/checkpoints/policy-{PHYSICAL*UPDATES:09d}.bin'
-D01 = '89d4cd44ea8d700c773da445b399f70aa5ff422a358733446c6e3fe338fcea8c'
-PRIVATE = A/'exposure01-build/dependency'
-ENV = dict(rsp.ENV, PYTHONPATH=str(PRIVATE), BOPL_BATCHED_FWD='1', BOPL_GPU_SPLIT='32')
+D01 = '9eb47b28ea869d55d18961ae81c08de4ef3515f27954ad220827469222b1289c'
+ENV = dict(rsp.ENV, PYTHONPATH=str(PRIVATE), BOPL_BATCHED_FWD='1', BOPL_GPU_SPLIT='0')
 ALERT = re.compile(rb'pufferl_load_frozen_bank:|cuda(?: runtime)? (?:failure|error)|illegal memory access|'
                    rb'CUDA_ERROR_|CUBLAS_STATUS_(?!SUCCESS)|CUDNN_STATUS_(?!SUCCESS)|non[- ]?finite|\b(?:nan|inf|infinity)\b|Traceback \(most recent call last\)',re.I)
 

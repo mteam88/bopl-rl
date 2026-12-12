@@ -28,6 +28,15 @@ class Response(unittest.TestCase):
         self.plan = r.manifest(self.family)
         self.train = r.trainer_module()
 
+    def test_private_binding(self):
+        self.assertNotEqual(r.BINDING, r.INSTALLED)
+        self.assertEqual(self.plan['environment']['BOPL_GPU_SPLIT'], '0')
+        self.assertEqual(Path(self.plan['environment']['PYTHONPATH'])/'pufferlib'/r.BINDING.name, r.BINDING)
+        self.assertEqual(self.plan['inputs'][str(r.BINDING.relative_to(r.ROOT))], r.read(r.RECORD)['binary'])
+        with patch.object(r.fp32, 'receipt', return_value={}):
+            with self.assertRaisesRegex(ValueError, 'binding drift'):
+                r.manifest(self.family)
+
     def test_tables(self):
         for family in r.FAMILIES:
             p = r.manifest(family)

@@ -15,8 +15,8 @@ from recipe import rsp
 from preload import inputs, require, tables
 
 ROOT = build.ROOT
-BUILD_SHA = '3ea0ea60f08d766ef203fc0cc61e787e773b83699d8f73f04a5c053181831469'
-ENV = dict(rsp.ENV, PYTHONPATH=str(build.PRIVATE), BOPL_BATCHED_FWD='1', BOPL_GPU_SPLIT='32')
+BUILD_SHA = 'cb5c18aabc78437e35b37388d3ecbbae8b6bc54c95ae48570cc80e7765839991'
+ENV = dict(rsp.ENV, PYTHONPATH=str(build.PRIVATE), BOPL_BATCHED_FWD='1', BOPL_GPU_SPLIT='0')
 
 
 def checksum(obj):

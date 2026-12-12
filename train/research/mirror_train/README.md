@@ -9,13 +9,15 @@ Question: at fixed compute, does matching both players' **ordered** kits on half
 
 ## Offline checks from the repository root
 
+Use the [repaired exposure binding](../exposure/README.md) under `exposure01-fp32-build/dependency`, not the older readback-only binding. Both ordinary and mirror require batched FP32 rollout GEMMs and shared streams (BOPL_GPU_SPLIT=0). The [allocation repair](../response_debug/impact.md) changes the build receipt and invalidates the old study pin. Keep device stages blocked until the repaired build and its D01 prerequisite are reviewed and the study is re-frozen.
+
 ```sh
 py=native/artifacts/rl/venv/bin/python
 mx=train/research/mirror_train/trial.py
-pin=f9362d08409b40d28d9b876a1ccf8c1c24a46e728e6ec63a06fa44c11275226e
+pin=df7f9cec62f0dd22eed5e389f50f4c9bb7a1249cffa62115d20e339c7dc51637
 export CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 PYTHONNOUSERSITE=1
-nice -n15 taskset -c 9 "$py" -B -m unittest discover -s train/research/mirror_train -v
-nice -n15 taskset -c 9 "$py" -B "$mx" check  # must print the exact pin above
+nice -n19 taskset -c 5,6 "$py" -B -m unittest discover -s train/research/mirror_train -v
+nice -n19 taskset -c 5,6 "$py" -B "$mx" check  # compare only with a reviewed post-repair pin
 ```
 
 `check` resolves all six configurations in the pinned private build without allocating a GPU. The CPU tests compare 98,304 native sampler draws against replay and exercise the Python trainer loop, progress checks and receipt against synthetic rollouts and mocked weights. They do **not** validate actual GPU routing or training. Never substitute a newly printed pin for the precommitted one after drift.

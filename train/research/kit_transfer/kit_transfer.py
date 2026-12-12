@@ -18,7 +18,7 @@ from response import run as rsp
 from response.run import canonical, digest, require
 from response_transfer import transfer as tx
 
-D01 = '89d4cd44ea8d700c773da445b399f70aa5ff422a358733446c6e3fe338fcea8c'
+D01 = '9eb47b28ea869d55d18961ae81c08de4ef3515f27954ad220827469222b1289c'
 OUT = p.A/'kit_transfer01'
 ENV = dict(d.ENV, BOPL_RL_LOG_DIR=str(OUT/'logs'))
 ORIGINAL = [[9, 20, 2], [20, 6, 2], [9, 37, 2], [20, 11, 2]]

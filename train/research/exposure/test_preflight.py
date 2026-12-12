@@ -1,5 +1,7 @@
 """CPU-only failure tests for the parts of the dry run not exercised by test_preload."""
 from pathlib import Path
+import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -7,6 +9,26 @@ import preflight as pf
 
 
 class PreflightTest(unittest.TestCase):
+    def test_both_patches_in_private_receipt(self):
+        b = pf.build
+        pf.check_build()
+        self.assertEqual(pf.ENV['BOPL_GPU_SPLIT'], '0')
+        rec = pf.rsp.read(b.BUILD/'receipt.json')
+        for patch in (b.WEIGHTS, b.PATCH):
+            self.assertEqual(rec['inputs'][str(patch.relative_to(b.ROOT))], b.digest(patch))
+        # Independently replay both changes; matching patch hashes alone would
+        # not catch a build that copied but never applied one of the patches.
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'train').mkdir()
+            for name in b.ROLLOUT:
+                shutil.copyfile(b.ROOT/'train'/name, root/'train'/name)
+            shutil.copytree(b.UPSTREAM/'src', root, dirs_exist_ok=True)
+            for patch in (b.WEIGHTS, b.ROOT/'train/pufferlib-close.patch', b.ROOT/'train/pufferlib-bopl.patch', b.PATCH):
+                subprocess.run(['patch', '--batch', '--silent', '--fuzz=0', '-p1', '-i', patch], cwd=root, check=True)
+            self.assertEqual(rec['patched'], {n: b.digest(root/'train'/n) for n in b.ROLLOUT})
+            self.assertEqual(rec['overlay'], {n: b.digest(root/n) for n in ('bindings.cu','pufferlib.cu')})
+
     def test_check_runtime_and_config_overlay(self):
         with TemporaryDirectory() as tmp:
             private, upstream = (Path(tmp)/k for k in ('private', 'upstream'))

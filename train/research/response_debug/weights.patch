@@ -1,0 +1,46 @@
+--- a/train/bopl_rollout.cu
++++ b/train/bopl_rollout.cu
+@@ -853,2 +853,8 @@
+ static inline int br_pad8(int n) { return (n + 7) & ~7; }
++
++// Match br_transpose_launch: only tensor-core paths use compressed fragments.
++// FP32 stores the full transpose, including the decoder's padded row stride.
++static inline size_t br_weight_floats(const BrPlan& p, int K, int ldt) {
++    return (p.tf32 || p.bf16) ? (size_t)br_frag_floats(K, ldt) : (size_t)K * ldt;
++}
+ 
+@@ -1245,5 +1251,5 @@
+         BrWt& w = p->wt[g];
+-        zalloc(&w.flat, (size_t)br_frag_floats(BS_FLAT, H)); zalloc(&w.fusion, (size_t)br_frag_floats(JW, H));
+-        for (int l = 0; l < p->layers; l++) zalloc(&w.gru[l], (size_t)br_frag_floats(H, 3 * H));
+-        zalloc(&w.dec, (size_t)br_frag_floats(H, p->ld_dec));
++        zalloc(&w.flat, br_weight_floats(*p, BS_FLAT, H)); zalloc(&w.fusion, br_weight_floats(*p, JW, H));
++        for (int l = 0; l < p->layers; l++) zalloc(&w.gru[l], br_weight_floats(*p, H, 3 * H));
++        zalloc(&w.dec, br_weight_floats(*p, H, p->ld_dec));
+     }
+--- a/train/bopl_rollout_v4.cu
++++ b/train/bopl_rollout_v4.cu
+@@ -883,13 +883,13 @@
+         Br4Wt& w = q->wt[g];
+-        zalloc(&w.flat, (size_t)br_frag_floats(q->FI, q->FD)); zalloc(&w.fusion, (size_t)br_frag_floats(q->JW, H));
+-        zalloc(&w.ent_q, q->ENT_ATTN ? (size_t)br_frag_floats(q->FD, q->D) : 0);
+-        zalloc(&w.pre_ffn_in, q->PF ? (size_t)br_frag_floats(H, q->PF) : 0);
+-        zalloc(&w.pre_ffn_out, q->PF ? (size_t)br_frag_floats(q->PF, H) : 0);
+-        for (int l = 0; l < p->layers; l++) zalloc(&w.gru[l], (size_t)br_frag_floats(H, 3 * H));
+-        zalloc(&w.ffn_in, q->F ? (size_t)br_frag_floats(H, q->F) : 0); zalloc(&w.ffn_out, q->F ? (size_t)br_frag_floats(q->F, H) : 0);
+-        zalloc(&w.actor, (size_t)br_frag_floats(H, p->ld_dec));
++        zalloc(&w.flat, br_weight_floats(*p, q->FI, q->FD)); zalloc(&w.fusion, br_weight_floats(*p, q->JW, H));
++        zalloc(&w.ent_q, q->ENT_ATTN ? br_weight_floats(*p, q->FD, q->D) : 0);
++        zalloc(&w.pre_ffn_in, q->PF ? br_weight_floats(*p, H, q->PF) : 0);
++        zalloc(&w.pre_ffn_out, q->PF ? br_weight_floats(*p, q->PF, H) : 0);
++        for (int l = 0; l < p->layers; l++) zalloc(&w.gru[l], br_weight_floats(*p, H, 3 * H));
++        zalloc(&w.ffn_in, q->F ? br_weight_floats(*p, H, q->F) : 0); zalloc(&w.ffn_out, q->F ? br_weight_floats(*p, q->F, H) : 0);
++        zalloc(&w.actor, br_weight_floats(*p, H, p->ld_dec));
+         // Critic only runs on group 0 (learner); frozen banks never run the critic.
+-        zalloc(&w.cin, (g == 0 && q->C) ? (size_t)br_frag_floats(q->W, q->C) : 0);
+-        zalloc(&w.b1, (g == 0 && q->C) ? (size_t)br_frag_floats(q->C, q->C) : 0);
+-        zalloc(&w.b2, (g == 0 && q->C) ? (size_t)br_frag_floats(q->C, q->C) : 0);
++        zalloc(&w.cin, (g == 0 && q->C) ? br_weight_floats(*p, q->W, q->C) : 0);
++        zalloc(&w.b1, (g == 0 && q->C) ? br_weight_floats(*p, q->C, q->C) : 0);
++        zalloc(&w.b2, (g == 0 && q->C) ? br_weight_floats(*p, q->C, q->C) : 0);
+         for (int k = 0; k < 4; k++) {

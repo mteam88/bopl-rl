@@ -25,6 +25,12 @@ class Trial(unittest.TestCase):
 
     def test_cpu_configs_pair_and_clock(self):
         spec = m.plan()
+        private = m.A/'exposure01-fp32-build/dependency'
+        self.assertEqual(spec['environment']['PYTHONPATH'], str(private))
+        self.assertEqual(spec['build'], m.digest(private.parent/'receipt.json'))
+        for key, value in dict(BOPL_GPU_SPLIT='0', BOPL_BATCHED_FWD='1', BOPL_TF32='0', BOPL_ROLLOUT_BF16='0',
+                               BOPL_TRAIN_BF16='0', NVIDIA_TF32_OVERRIDE='0').items():
+            self.assertEqual(spec['environment'][key], value)
         self.assertEqual([j['name'] for j in spec['trials']],
                          ['ordinary_14017','mirror_14017','mirror_14273','ordinary_14273'])
         self.assertEqual([j['name'] for j in spec['canary']],['ordinary_14529','mirror_14529'])

@@ -18,7 +18,7 @@ from response import run as rsp
 from response.run import canonical, digest, read, require
 from transfer_panel.fixture import gpu
 
-D01 = '89d4cd44ea8d700c773da445b399f70aa5ff422a358733446c6e3fe338fcea8c'
+D01 = '9eb47b28ea869d55d18961ae81c08de4ef3515f27954ad220827469222b1289c'
 OUT = p.A/'response_transfer01'
 ENV = dict(d.ENV, BOPL_RL_LOG_DIR=str(OUT/'logs'))
 RIVALS = {'k2': p.A/'benchmarks/k2-s912/policy-1333395456.bin', 's2': p.GENERAL}

@@ -24,9 +24,13 @@ A = ROOT / 'native/artifacts/rl'
 OUT = A / 'response01'
 PYTHON = A / 'venv/bin/python'
 PUFF, = (A / 'dependencies').glob('PufferLib-*')
-BINDING, = (PUFF / 'pufferlib').glob('_C*.so')
+INSTALLED, = (PUFF / 'pufferlib').glob('_C*.so')
 GAME = A / 'libbopl_sim.so'
 sys.path.insert(0, str(HERE.parent))
+from response_debug import build_private as fp32
+BUILD_SHA = 'ff69c8f60790ef21eec624a15d362926a42b28076da4250b4804ad9ea6ac7a60'
+RECORD = fp32.BUILD/'receipt.json'
+BINDING = fp32.PRIVATE/'pufferlib'/INSTALLED.name
 PINS = HERE.parent / 'teacher_screen/pins.json'
 PINS_SHA = 'accf0c40c7f1444adaa565a32eb71b06c7ce6b76b4a69c771f126663ad6e76fe'
 STYLE = ROOT / 'styles/offense_kill_12_fast.toml'
@@ -44,6 +48,11 @@ ENV = dict(CUDA_VISIBLE_DEVICES='0', NVIDIA_TF32_OVERRIDE='0', PYTHONPATH=str(PU
            BOPL_RL_FORM_BODY='1', BOPL_RL_ABILITY_SPAWNS='0', BOPL_RL_NO_RECORD='1',
            BOPL_QUIET_OVERFLOW='1', BOPL_RL_GAME=str(GAME),
            BOPL_RL_BOOTSTRAP=str(ROOT/'native/fixtures/movement.rep'))
+
+
+# The parser uses the installed Python sources; fp32.receipt checks the private
+# copies for byte equality. Training must never load the old CUDA extension.
+TRAIN_ENV = dict(ENV, PYTHONPATH=str(fp32.PRIVATE), BOPL_GPU_SPLIT='0')
 
 
 def require(ok, reason):
@@ -182,12 +191,14 @@ def manifest(family):
     require(Path.cwd() == ROOT and __debug__ and Path(sys.prefix) == PYTHON.parent.parent,
             'run unoptimized in repo root with native/artifacts/rl/venv/bin/python -B')
     train = trainer_module()
+    require(digest(RECORD) == BUILD_SHA and fp32.receipt() == read(RECORD)
+            and digest(BINDING) == read(RECORD)['binary'], 'private FP32 binding drift')
     pin = pins()
     model = pin['models']['142b']
     parent = ROOT / model['path']
     identity = train.checkpoint_identity(parent)
     require(identity == {k: model[k] for k in identity}, 'parent drift')
-    inputs = [HERE/'run.py', HERE.parent/'gpu_guard.py', HERE/'README.md', PINS, GAME, BINDING, STYLE, Path(ENV['BOPL_RL_BOOTSTRAP']),
+    inputs = [HERE/'run.py', HERE.parent/'gpu_guard.py', HERE/'README.md', PINS, GAME, INSTALLED, BINDING, RECORD, STYLE, Path(ENV['BOPL_RL_BOOTSTRAP']),
               ROOT/'native/data/map-sets.json', ROOT/'native/data/ability-coverage.json',
               PUFF/'config/default.ini', PUFF/'config/bopl.ini', PUFF/'pufferlib/__init__.py',
               PUFF/'pufferlib/selfplay.py', PUFF/'pufferlib/pufferl.py', ROOT/'native/tools/reference.py']
@@ -207,7 +218,7 @@ def manifest(family):
         require(Counter(tuple(r[:3]) for r in rows) == {tuple(k):64 for k in pin['kits'][family]}
                 and set(a for r in rows for a in r[3:]) == set(IDS), 'unbalanced kit table')
         trials[str(s)] = dict(argv=cmd, lineups_sha256=sha256(table(rows)).hexdigest(), **parsed(cmd, rows))
-    return dict(protocol='response01', family=family, parent=identity, inputs=hashes, environment=ENV,
+    return dict(protocol='response01', family=family, parent=identity, inputs=hashes, environment=TRAIN_ENV,
                 python=sys.version, numpy=train.native_selfplay.np.__version__, trials=trials)
 
 

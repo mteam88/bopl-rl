@@ -33,8 +33,8 @@ p = rc.p
 ROOT, A = p.ROOT, p.A
 OUT = A/'single01'  # one reservation across all three possible contrasts
 TEMPLATE = rc.D/'legacy_12631/config.json'
-D01 = '89d4cd44ea8d700c773da445b399f70aa5ff422a358733446c6e3fe338fcea8c'
-ENV = dict(rsp.ENV, BOPL_GPU_EVAL_LIB=str(A/'libbopl_gpu_eval.so'), BOPL_RL_LOG_DIR=str(OUT/'logs'))
+D01 = '9eb47b28ea869d55d18961ae81c08de4ef3515f27954ad220827469222b1289c'
+ENV = dict(rsp.TRAIN_ENV, BOPL_GPU_EVAL_LIB=str(A/'libbopl_gpu_eval.so'), BOPL_RL_LOG_DIR=str(OUT/'logs'))
 FINAL = 'checkpoints/policy-1310720000-ema.bin'
 PHYSICAL = p.STEPS*4//3
 ALERT = re.compile(rb'pufferl_load_frozen_bank:|cuda(?: runtime)? (?:failure|error)|illegal memory access|'
@@ -72,7 +72,7 @@ def common():
 STEPS=983040000 CHECKPOINT_EVERY=245760000
 run legacy 1 --gamma .995 --ema-decay .9999 --prio-beta-fix 1 --anneal-lr-fix 1 --metrics-every 2457600'''
         subprocess.run(['/bin/bash','-c',script,'_',tmp], cwd=ROOT, check=True, stdout=subprocess.DEVNULL,
-                       env={'PATH':'/usr/bin:/bin', 'PUFFDIR':str(rsp.PUFF)})
+                       env={'PATH':'/usr/bin:/bin', 'PUFFDIR':str(rsp.fp32.PRIVATE)})
         args = (Path(tmp)/'legacy_1.log').read_bytes().decode().split('\0')
         require(args[:4] == ['-u','train/train.py','--output',tmp+'/legacy_1'] and args.pop() == '', 'capture')
         return tuple(args)
@@ -103,7 +103,8 @@ def config(kind, seed, initial=None, ema=False):
     native = cfg['native']
     for obj in (cfg, cfg['selfplay'], native, native['env'], native['train']):
         obj['seed'] = seed
-    cfg.update(evaluation_baseline=None, evaluation_baseline_identity=None)
+    cfg.update(evaluation_baseline=None, evaluation_baseline_identity=None,
+               native_binding_sha256=digest(rsp.BINDING))
     if initial:
         h, meta = p.identify(initial)
         cfg.update(evaluation_baseline=str(initial), evaluation_baseline_identity=dict(sha256=h,metadata_sha256=meta))

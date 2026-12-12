@@ -10,10 +10,12 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 A = ROOT / 'native/artifacts/rl'
-BUILD = A / 'exposure01-build'
+BUILD = A / 'exposure01-fp32-build'
 UPSTREAM, = (A / 'dependencies').glob('PufferLib-*')
 PRIVATE = BUILD / 'dependency'
 PATCH = HERE / 'readback.patch'
+WEIGHTS = HERE.parent / 'response_debug/weights.patch'
+ROLLOUT = ('bopl_rollout.cu', 'bopl_rollout_v4.cu')
 
 
 def digest(p):
@@ -21,7 +23,7 @@ def digest(p):
 
 
 def inputs():
-    paths = [Path(__file__).resolve(), PATCH, UPSTREAM/'ocean/nethack/glyph_map.h', ROOT/'train/build.py', ROOT/'train/bopl.ini']
+    paths = [Path(__file__).resolve(), PATCH, WEIGHTS, UPSTREAM/'ocean/nethack/glyph_map.h', ROOT/'train/build.py', ROOT/'train/bopl.ini']
     for d in [ROOT/'sim/abi', ROOT/'train']:
         paths += [p for p in d.iterdir() if p.suffix in {'.patch', '.cu', '.cuh', '.c', '.h'} and p.is_file()]
     for d in ['src', 'pufferlib', 'config']:
@@ -32,7 +34,17 @@ def inputs():
 def receipt():
     binding, = (PRIVATE/'pufferlib').glob('_C.*.so')
     overlay = BUILD/'native/artifacts/rl/puffer-overlay'
-    return dict(inputs=inputs(), binary=digest(binding), arch='sm_120',
+    sources = inputs()
+    for rel, expected in sources.items():
+        src = ROOT/rel
+        if src.is_relative_to(UPSTREAM):
+            copied = src.relative_to(UPSTREAM)
+            if copied == Path('config/bopl.ini'):
+                expected = sources['train/bopl.ini']
+            if digest(PRIVATE/copied) != expected:
+                raise RuntimeError('copied dependency drift: '+rel)
+    return dict(inputs=sources, binary=digest(binding), arch='sm_120',
+                patched={f: digest(BUILD/'train'/f) for f in ROLLOUT},
                 overlay={f: digest(overlay/f) for f in ['bindings.cu', 'pufferlib.cu']},
                 python=sys.version, device_tested=False)
 
@@ -57,6 +69,9 @@ def main():
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
+        # Fix both rollout sources in the private tree. The bank readback patch
+        # instead targets the generated PufferLib overlay, after the Bopl patches.
+        subprocess.run(['patch', '--fuzz=0', '-p1', '-i', str(WEIGHTS)], cwd=BUILD, check=True)
         script = BUILD/'train/build.py'
         marker = '# binding.c holds the observation writer'
         text = script.read_text()
