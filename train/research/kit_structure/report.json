@@ -1,0 +1,591 @@
+{
+  "designs": {
+    "balanced": {
+      "anchor_multiplicity": 1,
+      "anchor_ratio": 0.983333,
+      "anchors": 35,
+      "bases": [
+        [
+          0,
+          32,
+          34
+        ],
+        [
+          0,
+          29,
+          34
+        ],
+        [
+          0,
+          19,
+          31
+        ],
+        [
+          0,
+          18,
+          28
+        ],
+        [
+          0,
+          14,
+          27
+        ],
+        [
+          0,
+          15,
+          26
+        ]
+      ],
+      "pair_multiplicity": {
+        "1": 560,
+        "2": 35
+      },
+      "selected_triple_ratio": 10.05
+    },
+    "concentrated": {
+      "anchor_multiplicity": 6,
+      "anchor_ratio": 2.4,
+      "anchors": 35,
+      "bases": [
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          2,
+          6
+        ],
+        [
+          0,
+          2,
+          9
+        ],
+        [
+          0,
+          2,
+          10
+        ],
+        [
+          0,
+          2,
+          13
+        ],
+        [
+          0,
+          2,
+          14
+        ]
+      ],
+      "pair_multiplicity": {
+        "0": 140,
+        "1": 420,
+        "6": 35
+      },
+      "selected_triple_ratio": 10.05
+    }
+  },
+  "distinct": {
+    "fit": {
+      "excluded_random": 1311,
+      "excluded_repeat": 1167,
+      "games": 26024,
+      "worlds": 5922
+    },
+    "late_as_draw": {
+      "authorship_ols_pp": {
+        "pair": {
+          "estimate": 0.843,
+          "half95": 1.772,
+          "nonzero_worlds": 498
+        },
+        "triple": {
+          "estimate": 6.277,
+          "half95": 10.155,
+          "nonzero_worlds": 11
+        }
+      },
+      "mse_reduction_x10000": {
+        "id_over_constant": {
+          "estimate": 102.498,
+          "half95": 25.091
+        },
+        "pair_over_id_slot": {
+          "estimate": 3.193,
+          "half95": 2.245
+        },
+        "pair_over_id_slot_ranked": {
+          "estimate": 2.893,
+          "half95": 2.221
+        },
+        "penalty_sensitivity": {
+          "10": {
+            "pair": {
+              "estimate": -4.386,
+              "half95": 9.947
+            },
+            "triple": {
+              "estimate": -2.082,
+              "half95": 1.911
+            }
+          },
+          "30": {
+            "pair": {
+              "estimate": 3.669,
+              "half95": 5.308
+            },
+            "triple": {
+              "estimate": -0.524,
+              "half95": 0.667
+            }
+          },
+          "300": {
+            "pair": {
+              "estimate": 1.322,
+              "half95": 0.746
+            },
+            "triple": {
+              "estimate": -0.043,
+              "half95": 0.068
+            }
+          },
+          "90": {
+            "pair": {
+              "estimate": 3.193,
+              "half95": 2.245
+            },
+            "triple": {
+              "estimate": -0.153,
+              "half95": 0.226
+            }
+          }
+        },
+        "slot_over_id": {
+          "estimate": 2.731,
+          "half95": 3.401
+        },
+        "triple_over_id_slot_pair": {
+          "estimate": -0.153,
+          "half95": 0.226
+        }
+      }
+    },
+    "ordinary": {
+      "authorship_ols_pp": {
+        "pair": {
+          "estimate": 0.621,
+          "half95": 2.083,
+          "nonzero_worlds": 498
+        },
+        "triple": {
+          "estimate": 11.023,
+          "half95": 16.113,
+          "nonzero_worlds": 11
+        }
+      },
+      "mse_reduction_x10000": {
+        "id_over_constant": {
+          "estimate": 371.395,
+          "half95": 42.982
+        },
+        "pair_over_id_slot": {
+          "estimate": 9.529,
+          "half95": 3.696
+        },
+        "pair_over_id_slot_ranked": {
+          "estimate": 5.872,
+          "half95": 3.493
+        },
+        "penalty_sensitivity": {
+          "10": {
+            "pair": {
+              "estimate": 12.056,
+              "half95": 16.554
+            },
+            "triple": {
+              "estimate": 0.457,
+              "half95": 2.833
+            }
+          },
+          "30": {
+            "pair": {
+              "estimate": 16.649,
+              "half95": 8.778
+            },
+            "triple": {
+              "estimate": 0.469,
+              "half95": 0.992
+            }
+          },
+          "300": {
+            "pair": {
+              "estimate": 3.534,
+              "half95": 1.226
+            },
+            "triple": {
+              "estimate": 0.065,
+              "half95": 0.102
+            }
+          },
+          "90": {
+            "pair": {
+              "estimate": 9.529,
+              "half95": 3.696
+            },
+            "triple": {
+              "estimate": 0.198,
+              "half95": 0.337
+            }
+          }
+        },
+        "slot_over_id": {
+          "estimate": 1.308,
+          "half95": 5.341
+        },
+        "triple_over_id_slot_pair": {
+          "estimate": 0.198,
+          "half95": 0.337
+        }
+      }
+    },
+    "support": {
+      "pair": {
+        "at_most_twice": 0,
+        "fit_count_quantiles": [
+          38.0,
+          55.0,
+          60.0,
+          65.0,
+          83.0
+        ],
+        "test_occurrences": 8640,
+        "unseen": 0
+      },
+      "triple": {
+        "at_most_twice": 2083,
+        "fit_count_quantiles": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0
+        ],
+        "test_occurrences": 2880,
+        "unseen": 437
+      }
+    },
+    "test": {
+      "excluded_random": 288,
+      "excluded_repeat": 272,
+      "games": 8640,
+      "worlds": 1440
+    }
+  },
+  "inputs": {
+    "native/artifacts/rl/investigate_142b/h2h.jsonl": {
+      "lines": 4000,
+      "sha256": "e207dab0027feda5b7f6c654120ec6f08c361ef9f42d646a5641d317a5469177",
+      "split": "fit"
+    },
+    "native/artifacts/rl/investigate_142b/null.jsonl": {
+      "lines": 2800,
+      "sha256": "08a108f4cbb13ad041687c5d8215ee380899842b2d643e5cdab67222f60fe3a9",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/base0-0_vs_70b-9_12201.jsonl": {
+      "lines": 2000,
+      "sha256": "31e1bf245c80a89e74a1885688fa88dd01aca7f16faa2bcdd4f6150d90aa1efa",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/base0-0_vs_70b-9_12202.jsonl": {
+      "lines": 2000,
+      "sha256": "c97b48fa09b3682257889ad6c0888cdbf705dab7102412324d9f09238d023bb2",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/base0-0_vs_base9-0_12201.jsonl": {
+      "lines": 2000,
+      "sha256": "89b381a0d19719525e15ab5c415294dfd9b7eb8f869c9e3d64ad25ccdccff750",
+      "split": "test"
+    },
+    "native/artifacts/rl/zero_ab/base0-0_vs_base9-0_12202.jsonl": {
+      "lines": 2000,
+      "sha256": "b4d39aef132a98a1d1e6e79396b16f192de1e01dcbe40dd094caa58e06b0a7fe",
+      "split": "test"
+    },
+    "native/artifacts/rl/zero_ab/base0-0_vs_parent-0_12201.jsonl": {
+      "lines": 2000,
+      "sha256": "a16c21095876bd954f907f5bad8a3eeafe6b93602ca450cb81d3629351285826",
+      "split": "test"
+    },
+    "native/artifacts/rl/zero_ab/base0-0_vs_parent-0_12202.jsonl": {
+      "lines": 2000,
+      "sha256": "bd248a3172d402e9a2b1b8afe8e70e49958e289253e91059b87f1f25c0761b79",
+      "split": "test"
+    },
+    "native/artifacts/rl/zero_ab/base9-9_vs_70b-9_12201.jsonl": {
+      "lines": 2000,
+      "sha256": "de73bba21d87bbb97daeb0ce1984d64250682c03d5b661355b5d06763d8a1397",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/base9-9_vs_70b-9_12202.jsonl": {
+      "lines": 2000,
+      "sha256": "9b59fefc8a04c934f771cd2683e7e9d04f85cc8bf22aa6c09841d8e3ca7e8236",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/confirm_base0-0_vs_base9-9_12201.jsonl": {
+      "lines": 3000,
+      "sha256": "761e512862f1fd343b6cb9523decb74aaec93560e8587c403b9690b4ec862a2b",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/confirm_base0-0_vs_base9-9_12202.jsonl": {
+      "lines": 3000,
+      "sha256": "9a63d42b838f60c790b6392c45968ccc18cc246332ff71bac5870221b85f884e",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/confirm_base0-0_vs_parent-9_12201.jsonl": {
+      "lines": 3000,
+      "sha256": "3e86d86bc189b36d070b0f6fdb4664c044e101c4410788fcfa00cf45ff269d17",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/confirm_base0-0_vs_parent-9_12202.jsonl": {
+      "lines": 3000,
+      "sha256": "20ac93b8af6d9c20583aa08a3a6ab05e56134c397332d82d2d6b0b0e6fbba3e1",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/confirm_parent-0_vs_parent-9_12201.jsonl": {
+      "lines": 3000,
+      "sha256": "436c0dc9fb566e5abcb48d063fe67f7bff41ad6bca29230126c1177882120266",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/confirm_parent-0_vs_parent-9_12202.jsonl": {
+      "lines": 3000,
+      "sha256": "2391de9492b9b320405027fe447ba890f8d3e137afb0cd01bfb7961ef2fedad8",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/shared0-0_vs_70b-9_12201.jsonl": {
+      "lines": 2000,
+      "sha256": "1cc95ce9682b75e11b89bf8ea6a868642ecaa1d119fb46c00522a1839baf9f77",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/shared0-0_vs_70b-9_12202.jsonl": {
+      "lines": 2000,
+      "sha256": "d7a8be9a5f736c942438829ec8c72bf1b30580cac5a2bf79bcd848a42cbec6c6",
+      "split": "fit"
+    },
+    "native/artifacts/rl/zero_ab/shared0-0_vs_base0-0_12201.jsonl": {
+      "lines": 2000,
+      "sha256": "2bd7a11c019c11858ed8763241578f381e99795ba813bdd9a40b0d0e863e48c2",
+      "split": "test"
+    },
+    "native/artifacts/rl/zero_ab/shared0-0_vs_base0-0_12202.jsonl": {
+      "lines": 2000,
+      "sha256": "26232a258d291b5cbd11032e3424932b20eca87b1c11695d3c1e2365b16a380c",
+      "split": "test"
+    },
+    "native/data/lineups-human-mix.txt": {
+      "lines": 28,
+      "sha256": "4139a213b41af191b5b2bbd66b0b6a1077de1dac72c28363b9f1e0485be6f61c",
+      "split": "diagnostic"
+    }
+  },
+  "repeats_allowed": {
+    "fit": {
+      "excluded_random": 1311,
+      "games": 31086,
+      "worlds": 7089
+    },
+    "late_as_draw": {
+      "authorship_ols_pp": {
+        "pair": {
+          "estimate": 0.451,
+          "half95": 1.572,
+          "nonzero_worlds": 572
+        },
+        "triple": {
+          "estimate": 5.698,
+          "half95": 9.953,
+          "nonzero_worlds": 12
+        }
+      },
+      "mse_reduction_x10000": {
+        "id_over_constant": {
+          "estimate": 91.515,
+          "half95": 22.011
+        },
+        "pair_over_id_slot": {
+          "estimate": 4.735,
+          "half95": 2.221
+        },
+        "pair_over_id_slot_ranked": {
+          "estimate": 4.059,
+          "half95": 2.164
+        },
+        "penalty_sensitivity": {
+          "10": {
+            "pair": {
+              "estimate": 0.024,
+              "half95": 9.089
+            },
+            "triple": {
+              "estimate": -1.248,
+              "half95": 1.86
+            }
+          },
+          "30": {
+            "pair": {
+              "estimate": 6.315,
+              "half95": 5.082
+            },
+            "triple": {
+              "estimate": -0.215,
+              "half95": 0.651
+            }
+          },
+          "300": {
+            "pair": {
+              "estimate": 1.943,
+              "half95": 0.751
+            },
+            "triple": {
+              "estimate": -0.01,
+              "half95": 0.067
+            }
+          },
+          "90": {
+            "pair": {
+              "estimate": 4.735,
+              "half95": 2.221
+            },
+            "triple": {
+              "estimate": -0.045,
+              "half95": 0.221
+            }
+          }
+        },
+        "slot_over_id": {
+          "estimate": 0.711,
+          "half95": 3.207
+        },
+        "triple_over_id_slot_pair": {
+          "estimate": -0.045,
+          "half95": 0.221
+        }
+      }
+    },
+    "ordinary": {
+      "authorship_ols_pp": {
+        "pair": {
+          "estimate": -0.451,
+          "half95": 2.024,
+          "nonzero_worlds": 572
+        },
+        "triple": {
+          "estimate": 5.522,
+          "half95": 16.494,
+          "nonzero_worlds": 12
+        }
+      },
+      "mse_reduction_x10000": {
+        "id_over_constant": {
+          "estimate": 364.872,
+          "half95": 40.758
+        },
+        "pair_over_id_slot": {
+          "estimate": 11.677,
+          "half95": 3.673
+        },
+        "pair_over_id_slot_ranked": {
+          "estimate": 7.453,
+          "half95": 3.46
+        },
+        "penalty_sensitivity": {
+          "10": {
+            "pair": {
+              "estimate": 16.799,
+              "half95": 15.505
+            },
+            "triple": {
+              "estimate": 1.384,
+              "half95": 2.599
+            }
+          },
+          "30": {
+            "pair": {
+              "estimate": 20.081,
+              "half95": 8.502
+            },
+            "triple": {
+              "estimate": 0.795,
+              "half95": 0.911
+            }
+          },
+          "300": {
+            "pair": {
+              "estimate": 4.401,
+              "half95": 1.235
+            },
+            "triple": {
+              "estimate": 0.097,
+              "half95": 0.093
+            }
+          },
+          "90": {
+            "pair": {
+              "estimate": 11.677,
+              "half95": 3.673
+            },
+            "triple": {
+              "estimate": 0.307,
+              "half95": 0.309
+            }
+          }
+        },
+        "slot_over_id": {
+          "estimate": 0.635,
+          "half95": 4.955
+        },
+        "triple_over_id_slot_pair": {
+          "estimate": 0.307,
+          "half95": 0.309
+        }
+      }
+    },
+    "support": {
+      "pair": {
+        "at_most_twice": 0,
+        "fit_count_quantiles": [
+          25.0,
+          63.0,
+          69.0,
+          74.0,
+          94.0
+        ],
+        "test_occurrences": 10272,
+        "unseen": 0
+      },
+      "triple": {
+        "at_most_twice": 2389,
+        "fit_count_quantiles": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0
+        ],
+        "test_occurrences": 3424,
+        "unseen": 485
+      }
+    },
+    "test": {
+      "excluded_random": 288,
+      "games": 10272,
+      "worlds": 1712
+    }
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "scipy": "1.17.1"
+  }
+}
