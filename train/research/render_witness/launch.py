@@ -15,8 +15,8 @@ sys.path.insert(0, str(HERE.parent / 'seat_runtime'))
 import probe
 from probe import ART, MODEL, ROOT, decode, patch, sha256
 
-SCENES = {'bow': ([19,4,14], 32,124,192, [24,120,128,192,236]),
-          'drill': ([19,26,2], 288,336,408, [280,332,344,408])}
+SCENES = {'bow': ([19,4,14], 32,124,192, [24,120,128,192,204,236]),
+          'drill': ([19,26,2], 288,336,408, [280,332,344,360,408])}
 
 
 def guard():
@@ -25,6 +25,14 @@ def guard():
     assert os.sched_getaffinity(0) == {8} and os.nice(0) == 19
     assert not any((d/'PAUSE').exists() for d in (HERE,HERE.parent,ROOT,ART))
     assert shutil.disk_usage('/tmp').free > 28*2**30
+
+
+def source_hashes():
+    paths = [Path(__file__).resolve(),Path(probe.__file__),HERE/'Script.cs',HERE/'RenderWitness.cs',
+             ROOT/'Makefile', ROOT/'native/target-q32/release/libbopl_sim.so', MODEL,MODEL.with_suffix('.bin.json')]
+    for pattern in ('train/*.h','train/*.c','sim/abi/**/*.h','bridge/*.cs','game/Assets/Scripts/Assembly-CSharp/**/*.cs'):
+        paths.extend(ROOT.glob(pattern))
+    return {str(p.relative_to(ROOT)):sha256(p) for p in paths}
 
 
 def adapt(tmp, sources):
@@ -103,8 +111,14 @@ def verify(d,scene,seat,hidden):
     assert len(trace)==len(rows) and all(r[:4]==[i,seat,i//4+1,i//4*4] for i,r in enumerate(trace))
     data=[json.loads(l) for l in (d/'witness.jsonl').read_text().splitlines()]
     assert [(r['tick'],r['phase']) for r in data]==[(t,p) for t in ticks for p in ('tick','end')]
+    for tick_row,end_row in zip(data[::2],data[1::2]):
+        for p,q in zip(tick_row['players'],end_row['players'],strict=True):
+            for k in ('seat','id','position','invisible','timeSinceEnteredAbility','timeSpentInvisible','activeAbilities'):
+                assert p[k]==q[k], (k,p,q)
     for r in data:
         t=r['tick']
+        if start<t<=stop:
+            assert r['players'][seat]['activeAbilities']==['1:'+scene.capitalize()+'(Clone)']
         assert not r['error'] and r['graphics'] and not r['online'], r['error']
         assert (r['caster'],r['hidden'],r['width'],r['height'])==(seat,hidden,640,360)
         assert r['frame']==r['requestedFrame']==rows[t-1][1] and r['simTick']==r['requestedSimTick']==240+t
@@ -127,6 +141,7 @@ def main():
     args=parser.parse_args()
     guard()
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    sources=source_hashes()
     dest=args.verify or Path(tempfile.mkdtemp(prefix='bopl-render-',dir='/tmp'))
     print(dest,flush=True)
     with tempfile.TemporaryDirectory(prefix='rw-build-',dir='/tmp') as work:
@@ -152,9 +167,12 @@ def main():
                     print(d.name,flush=True)
                     if not args.verify: capture(tmp,d,kit,seat,hidden)
                     legs.append(verify(d,scene,seat,hidden))
-        receipt=dict(legs=legs,build=sha256(dest/'build.json'),sources={p.name:sha256(p) for p in (Path(__file__),Path(probe.__file__),HERE/'Script.cs',HERE/'RenderWitness.cs')})
+        assert sources==source_hashes(), 'source drift'
+        receipt=dict(legs=legs,build=sha256(dest/'build.json'),sources=sources)
         if args.verify: assert receipt==json.loads((dest/'receipt.json').read_text())
-        else: (dest/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+        else:
+            with (dest/'receipt.json').open('x') as f:
+                f.write(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
         print(sha256(dest/'receipt.json'))
 
 if __name__=='__main__': main()

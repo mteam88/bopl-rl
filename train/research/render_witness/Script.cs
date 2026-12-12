@@ -11,7 +11,7 @@ static class SeatProbe
     static readonly int caster = int.Parse(Environment.GetEnvironmentVariable("BOPL_AGENT_SEAT")) - 1;
     static readonly bool hidden = Environment.GetEnvironmentVariable("FADE") == "1";
     static readonly bool drill = Environment.GetEnvironmentVariable("BOPL_AGENT_KIT") == "19,26,2";
-    static readonly int[] samples = drill ? new[] {280, 332, 344, 408} : new[] {24, 120, 128, 192, 236};
+    static readonly int[] samples = drill ? new[] {280, 332, 344, 360, 408} : new[] {24, 120, 128, 192, 204, 236};
     static int quitAt = int.MaxValue;
     public static void Start()
     {
