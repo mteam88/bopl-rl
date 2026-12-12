@@ -1,0 +1,170 @@
+{
+  "bot_indices": [
+    1
+  ],
+  "catalog": "ce6e268b47f035a03a001ca5bb4720d375aa5020e4e8372aad43e67f8e480c19",
+  "default_gate_reproduced_both_builds": true,
+  "initial_abilities": [
+    2,
+    3,
+    4,
+    10,
+    14,
+    16,
+    26,
+    28,
+    30,
+    37
+  ],
+  "maps": [
+    0,
+    6,
+    13,
+    14,
+    15,
+    53,
+    69,
+    76,
+    91,
+    95,
+    97,
+    113
+  ],
+  "negative_control": {
+    "first_difference": 1,
+    "round": 0,
+    "wire_byte": 648
+  },
+  "rounds": [
+    {
+      "bytes_per_stream": 1112544,
+      "creator_states": 0,
+      "map": 0,
+      "round": 0,
+      "state_pairs": 399,
+      "wire_sha256": "7dc604345a423fc6f4dcf586bbc1f46d5faba6432ed0cf1c623b93916344bf1f"
+    },
+    {
+      "bytes_per_stream": 7449896,
+      "creator_states": 1093,
+      "map": 14,
+      "round": 1,
+      "state_pairs": 2238,
+      "wire_sha256": "4489fa6e8a793a2a901f5cebf1c10045071baf82180361e58e9513423b88a84e"
+    },
+    {
+      "bytes_per_stream": 8997168,
+      "creator_states": 2433,
+      "map": 95,
+      "round": 2,
+      "state_pairs": 2731,
+      "wire_sha256": "b397ccb234c35dba6cbe41051d3b91ebeb9d6ab96b9aef07616eeacbffd1e1bf"
+    },
+    {
+      "bytes_per_stream": 2962376,
+      "creator_states": 0,
+      "map": 0,
+      "round": 4,
+      "state_pairs": 1040,
+      "wire_sha256": "ea0a7c51adb7c49427de30853d8ea5be1e7df5e3772694bacf696fd19cd80b1b"
+    },
+    {
+      "bytes_per_stream": 4068368,
+      "creator_states": 0,
+      "map": 76,
+      "round": 5,
+      "state_pairs": 1470,
+      "wire_sha256": "ef188c269af8ff5e21b55fc6f997657f0b061623467b49214d584c8559fa3832"
+    },
+    {
+      "bytes_per_stream": 2399496,
+      "creator_states": 0,
+      "map": 13,
+      "round": 6,
+      "state_pairs": 890,
+      "wire_sha256": "2150c43cd180da1ac0a6871d94a1582f2b59b7bb811474d57e51f959403f2ef8"
+    },
+    {
+      "bytes_per_stream": 4015992,
+      "creator_states": 0,
+      "map": 113,
+      "round": 7,
+      "state_pairs": 1315,
+      "wire_sha256": "b89d45b29c556f83e1962ee0247a8a784afa09d220780e06c580f683170b99db"
+    },
+    {
+      "bytes_per_stream": 3638688,
+      "creator_states": 0,
+      "map": 15,
+      "round": 8,
+      "state_pairs": 1106,
+      "wire_sha256": "e87fe220cb8697862304e7dbee78fa73e3110c097497320ab7fe737b6780f05d"
+    },
+    {
+      "bytes_per_stream": 2638872,
+      "creator_states": 0,
+      "map": 91,
+      "round": 9,
+      "state_pairs": 858,
+      "wire_sha256": "cbad085b7b8a26cb1604454739c279c9bccbbc45f98f591555bc96e0779c58db"
+    },
+    {
+      "bytes_per_stream": 3312752,
+      "creator_states": 0,
+      "map": 69,
+      "round": 10,
+      "state_pairs": 1334,
+      "wire_sha256": "ace254a514ecca7b21d5fc5d40923c020da36ba4843704239b2c64e3b74ef70c"
+    },
+    {
+      "bytes_per_stream": 1081040,
+      "creator_states": 0,
+      "map": 97,
+      "round": 11,
+      "state_pairs": 405,
+      "wire_sha256": "d46a4115a8216654b49e72a2988c8d1fe090b47cbcff54e244c3799e275d5827"
+    },
+    {
+      "bytes_per_stream": 1298984,
+      "creator_states": 0,
+      "map": 53,
+      "round": 12,
+      "state_pairs": 414,
+      "wire_sha256": "d34c72732c0028efc2e3995ff96b128add60a126fa122f995ba571211243382e"
+    },
+    {
+      "bytes_per_stream": 7192960,
+      "creator_states": 0,
+      "map": 6,
+      "round": 13,
+      "state_pairs": 1775,
+      "wire_sha256": "ca3b5f4131c6c184eb827c285329b479c2f2aaaf94a8c26dfdaa5c60d1f8c0ce"
+    },
+    {
+      "bytes_per_stream": 1556280,
+      "creator_states": 0,
+      "map": 0,
+      "round": 15,
+      "state_pairs": 582,
+      "wire_sha256": "4a88a37185acd71058e01314ae3fa609215c5aac319e97c052e140be3ab38cf6"
+    }
+  ],
+  "sha256": {
+    "BoplSimNative.so": "73268737f74ac408df993c1ad0897eecde50d1c57762414ffee2e0e6e0d51293",
+    "agent_shim.py": "91deaab5cf2d00e7048150aedb1723279b3a2ba3352c7e3aa30caaf39c83b835",
+    "differential.py": "ec2d57ec32a2c6253d41c3791454e01346b10e3e70363d4fdee3223e0c407600",
+    "environment.py": "780509301e6ab9fc3567deef17be8717b64ba068071207f471ba5000bcf814b6",
+    "games.jsonl": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+    "libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+    "libbopl_sim.so": "bbe0d625c49cb7ef59d534058dc96d6dd5e36f5f19f768e6d9ed3b800b48dafa",
+    "movement.rep": "813fda56cec79199cb3930c12c081352c7f80d8f15483983d9ff8f1e7595e7eb",
+    "replay_data.py": "af4aeaf2e6b6df77b82f3b6e1137d077b6e7a9dddcdbde6cc9ede1710f640ece",
+    "shadow_gate.json": "239fcebd66c3fa61fee8bcc8242fd1ea914aa5264c62376aeb474216be9ae91a"
+  },
+  "source": "830b5767ec129ed9781a2d8d7bdeda3d3c114b3e23d3d72a059a71cf8e79e461",
+  "totals": {
+    "bytes_per_stream": 51725416,
+    "creator_states": 3526,
+    "state_pairs": 16557
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "bridge": {
+    "content_sha256": "6d7c1b63337bd06d209390ba46c7e66a83dd59988c591be74b8e56cc7efcde66",
+    "files": 146
+  },
+  "build_data": {
+    "content_sha256": "493c73bdd346e38d80ad149bdef34e5befe11a1dc1c41e368d917a5fab5983ac",
+    "files": 12
+  },
+  "changed_since_old_pin": [
+    "Assets/Editor/BuildScript.cs",
+    "Assets/Editor/ReferenceExport.cs",
+    "Assets/Scripts/Assembly-CSharp/ReferenceCapture.cs",
+    "Assets/Scripts/Assembly-CSharp/ReferenceKernel.cs"
+  ],
+  "dotnet_source_snapshot": {
+    "content_sha256": "16d3edffcaec4428eef5ad4f6d9b7b00c025f8db2d3b6005c37b2cb08872e3a4",
+    "files": 492
+  },
+  "embedded_data": {
+    "content_sha256": "626ddf3a155c621f5febe167e0dab09c42ec2a7b33a64495e89abd2725fecd15",
+    "files": 9
+  },
+  "game_commit": "4447af16fde2ec5ac83fd9add7e16f46f423a0ec",
+  "new_pin": {
+    "commit": "b3816cc9f444af44b5ac36bff9279de7271b8c31",
+    "content_sha256": "830b5767ec129ed9781a2d8d7bdeda3d3c114b3e23d3d72a059a71cf8e79e461",
+    "files": 5181
+  },
+  "old_pin": {
+    "commit": "c5b73bb0e17f2a87a7c19d3de24d78403a910e77",
+    "content_sha256": "d0562ac89d03d46f24f122a08f4f5366c675cc94a015a4ccaf7adc124af089b7",
+    "files": 5199
+  },
+  "reference_exports_unchanged": {
+    "content_sha256": "e72b4d4c0ef62b24103b1363a5b0ece24750ba8887d37a55a255e425a57a9cb2",
+    "files": 131
+  },
+  "relocated_unchanged_since_unsplit": 18,
+  "removed_but_now_in_bridge": [
+    "Assets/Editor/AssetAudit.cs",
+    "Assets/Editor/AssetAudit.cs.meta",
+    "Assets/Editor/BuildScript.cs",
+    "Assets/Editor/BuildScript.cs.meta",
+    "Assets/Editor/ReferenceExport.cs",
+    "Assets/Editor/ReferenceExport.cs.meta",
+    "Assets/Scripts/Assembly-CSharp/MenuNavRepeater.cs",
+    "Assets/Scripts/Assembly-CSharp/MenuNavRepeater.cs.meta",
+    "Assets/Scripts/Assembly-CSharp/PerfHud.cs",
+    "Assets/Scripts/Assembly-CSharp/PerfHud.cs.meta",
+    "Assets/Scripts/Assembly-CSharp/ReferenceCapture.cs",
+    "Assets/Scripts/Assembly-CSharp/ReferenceCapture.cs.meta",
+    "Assets/Scripts/Assembly-CSharp/ReferenceKernel.cs",
+    "Assets/Scripts/Assembly-CSharp/ReferenceKernel.cs.meta",
+    "Assets/Scripts/Assembly-CSharp/StockPips.cs",
+    "Assets/Scripts/Assembly-CSharp/StockPips.cs.meta",
+    "Assets/Scripts/Assembly-CSharp/StockRespawn.cs",
+    "Assets/Scripts/Assembly-CSharp/StockRespawn.cs.meta"
+  ],
+  "resolved_unity_at_original_paths": {
+    "content_sha256": "c3a1b2c8262dd42460cd9b9f3dfcf6bf272b0fabe08f0c6dd8ddc326d03177e0",
+    "files": 5332
+  },
+  "roots": {
+    "bridge/RlObservation.cs": "0b30ad045155b0266f983bdbc2a8a86862abeacda6a6550a711b398e8efbe66e",
+    "game/Assets/Resources/SimulationReference.txt": "667ecf2e382709563dd0bc64cdac91768459ddb099f81b2f3a03bab1feb7e43d",
+    "native/data/full-reference.json": "b4ff007debb97d585b74b790603048d2aef789cb6e5b8b237c09712d86aeeb36",
+    "sim/Export/settings.json": "02497e7e44f52fb4a0e3e0c24ff02175059925786d7b01db8f0ee83b0aab92f8",
+    "sim/Gameplay/RlObservation.cs": "df0f51e2ec62d94af2c124cc13eee9935b25076dc169a0b0e355bc5dd4843b42",
+    "train/bopl_shadow.c": "1146bd280c92ed0cae4befa77237a9d676499d00a5cc60e494b40c3bfca8f752",
+    "train/bopl_shadow.h": "3124ec9e1bb5e5b36b1c2171f59697a16ca9f530d6286a4416f561dc0256708f"
+  },
+  "rust_compiled": {
+    "content_sha256": "776384774cbda56ae0b3e67eb4e192bec5fb58384dfd44ea0224ab81b5e50ad3",
+    "files": 77
+  },
+  "rust_sources": {
+    "content_sha256": "ebf8b158a8923705dfd8cc68e963a4de2234d4082c63b915943d53cd2a3c3243",
+    "files": 93
+  },
+  "sim_gameplay_delta_since_unsplit": {
+    "added": [],
+    "changed": [
+      "sim/Gameplay/Gameplay.csproj",
+      "sim/Gameplay/RlObservation.cs"
+    ],
+    "removed": []
+  },
+  "unity_delta_since_unsplit": {
+    "added": [
+      "Assets/Bridge.meta",
+      "Assets/Scripts/Assembly-CSharp/RlAgentCatalog.cs",
+      "Assets/Scripts/Assembly-CSharp/RlAgentCatalog.cs.meta",
+      "Assets/Scripts/Assembly-CSharp/RlAgentPicker.cs",
+      "Assets/Scripts/Assembly-CSharp/RlAgentPicker.cs.meta",
+      "Assets/Scripts/Assembly-CSharp/RlDuelSeats.cs",
+      "Assets/Scripts/Assembly-CSharp/RlDuelSeats.cs.meta"
+    ],
+    "changed": [
+      "Assets/Resources/SimulationReference.txt",
+      "Assets/Scripts/Assembly-CSharp/AbilityGrid.cs",
+      "Assets/Scripts/Assembly-CSharp/CharSelectClickToJoin.cs",
+      "Assets/Scripts/Assembly-CSharp/CharacterSelectBox.cs",
+      "Assets/Scripts/Assembly-CSharp/CharacterSelectHandler.cs",
+      "Assets/Scripts/Assembly-CSharp/GameSessionHandler.cs",
+      "Assets/Scripts/Assembly-CSharp/KeyBindButton.cs",
+      "Assets/Scripts/Assembly-CSharp/Player.cs",
+      "Assets/Scripts/Assembly-CSharp/RlAgent.cs",
+      "Assets/Scripts/Assembly-CSharp/RlObservation.cs",
+      "Assets/Scripts/Assembly-CSharp/Updater.cs"
+    ],
+    "removed": []
+  },
+  "unsplit_commit": "9ace50827d90b8b1e60e3e494843966eb87b7e6d",
+  "unsplit_unity": {
+    "content_sha256": "d34a3c94d6f502e27ce16746ca61c5ae8cd3725f553629bb3fcb7aa0cfa2dc96",
+    "files": 5325
+  },
+  "verifier_hashes": {
+    "build_q32.sh": "e2d869024a3350abefbd94912322d8489d8427a6144c873c36212c022b9fab4d",
+    "build_ref.sh": "4d6d3bf76b44a8485645112d6a779f2140464ab0a2ddd4378970b254c0f74785",
+    "differential.py": "ec2d57ec32a2c6253d41c3791454e01346b10e3e70363d4fdee3223e0c407600",
+    "provenance.py": "5df9368ddea9237a1eb8741c5b561a733970aef5375b9a450088e2f0a27e9738"
+  },
+  "versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "dotnet": "8.0.130",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  }
+}
