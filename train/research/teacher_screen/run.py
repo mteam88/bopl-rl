@@ -13,11 +13,8 @@ def resources():
     require(not (OUT/'PAUSE').exists(), 'paused')
     require(shutil.disk_usage(A).free > 20 * 2**30, 'low disk')
 
-    def smi(query):
-        return subprocess.check_output(['nvidia-smi', '-i', '0', '--format=csv,noheader,nounits',
-                                        '--query-' + query], text=True, timeout=10).strip()
-    require(int(smi('gpu=memory.free')) > 7600, 'low GPU memory')
-    require(set(smi('compute-apps=pid').splitlines()) <= {str(os.getpid())}, 'other GPU compute job')
+    from gpu_guard import available
+    available(allow_self=True)
 
 
 def main():

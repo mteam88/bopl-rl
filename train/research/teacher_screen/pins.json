@@ -23,9 +23,10 @@
     "native/data/ability-coverage.json": "f53f922d9e268fe8a05c2d728d40813df3805e115342e5900ae74baa108b91fc",
     "native/data/map-sets.json": "1276e85f6cf08acb97ae306311911ff54c5b3e2447fc2814deade9abd04cb282",
     "native/fixtures/movement.rep": "813fda56cec79199cb3930c12c081352c7f80d8f15483983d9ff8f1e7595e7eb",
+    "train/research/gpu_guard.py": "42e11eb4480f9ffb34869c26f550515d51236ef350397dce27a4bc858e3caf31",
     "train/research/teacher_screen/README.md": "d5ecc659244b216595ea48a05cfada95e2f70d2ecaad1e2b19c362b44b12a2dc",
-    "train/research/teacher_screen/run.py": "a853df330017fe180db4970ef02290a54b5cd69911f2c38efb96212bc4fe5a2c",
-    "train/research/teacher_screen/screen.py": "d7ed2fb70d6f5b5d9f476a71162be3068d45513780da610c7784dcc2e825e2ab",
+    "train/research/teacher_screen/run.py": "f741f00e9a98bcc0c7c6482da620f4a73d688be24cdf20af47bd7301db903049",
+    "train/research/teacher_screen/screen.py": "022cc20ae274096f49b54b501bc54ca0aa963032b3fe9c56c2c1012145a53f0c",
     "train/research/transfer_panel/fixture.py": "3e73c6f44805b962f299d94c53a50435738a879da58ffa95362c2634fc30635f"
   },
   "kits": {

@@ -26,8 +26,9 @@ PYTHON = A / 'venv/bin/python'
 PUFF, = (A / 'dependencies').glob('PufferLib-*')
 BINDING, = (PUFF / 'pufferlib').glob('_C*.so')
 GAME = A / 'libbopl_sim.so'
+sys.path.insert(0, str(HERE.parent))
 PINS = HERE.parent / 'teacher_screen/pins.json'
-PINS_SHA = 'efd3c55b9be4286aae701b528bf55de104e465b31ba73862219ca635f8b3187a'
+PINS_SHA = 'accf0c40c7f1444adaa565a32eb71b06c7ce6b76b4a69c771f126663ad6e76fe'
 STYLE = ROOT / 'styles/offense_kill_12_fast.toml'
 SEEDS = (12881, 13137)
 FAMILIES = ('close-brawl', 'magnet-pull')
@@ -186,7 +187,7 @@ def manifest(family):
     parent = ROOT / model['path']
     identity = train.checkpoint_identity(parent)
     require(identity == {k: model[k] for k in identity}, 'parent drift')
-    inputs = [HERE/'run.py', HERE/'README.md', PINS, GAME, BINDING, STYLE, Path(ENV['BOPL_RL_BOOTSTRAP']),
+    inputs = [HERE/'run.py', HERE.parent/'gpu_guard.py', HERE/'README.md', PINS, GAME, BINDING, STYLE, Path(ENV['BOPL_RL_BOOTSTRAP']),
               ROOT/'native/data/map-sets.json', ROOT/'native/data/ability-coverage.json',
               PUFF/'config/default.ini', PUFF/'config/bopl.ini', PUFF/'pufferlib/__init__.py',
               PUFF/'pufferlib/selfplay.py', PUFF/'pufferlib/pufferl.py', ROOT/'native/tools/reference.py']
@@ -320,12 +321,8 @@ def preflight(*, allow_self=False):
     require(os.environ.get('CUDA_VISIBLE_DEVICES') == '0' and os.environ.get('NVIDIA_TF32_OVERRIDE') == '0',
             'launch with CUDA_VISIBLE_DEVICES=0 NVIDIA_TF32_OVERRIDE=0')
 
-    def smi(query):
-        return subprocess.check_output(['nvidia-smi', '-i', '0', '--format=csv,noheader,nounits',
-                                        '--query-' + query], text=True, timeout=10).strip()
-    require(int(smi('gpu=memory.free')) > 7600, 'low GPU memory')
-    allowed = {str(os.getpid())} if allow_self else set()
-    require(set(smi('compute-apps=pid').splitlines()) <= allowed, 'other GPU compute job')
+    from gpu_guard import available
+    available(allow_self=allow_self)
 
 
 def reserve(plan, seed):

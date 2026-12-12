@@ -25,7 +25,7 @@ import pufferlib
 ROOT = Path(__file__).resolve().parents[3]
 A = ROOT / 'native/artifacts/rl'
 PINS = Path(__file__).resolve().parents[1] / 'teacher_screen/pins.json'
-PIN_SHA = 'efd3c55b9be4286aae701b528bf55de104e465b31ba73862219ca635f8b3187a'
+PIN_SHA = 'accf0c40c7f1444adaa565a32eb71b06c7ce6b76b4a69c771f126663ad6e76fe'
 FREEZE = 10**12
 GROUPS = ['all', 'all', 'all', 'pinned']
 ARMS = ('w4', 's3')

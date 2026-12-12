@@ -33,7 +33,7 @@ p = rc.p
 ROOT, A = p.ROOT, p.A
 OUT = A/'single01'  # one reservation across all three possible contrasts
 TEMPLATE = rc.D/'legacy_12631/config.json'
-D01 = '5841b13c3ddf76c5d28864d6a7fe29c775ecb60d773c2c4b7e63223a1fc620cc'
+D01 = '89d4cd44ea8d700c773da445b399f70aa5ff422a358733446c6e3fe338fcea8c'
 ENV = dict(rsp.ENV, BOPL_GPU_EVAL_LIB=str(A/'libbopl_gpu_eval.so'), BOPL_RL_LOG_DIR=str(OUT/'logs'))
 FINAL = 'checkpoints/policy-1310720000-ema.bin'
 PHYSICAL = p.STEPS*4//3

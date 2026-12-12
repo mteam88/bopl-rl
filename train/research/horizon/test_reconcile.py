@@ -7,6 +7,35 @@ from unittest.mock import patch
 import reconcile as r
 
 
+class MetricClocks(unittest.TestCase):
+    @staticmethod
+    def check(rows, starts=(20000,)):
+        lines = [json.dumps(dict(update=local, learner_steps=n*r.BATCH, step=n*32768,
+                                 native_agent_steps=n*57344)).encode()+b'\n' for n, local in rows]
+        resumes = [dict(at_learner_steps=n*r.BATCH) for n in starts]
+        return r.metric_clocks(lines, 20000*r.BATCH, resumes)
+
+    def test_boundary_and_first_resumed_update(self):
+        prefix = [(1, 1), (19900, 19900), (20000, 20000)]
+        metric, last = self.check(prefix)  # config committed before any new metrics
+        self.assertEqual((metric['update'], last), (20000, 20000*r.BATCH))
+        metric, last = self.check(prefix + [(20001, 1), (20100, 100), (40000, 20000)])
+        self.assertEqual((metric['update'], last), (20000, r.p.STEPS))
+
+    def test_multiple_restarts_including_no_progress(self):
+        rows = [(1, 1), (10000, 10000), (10001, 1), (20000, 10000), (20001, 1), (20100, 100)]
+        metric, last = self.check(rows, (0, 10000, 20000, 20000))
+        self.assertEqual((metric['update'], last), (10000, 20100*r.BATCH))
+
+    def test_reject_unrecorded_or_misaligned_resets_and_stale_tails(self):
+        for suffix in [[(20001, 20001)], [(20100, 100)], [(20100, 1)], [(20001, 1), (20100, 1)],
+                       [(20001, 1), (20100, 101)], [(20000, 20000)], [(19900, 19900)], [(20001, True)]]:
+            with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                self.check([(20000, 20000)] + suffix)
+        with self.assertRaises(ValueError):
+            self.check([(20000, 20000), (20001, 1)], ())
+
+
 class Check(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

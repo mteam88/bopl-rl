@@ -41,6 +41,31 @@ def clocks(update, learner, step, native):
             4*learner == 3*step and 7*learner == 3*native, 'step clocks')
 
 
+def metric_clocks(stream, step, resumes):
+    # native_metrics.update logs the process-local epoch, unlike the three
+    # cumulative step counters and pool/state.json's cumulative update_index.
+    # Only a validated resume can reset it. The checkpoint row itself still
+    # belongs to the previous process; train.py logs each process's first update.
+    starts = iter(dict.fromkeys(x['at_learner_steps'] for x in resumes))
+    boundary = next(starts, None)
+    offset, last, metric = 0, 0, None
+    for line in stream:
+        require(line.endswith(b'\n'), 'partial metrics row')
+        row = json.loads(line)
+        learner, local = row['learner_steps'], row['update']
+        require(learner > last, 'nonmonotone metrics')
+        require(type(local) is int and local > 0, 'invalid metric update')
+        if boundary is not None and learner > boundary:
+            require(local == 1, 'missing first resumed update')
+            offset = boundary // BATCH
+            boundary = next(starts, None)
+        clocks(offset + local, learner, row['step'], row['native_agent_steps'])
+        if learner == step:
+            metric = row
+        last = learner
+    return metric, last
+
+
 def policies(run, state, seed, arm, resumes):
     folder = run/'checkpoints'
     step = state['counts']['game_steps']
@@ -127,13 +152,7 @@ def inspect(run, seed, arm):
     metrics = run/'metrics.jsonl'
     if metrics.exists():
         with metrics.open('rb') as stream:
-            for line in stream:
-                require(line.endswith(b'\n'), 'partial metrics row')
-                row = json.loads(line)
-                last = row['learner_steps']
-                clocks(row['update'], last, row['step'], row['native_agent_steps'])
-                if last == step:
-                    metric = row
+            metric, last = metric_clocks(stream, step, resumes)
     require(step % RUNG != 0 or step == 0 or metric is not None, 'missing checkpoint metrics')
     roster_check(read(run/'pool/roster.json'), cfg['scripted_roster'], metric)
     status = read(run/'status.json')

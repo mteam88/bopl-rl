@@ -31,7 +31,7 @@ LEARNER, PHYSICAL, PADDED = 24576, 32768, 57344
 UPDATES, SHORT = 16000, 100
 STEPS = LEARNER*UPDATES
 FINAL = f'train/checkpoints/policy-{PHYSICAL*UPDATES:09d}.bin'
-D01 = '5841b13c3ddf76c5d28864d6a7fe29c775ecb60d773c2c4b7e63223a1fc620cc'
+D01 = '89d4cd44ea8d700c773da445b399f70aa5ff422a358733446c6e3fe338fcea8c'
 PRIVATE = A/'exposure01-build/dependency'
 ENV = dict(rsp.ENV, PYTHONPATH=str(PRIVATE), BOPL_BATCHED_FWD='1', BOPL_GPU_SPLIT='32')
 ALERT = re.compile(rb'pufferl_load_frozen_bank:|cuda(?: runtime)? (?:failure|error)|illegal memory access|'

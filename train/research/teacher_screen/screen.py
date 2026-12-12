@@ -64,7 +64,7 @@ def manifest():
         rows, tasks = schedule(kw)
         h.update(canonical([name, family, pilot, '142b', kw, rows]))
         h.update(bytes(tasks))
-    files = [HERE/'README.md', HERE/'run.py', HERE/'screen.py', HERE.parent/'transfer_panel/fixture.py',
+    files = [HERE.parent/'gpu_guard.py', HERE/'README.md', HERE/'run.py', HERE/'screen.py', HERE.parent/'transfer_panel/fixture.py',
              A/'libbopl_gpu_eval.so', A/'libbopl_sim.so', ROOT/'native/fixtures/movement.rep',
              ROOT/'native/data/map-sets.json', ROOT/'native/data/ability-coverage.json']
     files += [ROOT/'eval'/p for p in ('gpu_eval.py', 'layout.py', 'policy_v4.py', 'map_set.py',
