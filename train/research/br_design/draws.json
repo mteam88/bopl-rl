@@ -114,5 +114,43 @@
     1,
     6,
     7
-  ]
+  ],
+  "training_overlap": {
+    "27579": {
+      "worlds": 1488,
+      "learner_multiset": 20,
+      "defender_multiset": 67,
+      "exact_rows": 0
+    },
+    "30518": {
+      "worlds": 1488,
+      "learner_multiset": 57,
+      "defender_multiset": 64,
+      "exact_rows": 0
+    },
+    "38969": {
+      "worlds": 1488,
+      "learner_multiset": 23,
+      "defender_multiset": 56,
+      "exact_rows": 0
+    },
+    "30381": {
+      "worlds": 1488,
+      "learner_multiset": 55,
+      "defender_multiset": 61,
+      "exact_rows": 0
+    },
+    "38067": {
+      "worlds": 1488,
+      "learner_multiset": 51,
+      "defender_multiset": 39,
+      "exact_rows": 0
+    },
+    "38683": {
+      "worlds": 1488,
+      "learner_multiset": 91,
+      "defender_multiset": 65,
+      "exact_rows": 0
+    }
+  }
 }

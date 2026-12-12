@@ -8,35 +8,17 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+from br_design.tables import SEEDS, CANARY, draw, lineups
 from broad_screen import fixture as screen
 from dc_train import plan as training
 from response import run as rsp
 from response.run import require
 
 dc = screen.dc
-# First seven distinct high blocks of Random('BR01:replication:unit:1').sample(range(18000,40000),12).
-SEEDS = (27579, 30518, 38969, 30381, 38067, 38683)
-CANARY = 38315
 OLD = (115, 12201, 12202, 12631, 12632, *rsp.SEEDS, 14017, 14273, 14529, 14785,
        57371, 48801, 48802, *(16403 + 256*i for i in range(6)), *dc.p.score.SEEDS)
 BLOCKS = tuple(range(12))
 LINEAGE = (0, 1, 6, 7)  # paired subset of primary fixtures, both kit strata
-
-
-def draw(seed, used):
-    """Carry exclusions across historical draws only; do not condition new units on each other."""
-    rng = random.Random(f'response01-{seed}')
-    defenders = []
-    while len(defenders) < 256:
-        kit = rng.choices(rsp.IDS, k=3)
-        key = tuple(sorted(kit))
-        if key not in used:
-            defenders.append(kit)
-            used.add(key)
-    original = [k + d for k, d in zip(rsp.pins()['kits'][training.FAMILY]*64, defenders, strict=True)]
-    rng.shuffle(original)
-    learner = random.Random(f'DC01:{seed}')
-    return original, [learner.choices(rsp.IDS, k=3) + r[3:] for r in original]
 
 
 def history():
@@ -48,11 +30,6 @@ def history():
                 and broad == training.lineups(seed), 'DC01 replay')
     require(len(used) == 512, 'historical defender overlap')
     return used
-
-
-def lineups(seed):
-    require(type(seed) is int and seed in (*SEEDS, CANARY), 'unexpected training unit')
-    return draw(seed, set())[1]
 
 
 def worker_keys(seed):
@@ -102,6 +79,18 @@ def streams():
     return dc.check_streams(previous + probes + [base(s, i) for s in SEEDS for i in BLOCKS])
 
 
+def overlap(seed):
+    """World-level same-role overlap with this unit's table, before any game is run."""
+    rows = lineups(seed)
+    left = {tuple(sorted(r[:3])) for r in rows}
+    right = {tuple(sorted(r[3:])) for r in rows}
+    exact = set(map(tuple, rows))
+    pairs = [(a, b) for _, kw in scenes(seed) for a, b in zip(kw['a_kits'], kw['b_kits'], strict=True)]
+    return dict(worlds=len(pairs), learner_multiset=sum(tuple(sorted(a)) in left for a, _ in pairs),
+                defender_multiset=sum(tuple(sorted(b)) in right for _, b in pairs),
+                exact_rows=sum(tuple(a+b) in exact for a, b in pairs))
+
+
 def report():
     prior = history()
     tables, sets = {}, {}
@@ -118,7 +107,8 @@ def report():
     return dict(seeds=list(SEEDS), canary=CANARY, tables=tables,
                 shared_defenders={f'{a}/{b}':len(sets[a] & sets[b]) for a,b in combinations(SEEDS, 2)},
                 workers=workers((*SEEDS, CANARY)), streams=streams(),
-                fixtures=training.pin([list(scenes(s)) for s in SEEDS]), lineage=list(LINEAGE))
+                fixtures=training.pin([list(scenes(s)) for s in SEEDS]), lineage=list(LINEAGE),
+                training_overlap={str(s):overlap(s) for s in SEEDS})
 
 
 if __name__ == '__main__':
