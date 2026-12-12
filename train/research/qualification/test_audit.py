@@ -18,14 +18,28 @@ class TestAudit(unittest.TestCase):
         self.path = Path(temp.name)/'manifest.json'
         self.store = self.path.parent/'evidence'
         self.store.mkdir()
-        self.data = dict(as_of='2026-01-01', identity_review=self.proof('identity'),
+        self.data = dict(as_of='2026-01-01',
                          development=['p29'], training_rosters={},
                          aliases={f'p{i}':f'u{i}' for i in range(30)}, sources=[])
         self.data['aliases']['other'] = 'u1'
+        self.identity()
         self.inventory(['u29'], {})
 
-    def inventory(self, dev, seats):
-        obj = dict(review=self.proof('exposure notes'), development_people=dev, replay_seats=seats)
+    def identity(self):
+        obj = dict(as_of=self.data['as_of'], aliases=self.data['aliases'], review=self.proof('identity notes'))
+        self.data['identity_review'] = self.proof(json.dumps(obj))
+
+    def order(self, src, aliases, **kw):
+        obj = dict(source=src['id'],through=src['through'],aliases=aliases)
+        obj.update(kw)
+        src['snapshot_order'] = self.proof(json.dumps(obj))
+
+    def inventory(self, dev, seats, index=None):
+        if index is None:
+            index = dict(as_of=self.data['as_of'],replay_players={h:len(v) for h,v in seats.items()},
+                         all_bot=sorted(h for h,v in seats.items() if set(v) == {'@bot'}))
+        obj = dict(as_of=self.data['as_of'],review=self.proof('exposure notes'), development_people=dev,
+                   replay_seats=seats,training_index=self.proof(json.dumps(index)))
         self.data['exposure_review'] = self.proof(json.dumps(obj))
 
     def proof(self, name):
@@ -40,7 +54,8 @@ class TestAudit(unittest.TestCase):
                    series=[], final=None)
         board = {f'p{i}':r for i,r in enumerate(ranks)}
         if kind == 'ladder':
-            src.update(ratings_higher_better=board, snapshot_order=list(board), method=self.proof('rating scheme'))
+            src.update(ratings_higher_better=board, method=self.proof('rating scheme'))
+            self.order(src,list(board))
         else:
             src.update(places=board, starts='2025-12-30')
         self.data['sources'].append(src)
@@ -78,27 +93,27 @@ class TestAudit(unittest.TestCase):
         self.bracket()
         result = self.check()
         self.assertEqual(result['finalist_count'],2)
-        self.assertEqual(set(result['candidates']),{'u0','u1','u2','u3'})
-        self.assertEqual(result['candidates']['u2']['evidence'][0]['worst_rank'],4)
+        self.assertEqual(set(result['historical_candidates']),{'u0','u1','u2','u3'})
+        self.assertEqual(result['historical_candidates']['u2']['evidence'][0]['worst_rank'],4)
         self.data.update(development=['other'],training_rosters={'a'*64:['p2','p0']})
         self.inventory(['u1'], {'a'*64:['u2','u0']})
         result = self.check()
         self.assertEqual(result['excluded_supported'],3)
-        self.assertEqual(list(result['candidates']),['u3'])
+        self.assertEqual(list(result['historical_candidates']),['u3'])
         self.assertEqual(result['finalist_count'],0)
 
     def test_actual_starters(self):
         s = self.bracket()
         s['series'][0]['result'] = 'forfeit'
         self.assertEqual(self.check()['active_fields'],{'bracket':15})
-        self.assertFalse(self.check()['candidates'])
+        self.assertFalse(self.check()['historical_candidates'])
 
     def test_nonplayed_series_never_qualify(self):
         s = self.bracket()
         s['series'][10].update(result='bye',b=None)
         self.add(s,2,6,'forfeit')
         self.add(s,2,6,'void')
-        self.assertNotIn('u2',self.check()['candidates'])
+        self.assertNotIn('u2',self.check()['historical_candidates'])
 
     def test_final_must_be_played_and_consistent(self):
         s = self.bracket()
@@ -110,28 +125,28 @@ class TestAudit(unittest.TestCase):
 
     def test_ladder_threshold_and_ties(self):
         s = self.ladder()
-        self.assertEqual(list(self.check()['candidates']),['u0'])
+        self.assertEqual(list(self.check()['historical_candidates']),['u0'])
         s['ratings_higher_better']['p1'] = 10
-        self.assertFalse(self.check()['candidates'])
+        self.assertFalse(self.check()['historical_candidates'])
         s['ratings_higher_better']['p1'] = 9
         s['series'][0]['result'] = 'void'
-        self.assertFalse(self.check()['candidates'])
+        self.assertFalse(self.check()['historical_candidates'])
 
     def test_ladder_rivals_and_inactive(self):
         self.ladder(rivals=7)
-        self.assertFalse(self.check()['candidates'])
+        self.assertFalse(self.check()['historical_candidates'])
         self.data['sources'].clear()
         s = self.ladder(n=9)
         s['ratings_higher_better']['p9'] = -100
-        s['snapshot_order'].append('p9')
-        self.assertFalse(self.check()['candidates'])
+        self.order(s,list(s['ratings_higher_better']))
+        self.assertFalse(self.check()['historical_candidates'])
 
     def test_multiple_routes_one_person(self):
         self.bracket()
         self.ladder()
         r = self.check()
-        self.assertEqual(len(r['candidates']),4)
-        self.assertEqual(len(r['candidates']['u0']['evidence']),2)
+        self.assertEqual(len(r['historical_candidates']),4)
+        self.assertEqual(len(r['historical_candidates']['u0']['evidence']),2)
         self.assertEqual(r['finalist_count'],2)
 
     def test_duplicate_id_and_seats(self):
@@ -149,7 +164,7 @@ class TestAudit(unittest.TestCase):
     def test_window_and_stale_snapshot(self):
         s = self.ladder()
         s['series'][0]['date'] = '2025-07-05'
-        self.assertTrue(self.check()['candidates'])
+        self.assertTrue(self.check()['historical_candidates'])
         for bad in ('2025-07-04','2026-01-01'):
             s['series'][0]['date'] = bad
             with self.assertRaises(ValueError):
@@ -178,14 +193,14 @@ class TestAudit(unittest.TestCase):
                 row['result'] = 'forfeit'
         result = self.check()
         self.assertEqual(result['active_fields']['bracket'],16)
-        self.assertNotIn('u1',result['candidates'])
+        self.assertNotIn('u1',result['historical_candidates'])
         self.assertEqual(result['finalist_count'],1)
         ladder = self.ladder()
         ladder['ratings_higher_better']['p1'] = 11
-        ladder['snapshot_order'][:2] = ['p1','p0']
+        self.order(ladder,['p1','p0',*list(ladder['ratings_higher_better'])[2:]])
         for i in range(20):
             self.add(ladder,1,2+i%8)
-        self.assertFalse(self.check()['candidates']['u1']['finalist'])
+        self.assertFalse(self.check()['historical_candidates']['u1']['finalist'])
 
     def test_alias_chains_and_cycles(self):
         self.bracket()
@@ -210,7 +225,7 @@ class TestAudit(unittest.TestCase):
         b['places']['p16'] = 3
         for i in range(4,16):
             b['places'][f'p{i}'] += 1
-        self.assertEqual(set(self.check()['candidates']),{'u0','u1'})
+        self.assertEqual(set(self.check()['historical_candidates']),{'u0','u1'})
         b['places']['p17'] = 19
         with self.assertRaisesRegex(ValueError,'noncompetition'):
             self.check()
@@ -244,23 +259,24 @@ class TestAudit(unittest.TestCase):
         for i in range(10,100):
             self.data['aliases'][f'p{i}'] = f'u{i}'
             s['ratings_higher_better'][f'p{i}'] = 0
-            s['snapshot_order'].append(f'p{i}')
             self.add(s,i%10,i)
+        self.identity()
+        self.order(s,list(s['ratings_higher_better']))
         r = self.check()
         self.assertEqual(r['active_fields'], {'ladder':10})
-        self.assertEqual(list(r['candidates']), ['u0'])
+        self.assertEqual(list(r['historical_candidates']), ['u0'])
 
     def test_inactive_champion_does_not_promote_third(self):
         s = self.ladder(n=20)
         for i in range(5):
             self.add(s,1,2)
-        self.assertEqual(set(self.check()['candidates']), {'u0','u1'})
+        self.assertEqual(set(self.check()['historical_candidates']), {'u0','u1'})
         s['ratings_higher_better']['p20'] = 21
-        s['snapshot_order'].insert(0,'p20')
+        self.order(s,['p20',*list(s['ratings_higher_better'])[:-1]])
         r = self.check()
         self.assertEqual(r['active_fields'], {'ladder':20})
-        self.assertEqual(list(r['candidates']), ['u0'])
-        self.assertEqual(r['candidates']['u0']['evidence'][0]['worst_rank'], 2)
+        self.assertEqual(list(r['historical_candidates']), ['u0'])
+        self.assertEqual(r['historical_candidates']['u0']['evidence'][0]['worst_rank'], 2)
 
     def test_ladder_direction_and_record(self):
         s = self.ladder()
@@ -268,22 +284,24 @@ class TestAudit(unittest.TestCase):
             for row in s['series'][:20]:
                 row['result'] = outcome
             self.assertEqual(self.check()['active_fields'], {'ladder':10})
-            self.assertFalse(self.check()['candidates'])
+            self.assertFalse(self.check()['historical_candidates'])
         for row in s['series'][:10]:
             row['result'] = 'a'
         for row in s['series'][10:20]:
             row['result'] = 'b'
-        self.assertIn('u0',self.check()['candidates'])
+        self.assertIn('u0',self.check()['historical_candidates'])
         s['series'][0]['result'] = 'b'
-        self.assertFalse(self.check()['candidates'])
+        self.assertFalse(self.check()['historical_candidates'])
         s['standings'] = s.pop('ratings_higher_better')
         with self.assertRaisesRegex(ValueError, 'ratings_higher_better'):
             self.check()
 
     def test_position_instead_of_rating_and_incomplete_order(self):
         s = self.ladder(n=20)
-        for order in (['p0']*20, s['snapshot_order'][:-1], list(reversed(s['snapshot_order']))):
-            old, s['snapshot_order'] = s['snapshot_order'], order
+        board = list(s['ratings_higher_better'])
+        old = s['snapshot_order']
+        for order in (['p0']*20, board[:-1], list(reversed(board))):
+            self.order(s,order)
             with self.assertRaisesRegex(ValueError,'snapshot coverage'):
                 self.check()
             s['snapshot_order'] = old
@@ -303,7 +321,7 @@ class TestAudit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'out of window or event'):
             self.check()
         b['series'][0]['date'] = b['starts']
-        self.assertTrue(self.check()['candidates'])
+        self.assertTrue(self.check()['historical_candidates'])
         l = self.ladder()
         l['reviewed'] = l['through']
         with self.assertRaisesRegex(ValueError,'stale or future'):
@@ -340,8 +358,8 @@ class TestAudit(unittest.TestCase):
                 self.check()
         self.data['training_rosters'] = {'e'*64:['other','@bot','p2','@bot']}
         r = self.check()
-        self.assertEqual(set(r['candidates']), {'u0','u3'})
-        self.assertEqual(r['exposure'],dict(development_people=1,training_people=2,training_rosters=1,
+        self.assertEqual(set(r['historical_candidates']), {'u0','u3'})
+        self.assertEqual(r['exposure'],dict(development_people=1,training_people=2,training_rosters=1,all_bot_replays=0,
                                             human_seats=2,bot_seats=2,excluded_people=3,absent_from_sources=1))
 
     def test_age_fails_closed_and_historical_flag(self):
@@ -366,6 +384,63 @@ class TestAudit(unittest.TestCase):
                 '--sha256',sha256(self.path.read_bytes()).hexdigest()]
         r = subprocess.run(args+['--historical'],capture_output=True,text=True,check=True)
         self.assertTrue(json.loads(r.stdout)['historical_only'])
+        self.assertNotIn('candidates',json.loads(r.stdout))
+
+    def test_redated_bracket(self):
+        self.bracket()
+        self.check()
+        self.data['as_of'] = '2026-01-31'
+        with patch('audit.datetime') as clock:
+            clock.now.return_value = datetime(2026,1,31,tzinfo=timezone.utc)
+            with self.assertRaisesRegex(ValueError,'identity review'):
+                self.check(historical=False)
+            self.identity()
+            with self.assertRaisesRegex(ValueError,'stale exposure'):
+                self.check(historical=False)
+            self.inventory(['u29'],{},dict(as_of='2026-01-01',replay_players={},all_bot=[]))
+            with self.assertRaisesRegex(ValueError,'stale training'):
+                self.check(historical=False)
+            self.inventory(['u29'],{})
+            self.assertEqual(self.check(historical=False)['finalist_count'],2)
+
+    def test_training_index(self):
+        self.bracket()
+        h, b = '1'*64, '2'*64
+        index = dict(as_of=self.data['as_of'],replay_players={h:3,b:2},all_bot=[b])
+        for roster in ({}, {h:['p0','@bot','p2']}, {h:['p0','p2'],b:['@bot','@bot']},
+                       {h:['p0','@bot','p2'],b:['@bot','@bot'],'3'*64:['p4','p5']}):
+            self.data['training_rosters'] = roster
+            seats = {k:[self.data['aliases'].get(a,a) for a in v] for k,v in roster.items()}
+            self.inventory(['u29'],seats,index)
+            with self.assertRaisesRegex(ValueError,'index mismatch'):
+                self.check()
+        del self.data['training_rosters']['3'*64],seats['3'*64]
+        self.inventory(['u29'],seats,index)
+        r = self.check()
+        self.assertEqual(r['exposure']['all_bot_replays'],1)
+        index['all_bot'] = []
+        self.inventory(['u29'],seats,index)
+        with self.assertRaisesRegex(ValueError,'all-bot classification'):
+            self.check()
+        self.assertEqual(set(r['historical_candidates']),{'u1','u3'})
+
+    def test_identity_binding(self):
+        self.bracket()
+        for alias,person in [('P0','x'),('x','U0'),('Bot','x'),('x','bot')]:
+            self.data['aliases'][alias] = person
+            with self.assertRaisesRegex(ValueError,'case-ambiguous'):
+                self.check()
+            del self.data['aliases'][alias]
+        self.data['aliases']['other'] = 'u2'
+        with self.assertRaisesRegex(ValueError,'identity review'):
+            self.check()
+
+    def test_order_binding(self):
+        src = self.ladder()
+        for patch in [dict(source='other'),dict(through='2025-12-30')]:
+            self.order(src,list(src['ratings_higher_better']),**patch)
+            with self.assertRaisesRegex(ValueError,'snapshot source or date'):
+                self.check()
 
     def test_malformed_source(self):
         for src in ({}, None, {'kind':'ladder'}):

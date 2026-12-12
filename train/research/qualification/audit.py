@@ -51,18 +51,22 @@ def audit(path, expected, *, historical=False):
     start = end - timedelta(days=180)
     checked = set()
 
-    def evidence(h):
+    def evidence(h, *, read=False):
         need(type(h) is str and re.fullmatch('[0-9a-f]{64}', h), 'bad evidence digest')
-        if h not in checked:
+        if read or h not in checked:
             src = path.parent/'evidence'/h
             need(not src.is_symlink() and src.is_file(), 'missing evidence')
             blob = src.read_bytes()
             need(blob and sha256(blob).hexdigest() == h, 'missing or changed evidence')
             checked.add(h)
-            return blob
+            if read:
+                return blob
 
-    inventory_raw = evidence(data['exposure_review'])
-    evidence(data['identity_review'])
+    def record(h, schema):
+        obj = json.loads(evidence(h,read=True), object_pairs_hook=unique)
+        fields(obj, schema)
+        return obj
+
     reviews = {data['identity_review'], data['exposure_review']}
     need(len(reviews) == 2, 'distinct identity and exposure reviews required')
     aliases = data['aliases']
@@ -71,6 +75,14 @@ def audit(path, expected, *, historical=False):
         key(alias)
         key(person)
         need(aliases.get(person, person) == person, 'ambiguous alias chain')
+
+    tokens = set(aliases) | set(aliases.values())
+    folded = {x.lower() for x in tokens}
+    need('bot' not in folded and len(folded) == len(tokens), 'reserved or case-ambiguous identity')
+    identity = record(data['identity_review'], 'as_of aliases review')
+    need(identity['as_of'] == data['as_of'] and identity['aliases'] == aliases, 'stale or inconsistent identity review')
+    evidence(identity['review'])
+    reviews.add(identity['review'])
 
     def resolve(alias):
         need(key(alias) in aliases, 'unresolved identity')
@@ -90,24 +102,34 @@ def audit(path, expected, *, historical=False):
         need(re.fullmatch('[0-9a-f]{64}', digest), 'bad replay digest')
         need(2 <= len(items(roster)) <= 4, 'incomplete replay roster')
         people = [human(a) for a in roster if a != '@bot']
-        need(people and len(people) == len(set(people)), 'unresolved replay seats')
+        need(len(people) == len(set(people)), 'unresolved replay seats')
         canonical_seats[digest] = [resolve(a) if a != '@bot' else a for a in roster]
         trained.update(people)
         seats += len(people)
         bots += len(roster) - len(people)
     # Separate reviewed inventory: no silently dropping a replay or its last
     # seat during normalization. No raw replay data needed to run this check.
-    inventory = json.loads(inventory_raw, object_pairs_hook=unique)
-    fields(inventory, 'development_people replay_seats review')
+    inventory = record(data['exposure_review'], 'as_of development_people replay_seats review training_index')
+    need(inventory['as_of'] == data['as_of'], 'stale exposure review')
     evidence(inventory['review'])
     reviews.add(inventory['review'])
-    need(len(reviews) == 3, 'distinct review record required')
+    index = record(inventory['training_index'], 'as_of replay_players all_bot')
+    reviews.add(inventory['training_index'])
+    need(len(reviews) == 5, 'distinct review records required')
+    need(index['as_of'] == data['as_of'], 'stale training index')
     need(sorted(dev) == inventory['development_people'], 'development inventory mismatch')
     need(canonical_seats == inventory['replay_seats'], 'training inventory mismatch')
+    # The training-side index is a third source. All-bot rows still require
+    # an explicit seat count, never infer nonhuman from missing coverage.
+    indexed = index['replay_players']
+    need(type(indexed) is dict and indexed.keys() == rosters.keys() and
+         all(type(n) is int and n == len(rosters[h]) for h,n in indexed.items()), 'training index mismatch')
+    all_bot = sorted(h for h,v in rosters.items() if set(v) == {'@bot'})
+    need(index['all_bot'] == all_bot, 'unverified all-bot classification')
     excluded = dev | trained
 
     venues, logs, matches = set(), set(), set()
-    rules, methods, listed = set(), set(), set()
+    rules, methods, listed, orders = set(), set(), set(), set()
     support, finals, counts = defaultdict(list), set(), {}
     for src in items(data['sources']):
         need(type(src) is dict and 'kind' in src, 'source')
@@ -116,6 +138,7 @@ def audit(path, expected, *, historical=False):
         fields(src, 'id kind mode status patch rules log through reviewed series final '+board+
                (' method snapshot_order' if ladder else ' starts'))
         venue = key(src['id'])
+        need(venue not in venues, 'duplicate source')
         need(ladder or src['kind'] == 'bracket', 'wrong source')
         need(src['mode'] == 'standard-vanilla-singles' and src['status'] == ('snapshot' if ladder else 'completed'),
              'unsupported rules or incomplete source')
@@ -129,15 +152,19 @@ def audit(path, expected, *, historical=False):
             evidence(src['method'])
             need(src['method'] != src['rules'], 'separate rating method required')
             methods.add(src['method'])
+            snapshot = record(src['snapshot_order'], 'source through aliases')
+            need(snapshot['source'] == venue and snapshot['through'] == src['through'], 'wrong snapshot source or date')
+            orders.add(src['snapshot_order'])
         else:
             key(src['final'])
         evidence(src['rules'])
         evidence(src['log'])
-        need(venue not in venues and src['log'] not in logs, 'duplicate source')
+        need(src['log'] not in logs, 'duplicate source')
         venues.add(venue)
         logs.add(src['log'])
         rules.add(src['rules'])
-        need(not (logs & (rules | methods) or rules & methods or reviews & (logs | rules | methods)), 'evidence roles overlap')
+        need(not (logs & (rules | methods) or rules & methods or orders & (logs | rules | methods)
+                  or reviews & (logs | rules | methods | orders)), 'evidence roles overlap')
         standings = {}
         need(type(src[board]) is dict and src[board], 'empty standings')
         for a, value in src[board].items():
@@ -146,7 +173,7 @@ def audit(path, expected, *, historical=False):
             standings[p] = value
         if ladder:
             # Transcribe the published order independently of the rating column.
-            order = [key(a) for a in items(src['snapshot_order'])]
+            order = [key(a) for a in items(snapshot['aliases'])]
             need(len(order) == len(standings) and set(order) == src[board].keys() and
                  [src[board][a] for a in order] == sorted(standings.values(), reverse=True),
                  'rating direction or snapshot coverage')
@@ -206,14 +233,18 @@ def audit(path, expected, *, historical=False):
                                             wins=wins[player], losses=losses[player], opponents=len(rivals[player])))
     need(venues, 'no sources')
     candidates = {p:dict(finalist=p in finals, evidence=support[p]) for p in sorted(support.keys()-excluded)}
-    return dict(manifest=expected, prior_days=180, as_of=data['as_of'], as_of_age_days=age,
+    result = dict(manifest=expected, prior_days=180, as_of=data['as_of'], as_of_age_days=age,
                 historical_only=historical, active_fields=counts,
                 exposure=dict(development_people=len(dev), training_people=len(trained),
-                              training_rosters=len(rosters), human_seats=seats, bot_seats=bots,
+                              training_rosters=len(rosters), all_bot_replays=len(all_bot),
+                              human_seats=seats, bot_seats=bots,
                               excluded_people=len(excluded), absent_from_sources=len(excluded-listed)),
                 excluded_supported=len(excluded & support.keys()), candidates=candidates,
                 finalist_count=sum(v['finalist'] for v in candidates.values()),
                 status='arithmetic only; identity, completeness, independence and consent not verified')
+    if historical:
+        result['historical_candidates'] = result.pop('candidates')
+    return result
 
 
 if __name__ == '__main__':
@@ -224,5 +255,5 @@ if __name__ == '__main__':
     args = cli.parse_args()
     try:
         print(json.dumps(audit(args.manifest,args.sha256,historical=args.historical), sort_keys=True, indent=2))
-    except (ValueError, OSError, TypeError) as e:
+    except (ValueError, OSError, TypeError, RecursionError) as e:
         cli.error(str(e))
