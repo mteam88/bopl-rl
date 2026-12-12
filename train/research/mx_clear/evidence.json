@@ -1,0 +1,128 @@
+{
+  "changed_aim_first_decision": [
+    11,
+    23,
+    35,
+    47
+  ],
+  "closure_sha": "e27f096bd3bbf0fe5c6b025fb6e3b488a1050043b637e4b2e624612c1e1ddedf",
+  "controls": 44,
+  "mirror": {
+    "actor": {
+      "aim": {
+        "changed": 58585,
+        "rms": 0.0001551922185130326,
+        "rows_changed": 123,
+        "total": 73728
+      },
+      "buttons": {
+        "changed": 8191,
+        "rms": 0.0001729608931868116,
+        "rows_changed": 16,
+        "total": 8192
+      },
+      "changed_hold_indices": [
+        0,
+        3
+      ],
+      "hold": {
+        "changed": 1024,
+        "rms": 9.031146277299886e-05,
+        "rows_changed": 2,
+        "total": 2560
+      },
+      "mingru": {
+        "changed": 786390,
+        "rms": 6.599353080828199e-05,
+        "rows_changed": 1536,
+        "total": 786432
+      }
+    },
+    "deals": {
+      "accidental": 0,
+      "bank_games": [
+        158,
+        153,
+        156,
+        152
+      ],
+      "finished": 1265,
+      "forced": 593,
+      "forced_bounds": [
+        1242846,
+        1476526
+      ],
+      "self_games": 646,
+      "unobserved": 45
+    },
+    "final": "6235cb6b9fc8230ab5d4683ed80e23914eb45d11852a6c96ec891c9ce5e500df",
+    "last": {
+      "cuda_memory_mb": 6451.8125,
+      "entropy_hold": 5.399219616370425e-17,
+      "gradient_norm": 3.640242099761963,
+      "kl": 0.00021124823251739144,
+      "learner_sps": 514322.4013735025
+    },
+    "learner_per_s": 162235.30999898506
+  },
+  "ordinary": {
+    "actor": {
+      "aim": {
+        "changed": 59242,
+        "rms": 0.00016521507468165986,
+        "rows_changed": 124,
+        "total": 73728
+      },
+      "buttons": {
+        "changed": 8192,
+        "rms": 0.0001805092248492099,
+        "rows_changed": 16,
+        "total": 8192
+      },
+      "changed_hold_indices": [
+        0,
+        3
+      ],
+      "hold": {
+        "changed": 1024,
+        "rms": 0.00019431900786472353,
+        "rows_changed": 2,
+        "total": 2560
+      },
+      "mingru": {
+        "changed": 786373,
+        "rms": 6.58260677203089e-05,
+        "rows_changed": 1536,
+        "total": 786432
+      }
+    },
+    "deals": {
+      "accidental": 0,
+      "bank_games": [
+        187,
+        166,
+        195,
+        194
+      ],
+      "finished": 1439,
+      "forced": 0,
+      "forced_bounds": [
+        0,
+        0
+      ],
+      "self_games": 697,
+      "unobserved": 73
+    },
+    "final": "8369dd655b5d80c4c4b2e2e3f1c2854f1b5a878fd6b6acf06c40ae12ef0eddb3",
+    "last": {
+      "cuda_memory_mb": 6451.8125,
+      "entropy_hold": 1.0479845259685682e-15,
+      "gradient_norm": 5.112646579742432,
+      "kl": 0.00044547737343236804,
+      "learner_sps": 515124.14207019785
+    },
+    "learner_per_s": 166756.2584161797
+  },
+  "pin": "c1346258da6f5c80c06a0eb6b252c94cce66c79dd78667e73f990444ca7c404c",
+  "route_sha": "8f96a6cc81733885d505228168ca3bb250b800b93f9ed0764e7e8b242cba4fec"
+}

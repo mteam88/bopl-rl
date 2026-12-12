@@ -1,0 +1,1030 @@
+{
+  "T01": {
+    "receipt_sha256": "fb99d45232a0741b113bf76dcbeb26ba21bb2765b459f6ade830b9bf3c289c87",
+    "verified_report_sha256": "bd9b652baf9a36cf35823136e7e5fb0af8613bb90396f0efff5e57900b7f695e",
+    "descriptive": {
+      "eligible": {
+        "games": 835,
+        "raw_lost_24": 194,
+        "raw_losses": 574,
+        "repeated": 461,
+        "change_again_24": 186,
+        "ranked_minus_raw_points": 85.5,
+        "ranked_minus_uniform_points": 48.5
+      },
+      "imminent": {
+        "games": 194,
+        "raw_lost_24": 194,
+        "raw_losses": 194,
+        "repeated": 91,
+        "change_again_24": 36,
+        "ranked_minus_raw_points": 65.0,
+        "ranked_minus_uniform_points": 23.5
+      },
+      "same": {
+        "games": 568,
+        "raw_lost_24": 112,
+        "raw_losses": 376,
+        "repeated": 324,
+        "change_again_24": 124,
+        "ranked_minus_raw_points": 60.5,
+        "ranked_minus_uniform_points": 19.0
+      },
+      "flat": {
+        "games": 304,
+        "raw_lost_24": 43,
+        "raw_losses": 191,
+        "repeated": 184,
+        "change_again_24": 56,
+        "ranked_minus_raw_points": 27.5,
+        "ranked_minus_uniform_points": 8.0
+      },
+      "repeated": {
+        "games": 461,
+        "raw_lost_24": 91,
+        "raw_losses": 308,
+        "repeated": 461,
+        "change_again_24": 186,
+        "ranked_minus_raw_points": 26.5,
+        "ranked_minus_uniform_points": 27.5
+      },
+      "next_24": {
+        "games": 186,
+        "raw_lost_24": 36,
+        "raw_losses": 129,
+        "repeated": 186,
+        "change_again_24": 186,
+        "ranked_minus_raw_points": 9.0,
+        "ranked_minus_uniform_points": 11.5
+      },
+      "predicted_win": {
+        "games": 33,
+        "raw_lost_24": 8,
+        "raw_losses": 21,
+        "repeated": 8,
+        "change_again_24": 3,
+        "ranked_minus_raw_points": 9.5,
+        "ranked_minus_uniform_points": 2.5
+      },
+      "one_switch_minus_raw_bounds": [
+        -0.043850806451612906,
+        0.18850806451612903
+      ],
+      "one_switch_minus_uniform_bounds": [
+        -0.051663306451612906,
+        0.08341733870967742
+      ],
+      "unresolved_distinct_full_games": 592,
+      "ranked_24": {
+        "averted": 173,
+        "induced": 21
+      },
+      "first_root_24": {
+        "imminent": 194,
+        "t_lost_24": 42,
+        "u_lost_24": 137,
+        "next_24": 186,
+        "u_next_24": 212,
+        "u_predicted_loss": 261
+      },
+      "nonzero_overflow": {
+        "R": 32,
+        "T": 33,
+        "U": 34
+      },
+      "late_sd_disagreements": {
+        "R": 0,
+        "T": 0,
+        "U": 0
+      }
+    },
+    "training_only_workload": {
+      "trios": 1280,
+      "ranked": 298,
+      "both": 381
+    }
+  },
+  "T02": {
+    "receipt_sha256": "0e931109c238e352b0e1e5ee08e2f73f8865885398f99b45de50446c7d31cfad",
+    "verified_report_sha256": "961300e48c0a20f1cb465783c238616f8102b28a9c1536897271db8aeb7bc3e3",
+    "descriptive": {
+      "eligible": {
+        "games": 846,
+        "raw_lost_24": 205,
+        "raw_losses": 575,
+        "repeated": 469,
+        "change_again_24": 186,
+        "ranked_minus_raw_points": 41.5,
+        "ranked_minus_uniform_points": 37.0
+      },
+      "imminent": {
+        "games": 205,
+        "raw_lost_24": 205,
+        "raw_losses": 205,
+        "repeated": 104,
+        "change_again_24": 45,
+        "ranked_minus_raw_points": 76.0,
+        "ranked_minus_uniform_points": 27.0
+      },
+      "same": {
+        "games": 598,
+        "raw_lost_24": 117,
+        "raw_losses": 383,
+        "repeated": 343,
+        "change_again_24": 131,
+        "ranked_minus_raw_points": 16.5,
+        "ranked_minus_uniform_points": 13.5
+      },
+      "flat": {
+        "games": 336,
+        "raw_lost_24": 50,
+        "raw_losses": 201,
+        "repeated": 207,
+        "change_again_24": 66,
+        "ranked_minus_raw_points": 5.0,
+        "ranked_minus_uniform_points": 4.5
+      },
+      "repeated": {
+        "games": 469,
+        "raw_lost_24": 104,
+        "raw_losses": 325,
+        "repeated": 469,
+        "change_again_24": 186,
+        "ranked_minus_raw_points": 29.5,
+        "ranked_minus_uniform_points": 24.5
+      },
+      "next_24": {
+        "games": 186,
+        "raw_lost_24": 45,
+        "raw_losses": 132,
+        "repeated": 186,
+        "change_again_24": 186,
+        "ranked_minus_raw_points": 8.5,
+        "ranked_minus_uniform_points": 10.5
+      },
+      "predicted_win": {
+        "games": 26,
+        "raw_lost_24": 13,
+        "raw_losses": 17,
+        "repeated": 5,
+        "change_again_24": 4,
+        "ranked_minus_raw_points": 3.0,
+        "ranked_minus_uniform_points": 3.5
+      },
+      "one_switch_minus_raw_bounds": [
+        -0.06426411290322581,
+        0.17212701612903225
+      ],
+      "one_switch_minus_uniform_bounds": [
+        -0.057459677419354836,
+        0.06703629032258064
+      ],
+      "unresolved_distinct_full_games": 590,
+      "ranked_24": {
+        "averted": 164,
+        "induced": 30
+      },
+      "first_root_24": {
+        "imminent": 205,
+        "t_lost_24": 71,
+        "u_lost_24": 146,
+        "next_24": 186,
+        "u_next_24": 208,
+        "u_predicted_loss": 244
+      },
+      "nonzero_overflow": {
+        "R": 27,
+        "T": 29,
+        "U": 29
+      },
+      "late_sd_disagreements": {
+        "R": 0,
+        "T": 0,
+        "U": 0
+      }
+    },
+    "receipt": {
+      "cpu": 5610.6170870939995,
+      "games": "6d80a8a82ed9dff35f861192c6c787d193fd34e1a2342678cc6a9f8ff4ad74cb",
+      "inputs": "c530d796575357a91888eb0c313dd8461b86d483045c67f29c03d91134f12c66",
+      "latency": {
+        "R": {
+          "n": 1988865,
+          "over_16667us": 12,
+          "percentiles_us_floor_capped": [
+            273,
+            437,
+            613,
+            1330
+          ]
+        },
+        "T": {
+          "n": 2087672,
+          "over_16667us": 17,
+          "percentiles_us_floor_capped": [
+            377,
+            631,
+            836,
+            1664
+          ]
+        },
+        "U": {
+          "n": 2040545,
+          "over_16667us": 23,
+          "percentiles_us_floor_capped": [
+            376,
+            627,
+            820,
+            1642
+          ]
+        }
+      },
+      "ordinary": {
+        "T": {
+          "n": 2081032,
+          "over_16667us": 17,
+          "percentiles_us_floor_capped": [
+            376,
+            628,
+            822,
+            1646
+          ]
+        },
+        "U": {
+          "n": 2034267,
+          "over_16667us": 23,
+          "percentiles_us_floor_capped": [
+            375,
+            624,
+            807,
+            1635
+          ]
+        }
+      },
+      "pin": "c530d796575357a91888eb0c313dd8461b86d483045c67f29c03d91134f12c66",
+      "triggered": {
+        "T": {
+          "n": 6640,
+          "over_16667us": 0,
+          "percentiles_us_floor_capped": [
+            663,
+            1177,
+            1599,
+            2656
+          ]
+        },
+        "U": {
+          "n": 6278,
+          "over_16667us": 0,
+          "percentiles_us_floor_capped": [
+            660,
+            1132,
+            1462,
+            2623
+          ]
+        }
+      }
+    },
+    "report": {
+      "all": {
+        "arms": {
+          "R": {
+            "games": 1984,
+            "wld": [
+              907,
+              994,
+              83
+            ],
+            "score": 0.47807459677419356,
+            "timeout": 45,
+            "sudden": 715,
+            "late": 715,
+            "mean_ticks": 4008.3251008064517,
+            "median_ticks": 2233.0,
+            "overrides": 0,
+            "flat_overrides": 0,
+            "games_changed": 0,
+            "raw_losses": 0,
+            "branches": 0,
+            "decisions": 1988865,
+            "overflow": 34062,
+            "fork_ticks": 0
+          },
+          "T": {
+            "games": 1984,
+            "wld": [
+              943,
+              947,
+              94
+            ],
+            "score": 0.49899193548387094,
+            "timeout": 50,
+            "sudden": 778,
+            "late": 778,
+            "mean_ticks": 4207.519153225807,
+            "median_ticks": 2470.5,
+            "overrides": 2256,
+            "flat_overrides": 783,
+            "games_changed": 846,
+            "raw_losses": 6640,
+            "branches": 2107592,
+            "decisions": 2087672,
+            "overflow": 35592,
+            "fork_ticks": 50242545
+          },
+          "U": {
+            "games": 1984,
+            "wld": [
+              911,
+              989,
+              84
+            ],
+            "score": 0.4803427419354839,
+            "timeout": 47,
+            "sudden": 751,
+            "late": 751,
+            "mean_ticks": 4112.511088709677,
+            "median_ticks": 2336.5,
+            "overrides": 2165,
+            "flat_overrides": 743,
+            "games_changed": 846,
+            "raw_losses": 6278,
+            "branches": 2059379,
+            "decisions": 2040545,
+            "overflow": 34852,
+            "fork_ticks": 49094322
+          }
+        },
+        "effects": {
+          "T-R": {
+            "score": {
+              "delta": 0.020917338709677418,
+              "ci95": [
+                0.0045362903225806455,
+                0.03704637096774194
+              ],
+              "better": 173,
+              "worse": 127,
+              "seat_deltas": [
+                0.012096774193548387,
+                0.029737903225806453
+              ]
+            },
+            "ticks": {
+              "delta": 199.19405241935485,
+              "ci95": [
+                128.18465221774193,
+                270.1007686491934
+              ]
+            },
+            "late": {
+              "delta": 0.031754032258064516,
+              "ci95": [
+                0.01965725806451613,
+                0.043850806451612906
+              ]
+            },
+            "sd": {
+              "delta": 0.031754032258064516,
+              "ci95": [
+                0.01965725806451613,
+                0.043850806451612906
+              ]
+            },
+            "timeout": {
+              "delta": 0.0025201612903225806,
+              "ci95": [
+                -0.0005040322580645161,
+                0.005544354838709678
+              ]
+            },
+            "late_draw": {
+              "delta": 0.019909274193548387,
+              "ci95": [
+                0.0078125,
+                0.032006048387096774
+              ]
+            },
+            "sd_draw": {
+              "delta": 0.019909274193548387,
+              "ci95": [
+                0.0078125,
+                0.032006048387096774
+              ]
+            }
+          },
+          "T-U": {
+            "score": {
+              "delta": 0.018649193548387098,
+              "ci95": [
+                0.008064516129032258,
+                0.028981854838709676
+              ],
+              "better": 89,
+              "worse": 50,
+              "seat_deltas": [
+                0.016129032258064516,
+                0.021169354838709676
+              ]
+            },
+            "ticks": {
+              "delta": 95.00806451612904,
+              "ci95": [
+                42.28171622983871,
+                148.21185735887096
+              ]
+            },
+            "late": {
+              "delta": 0.013608870967741936,
+              "ci95": [
+                0.005040322580645161,
+                0.02217741935483871
+              ]
+            },
+            "sd": {
+              "delta": 0.013608870967741936,
+              "ci95": [
+                0.005040322580645161,
+                0.02217741935483871
+              ]
+            },
+            "timeout": {
+              "delta": 0.0015120967741935483,
+              "ci95": [
+                -0.0005040322580645161,
+                0.004032258064516129
+              ]
+            },
+            "late_draw": {
+              "delta": 0.013860887096774193,
+              "ci95": [
+                0.006048387096774193,
+                0.021421370967741934
+              ]
+            },
+            "sd_draw": {
+              "delta": 0.013860887096774193,
+              "ci95": [
+                0.006048387096774193,
+                0.021421370967741934
+              ]
+            }
+          },
+          "U-R": {
+            "score": {
+              "delta": 0.0022681451612903227,
+              "ci95": [
+                -0.015120967741935484,
+                0.01940524193548387
+              ],
+              "better": 140,
+              "worse": 131,
+              "seat_deltas": [
+                -0.004032258064516129,
+                0.008568548387096774
+              ]
+            },
+            "ticks": {
+              "delta": 104.18598790322581,
+              "ci95": [
+                40.715473790322584,
+                166.50399445564514
+              ]
+            },
+            "late": {
+              "delta": 0.018145161290322582,
+              "ci95": [
+                0.008064516129032258,
+                0.028225806451612902
+              ]
+            },
+            "sd": {
+              "delta": 0.018145161290322582,
+              "ci95": [
+                0.008064516129032258,
+                0.028225806451612902
+              ]
+            },
+            "timeout": {
+              "delta": 0.0010080645161290322,
+              "ci95": [
+                -0.0020161290322580645,
+                0.0045362903225806455
+              ]
+            },
+            "late_draw": {
+              "delta": 0.006048387096774193,
+              "ci95": [
+                -0.006804435483870968,
+                0.019153225806451613
+              ]
+            },
+            "sd_draw": {
+              "delta": 0.006048387096774193,
+              "ci95": [
+                -0.006804435483870968,
+                0.019153225806451613
+              ]
+            }
+          }
+        }
+      },
+      "generalist": {
+        "arms": {
+          "R": {
+            "games": 992,
+            "wld": [
+              520,
+              395,
+              77
+            ],
+            "score": 0.5630040322580645,
+            "timeout": 44,
+            "sudden": 527,
+            "late": 527,
+            "mean_ticks": 5377.929435483871,
+            "median_ticks": 7281.5,
+            "overrides": 0,
+            "flat_overrides": 0,
+            "games_changed": 0,
+            "raw_losses": 0,
+            "branches": 0,
+            "decisions": 1334074,
+            "overflow": 18904,
+            "fork_ticks": 0
+          },
+          "T": {
+            "games": 992,
+            "wld": [
+              546,
+              361,
+              85
+            ],
+            "score": 0.5932459677419355,
+            "timeout": 49,
+            "sudden": 569,
+            "late": 569,
+            "mean_ticks": 5673.508064516129,
+            "median_ticks": 7447.5,
+            "overrides": 1153,
+            "flat_overrides": 414,
+            "games_changed": 428,
+            "raw_losses": 3225,
+            "branches": 1417059,
+            "decisions": 1407384,
+            "overflow": 18876,
+            "fork_ticks": 33843363
+          },
+          "U": {
+            "games": 992,
+            "wld": [
+              536,
+              381,
+              75
+            ],
+            "score": 0.578125,
+            "timeout": 46,
+            "sudden": 554,
+            "late": 554,
+            "mean_ticks": 5587.288306451613,
+            "median_ticks": 7409.5,
+            "overrides": 1119,
+            "flat_overrides": 386,
+            "games_changed": 428,
+            "raw_losses": 3059,
+            "branches": 1395174,
+            "decisions": 1385997,
+            "overflow": 18836,
+            "fork_ticks": 33320448
+          }
+        },
+        "effects": {
+          "T-R": {
+            "score": {
+              "delta": 0.03024193548387097,
+              "ci95": [
+                0.004032258064516129,
+                0.05594758064516129
+              ],
+              "better": 102,
+              "worse": 69,
+              "seat_deltas": [
+                0.006048387096774193,
+                0.05443548387096774
+              ]
+            },
+            "ticks": {
+              "delta": 295.57862903225805,
+              "ci95": [
+                179.32084173387096,
+                415.3595766129031
+              ]
+            },
+            "late": {
+              "delta": 0.04233870967741935,
+              "ci95": [
+                0.023185483870967742,
+                0.06149193548387097
+              ]
+            },
+            "sd": {
+              "delta": 0.04233870967741935,
+              "ci95": [
+                0.023185483870967742,
+                0.06149193548387097
+              ]
+            },
+            "timeout": {
+              "delta": 0.005040322580645161,
+              "ci95": [
+                -0.0010080645161290322,
+                0.011088709677419355
+              ]
+            },
+            "late_draw": {
+              "delta": 0.022681451612903226,
+              "ci95": [
+                0.00655241935483871,
+                0.038306451612903226
+              ]
+            },
+            "sd_draw": {
+              "delta": 0.022681451612903226,
+              "ci95": [
+                0.00655241935483871,
+                0.038306451612903226
+              ]
+            }
+          },
+          "T-U": {
+            "score": {
+              "delta": 0.015120967741935484,
+              "ci95": [
+                -0.0010080645161290322,
+                0.03125
+              ],
+              "better": 51,
+              "worse": 35,
+              "seat_deltas": [
+                0.015120967741935484,
+                0.015120967741935484
+              ]
+            },
+            "ticks": {
+              "delta": 86.21975806451613,
+              "ci95": [
+                -0.07878024193548373,
+                170.02930947580637
+              ]
+            },
+            "late": {
+              "delta": 0.015120967741935484,
+              "ci95": [
+                0.0010080645161290322,
+                0.029233870967741934
+              ]
+            },
+            "sd": {
+              "delta": 0.015120967741935484,
+              "ci95": [
+                0.0010080645161290322,
+                0.029233870967741934
+              ]
+            },
+            "timeout": {
+              "delta": 0.0030241935483870967,
+              "ci95": [
+                -0.0010080645161290322,
+                0.008064516129032258
+              ]
+            },
+            "late_draw": {
+              "delta": 0.00655241935483871,
+              "ci95": [
+                -0.004032258064516129,
+                0.01663306451612903
+              ]
+            },
+            "sd_draw": {
+              "delta": 0.00655241935483871,
+              "ci95": [
+                -0.004032258064516129,
+                0.01663306451612903
+              ]
+            }
+          },
+          "U-R": {
+            "score": {
+              "delta": 0.015120967741935484,
+              "ci95": [
+                -0.010080645161290322,
+                0.039818548387096774
+              ],
+              "better": 92,
+              "worse": 73,
+              "seat_deltas": [
+                -0.009072580645161291,
+                0.03931451612903226
+              ]
+            },
+            "ticks": {
+              "delta": 209.35887096774192,
+              "ci95": [
+                113.19967237903226,
+                306.92278225806444
+              ]
+            },
+            "late": {
+              "delta": 0.02721774193548387,
+              "ci95": [
+                0.011088709677419355,
+                0.04334677419354839
+              ]
+            },
+            "sd": {
+              "delta": 0.02721774193548387,
+              "ci95": [
+                0.011088709677419355,
+                0.04334677419354839
+              ]
+            },
+            "timeout": {
+              "delta": 0.0020161290322580645,
+              "ci95": [
+                -0.004032258064516129,
+                0.009072580645161291
+              ]
+            },
+            "late_draw": {
+              "delta": 0.016129032258064516,
+              "ci95": [
+                0.0005040322580645161,
+                0.03225806451612903
+              ]
+            },
+            "sd_draw": {
+              "delta": 0.016129032258064516,
+              "ci95": [
+                0.0005040322580645161,
+                0.03225806451612903
+              ]
+            }
+          }
+        }
+      },
+      "stress": {
+        "arms": {
+          "R": {
+            "games": 992,
+            "wld": [
+              387,
+              599,
+              6
+            ],
+            "score": 0.39314516129032256,
+            "timeout": 1,
+            "sudden": 188,
+            "late": 188,
+            "mean_ticks": 2638.720766129032,
+            "median_ticks": 1232.0,
+            "overrides": 0,
+            "flat_overrides": 0,
+            "games_changed": 0,
+            "raw_losses": 0,
+            "branches": 0,
+            "decisions": 654791,
+            "overflow": 15158,
+            "fork_ticks": 0
+          },
+          "T": {
+            "games": 992,
+            "wld": [
+              397,
+              586,
+              9
+            ],
+            "score": 0.40473790322580644,
+            "timeout": 1,
+            "sudden": 209,
+            "late": 209,
+            "mean_ticks": 2741.530241935484,
+            "median_ticks": 1235.0,
+            "overrides": 1103,
+            "flat_overrides": 369,
+            "games_changed": 418,
+            "raw_losses": 3415,
+            "branches": 690533,
+            "decisions": 680288,
+            "overflow": 16716,
+            "fork_ticks": 16399182
+          },
+          "U": {
+            "games": 992,
+            "wld": [
+              375,
+              608,
+              9
+            ],
+            "score": 0.38256048387096775,
+            "timeout": 1,
+            "sudden": 197,
+            "late": 197,
+            "mean_ticks": 2637.733870967742,
+            "median_ticks": 1204.0,
+            "overrides": 1046,
+            "flat_overrides": 357,
+            "games_changed": 418,
+            "raw_losses": 3219,
+            "branches": 664205,
+            "decisions": 654548,
+            "overflow": 16016,
+            "fork_ticks": 15773874
+          }
+        },
+        "effects": {
+          "T-R": {
+            "score": {
+              "delta": 0.011592741935483871,
+              "ci95": [
+                -0.010080645161290322,
+                0.03276209677419355
+              ],
+              "better": 71,
+              "worse": 58,
+              "seat_deltas": [
+                0.018145161290322582,
+                0.005040322580645161
+              ]
+            },
+            "ticks": {
+              "delta": 102.80947580645162,
+              "ci95": [
+                19.450453629032257,
+                187.08218245967737
+              ]
+            },
+            "late": {
+              "delta": 0.021169354838709676,
+              "ci95": [
+                0.007056451612903226,
+                0.03528225806451613
+              ]
+            },
+            "sd": {
+              "delta": 0.021169354838709676,
+              "ci95": [
+                0.007056451612903226,
+                0.03528225806451613
+              ]
+            },
+            "timeout": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "late_draw": {
+              "delta": 0.017137096774193547,
+              "ci95": [
+                -0.0025201612903225806,
+                0.03679435483870968
+              ]
+            },
+            "sd_draw": {
+              "delta": 0.017137096774193547,
+              "ci95": [
+                -0.0025201612903225806,
+                0.03679435483870968
+              ]
+            }
+          },
+          "T-U": {
+            "score": {
+              "delta": 0.02217741935483871,
+              "ci95": [
+                0.007560483870967742,
+                0.037298387096774195
+              ],
+              "better": 38,
+              "worse": 15,
+              "seat_deltas": [
+                0.017137096774193547,
+                0.02721774193548387
+              ]
+            },
+            "ticks": {
+              "delta": 103.79637096774194,
+              "ci95": [
+                43.16388608870968,
+                165.14438004032257
+              ]
+            },
+            "late": {
+              "delta": 0.012096774193548387,
+              "ci95": [
+                0.0030241935483870967,
+                0.021169354838709676
+              ]
+            },
+            "sd": {
+              "delta": 0.012096774193548387,
+              "ci95": [
+                0.0030241935483870967,
+                0.021169354838709676
+              ]
+            },
+            "timeout": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "late_draw": {
+              "delta": 0.021169354838709676,
+              "ci95": [
+                0.008064516129032258,
+                0.034274193548387094
+              ]
+            },
+            "sd_draw": {
+              "delta": 0.021169354838709676,
+              "ci95": [
+                0.008064516129032258,
+                0.034274193548387094
+              ]
+            }
+          },
+          "U-R": {
+            "score": {
+              "delta": -0.010584677419354838,
+              "ci95": [
+                -0.03125,
+                0.010080645161290322
+              ],
+              "better": 48,
+              "worse": 58,
+              "seat_deltas": [
+                0.0010080645161290322,
+                -0.02217741935483871
+              ]
+            },
+            "ticks": {
+              "delta": -0.9868951612903226,
+              "ci95": [
+                -84.75146169354839,
+                81.96990927419354
+              ]
+            },
+            "late": {
+              "delta": 0.009072580645161291,
+              "ci95": [
+                -0.004032258064516129,
+                0.02217741935483871
+              ]
+            },
+            "sd": {
+              "delta": 0.009072580645161291,
+              "ci95": [
+                -0.004032258064516129,
+                0.02217741935483871
+              ]
+            },
+            "timeout": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "late_draw": {
+              "delta": -0.004032258064516129,
+              "ci95": [
+                -0.022681451612903226,
+                0.015120967741935484
+              ]
+            },
+            "sd_draw": {
+              "delta": -0.004032258064516129,
+              "ci95": [
+                -0.022681451612903226,
+                0.015120967741935484
+              ]
+            }
+          }
+        }
+      },
+      "gate": {
+        "checks": {
+          "positive": true,
+          "rank": true,
+          "tracks": true,
+          "late": true,
+          "timeout": true
+        },
+        "replicate": true
+      }
+    }
+  }
+}
