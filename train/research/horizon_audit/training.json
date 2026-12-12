@@ -1,0 +1,233 @@
+{
+  "archive_sha256": "b7ac223f7e54e616f41fa497ad7c35732950829c8e80a607f71de7914e63a45e",
+  "crash_log_sha256": "f422e0e11cd695002c216c59f6262ef285f0cf5c2bc148069f6705b5c22b83c8",
+  "shared_schedule_sha256": "fcdfcfa0815ac0283e798dee70054cf5f4443da633d0e1568ae1bfc57ddb1cff",
+  "runs": {
+    "legacy_12631": {
+      "segments": [
+        {
+          "updates": 40000,
+          "overflow_updates": 181,
+          "overflow_rows": [
+            0,
+            0,
+            621514,
+            0
+          ]
+        }
+      ],
+      "elapsed_s": 3647.9644104569998,
+      "matches": 909003,
+      "metric_rows": 401,
+      "overflow_updates": 181,
+      "overflow_rows": [
+        0,
+        0,
+        621514,
+        0
+      ],
+      "log_sha256": "d81dd93514cc5d57ccd46cf974c8df08826e4e3bd4757041a6f8f2d03bf19fef",
+      "metrics_sha256": "ffab0d664fa6819bff25525afa8bcfc2f52bb4602f106ef06a792efbb131c4d1",
+      "ema_sha256": "042449437b7a18e36988293049f9e325747ade0d587ed3e61b83380271862636"
+    },
+    "direct_12631": {
+      "segments": [
+        {
+          "updates": 40000,
+          "overflow_updates": 371,
+          "overflow_rows": [
+            0,
+            0,
+            1748907,
+            0
+          ]
+        }
+      ],
+      "elapsed_s": 3896.0750231970014,
+      "matches": 911869,
+      "metric_rows": 401,
+      "overflow_updates": 371,
+      "overflow_rows": [
+        0,
+        0,
+        1748907,
+        0
+      ],
+      "log_sha256": "e1eef9aee7a072ccb2fec5810649ef05f2d9eeb0cd62f4eea2279a28c0b95341",
+      "metrics_sha256": "968af740e47eca405c2899250dc0745fbfbd9e7d5064ee9582826c3b6f7e7459",
+      "ema_sha256": "2eaeb6b39184b514a2253f69f29f8c5d02a9493e091988e70f7c06ff2dab231f"
+    },
+    "long_12631": {
+      "segments": [
+        {
+          "updates": 40000,
+          "overflow_updates": 346,
+          "overflow_rows": [
+            0,
+            0,
+            1358681,
+            0
+          ]
+        }
+      ],
+      "elapsed_s": 3609.261360586999,
+      "matches": 813271,
+      "metric_rows": 401,
+      "overflow_updates": 346,
+      "overflow_rows": [
+        0,
+        0,
+        1358681,
+        0
+      ],
+      "log_sha256": "7cba84673ee6ec82b5db744c8002435cd50640dbd156d143c28f777dc635985e",
+      "metrics_sha256": "4ce571dc44beb284788781e510921ad599393c14497f58ff8ab130f795cec51c",
+      "ema_sha256": "44c47a96036eb30059fa99b25f3b9ca9967a89ec260bb4337d77a22935504577"
+    },
+    "directlong_12631": {
+      "segments": [
+        {
+          "updates": 40000,
+          "overflow_updates": 529,
+          "overflow_rows": [
+            0,
+            0,
+            2121369,
+            0
+          ]
+        }
+      ],
+      "elapsed_s": 3581.1608919509963,
+      "matches": 954528,
+      "metric_rows": 401,
+      "overflow_updates": 529,
+      "overflow_rows": [
+        0,
+        0,
+        2121369,
+        0
+      ],
+      "log_sha256": "d4ceab5c8929f83212d95817ae0ba2d812a0657be694788851accfd3b5df61c2",
+      "metrics_sha256": "32b7647201cedbc8e1a11839439a051e970f1fed904fd6c653d24d511e459b65",
+      "ema_sha256": "773f302e99d245be793e1fb760929f9759cfa7487196da0aa78aa658e21e8e17"
+    },
+    "legacy_12632": {
+      "segments": [
+        {
+          "updates": 20000,
+          "overflow_updates": 82,
+          "overflow_rows": [
+            0,
+            0,
+            358615,
+            0
+          ]
+        },
+        {
+          "updates": 20000,
+          "overflow_updates": 61,
+          "overflow_rows": [
+            0,
+            0,
+            207267,
+            0
+          ]
+        }
+      ],
+      "elapsed_s": 3581.801510788995,
+      "matches": 967092,
+      "metric_rows": 402,
+      "overflow_updates": 143,
+      "overflow_rows": [
+        0,
+        0,
+        565882,
+        0
+      ],
+      "log_sha256": "f0c9e0b8ea33b2613eea0d0688afe26e9805575b0d3d7889ede9d7784c04dfc4",
+      "metrics_sha256": "592dbf5b2944f506560d23e9a95ce9e06dc5aa2c71bec8802cf970b77b5f9251",
+      "ema_sha256": "48495bd186afa41fdee4275ecb1128ec0b36d72c05c14347ab78daf762a87f11"
+    },
+    "direct_12632": {
+      "segments": [
+        {
+          "updates": 40000,
+          "overflow_updates": 262,
+          "overflow_rows": [
+            0,
+            0,
+            1028311,
+            0
+          ]
+        }
+      ],
+      "elapsed_s": 3534.845296462998,
+      "matches": 916671,
+      "metric_rows": 401,
+      "overflow_updates": 262,
+      "overflow_rows": [
+        0,
+        0,
+        1028311,
+        0
+      ],
+      "log_sha256": "93570abb87c66959aaaf0fbde6799cf9ab211020f6bea24c49cb399fadf15d1b",
+      "metrics_sha256": "a91e51fd93070554ee3a807fce06d8c18f168c9f04a15f877d8c0d425d40a3c9",
+      "ema_sha256": "0c0a971b9633cc63b452fe41fcc9712c26277b3fbaedd9feeeda888d8c68c2c3"
+    },
+    "long_12632": {
+      "segments": [
+        {
+          "updates": 40000,
+          "overflow_updates": 556,
+          "overflow_rows": [
+            0,
+            0,
+            2145802,
+            0
+          ]
+        }
+      ],
+      "elapsed_s": 3549.8750602770015,
+      "matches": 939269,
+      "metric_rows": 401,
+      "overflow_updates": 556,
+      "overflow_rows": [
+        0,
+        0,
+        2145802,
+        0
+      ],
+      "log_sha256": "caf53e7c36e8fde24b48234e744ed054d57cfa1c056b56a5f321d2313a64c5e9",
+      "metrics_sha256": "46d1718ea4fa440e76b93a6e2e7b587bffe3f7f42548b43f6eaf4eb68f78a9a4",
+      "ema_sha256": "67e25c103a5da68a3f08c2ea2c280ba18139bcfc740957ba648ed455faa0e2a2"
+    },
+    "directlong_12632": {
+      "segments": [
+        {
+          "updates": 40000,
+          "overflow_updates": 332,
+          "overflow_rows": [
+            0,
+            0,
+            1421299,
+            0
+          ]
+        }
+      ],
+      "elapsed_s": 3564.6251848529937,
+      "matches": 860488,
+      "metric_rows": 401,
+      "overflow_updates": 332,
+      "overflow_rows": [
+        0,
+        0,
+        1421299,
+        0
+      ],
+      "log_sha256": "8670e6d812ec5e07ecae049d7aca677b524ddca5f5f34d73fc34e5c59d928ff0",
+      "metrics_sha256": "aacc55b32715093d55e6de0ae07d375905fcc1a433212249ab3fe27c16eb5d7e",
+      "ema_sha256": "75eef94f02fa8b3947118f0552dedf9b7e70094276d92c16f2600c8518d2ffeb"
+    }
+  }
+}

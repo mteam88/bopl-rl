@@ -1,0 +1,359 @@
+{
+  "blocks": {
+    "close-brawl_0_142b": {
+      "draws": 1,
+      "games": 248,
+      "late": 35,
+      "late_as_draw": 0.6491935483870968,
+      "losses": 88,
+      "score": 0.6431451612903226,
+      "timeouts": 0,
+      "wins": 159
+    },
+    "close-brawl_0_close-brawl": {
+      "draws": 0,
+      "games": 248,
+      "late": 6,
+      "late_as_draw": 0.7701612903225806,
+      "losses": 58,
+      "score": 0.7661290322580645,
+      "timeouts": 0,
+      "wins": 190
+    },
+    "close-brawl_0_s3": {
+      "draws": 0,
+      "games": 248,
+      "late": 53,
+      "late_as_draw": 0.6108870967741935,
+      "losses": 96,
+      "score": 0.6129032258064516,
+      "timeouts": 0,
+      "wins": 152
+    },
+    "close-brawl_1_142b": {
+      "draws": 2,
+      "games": 248,
+      "late": 19,
+      "late_as_draw": 0.6592741935483871,
+      "losses": 81,
+      "score": 0.6693548387096774,
+      "timeouts": 0,
+      "wins": 165
+    },
+    "close-brawl_1_close-brawl": {
+      "draws": 8,
+      "games": 248,
+      "late": 17,
+      "late_as_draw": 0.6592741935483871,
+      "losses": 79,
+      "score": 0.6653225806451613,
+      "timeouts": 0,
+      "wins": 161
+    },
+    "close-brawl_1_s3": {
+      "draws": 1,
+      "games": 248,
+      "late": 49,
+      "late_as_draw": 0.5967741935483871,
+      "losses": 96,
+      "score": 0.6108870967741935,
+      "timeouts": 0,
+      "wins": 151
+    },
+    "close-brawl_2_142b": {
+      "draws": 0,
+      "games": 248,
+      "late": 19,
+      "late_as_draw": 0.7439516129032258,
+      "losses": 61,
+      "score": 0.7540322580645161,
+      "timeouts": 0,
+      "wins": 187
+    },
+    "close-brawl_2_close-brawl": {
+      "draws": 1,
+      "games": 248,
+      "late": 12,
+      "late_as_draw": 0.6512096774193549,
+      "losses": 83,
+      "score": 0.6633064516129032,
+      "timeouts": 0,
+      "wins": 164
+    },
+    "close-brawl_2_s3": {
+      "draws": 0,
+      "games": 248,
+      "late": 40,
+      "late_as_draw": 0.5685483870967742,
+      "losses": 107,
+      "score": 0.5685483870967742,
+      "timeouts": 0,
+      "wins": 141
+    },
+    "close-brawl_3_142b": {
+      "draws": 2,
+      "games": 248,
+      "late": 23,
+      "late_as_draw": 0.6391129032258065,
+      "losses": 88,
+      "score": 0.6411290322580645,
+      "timeouts": 0,
+      "wins": 158
+    },
+    "close-brawl_3_close-brawl": {
+      "draws": 3,
+      "games": 248,
+      "late": 20,
+      "late_as_draw": 0.5826612903225806,
+      "losses": 106,
+      "score": 0.5665322580645161,
+      "timeouts": 0,
+      "wins": 139
+    },
+    "close-brawl_3_s3": {
+      "draws": 6,
+      "games": 248,
+      "late": 39,
+      "late_as_draw": 0.6229838709677419,
+      "losses": 90,
+      "score": 0.625,
+      "timeouts": 0,
+      "wins": 152
+    },
+    "magnet-pull_0_142b": {
+      "draws": 1,
+      "games": 248,
+      "late": 83,
+      "late_as_draw": 0.6370967741935484,
+      "losses": 71,
+      "score": 0.7116935483870968,
+      "timeouts": 0,
+      "wins": 176
+    },
+    "magnet-pull_0_magnet-pull": {
+      "draws": 1,
+      "games": 248,
+      "late": 75,
+      "late_as_draw": 0.625,
+      "losses": 73,
+      "score": 0.7036290322580645,
+      "timeouts": 0,
+      "wins": 174
+    },
+    "magnet-pull_0_s3": {
+      "draws": 0,
+      "games": 248,
+      "late": 94,
+      "late_as_draw": 0.5604838709677419,
+      "losses": 104,
+      "score": 0.5806451612903226,
+      "timeouts": 0,
+      "wins": 144
+    },
+    "magnet-pull_1_142b": {
+      "draws": 10,
+      "games": 248,
+      "late": 76,
+      "late_as_draw": 0.5887096774193549,
+      "losses": 92,
+      "score": 0.6088709677419355,
+      "timeouts": 0,
+      "wins": 146
+    },
+    "magnet-pull_1_magnet-pull": {
+      "draws": 7,
+      "games": 248,
+      "late": 41,
+      "late_as_draw": 0.6290322580645161,
+      "losses": 85,
+      "score": 0.6431451612903226,
+      "timeouts": 0,
+      "wins": 156
+    },
+    "magnet-pull_1_s3": {
+      "draws": 9,
+      "games": 248,
+      "late": 80,
+      "late_as_draw": 0.5161290322580645,
+      "losses": 116,
+      "score": 0.5141129032258065,
+      "timeouts": 0,
+      "wins": 123
+    },
+    "magnet-pull_2_142b": {
+      "draws": 0,
+      "games": 248,
+      "late": 129,
+      "late_as_draw": 0.6431451612903226,
+      "losses": 56,
+      "score": 0.7741935483870968,
+      "timeouts": 0,
+      "wins": 192
+    },
+    "magnet-pull_2_magnet-pull": {
+      "draws": 0,
+      "games": 248,
+      "late": 54,
+      "late_as_draw": 0.6451612903225806,
+      "losses": 77,
+      "score": 0.6895161290322581,
+      "timeouts": 0,
+      "wins": 171
+    },
+    "magnet-pull_2_s3": {
+      "draws": 1,
+      "games": 248,
+      "late": 180,
+      "late_as_draw": 0.5,
+      "losses": 97,
+      "score": 0.6068548387096774,
+      "timeouts": 0,
+      "wins": 150
+    },
+    "magnet-pull_3_142b": {
+      "draws": 3,
+      "games": 248,
+      "late": 50,
+      "late_as_draw": 0.6431451612903226,
+      "losses": 73,
+      "score": 0.6995967741935484,
+      "timeouts": 0,
+      "wins": 172
+    },
+    "magnet-pull_3_magnet-pull": {
+      "draws": 0,
+      "games": 248,
+      "late": 34,
+      "late_as_draw": 0.5362903225806451,
+      "losses": 104,
+      "score": 0.5806451612903226,
+      "timeouts": 0,
+      "wins": 144
+    },
+    "magnet-pull_3_s3": {
+      "draws": 2,
+      "games": 248,
+      "late": 46,
+      "late_as_draw": 0.48185483870967744,
+      "losses": 115,
+      "score": 0.532258064516129,
+      "timeouts": 1,
+      "wins": 131
+    }
+  },
+  "families": {
+    "close-brawl": {
+      "clears_both": false,
+      "pilots": {
+        "142b": {
+          "draws": 5,
+          "games": 992,
+          "late": 96,
+          "late_as_draw": 0.672883064516129,
+          "losses": 318,
+          "score": 0.6769153225806451,
+          "timeouts": 0,
+          "wins": 669
+        },
+        "close-brawl": {
+          "draws": 12,
+          "games": 992,
+          "late": 55,
+          "late_as_draw": 0.6658266129032258,
+          "losses": 326,
+          "score": 0.6653225806451613,
+          "timeouts": 0,
+          "wins": 654
+        },
+        "s3": {
+          "draws": 7,
+          "games": 992,
+          "late": 181,
+          "late_as_draw": 0.5997983870967742,
+          "losses": 389,
+          "score": 0.6043346774193549,
+          "timeouts": 0,
+          "wins": 596
+        }
+      },
+      "specialist_minus": {
+        "142b": {
+          "delta": -0.011592741935483871,
+          "late_as_draw_delta": -0.007056451612903247,
+          "maps": 124,
+          "simultaneous_ci": [
+            -0.05756481434213852,
+            0.03437933047117078
+          ]
+        },
+        "s3": {
+          "delta": 0.06098790322580645,
+          "late_as_draw_delta": 0.06602822580645151,
+          "maps": 124,
+          "simultaneous_ci": [
+            0.012245972312223408,
+            0.1097298341393895
+          ]
+        }
+      }
+    },
+    "magnet-pull": {
+      "clears_both": false,
+      "pilots": {
+        "142b": {
+          "draws": 14,
+          "games": 992,
+          "late": 338,
+          "late_as_draw": 0.6280241935483871,
+          "losses": 292,
+          "score": 0.6985887096774194,
+          "timeouts": 0,
+          "wins": 686
+        },
+        "magnet-pull": {
+          "draws": 8,
+          "games": 992,
+          "late": 204,
+          "late_as_draw": 0.6088709677419355,
+          "losses": 339,
+          "score": 0.6542338709677419,
+          "timeouts": 0,
+          "wins": 645
+        },
+        "s3": {
+          "draws": 12,
+          "games": 992,
+          "late": 400,
+          "late_as_draw": 0.514616935483871,
+          "losses": 432,
+          "score": 0.5584677419354839,
+          "timeouts": 1,
+          "wins": 548
+        }
+      },
+      "specialist_minus": {
+        "142b": {
+          "delta": -0.04435483870967742,
+          "late_as_draw_delta": -0.019153225806451624,
+          "maps": 124,
+          "simultaneous_ci": [
+            -0.08960554361661326,
+            0.0008958661972584131
+          ]
+        },
+        "s3": {
+          "delta": 0.09576612903225806,
+          "late_as_draw_delta": 0.0942540322580645,
+          "maps": 124,
+          "simultaneous_ci": [
+            0.049101779672225516,
+            0.14243047839229062
+          ]
+        }
+      }
+    }
+  },
+  "games": 5952,
+  "pins": "accf0c40c7f1444adaa565a32eb71b06c7ce6b76b4a69c771f126663ad6e76fe",
+  "protocol": "W4 structured simulator development only"
+}

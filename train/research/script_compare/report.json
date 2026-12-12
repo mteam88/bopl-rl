@@ -1,0 +1,491 @@
+{
+  "closure": {
+    "fixtures": "3611682c90cfc4cb3d81e51f11d7e60a428641ec2ec179e3a701cb7f90fde2f7",
+    "games": 260,
+    "pin": "f3e5ba40dc3c7311a7f9a48c627d281b3c7fce4929abd228472ef42ef96d610b",
+    "raw_sha256": "21b15a6f4af1e08ed5d0ddcce63c26da060bfcc2881a590c19842661d41afbf4"
+  },
+  "description": "Descriptive paired worlds only, not head-to-head.",
+  "groups": {
+    "all": {
+      "counts": {
+        "bot": {
+          "draw": 0.0,
+          "late": 8.0,
+          "loss": 23.0,
+          "timeout": 0.0,
+          "win": 237.0
+        },
+        "human": {
+          "draw": 0,
+          "late": 0,
+          "loss": 15,
+          "timeout": 0,
+          "win": 50
+        }
+      },
+      "rates": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.03076923076923077,
+          "late_as_draw": 0.8961538461538462,
+          "loss": 0.08846153846153847,
+          "score": 0.9115384615384615,
+          "timeout": 0.0,
+          "win": 0.9115384615384615
+        },
+        "delta": {
+          "draw": 0.0,
+          "late": 0.03076923076923077,
+          "late_as_draw": 0.12692307692307692,
+          "loss": -0.1423076923076923,
+          "score": 0.1423076923076923,
+          "timeout": 0.0,
+          "win": 0.1423076923076923
+        },
+        "human": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.7692307692307693,
+          "loss": 0.23076923076923078,
+          "score": 0.7692307692307693,
+          "timeout": 0.0,
+          "win": 0.7692307692307693
+        }
+      },
+      "worlds": 65
+    },
+    "script/archer-hard": {
+      "counts": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.0,
+          "loss": 0.0,
+          "timeout": 0.0,
+          "win": 28.0
+        },
+        "human": {
+          "draw": 0,
+          "late": 0,
+          "loss": 3,
+          "timeout": 0,
+          "win": 4
+        }
+      },
+      "rates": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 1.0,
+          "loss": 0.0,
+          "score": 1.0,
+          "timeout": 0.0,
+          "win": 1.0
+        },
+        "delta": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.42857142857142855,
+          "loss": -0.42857142857142855,
+          "score": 0.42857142857142855,
+          "timeout": 0.0,
+          "win": 0.42857142857142855
+        },
+        "human": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.5714285714285714,
+          "loss": 0.42857142857142855,
+          "score": 0.5714285714285714,
+          "timeout": 0.0,
+          "win": 0.5714285714285714
+        }
+      },
+      "worlds": 7
+    },
+    "script/evasive-hard": {
+      "counts": {
+        "bot": {
+          "draw": 0.0,
+          "late": 1.0,
+          "loss": 0.0,
+          "timeout": 0.0,
+          "win": 16.0
+        },
+        "human": {
+          "draw": 0,
+          "late": 0,
+          "loss": 0,
+          "timeout": 0,
+          "win": 4
+        }
+      },
+      "rates": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.0625,
+          "late_as_draw": 0.96875,
+          "loss": 0.0,
+          "score": 1.0,
+          "timeout": 0.0,
+          "win": 1.0
+        },
+        "delta": {
+          "draw": 0.0,
+          "late": 0.0625,
+          "late_as_draw": -0.03125,
+          "loss": 0.0,
+          "score": 0.0,
+          "timeout": 0.0,
+          "win": 0.0
+        },
+        "human": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 1.0,
+          "loss": 0.0,
+          "score": 1.0,
+          "timeout": 0.0,
+          "win": 1.0
+        }
+      },
+      "worlds": 4
+    },
+    "script/evasive-v2-hard": {
+      "counts": {
+        "bot": {
+          "draw": 0.0,
+          "late": 4.0,
+          "loss": 8.0,
+          "timeout": 0.0,
+          "win": 52.0
+        },
+        "human": {
+          "draw": 0,
+          "late": 0,
+          "loss": 6,
+          "timeout": 0,
+          "win": 9
+        }
+      },
+      "rates": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.06666666666666667,
+          "late_as_draw": 0.8333333333333334,
+          "loss": 0.13333333333333333,
+          "score": 0.8666666666666667,
+          "timeout": 0.0,
+          "win": 0.8666666666666667
+        },
+        "delta": {
+          "draw": 0.0,
+          "late": 0.06666666666666667,
+          "late_as_draw": 0.23333333333333334,
+          "loss": -0.26666666666666666,
+          "score": 0.26666666666666666,
+          "timeout": 0.0,
+          "win": 0.26666666666666666
+        },
+        "human": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.6,
+          "loss": 0.4,
+          "score": 0.6,
+          "timeout": 0.0,
+          "win": 0.6
+        }
+      },
+      "worlds": 15
+    },
+    "script/mixed-hard": {
+      "counts": {
+        "bot": {
+          "draw": 0.0,
+          "late": 1.0,
+          "loss": 0.0,
+          "timeout": 0.0,
+          "win": 16.0
+        },
+        "human": {
+          "draw": 0,
+          "late": 0,
+          "loss": 0,
+          "timeout": 0,
+          "win": 4
+        }
+      },
+      "rates": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.0625,
+          "late_as_draw": 0.96875,
+          "loss": 0.0,
+          "score": 1.0,
+          "timeout": 0.0,
+          "win": 1.0
+        },
+        "delta": {
+          "draw": 0.0,
+          "late": 0.0625,
+          "late_as_draw": -0.03125,
+          "loss": 0.0,
+          "score": 0.0,
+          "timeout": 0.0,
+          "win": 0.0
+        },
+        "human": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 1.0,
+          "loss": 0.0,
+          "score": 1.0,
+          "timeout": 0.0,
+          "win": 1.0
+        }
+      },
+      "worlds": 4
+    },
+    "script/mixed-v2-hard": {
+      "counts": {
+        "bot": {
+          "draw": 0.0,
+          "late": 2.0,
+          "loss": 14.0,
+          "timeout": 0.0,
+          "win": 90.0
+        },
+        "human": {
+          "draw": 0,
+          "late": 0,
+          "loss": 5,
+          "timeout": 0,
+          "win": 21
+        }
+      },
+      "rates": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.019230769230769232,
+          "late_as_draw": 0.8557692307692307,
+          "loss": 0.1346153846153846,
+          "score": 0.8653846153846154,
+          "timeout": 0.0,
+          "win": 0.8653846153846154
+        },
+        "delta": {
+          "draw": 0.0,
+          "late": 0.019230769230769232,
+          "late_as_draw": 0.04807692307692308,
+          "loss": -0.057692307692307696,
+          "score": 0.057692307692307696,
+          "timeout": 0.0,
+          "win": 0.057692307692307696
+        },
+        "human": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.8076923076923077,
+          "loss": 0.19230769230769232,
+          "score": 0.8076923076923077,
+          "timeout": 0.0,
+          "win": 0.8076923076923077
+        }
+      },
+      "worlds": 26
+    },
+    "script/pursuer-hard": {
+      "counts": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.0,
+          "loss": 1.0,
+          "timeout": 0.0,
+          "win": 35.0
+        },
+        "human": {
+          "draw": 0,
+          "late": 0,
+          "loss": 1,
+          "timeout": 0,
+          "win": 8
+        }
+      },
+      "rates": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.9722222222222222,
+          "loss": 0.027777777777777776,
+          "score": 0.9722222222222222,
+          "timeout": 0.0,
+          "win": 0.9722222222222222
+        },
+        "delta": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.08333333333333333,
+          "loss": -0.08333333333333333,
+          "score": 0.08333333333333333,
+          "timeout": 0.0,
+          "win": 0.08333333333333333
+        },
+        "human": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.8888888888888888,
+          "loss": 0.1111111111111111,
+          "score": 0.8888888888888888,
+          "timeout": 0.0,
+          "win": 0.8888888888888888
+        }
+      },
+      "worlds": 9
+    },
+    "session/1": {
+      "counts": {
+        "bot": {
+          "draw": 0.0,
+          "late": 2.0,
+          "loss": 14.0,
+          "timeout": 0.0,
+          "win": 90.0
+        },
+        "human": {
+          "draw": 0,
+          "late": 0,
+          "loss": 5,
+          "timeout": 0,
+          "win": 21
+        }
+      },
+      "rates": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.019230769230769232,
+          "late_as_draw": 0.8557692307692307,
+          "loss": 0.1346153846153846,
+          "score": 0.8653846153846154,
+          "timeout": 0.0,
+          "win": 0.8653846153846154
+        },
+        "delta": {
+          "draw": 0.0,
+          "late": 0.019230769230769232,
+          "late_as_draw": 0.04807692307692308,
+          "loss": -0.057692307692307696,
+          "score": 0.057692307692307696,
+          "timeout": 0.0,
+          "win": 0.057692307692307696
+        },
+        "human": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.8076923076923077,
+          "loss": 0.19230769230769232,
+          "score": 0.8076923076923077,
+          "timeout": 0.0,
+          "win": 0.8076923076923077
+        }
+      },
+      "worlds": 26
+    },
+    "session/2": {
+      "counts": {
+        "bot": {
+          "draw": 0.0,
+          "late": 4.0,
+          "loss": 8.0,
+          "timeout": 0.0,
+          "win": 52.0
+        },
+        "human": {
+          "draw": 0,
+          "late": 0,
+          "loss": 6,
+          "timeout": 0,
+          "win": 9
+        }
+      },
+      "rates": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.06666666666666667,
+          "late_as_draw": 0.8333333333333334,
+          "loss": 0.13333333333333333,
+          "score": 0.8666666666666667,
+          "timeout": 0.0,
+          "win": 0.8666666666666667
+        },
+        "delta": {
+          "draw": 0.0,
+          "late": 0.06666666666666667,
+          "late_as_draw": 0.23333333333333334,
+          "loss": -0.26666666666666666,
+          "score": 0.26666666666666666,
+          "timeout": 0.0,
+          "win": 0.26666666666666666
+        },
+        "human": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.6,
+          "loss": 0.4,
+          "score": 0.6,
+          "timeout": 0.0,
+          "win": 0.6
+        }
+      },
+      "worlds": 15
+    },
+    "session/3": {
+      "counts": {
+        "bot": {
+          "draw": 0.0,
+          "late": 2.0,
+          "loss": 1.0,
+          "timeout": 0.0,
+          "win": 95.0
+        },
+        "human": {
+          "draw": 0,
+          "late": 0,
+          "loss": 4,
+          "timeout": 0,
+          "win": 20
+        }
+      },
+      "rates": {
+        "bot": {
+          "draw": 0.0,
+          "late": 0.020833333333333332,
+          "late_as_draw": 0.9791666666666666,
+          "loss": 0.010416666666666666,
+          "score": 0.9895833333333334,
+          "timeout": 0.0,
+          "win": 0.9895833333333334
+        },
+        "delta": {
+          "draw": 0.0,
+          "late": 0.020833333333333332,
+          "late_as_draw": 0.14583333333333334,
+          "loss": -0.15625,
+          "score": 0.15625,
+          "timeout": 0.0,
+          "win": 0.15625
+        },
+        "human": {
+          "draw": 0.0,
+          "late": 0.0,
+          "late_as_draw": 0.8333333333333334,
+          "loss": 0.16666666666666666,
+          "score": 0.8333333333333334,
+          "timeout": 0.0,
+          "win": 0.8333333333333334
+        }
+      },
+      "worlds": 24
+    }
+  }
+}

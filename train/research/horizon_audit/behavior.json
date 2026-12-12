@@ -1,0 +1,555 @@
+{
+  "summary_sha256": "25c74da76c892cef9a19a022f30ba30222dd28abd7891fdbbb6c34d6d3a60570",
+  "raw_sha256": {
+    "legacy_12631_k2_random.jsonl": "beda8b547436f69d267f42efad639e95e08d1b1ece1723853ad6124b5fd7fcef",
+    "legacy_12631_k2_mirror.jsonl": "b3876be68fe9193e9f46a9aa634312dc7cd3c7fde55381bd47487cf114a59504",
+    "legacy_12631_r2_random.jsonl": "6e2397b9b1b096b6170d5f25b65a19f8af1b43fef4334f4d97e5e7472e239b8b",
+    "legacy_12631_r2_mirror.jsonl": "4f7e67e9c7c354821c60e5b8d928bb29d860399e2d9ccd72da92bf6d9e2c4169",
+    "legacy_12631_p1_random.jsonl": "9c40cbd5adc55667406e449ff07c8d4231a82610b5850fa352eb1028e0a0c6d4",
+    "legacy_12631_p1_mirror.jsonl": "73a7b0b54413d2d18343d7f804a93bdc858856a2d1b8a43896b390f3c37c85ce",
+    "legacy_12632_k2_random.jsonl": "e408eb0721af479b07f0f00b4aef107e8f673d20e0f2754b72b523fbf29c99dd",
+    "legacy_12632_k2_mirror.jsonl": "27de8877f584b4dcb6cf624a7176cffccdf0bac238db0ca538b2bfdd6504259f",
+    "legacy_12632_r2_random.jsonl": "7e738cfcfa9d6cbc2a55fb73a847b48ee8149966c8582d0d8a84ac1aefa554aa",
+    "legacy_12632_r2_mirror.jsonl": "7d3bea3576d1ff492a7c1ab901e955c14ebd9907617eaa93f7b0c0bf33e73140",
+    "legacy_12632_p1_random.jsonl": "ea766b5eb2c76cb0488209c1192782c0f100d6bde8c8b1ca430b295d85784b21",
+    "legacy_12632_p1_mirror.jsonl": "f939c6d7a64443d5b7c1dc7121a78d708bb3fcf85369e2973d2ab2481e72c256",
+    "direct_12631_k2_random.jsonl": "bbc148e286f850a4424f6c025233d0e534260deb7ca4434a0786aead4708f6d6",
+    "direct_12631_k2_mirror.jsonl": "c5026f7a5d9dbe66d5870e5e559493d55aa468595c87fa10e8785baf925cfd26",
+    "direct_12631_r2_random.jsonl": "c3ed27cddbc6cc355dd52321a32b9f53c14e9a89176ef02fb892e70813e88464",
+    "direct_12631_r2_mirror.jsonl": "087fbf1571e121f0ccbc2e400a901359dafc324106b695b02c9cdfc0d5f1806d",
+    "direct_12631_p1_random.jsonl": "947a2eb003f4cab09d72672992a0764a15e7cc0d73274d0f183f1bb5a24ffa14",
+    "direct_12631_p1_mirror.jsonl": "a180e886b86d0e8fa1952e759a24d7d2275955c8709638d96e08ac86238c4d3d",
+    "direct_12632_k2_random.jsonl": "20c527e2dc89afdfeaa834ca9fa2e500133b28776866c3057867f4e5255bdbaf",
+    "direct_12632_k2_mirror.jsonl": "5c0c98a8afd5391c39a11c7ebdec162fa09984a2f7c0aa5bca0f126564a8e307",
+    "direct_12632_r2_random.jsonl": "00a40e7d65f75675a09b28055e5ae567deb1bc2f877d040a978398d01881c2e9",
+    "direct_12632_r2_mirror.jsonl": "63c64e89aef81ac5e381aee9f83caa6b63c85978b5ccaeeb218a42fbd3bfdc19",
+    "direct_12632_p1_random.jsonl": "0fa54724bb31fabcfeeca479187a79acacdb4a9853e58ebabc1d6ad8d8aeab2a",
+    "direct_12632_p1_mirror.jsonl": "857891b21201d59fef48c9d3cecb26c0d02b32149e659155010c15d34401444a",
+    "long_12631_k2_random.jsonl": "45d4783fa7103b18b5df53bdedf8fd70c17be37a9b077bc7ae34789f4c137656",
+    "long_12631_k2_mirror.jsonl": "123c975594c63f525ca6c593cc881fedbf5b8e68c0b36556aa64632b91207cb2",
+    "long_12631_r2_random.jsonl": "9fe7c477b5339b318e487f522c48890df4191ba5959e4ce42cb067a0a5dea2ee",
+    "long_12631_r2_mirror.jsonl": "083b8489d1e616455b6c1c3e847a9a2cba1308b80c01d5d43c15f805e2247b10",
+    "long_12631_p1_random.jsonl": "71503c18e977a036d2bcb9ff32a4fe3e4eafbbda9b1afbc6ac17b6de8d5b70ea",
+    "long_12631_p1_mirror.jsonl": "2d0450fb5a102749b179a5d46ce973e775d9ad3dc917ced3e8a24de8a8c8bf45",
+    "long_12632_k2_random.jsonl": "ce7c9b710981be8c54bd4e425556b6c34230ca87dfddfe90f88017125fc09727",
+    "long_12632_k2_mirror.jsonl": "cc4fe6440b27b8b9339b12c5c091f596ea8c871d17e85cdf26f651a006a0aa5e",
+    "long_12632_r2_random.jsonl": "77632da96d7a02a2a5cef87071dd69d4bbdc31c20fbf76cd4b451efd3da4468c",
+    "long_12632_r2_mirror.jsonl": "ea26e17902c5189daecab0bee18a3cd5b095219c1f912e894ed3c11c3818009b",
+    "long_12632_p1_random.jsonl": "426c601d911e11bd0b497ada4f52a6cd99a7edca0c38731d2e3c8608750d77ea",
+    "long_12632_p1_mirror.jsonl": "2354c99eb5e5fc9f11e3b801e89950e44ccbf190de77b04e4e0136e1a746fcdd",
+    "directlong_12631_k2_random.jsonl": "78b819c83da0cf52fde20ab315032439c210fb64cd3570a107527adb4eae0691",
+    "directlong_12631_k2_mirror.jsonl": "fdb117be16491ab076edb466f5911e6524313bb389ebf1edfab4bff03908340b",
+    "directlong_12631_r2_random.jsonl": "6ea84407ede30a363217d189274b90d8db5a7696801e436ec0462c6cea935e83",
+    "directlong_12631_r2_mirror.jsonl": "f413fdf47c5a5b754753ed3f8ead4dc9fd7a94ec33aa03785f1399e5d66dfed4",
+    "directlong_12631_p1_random.jsonl": "b2c4bb760de02974b47461af0acfcd5fe6f07e91f6b8486c9f45c648a81e5ed1",
+    "directlong_12631_p1_mirror.jsonl": "bc36c24d1afce0aa54e0167fbcc273e9cacd7fc51cdcbd0484bcc428bce8f535",
+    "directlong_12632_k2_random.jsonl": "6b6718b524c13e719e71774df4cb9f424af55ae78ae910d9b0a97c7a14f1089f",
+    "directlong_12632_k2_mirror.jsonl": "94b2dd485d28e85c10dac587328bdf8d8d82d9073b6f421863c609e46860655d",
+    "directlong_12632_r2_random.jsonl": "6c385bfdef3be334f86b08b2a22fc682f7765c794b133efa83114291671c73ab",
+    "directlong_12632_r2_mirror.jsonl": "a01fede7e67d56680f6f3568d950b9923173c10921fe1847fb3c20af13f56760",
+    "directlong_12632_p1_random.jsonl": "a68587e66c9f4ed77d397a8aeba0e5aa038085186c0f633c6b292c5378b8071c",
+    "directlong_12632_p1_mirror.jsonl": "9120e567574b53c8c54c60315630aefc7140b0baa4e3ff737343eff3a0fb1033"
+  },
+  "descriptive_only": {
+    "legacy": {
+      "12631": {
+        "games": 5952,
+        "counts": {
+          "decisions": 5553742,
+          "free_a": 5529167,
+          "latched_a": 24575,
+          "chords_a": 599757,
+          "hold_gt0_a": 9561,
+          "starts_a": 762939,
+          "four_plus_a": 109720,
+          "pre_cutoff_credit_a": 1116,
+          "pre_cutoff_credit_b": 1505
+        },
+        "phases": {
+          "early": {
+            "losses": 1999,
+            "self_env_losses": 594,
+            "opponent_death_losses": 1165,
+            "wins": 1611,
+            "draws": 213,
+            "net_wins": -388
+          },
+          "late": {
+            "losses": 1239,
+            "self_env_losses": 1084,
+            "opponent_death_losses": 113,
+            "wins": 841,
+            "draws": 49,
+            "net_wins": -398
+          }
+        },
+        "latched": 0.004424944478875684,
+        "multibutton": 0.10799151274942193,
+        "starts_per_100": 13.737386432427002,
+        "commit_given_free": 0.0017291935656853917,
+        "sustained_given_start": 0.1438122838129916,
+        "never_close": 953,
+        "close_median_s": 3.4,
+        "longest_idle_median_s": 6.87,
+        "idle_30s_games": 2018
+      },
+      "12632": {
+        "games": 5952,
+        "counts": {
+          "decisions": 5593818,
+          "free_a": 5579826,
+          "latched_a": 13992,
+          "chords_a": 623946,
+          "hold_gt0_a": 14103,
+          "starts_a": 718100,
+          "four_plus_a": 96587,
+          "pre_cutoff_credit_a": 1131,
+          "pre_cutoff_credit_b": 1402
+        },
+        "phases": {
+          "early": {
+            "losses": 2057,
+            "self_env_losses": 701,
+            "opponent_death_losses": 1140,
+            "wins": 1627,
+            "draws": 136,
+            "net_wins": -430
+          },
+          "late": {
+            "losses": 1275,
+            "self_env_losses": 1104,
+            "opponent_death_losses": 126,
+            "wins": 809,
+            "draws": 48,
+            "net_wins": -466
+          }
+        },
+        "latched": 0.0025013327212290424,
+        "multibutton": 0.11154206304173643,
+        "starts_per_100": 12.837385842728526,
+        "commit_given_free": 0.0025274981692977525,
+        "sustained_given_start": 0.13450355103745995,
+        "never_close": 1019,
+        "close_median_s": 3.4,
+        "longest_idle_median_s": 7.47,
+        "idle_30s_games": 2084
+      },
+      "all": {
+        "games": 11904,
+        "counts": {
+          "decisions": 11147560,
+          "free_a": 11108993,
+          "latched_a": 38567,
+          "chords_a": 1223703,
+          "hold_gt0_a": 23664,
+          "starts_a": 1481039,
+          "four_plus_a": 206307,
+          "pre_cutoff_credit_a": 2247,
+          "pre_cutoff_credit_b": 2907
+        },
+        "phases": {
+          "early": {
+            "losses": 4056,
+            "self_env_losses": 1295,
+            "opponent_death_losses": 2305,
+            "wins": 3238,
+            "draws": 349,
+            "net_wins": -818
+          },
+          "late": {
+            "losses": 2514,
+            "self_env_losses": 2188,
+            "opponent_death_losses": 239,
+            "wins": 1650,
+            "draws": 97,
+            "net_wins": -864
+          }
+        },
+        "latched": 0.0034596808628973514,
+        "multibutton": 0.10977317009282749,
+        "starts_per_100": 13.285768365453965,
+        "commit_given_free": 0.0021301660735586025,
+        "sustained_given_start": 0.13929883007807356,
+        "never_close": 1972,
+        "close_median_s": 3.4,
+        "longest_idle_median_s": 7.2,
+        "idle_30s_games": 4102
+      }
+    },
+    "direct": {
+      "12631": {
+        "games": 5952,
+        "counts": {
+          "decisions": 5710485,
+          "free_a": 5710485,
+          "latched_a": 0,
+          "chords_a": 0,
+          "hold_gt0_a": 0,
+          "starts_a": 314772,
+          "four_plus_a": 16477,
+          "pre_cutoff_credit_a": 1131,
+          "pre_cutoff_credit_b": 1448
+        },
+        "phases": {
+          "early": {
+            "losses": 1934,
+            "self_env_losses": 582,
+            "opponent_death_losses": 1116,
+            "wins": 1584,
+            "draws": 190,
+            "net_wins": -350
+          },
+          "late": {
+            "losses": 1214,
+            "self_env_losses": 1079,
+            "opponent_death_losses": 87,
+            "wins": 986,
+            "draws": 44,
+            "net_wins": -228
+          }
+        },
+        "latched": 0.0,
+        "multibutton": 0.0,
+        "starts_per_100": 5.5121762862523935,
+        "commit_given_free": 0.0,
+        "sustained_given_start": 0.05234582491454132,
+        "never_close": 888,
+        "close_median_s": 3.07,
+        "longest_idle_median_s": 8.47,
+        "idle_30s_games": 2096
+      },
+      "12632": {
+        "games": 5952,
+        "counts": {
+          "decisions": 6167258,
+          "free_a": 6167258,
+          "latched_a": 0,
+          "chords_a": 0,
+          "hold_gt0_a": 0,
+          "starts_a": 355296,
+          "four_plus_a": 18818,
+          "pre_cutoff_credit_a": 989,
+          "pre_cutoff_credit_b": 1456
+        },
+        "phases": {
+          "early": {
+            "wins": 1381,
+            "losses": 2004,
+            "self_env_losses": 576,
+            "opponent_death_losses": 1206,
+            "draws": 96,
+            "net_wins": -623
+          },
+          "late": {
+            "losses": 1481,
+            "self_env_losses": 1220,
+            "opponent_death_losses": 211,
+            "wins": 929,
+            "draws": 61,
+            "net_wins": -552
+          }
+        },
+        "latched": 0.0,
+        "multibutton": 0.0,
+        "starts_per_100": 5.761004323153013,
+        "commit_given_free": 0.0,
+        "sustained_given_start": 0.05296428893091957,
+        "never_close": 978,
+        "close_median_s": 3.47,
+        "longest_idle_median_s": 14.53,
+        "idle_30s_games": 2548
+      },
+      "all": {
+        "games": 11904,
+        "counts": {
+          "decisions": 11877743,
+          "free_a": 11877743,
+          "latched_a": 0,
+          "chords_a": 0,
+          "hold_gt0_a": 0,
+          "starts_a": 670068,
+          "four_plus_a": 35295,
+          "pre_cutoff_credit_a": 2120,
+          "pre_cutoff_credit_b": 2904
+        },
+        "phases": {
+          "early": {
+            "losses": 3938,
+            "self_env_losses": 1158,
+            "opponent_death_losses": 2322,
+            "wins": 2965,
+            "draws": 286,
+            "net_wins": -973
+          },
+          "late": {
+            "losses": 2695,
+            "self_env_losses": 2299,
+            "opponent_death_losses": 298,
+            "wins": 1915,
+            "draws": 105,
+            "net_wins": -780
+          }
+        },
+        "latched": 0.0,
+        "multibutton": 0.0,
+        "starts_per_100": 5.641374796541734,
+        "commit_given_free": 0.0,
+        "sustained_given_start": 0.052673758484213545,
+        "never_close": 1866,
+        "close_median_s": 3.27,
+        "longest_idle_median_s": 10.8,
+        "idle_30s_games": 4644
+      }
+    },
+    "long": {
+      "12631": {
+        "games": 5952,
+        "counts": {
+          "decisions": 5965220,
+          "free_a": 5947496,
+          "latched_a": 17724,
+          "chords_a": 683121,
+          "hold_gt0_a": 7444,
+          "starts_a": 832035,
+          "four_plus_a": 131154,
+          "pre_cutoff_credit_a": 1050,
+          "pre_cutoff_credit_b": 1438
+        },
+        "phases": {
+          "early": {
+            "wins": 1537,
+            "draws": 129,
+            "losses": 1978,
+            "self_env_losses": 571,
+            "opponent_death_losses": 1186,
+            "net_wins": -441
+          },
+          "late": {
+            "wins": 1130,
+            "losses": 1102,
+            "self_env_losses": 934,
+            "opponent_death_losses": 110,
+            "draws": 76,
+            "net_wins": 28
+          }
+        },
+        "latched": 0.002971223190427176,
+        "multibutton": 0.11451731872420463,
+        "starts_per_100": 13.94810250082981,
+        "commit_given_free": 0.0012516191688065027,
+        "sustained_given_start": 0.1576303881447295,
+        "never_close": 907,
+        "close_median_s": 3.2,
+        "longest_idle_median_s": 8.53,
+        "idle_30s_games": 2243
+      },
+      "12632": {
+        "games": 5952,
+        "counts": {
+          "decisions": 5734792,
+          "free_a": 5734778,
+          "latched_a": 14,
+          "chords_a": 634522,
+          "hold_gt0_a": 1302,
+          "starts_a": 776429,
+          "four_plus_a": 121359,
+          "pre_cutoff_credit_a": 1139,
+          "pre_cutoff_credit_b": 1524
+        },
+        "phases": {
+          "early": {
+            "wins": 1594,
+            "losses": 1995,
+            "self_env_losses": 554,
+            "opponent_death_losses": 1230,
+            "draws": 172,
+            "net_wins": -401
+          },
+          "late": {
+            "wins": 964,
+            "losses": 1154,
+            "self_env_losses": 1015,
+            "opponent_death_losses": 95,
+            "draws": 73,
+            "net_wins": -190
+          }
+        },
+        "latched": 2.441239368402551e-06,
+        "multibutton": 0.1106442918941088,
+        "starts_per_100": 13.538921725495886,
+        "commit_given_free": 0.00022703581551020808,
+        "sustained_given_start": 0.15630405355802013,
+        "never_close": 928,
+        "close_median_s": 3.53,
+        "longest_idle_median_s": 7.27,
+        "idle_30s_games": 2079
+      },
+      "all": {
+        "games": 11904,
+        "counts": {
+          "decisions": 11700012,
+          "free_a": 11682274,
+          "latched_a": 17738,
+          "chords_a": 1317643,
+          "hold_gt0_a": 8746,
+          "starts_a": 1608464,
+          "four_plus_a": 252513,
+          "pre_cutoff_credit_a": 2189,
+          "pre_cutoff_credit_b": 2962
+        },
+        "phases": {
+          "early": {
+            "wins": 3131,
+            "draws": 301,
+            "losses": 3973,
+            "self_env_losses": 1125,
+            "opponent_death_losses": 2416,
+            "net_wins": -842
+          },
+          "late": {
+            "wins": 2094,
+            "losses": 2256,
+            "self_env_losses": 1949,
+            "opponent_death_losses": 205,
+            "draws": 149,
+            "net_wins": -162
+          }
+        },
+        "latched": 0.0015160668211280468,
+        "multibutton": 0.11261894432245027,
+        "starts_per_100": 13.747541455513037,
+        "commit_given_free": 0.0007486556127685415,
+        "sustained_given_start": 0.15699014712172607,
+        "never_close": 1835,
+        "close_median_s": 3.4,
+        "longest_idle_median_s": 7.8,
+        "idle_30s_games": 4322
+      }
+    },
+    "directlong": {
+      "12631": {
+        "games": 5952,
+        "counts": {
+          "decisions": 6011706,
+          "free_a": 6011706,
+          "latched_a": 0,
+          "chords_a": 0,
+          "hold_gt0_a": 0,
+          "starts_a": 497167,
+          "four_plus_a": 101554,
+          "pre_cutoff_credit_a": 726,
+          "pre_cutoff_credit_b": 1731
+        },
+        "phases": {
+          "early": {
+            "losses": 2291,
+            "self_env_losses": 611,
+            "opponent_death_losses": 1450,
+            "wins": 1133,
+            "draws": 129,
+            "net_wins": -1158
+          },
+          "late": {
+            "losses": 1351,
+            "self_env_losses": 1199,
+            "opponent_death_losses": 113,
+            "wins": 1003,
+            "draws": 45,
+            "net_wins": -348
+          }
+        },
+        "latched": 0.0,
+        "multibutton": 0.0,
+        "starts_per_100": 8.269981931917496,
+        "commit_given_free": 0.0,
+        "sustained_given_start": 0.20426536757266672,
+        "never_close": 1173,
+        "close_median_s": 3.73,
+        "longest_idle_median_s": 4.87,
+        "idle_30s_games": 2168
+      },
+      "12632": {
+        "games": 5952,
+        "counts": {
+          "decisions": 5679797,
+          "free_a": 5679797,
+          "latched_a": 0,
+          "chords_a": 0,
+          "hold_gt0_a": 0,
+          "starts_a": 486951,
+          "four_plus_a": 34321,
+          "pre_cutoff_credit_a": 986,
+          "pre_cutoff_credit_b": 1668
+        },
+        "phases": {
+          "early": {
+            "losses": 2131,
+            "self_env_losses": 616,
+            "opponent_death_losses": 1287,
+            "wins": 1391,
+            "draws": 262,
+            "net_wins": -740
+          },
+          "late": {
+            "losses": 1222,
+            "self_env_losses": 1063,
+            "opponent_death_losses": 109,
+            "wins": 892,
+            "draws": 54,
+            "net_wins": -330
+          }
+        },
+        "latched": 0.0,
+        "multibutton": 0.0,
+        "starts_per_100": 8.573387393950876,
+        "commit_given_free": 0.0,
+        "sustained_given_start": 0.07048142420900666,
+        "never_close": 892,
+        "close_median_s": 3.33,
+        "longest_idle_median_s": 8.2,
+        "idle_30s_games": 2078
+      },
+      "all": {
+        "games": 11904,
+        "counts": {
+          "decisions": 11691503,
+          "free_a": 11691503,
+          "latched_a": 0,
+          "chords_a": 0,
+          "hold_gt0_a": 0,
+          "starts_a": 984118,
+          "four_plus_a": 135875,
+          "pre_cutoff_credit_a": 1712,
+          "pre_cutoff_credit_b": 3399
+        },
+        "phases": {
+          "early": {
+            "losses": 4422,
+            "self_env_losses": 1227,
+            "opponent_death_losses": 2737,
+            "wins": 2524,
+            "draws": 391,
+            "net_wins": -1898
+          },
+          "late": {
+            "losses": 2573,
+            "self_env_losses": 2262,
+            "opponent_death_losses": 222,
+            "wins": 1895,
+            "draws": 99,
+            "net_wins": -678
+          }
+        },
+        "latched": 0.0,
+        "multibutton": 0.0,
+        "starts_per_100": 8.417377988099563,
+        "commit_given_free": 0.0,
+        "sustained_given_start": 0.13806779268339772,
+        "never_close": 2065,
+        "close_median_s": 3.53,
+        "longest_idle_median_s": 6.765000000000001,
+        "idle_30s_games": 4246
+      }
+    }
+  }
+}
