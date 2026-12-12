@@ -1,0 +1,201 @@
+{
+  "archive": {
+    "at_or_beyond_cap": 0,
+    "authored_bot": 364,
+    "authored_human": 344,
+    "excluded_map_rounds": 40,
+    "h01": {
+      "mirror": {
+        "agent_kit": 894,
+        "joint": 580,
+        "joint_exact_order": 0,
+        "journal_rounds_with_joint_match": 299,
+        "legs": 5952,
+        "opponent_kit": 1158
+      },
+      "random": {
+        "agent_kit": 5,
+        "joint": 0,
+        "joint_exact_order": 0,
+        "journal_rounds_with_joint_match": 0,
+        "legs": 5952,
+        "opponent_kit": 5
+      }
+    },
+    "map0": 22,
+    "median_ticks": 656,
+    "rounds": 371,
+    "same_kit": 299,
+    "same_order": 0,
+    "sd_proxy": 1,
+    "sessions": 12,
+    "unique_matchups": 13,
+    "unsupported_abilities": []
+  },
+  "archive_stock0": {
+    "at_or_beyond_cap": 0,
+    "authored_bot": 337,
+    "authored_human": 313,
+    "excluded_map_rounds": 37,
+    "h01": {
+      "mirror": {
+        "agent_kit": 300,
+        "joint": 300,
+        "joint_exact_order": 0,
+        "journal_rounds_with_joint_match": 274,
+        "legs": 5952,
+        "opponent_kit": 854
+      },
+      "random": {
+        "agent_kit": 0,
+        "joint": 0,
+        "joint_exact_order": 0,
+        "journal_rounds_with_joint_match": 0,
+        "legs": 5952,
+        "opponent_kit": 4
+      }
+    },
+    "map0": 15,
+    "median_ticks": 621,
+    "rounds": 337,
+    "same_kit": 274,
+    "same_order": 0,
+    "sd_proxy": 0,
+    "sessions": 9,
+    "unique_matchups": 7,
+    "unsupported_abilities": []
+  },
+  "passive": {
+    "endings": {
+      "ended_after_onset": 117,
+      "ended_before_or_at_onset": 7
+    },
+    "first_published_tick": 6962,
+    "observed": {
+      "6962": 117
+    },
+    "timeout_maps": []
+  },
+  "prior_zero_screen": {
+    "at_or_beyond_cap": 15,
+    "before": {
+      "any_credited": 1265,
+      "any_env_death": 828,
+      "outcomes": {
+        "a": 1117,
+        "b": 1051,
+        "both-dead": 26
+      },
+      "rounds": 2194
+    },
+    "late": {
+      "any_credited": 290,
+      "any_env_death": 1469,
+      "outcomes": {
+        "a": 886,
+        "b": 889,
+        "both-dead": 16,
+        "timeout": 15
+      },
+      "rounds": 1806
+    },
+    "median_ticks": 4198.0,
+    "near_cut": 0,
+    "rounds": 4000,
+    "sd_proxy": 1806,
+    "sd_reweighted_by_map": {
+      "archive": 0.45019257703081234,
+      "archive_stock0": 0.44934761738523304,
+      "recent": 0.45115546218487396
+    }
+  },
+  "recent": {
+    "at_or_beyond_cap": 0,
+    "authored_bot": 0,
+    "authored_human": 0,
+    "excluded_map_rounds": 2,
+    "h01": {
+      "mirror": {
+        "agent_kit": 0,
+        "joint": 0,
+        "joint_exact_order": 0,
+        "journal_rounds_with_joint_match": 0,
+        "legs": 5952,
+        "opponent_kit": 0
+      },
+      "random": {
+        "agent_kit": 2,
+        "joint": 0,
+        "joint_exact_order": 0,
+        "journal_rounds_with_joint_match": 0,
+        "legs": 5952,
+        "opponent_kit": 3
+      }
+    },
+    "map0": 3,
+    "median_ticks": 1072.0,
+    "rounds": 14,
+    "same_kit": 0,
+    "same_order": 0,
+    "sd_proxy": 0,
+    "sessions": 1,
+    "unique_matchups": 3,
+    "unsupported_abilities": []
+  },
+  "recent_nominal_per_seat": {
+    "14,16,28": {
+      "authored_rows_per_pair": {
+        "14,16": 0,
+        "14,28": 1,
+        "16,28": 0
+      },
+      "probability": 9.002057613168723e-05
+    },
+    "2,3,10": {
+      "authored_rows_per_pair": {
+        "2,10": 1,
+        "2,3": 4,
+        "3,10": 0
+      },
+      "probability": 9.002057613168723e-05
+    },
+    "2,4,30": {
+      "authored_rows_per_pair": {
+        "2,30": 1,
+        "2,4": 2,
+        "4,30": 0
+      },
+      "probability": 9.002057613168723e-05
+    },
+    "26,37,37": {
+      "authored_rows_per_pair": {
+        "26,37": 0,
+        "37,37": 0
+      },
+      "probability": 4.501028806584362e-05
+    },
+    "4,26,37": {
+      "authored_rows_per_pair": {
+        "26,37": 0,
+        "4,26": 0,
+        "4,37": 0
+      },
+      "probability": 9.002057613168723e-05
+    }
+  },
+  "sha256": {
+    "native/artifacts/rl/horizon01/legacy_12631/config.json": "bba3ea004482632c633261db1bd4698e03661b622f216e278dd1263b7882d435",
+    "native/artifacts/rl/human/20261211-204153/games.jsonl": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+    "native/artifacts/rl/human_reps/mac_human/excluded.json": "e39b76f5366023c56871d4c2672820ed48553cb544327f76e78444313248ad15",
+    "native/artifacts/rl/human_reps/mac_human/games.jsonl": "c55f22707eb7ffb41682f2d5eb39bfc4c72af3f1468349c64a52a7854092320e",
+    "native/artifacts/rl/libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+    "native/artifacts/rl/libbopl_sim.so": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "native/artifacts/rl/zero_ab/base0-0_vs_parent-0_12201.json": "5cd5ef1aeb84df2a7dd76f8f880eaa614387f82ee0ec2a897b4ab22835e693c0",
+    "native/artifacts/rl/zero_ab/base0-0_vs_parent-0_12201.jsonl": "a16c21095876bd954f907f5bad8a3eeafe6b93602ca450cb81d3629351285826",
+    "native/artifacts/rl/zero_ab/base0-0_vs_parent-0_12202.json": "0cd9d22a94e83fbb75b868cd6f5d5b148bbb630f64f04e0e6d1a4cd868f1bfce",
+    "native/artifacts/rl/zero_ab/base0-0_vs_parent-0_12202.jsonl": "bd248a3172d402e9a2b1b8afe8e70e49958e289253e91059b87f1f25c0761b79",
+    "native/data/lineups-human-mix.txt": "4139a213b41af191b5b2bbd66b0b6a1077de1dac72c28363b9f1e0485be6f61c",
+    "native/data/rollout.json": "be5ea68aa6110382a2020bb2f58f8654bcbcf27a409c33a7f84efec00af71220",
+    "train/research/horizon/frozen.json": "c18cc304b384697f37384a58d1c1117ed01ae405054fd81677aca3fe4eb0fa50"
+  }
+}
