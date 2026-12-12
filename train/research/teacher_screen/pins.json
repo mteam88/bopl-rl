@@ -1,0 +1,119 @@
+{
+  "environment": {
+    "BOPL_GPU_EVAL_LIB": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/libbopl_gpu_eval.so",
+    "BOPL_QUIET_OVERFLOW": "1",
+    "BOPL_RL_ABILITY_SPAWNS": "0",
+    "BOPL_RL_BACKEND": "rust",
+    "BOPL_RL_BOOTSTRAP": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/fixtures/movement.rep",
+    "BOPL_RL_FORM_BODY": "1",
+    "BOPL_RL_GAME": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/libbopl_sim.so",
+    "BOPL_RL_LOG_DIR": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/teacher_screen01/logs",
+    "BOPL_RL_NO_RECORD": "1"
+  },
+  "games": 5952,
+  "inputs": {
+    "eval/evaluation_protocol.py": "d6421115136b9d206315fa89d154601a16746283c5e1cbd1027780d54e0ed4b7",
+    "eval/gpu_eval.py": "c6387a3bce2249adde28903430971f4016c2b32a827fe7cb1257493620be8b76",
+    "eval/layout.py": "c61213e859ff3b51b9dd37933d33b6db55e31f61ba08a47100f421d17b4d073d",
+    "eval/map_catalogue.py": "2bf551f771bc17228f3891e317c6709f79b4b090502f52196fa87794c485ac9f",
+    "eval/map_set.py": "b1b1cd75471ae2a3e5881f03cf4bd0ba171998aea1551bdf99d7f16821f894db",
+    "eval/policy_v4.py": "f2068d334f19ab045006eb67f6031c0011e1997ccffc11260bc11254af9e4e01",
+    "native/artifacts/rl/libbopl_gpu_eval.so": "0bfa151a37e3150d9c6150585d78d560414c0d9c1f73678228cec7fea51291fd",
+    "native/artifacts/rl/libbopl_sim.so": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "native/data/ability-coverage.json": "f53f922d9e268fe8a05c2d728d40813df3805e115342e5900ae74baa108b91fc",
+    "native/data/map-sets.json": "1276e85f6cf08acb97ae306311911ff54c5b3e2447fc2814deade9abd04cb282",
+    "native/fixtures/movement.rep": "813fda56cec79199cb3930c12c081352c7f80d8f15483983d9ff8f1e7595e7eb",
+    "train/research/teacher_screen/README.md": "d5ecc659244b216595ea48a05cfada95e2f70d2ecaad1e2b19c362b44b12a2dc",
+    "train/research/teacher_screen/run.py": "a853df330017fe180db4970ef02290a54b5cd69911f2c38efb96212bc4fe5a2c",
+    "train/research/teacher_screen/screen.py": "d7ed2fb70d6f5b5d9f476a71162be3068d45513780da610c7784dcc2e825e2ab",
+    "train/research/transfer_panel/fixture.py": "3e73c6f44805b962f299d94c53a50435738a879da58ffa95362c2634fc30635f"
+  },
+  "kits": {
+    "close-brawl": [
+      [
+        9,
+        20,
+        2
+      ],
+      [
+        20,
+        6,
+        2
+      ],
+      [
+        9,
+        37,
+        2
+      ],
+      [
+        20,
+        11,
+        2
+      ]
+    ],
+    "magnet-pull": [
+      [
+        30,
+        9,
+        2
+      ],
+      [
+        30,
+        17,
+        3
+      ],
+      [
+        30,
+        11,
+        2
+      ],
+      [
+        30,
+        28,
+        14
+      ]
+    ]
+  },
+  "models": {
+    "142b": {
+      "flags": 0,
+      "learner_steps": 16005464064,
+      "metadata_sha256": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+      "path": "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin",
+      "seed": 115,
+      "sha256": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+      "trained_delay": 9
+    },
+    "close-brawl": {
+      "flags": 0,
+      "learner_steps": 1500020736,
+      "metadata_sha256": "0d66f6d1268b5d8f48221e168b3561e19cd899801caff3cc76c6868e79fa7f97",
+      "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-close-brawl-w4-d9.bin",
+      "seed": 8407,
+      "sha256": "0aa27ab5a3a3f63284eee40c480a34728857475e72f5f44d9e5f9db2548c10ee",
+      "trained_delay": 9
+    },
+    "magnet-pull": {
+      "flags": 0,
+      "learner_steps": 1500020736,
+      "metadata_sha256": "78cde7369dc74d4d3668d7fb8c020e95ccaec0f8f48dadb7f3265265223a5c76",
+      "path": "native/artifacts/rl/train_pool_v5_h512/v5-exp-magnet-pull-w4-d9.bin",
+      "seed": 8401,
+      "sha256": "c18f28040d4f253510851e37ec0b80c3abd631f06da868c321f4fbfa86a49ad9",
+      "trained_delay": 9
+    },
+    "s3": {
+      "flags": 0,
+      "learner_steps": 3000041472,
+      "metadata_sha256": "b009e3455b070993563f028f5f01aabedfdc6b9c042be9326842037fceef9662",
+      "path": "native/artifacts/rl/v5_h512_s3/anneal_3b/checkpoints/policy-4000055296-ema.bin",
+      "seed": 98,
+      "sha256": "bbc8d6d9b358b9653004d1f6f3f6fa1ff4e0284fae3e3529f8ee9d063a0b3182",
+      "trained_delay": 9
+    }
+  },
+  "numpy": "2.4.6",
+  "protocol": "W4 structured simulator development only",
+  "schedule_sha256": "a9fb6d0aa7912b0e72f99304e801a83625daef24d601ef8a5a98f902b2f30de1",
+  "torch": "2.14.0+cu130"
+}

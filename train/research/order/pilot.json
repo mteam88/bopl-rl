@@ -1,0 +1,64 @@
+{
+  "fit_pairs": 849,
+  "rbp": [
+    28,
+    16,
+    14
+  ],
+  "sd_draw": {
+    "estimates": {
+      "covariance": {
+        "mean": -0.00010209758207864555,
+        "radius": 0.00030374990999503193
+      },
+      "delta": {
+        "mean": 0.0411186662268182,
+        "radius": 0.03827297472604303
+      },
+      "importance_delta": {
+        "mean": 0.026651216685979143,
+        "radius": 0.03956114829240483
+      },
+      "raw": {
+        "mean": 0.4950753186558517,
+        "radius": 0.01595988428182784
+      }
+    },
+    "leg_ess": 292.16573122948216,
+    "matches": 307,
+    "pairs": 863
+  },
+  "sha256": {
+    "base0-0_vs_base9-0_12201.json": "27c2ba13b28a5a41564e992b28b65d12ad0a1f1816fbd671d6379be07ae1eb23",
+    "base0-0_vs_base9-0_12201.jsonl": "89b381a0d19719525e15ab5c415294dfd9b7eb8f869c9e3d64ad25ccdccff750",
+    "base0-0_vs_parent-0_12201.json": "5cd5ef1aeb84df2a7dd76f8f880eaa614387f82ee0ec2a897b4ab22835e693c0",
+    "base0-0_vs_parent-0_12201.jsonl": "a16c21095876bd954f907f5bad8a3eeafe6b93602ca450cb81d3629351285826",
+    "base0-0_vs_parent-0_12202.json": "0cd9d22a94e83fbb75b868cd6f5d5b148bbb630f64f04e0e6d1a4cd868f1bfce",
+    "base0-0_vs_parent-0_12202.jsonl": "bd248a3172d402e9a2b1b8afe8e70e49958e289253e91059b87f1f25c0761b79",
+    "shared0-0_vs_base0-0_12201.json": "c8e3a545ccd9fa7f9cc0d0aee64eb78fd679f4defa2995e56f56972a97710325",
+    "shared0-0_vs_base0-0_12201.jsonl": "2bd7a11c019c11858ed8763241578f381e99795ba813bdd9a40b0d0e863e48c2"
+  },
+  "test": {
+    "estimates": {
+      "covariance": {
+        "mean": -0.0002480843516167241,
+        "radius": 0.0004198015983821007
+      },
+      "delta": {
+        "mean": 0.024896186504917824,
+        "radius": 0.04939284300635827
+      },
+      "importance_delta": {
+        "mean": 0.010428736964078795,
+        "radius": 0.05384545451509682
+      },
+      "raw": {
+        "mean": 0.4947856315179606,
+        "radius": 0.020618274010164597
+      }
+    },
+    "leg_ess": 292.16573122948216,
+    "matches": 307,
+    "pairs": 863
+  }
+}
