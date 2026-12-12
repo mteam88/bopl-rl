@@ -1,0 +1,160 @@
+{
+  "synthetic": true,
+  "world_seed": 25117179,
+  "sampler_seed": 1234,
+  "map": 0,
+  "warmup_ticks": 240,
+  "repeat": 4,
+  "weights_sha256": "51622122e4b6bf7bfdbd7f8c2c77515c5a01b4ddeebb7958b6223a2f209689fe",
+  "sidecar_sha256": "b4330480f2d9913d517a518d5a9548c60340806a001aacfa800dbda4696c82b2",
+  "sim_sha256": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+  "instrumented_shim_sha256": "e5b6114f2a2348a0979602f2f61c3a2f6a91c868b312837cc6c8c13588268af5",
+  "instrumented_assembly_sha256": "bb991b7e4830d1d723f42b838d4c943899d707cec39901ee25eda644342d70c7",
+  "legs": [
+    {
+      "bot_seat": 1,
+      "synthetic_device": "keyboard",
+      "delay_ticks": 0,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "packets": 1732,
+      "decisions": 433,
+      "shadow_compared": 1733,
+      "endpoint_match": true,
+      "spawn": 0,
+      "bot_xy": [
+        -14.37871,
+        8.850175
+      ],
+      "trace_sha256": "553c6015f2cae80fbe47b0558bc55fc74cca355d848691a794470aff11efcb0f",
+      "replay_sha256": "00a65a4b0752f134af682f1d2af403f71f9a6eb5d408c75ce51e138f17f2b983",
+      "frames": {
+        "Frames": 1732,
+        "ZeroTickFrames": 0,
+        "MultiTickFrames": 0,
+        "MultiDecisionFrames": 0
+      }
+    },
+    {
+      "bot_seat": 2,
+      "synthetic_device": "keyboard",
+      "delay_ticks": 0,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "packets": 2128,
+      "decisions": 532,
+      "shadow_compared": 2129,
+      "endpoint_match": true,
+      "spawn": 1,
+      "bot_xy": [
+        12.72236,
+        8.658801
+      ],
+      "trace_sha256": "968f8994d4d760e4371b15909c93577ac0a039a4dbc8355bbdea4bb34eedafb2",
+      "replay_sha256": "1da1e39531d108ba513644d6ae6a907e31e7a364bb0106a45ae74a10c338f04d",
+      "frames": {
+        "Frames": 2128,
+        "ZeroTickFrames": 0,
+        "MultiTickFrames": 0,
+        "MultiDecisionFrames": 0
+      }
+    },
+    {
+      "bot_seat": 1,
+      "synthetic_device": "pad",
+      "delay_ticks": 0,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "packets": 1732,
+      "decisions": 433,
+      "shadow_compared": 1733,
+      "endpoint_match": true,
+      "spawn": 0,
+      "bot_xy": [
+        -14.37871,
+        8.850175
+      ],
+      "trace_sha256": "553c6015f2cae80fbe47b0558bc55fc74cca355d848691a794470aff11efcb0f",
+      "replay_sha256": "703f540cdcc4d5eabc505fb81f67b8fddaa95975825d57a45b5099f25726eada",
+      "frames": {
+        "Frames": 1732,
+        "ZeroTickFrames": 0,
+        "MultiTickFrames": 0,
+        "MultiDecisionFrames": 0
+      }
+    },
+    {
+      "bot_seat": 2,
+      "synthetic_device": "pad",
+      "delay_ticks": 0,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "packets": 2128,
+      "decisions": 532,
+      "shadow_compared": 2129,
+      "endpoint_match": true,
+      "spawn": 1,
+      "bot_xy": [
+        12.72236,
+        8.658801
+      ],
+      "trace_sha256": "968f8994d4d760e4371b15909c93577ac0a039a4dbc8355bbdea4bb34eedafb2",
+      "replay_sha256": "7ef316f9f6ecbdd0ca3cede5b11e2f269de2b7969ef843bde747805dc51b5652",
+      "frames": {
+        "Frames": 2128,
+        "ZeroTickFrames": 0,
+        "MultiTickFrames": 0,
+        "MultiDecisionFrames": 0
+      }
+    },
+    {
+      "bot_seat": 2,
+      "synthetic_device": "pad",
+      "delay_ticks": 9,
+      "first_encoder_ticks": [
+        0,
+        0,
+        0,
+        3,
+        7
+      ],
+      "packets": 7138,
+      "decisions": 1785,
+      "shadow_compared": 7139,
+      "endpoint_match": true,
+      "spawn": 1,
+      "bot_xy": [
+        12.72236,
+        8.658801
+      ],
+      "trace_sha256": "c8736db0417c10bef71b8cd5147851988c94a3e5dc1fa8562b49c65d5b4cbe2f",
+      "replay_sha256": "81fe3923e2fb6091fc403ff616eb6cd4bfc62c925c94b1909250cbcf4fb9185e",
+      "frames": {
+        "Frames": 7138,
+        "ZeroTickFrames": 0,
+        "MultiTickFrames": 0,
+        "MultiDecisionFrames": 0
+      }
+    }
+  ]
+}

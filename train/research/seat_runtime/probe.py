@@ -30,7 +30,7 @@ def patch(src, dst, pairs):
     dst.write_text(text)
 
 
-def build(tmp):
+def build(tmp, frames=False, cadence=False):
     linux = tmp / 'Linux'
     subprocess.run(['cp', '-aL', '--reflink=auto', GAME / 'Builds/Linux', linux], check=True)
     managed = linux / 'BoplBattle_Data/Managed'
@@ -54,9 +54,27 @@ def build(tmp):
         src, = (p for p in sources if p.name == name)
         patch(src, tmp / name, pairs)
         sources[sources.index(src)] = tmp / name
+    probe = HERE / 'SeatProbe.cs'
+    if frames:
+        # Defer normal quit by two Update calls so terminal frame time is known.
+        # Also allow an intentional warmup abort in one isolated launch.
+        patch(probe, tmp / 'SeatProbe.cs', [
+            ('static int ticks;', 'static int ticks, resultFrames;'),
+            ('if (File.Exists(result))', 'if (File.Exists(result) && ++resultFrames >= 3)'),
+            ('++ticks;', '++ticks; if (ticks == 215 && Environment.GetEnvironmentVariable("PROBE_ABORT") == "1") Application.Quit();')])
+        probe = tmp / 'SeatProbe.cs'
+        if cadence:
+            # Virtual clock only. After the scripted human input has settled,
+            # force periods with zero, two and six simulation ticks per frame.
+            patch(probe, probe, [('++ticks;', '''++ticks;
+            if (ticks == 300) Time.captureFramerate = 120;
+            if (ticks == 450) Time.captureFramerate = 30;
+            if (ticks == 600) Time.captureFramerate = 10;
+            if (ticks == 720) Time.captureFramerate = 60;
+            Debug.Log($"CADENCE tick={ticks} frame={Time.frameCount}");''')])
     subprocess.run(['dotnet', compiler, '-noconfig', '-nostdlib+', '-target:library', '-unsafe+',
                     '-langversion:9.0', '-warn:0', '-out:' + str(managed / 'Assembly-CSharp.dll'),
-                    *refs, *sources, HERE / 'SeatProbe.cs'], cwd=tmp, check=True, stdout=sys.stderr)
+                    *refs, *sources, probe], cwd=tmp, check=True, stdout=sys.stderr)
     # Compile a private instrumented copy of the native shim and trainer headers.
     (tmp / 'train').mkdir()
     for pattern in ('*.h', '*.c'):
@@ -79,10 +97,12 @@ def build(tmp):
     shutil.copy2(ROOT / 'native/target-q32/release/libbopl_sim.so', plugins / 'libbopl_sim_q32.so')
 
 
-def run(tmp, model, seat, device, control, kit):
+def run(tmp, model, seat, device, control, kit, frames=False, abort=False):
     linux = tmp / 'Linux'
     plugins = linux / 'BoplBattle_Data/Plugins/x86_64'
     d = tmp / f'{seat}-{device}-{int(control)}'
+    if abort:
+        d = tmp / 'abort'
     d.mkdir(mode=0o700)
     policy = d / 'policy.bin'
     shutil.copy2(model, policy)
@@ -99,6 +119,10 @@ def run(tmp, model, seat, device, control, kit):
                XDG_RUNTIME_DIR=str(d), PROBE_DEVICE=device, BOPL_AGENT=str(policy), BOPL_AGENT_SEED='1234', BOPL_AGENT_SEAT=str(seat),
                BOPL_AGENT_SHADOW='1', BOPL_AGENT_RESULTS=str(d / 'results.jsonl'), BOPL_DEMOLOG='1',
                PROBE_TRACE=str(d / 'trace'))
+    if frames:
+        env['BOPL_AGENT_FRAMES'] = '1'
+    if abort:
+        env['PROBE_ABORT'] = '1'
     if kit:
         env['BOPL_AGENT_KIT'] = kit
     with (d / 'stdout').open('w') as out:
@@ -180,8 +204,12 @@ def main():
     parser.add_argument('--kit', type=parse_kit, help='exercise a no-picker kit override')
     parser.add_argument('--verify', type=Path, metavar='DIR', help='recheck a trusted previous run (loads its q32 library)')
     parser.add_argument('--model', type=Path, default=MODEL, help='zero-delay single-slot renewable .bin with .bin.json')
+    parser.add_argument('--frames', action='store_true', help='verify the optional frame journal and a warmup abort')
     args = parser.parse_args()
-    os.nice(15)
+    if args.frames:
+        sys.path.insert(0, str(HERE.parent / 'frame_ledger'))
+        from verify_frames import verify_probe
+    os.nice(max(0, 15 - os.nice(0)))
     os.sched_setaffinity(0, sorted(os.sched_getaffinity(0))[-2:])
     model = args.model.resolve()
     side = model.with_suffix('.bin.json')
@@ -193,7 +221,7 @@ def main():
     tmp = args.verify.resolve() if args.verify else Path(tempfile.mkdtemp(prefix='seat-runtime-', dir='/tmp'))
     print(tmp, file=sys.stderr, flush=True)
     if not args.verify:
-        build(tmp)
+        build(tmp, args.frames)
     data = tmp / 'Linux/BoplBattle_Data'
     plugins = data / 'Plugins/x86_64'
     sim = plugins / 'libbopl_sim_q32.so'
@@ -201,11 +229,17 @@ def main():
     results = []
     for leg in legs:
         if not args.verify:
-            run(tmp, model, *leg, args.kit)
+            run(tmp, model, *leg, args.kit, args.frames)
         row = verify(tmp, model, sim, *leg, args.kit)
         if args.kit:
             row['kit_request'] = args.kit
+        if args.frames:
+            row['frames'] = verify_probe(tmp / f'{leg[0]}-{leg[1]}-{int(leg[2])}')
         results.append(row)
+    if args.frames:
+        if not args.verify:
+            run(tmp, model, 1, 'keyboard', False, args.kit, frames=True, abort=True)
+        verify_probe(tmp / 'abort', abort=True)
     print(json.dumps(dict(synthetic=True, world_seed=25117179, sampler_seed=1234, map=0, warmup_ticks=240, repeat=4,
                           weights_sha256=sha256(model), sidecar_sha256=sha256(side), sim_sha256=sha256(sim),
                           instrumented_shim_sha256=sha256(plugins / 'libbopl_agent.so'),

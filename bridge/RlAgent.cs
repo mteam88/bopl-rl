@@ -156,6 +156,7 @@ public static class RlAgent
     private static readonly List<double> decisionMs = new List<double>(4096), otherMs = new List<double>(16384), frameMs = new List<double>(16384);
     private static readonly List<double> decisionBridgeMs = new List<double>(4096);
     private static bool observedSuddenDeath;
+    private static RlFrameStream frameStream;
     private static int lastFrame = -1;
     private static readonly System.Diagnostics.Stopwatch tickWatch = new System.Diagnostics.Stopwatch();
 
@@ -409,6 +410,9 @@ public static class RlAgent
         round++; tick = 0; episodeTicks = 0; roundLevel = GameSession.CurrentLevel();
         started = resultWritten = false;
         roundSeed = unchecked(baseSeed + (uint)round);
+        // Active() already excludes online games and replay playback.
+        frameStream = agents.Count == 1 && players.Count == 2 && players[0].Team != players[1].Team
+            ? RlFrameStream.Open(resultsPath, updater, round, roundSeed, roundLevel, agents[0].Index) : null;
         for (int i = 0; i < agents.Count; i++) {
             var agent = agents[i];
             agent.Terminal = agent.Failed = false;
@@ -507,6 +511,8 @@ public static class RlAgent
         }
         if (decisionMs.Count != previousDecisions)
             decisionBridgeMs.Add(1000.0 * (System.Diagnostics.Stopwatch.GetTimestamp() - began) / System.Diagnostics.Stopwatch.Frequency);
+        if (frameStream != null && !resultWritten)
+            frameStream.Tick(episodeTicks, decisionMs.Count != previousDecisions);
     }
 
     // Updater.Update, immediately after TickSimulation.
@@ -535,6 +541,7 @@ public static class RlAgent
             Debug.Log("BOPL_AGENT: round " + round + " terminal row kills/deaths " + RlObservation.RowCounts(players) + "; won the round: "
                       + string.Join(", ", players.FindAll(p => p.WonThisRound).ConvertAll(p => "p" + p.Id + " (team " + p.Team + (p.IsAgent ? ", bot" : "") + ")")));
             LogTiming(); WriteResult(players);
+            if (frameStream != null) frameStream.End(episodeTicks, bopl_agent_decisions(handle));
         }
     }
 

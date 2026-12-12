@@ -3,7 +3,7 @@
 #
 #   Tools/play-vs-agent-mac.sh            # pick the opponent in the game
 #   Tools/play-vs-agent-mac.sh <policy-*.bin | mixed-v2-hard | ... | <name>.roster> [--kit a,b,c|random]
-#                              [--seed N] [--seat 1|2|random] [--maps training|held-out|0,1,2] [--no-picker]
+#                              [--seed N] [--seat 1|2|random] [--maps training|held-out|0,1,2] [--no-picker] [--frames]
 #
 # The opponents and their kits are chosen in the game (RlAgentPicker.cs: L3 adds,
 # hold L3 removes, right stick picks, R3 edits; Ins / Del / Tab or a click on the
@@ -41,8 +41,10 @@ PLAYER_LOG="$HOME/Library/Logs/Johan Gronvall/BoplBattle/Player.log"
 
 AGENT="" KIT="" SEED="" MAPS=${BOPL_LEVEL_SET:-} PICKER=1
 SEAT=${BOPL_AGENT_SEAT:-}
+FRAMES=${BOPL_AGENT_FRAMES:-0}
 while [ $# -gt 0 ]; do
   case "$1" in
+    --frames) FRAMES=1; shift ;;
     --seat) SEAT=${2:?--seat requires 1, 2 or random}; shift 2 ;;
     --seed) SEED=$2; shift 2 ;;
     --maps) MAPS=$2; shift 2 ;;
@@ -164,6 +166,10 @@ ENVARGS=(--env "BOPL_AGENT_SEED=$BOPL_AGENT_SEED"
 # not archive a previous run's Player.log or consume a stale results file.
 ARCHIVE=("$PYTHON" "$ROOT/Tools/play_vs_agent_results.py" "$RESULTS" --game "$GAME"
          --library "$PLUGINS/${LIB##*/}" --out "$HUMAN" --player-log "$PLAYER_LOG" --roster-log "$ROSTER_LOG")
+if [ "$FRAMES" = 1 ]; then
+  ENVARGS+=(--env BOPL_AGENT_FRAMES=1)
+  ARCHIVE+=(--frames)
+fi
 [ -n "$SIM" ] && ARCHIVE+=(--shadow-library "$PLUGINS/${SIM##*/}")
 [ -n "$AGENT" ] && ARCHIVE+=(--agent "$AGENT")
 [ -n "$SEAT" ] && ARCHIVE+=(--seat "$SEAT")

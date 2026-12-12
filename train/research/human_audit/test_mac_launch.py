@@ -23,7 +23,7 @@ class MacLaunch(unittest.TestCase):
         tools = d / 'Tools'
         tools.mkdir()
         self.script = tools / 'play-vs-agent-mac.sh'
-        for name in (self.script.name, 'play_vs_agent_results.py'):
+        for name in (self.script.name, 'play_vs_agent_results.py', 'play_vs_agent_frames.py'):
             shutil.copyfile(ROOT / 'Tools' / name, tools / name)
         (d / 'eval').symlink_to(ROOT / 'eval')
         self.art = d / 'native/artifacts/rl'
@@ -66,10 +66,10 @@ if [ "$1" = -s ]; then echo signed >> "$file"; else grep -q signed "$file"; fi''
             'cp': '[ "$FAIL" != cp ] || exit 6; /bin/cp "$@"',
             'open': '''touch "$HOME/opened"
 [ "$FAIL" != open ] || exit 5
-for arg; do case "$arg" in BOPL_AGENT_RESULTS=*) results=${arg#*=};; esac; done
+for arg; do case "$arg" in BOPL_AGENT_FRAMES=1) touch "$HOME/frames";; BOPL_AGENT_RESULTS=*) results=${arg#*=};; esac; done
 if [ "$FAIL" = drift ]; then echo changed >> "$MODEL"; fi
 if [ "$FAIL" = parse ]; then echo bad > "$results"; exit; fi
-echo '{"players":[{"id":1,"agent":true,"team":1,"abilities":[16,28,14]},{"id":2,"agent":false,"team":2}],"level":1,"seat_request":"1","duel_seat":1,"duel_match":1,"bots":1,"agent_index":0,"agent_player":1,"kit":[16,28,14],"kit_choice":"16,28,14","agents":[{"player":1,"kit":[16,28,14],"kit_choice":"16,28,14"}]}' > "$results"''',
+echo '{"active_frames":{"verified":true},"players":[{"id":1,"agent":true,"team":1,"abilities":[16,28,14]},{"id":2,"agent":false,"team":2}],"level":1,"seat_request":"1","duel_seat":1,"duel_match":1,"bots":1,"agent_index":0,"agent_player":1,"kit":[16,28,14],"kit_choice":"16,28,14","agents":[{"player":1,"kit":[16,28,14],"kit_choice":"16,28,14"}]}' > "$results"''',
         }.items():
             f = d / cmd
             f.write_text('#!/bin/bash\nset -e\n' + script + '\n')
@@ -134,6 +134,7 @@ echo '{"players":[{"id":1,"agent":true,"team":1,"abilities":[16,28,14]},{"id":2,
         self.assertEqual(r.returncode, 0, r.stderr)
         row = json.loads((self.human / 'games.jsonl').read_text())
         self.assertTrue(row['seat_verified'])
+        self.assertIsNone(row['active_frames'])
         self.assertFalse(row['fixed_policy_verified'])  # fake open lacks policy identity and clock
         self.assertTrue(row['kit_verified'])
         self.assertEqual(row['kit_expected'], '16,28,14')
@@ -149,6 +150,16 @@ echo '{"players":[{"id":1,"agent":true,"team":1,"abilities":[16,28,14]},{"id":2,
 
     def test_signed_plugins(self):
         self.success(True)
+
+    def test_missing_frames(self):
+        self.env['BOPL_AGENT_FRAMES'] = '1'
+        r = self.launch()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue((self.d / 'frames').exists())
+        row = json.loads((self.human / 'games.jsonl').read_text())
+        self.assertFalse(row['active_frames']['verified'])
+        self.assertEqual(row['active_frames']['error'], 'missing stream')
+        self.assertTrue(json.loads((self.human / (row['session'] + '-launch.json')).read_text())['frames'])
 
     def test_no_shadow(self):
         del self.env['BOPL_AGENT_SHADOW']

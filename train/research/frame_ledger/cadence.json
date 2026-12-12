@@ -1,0 +1,35 @@
+{
+  "bot_seat": 1,
+  "synthetic_device": "pad",
+  "delay_ticks": 0,
+  "first_encoder_ticks": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "packets": 1732,
+  "decisions": 433,
+  "shadow_compared": 1733,
+  "endpoint_match": true,
+  "spawn": 0,
+  "bot_xy": [
+    -14.37871,
+    8.850175
+  ],
+  "trace_sha256": "553c6015f2cae80fbe47b0558bc55fc74cca355d848691a794470aff11efcb0f",
+  "replay_sha256": "703f540cdcc4d5eabc505fb81f67b8fddaa95975825d57a45b5099f25726eada",
+  "frames": {
+    "Frames": 1707,
+    "ZeroTickFrames": 150,
+    "MultiTickFrames": 95,
+    "MultiDecisionFrames": 10
+  },
+  "ticks_per_frame": {
+    "1": 1462,
+    "0": 150,
+    "2": 75,
+    "6": 20
+  }
+}

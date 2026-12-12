@@ -60,6 +60,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'eval'))
 import map_set
+from play_vs_agent_frames import archive_frames, frame_path
 
 
 def sha256(path):
@@ -145,8 +146,9 @@ def log_stamp(path):
     return [st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size]
 
 
-def freeze_launch(args, manifest):
-    if args.results.exists() or (args.roster_log and args.roster_log.exists()):
+def freeze_launch(args, manifest, session):
+    if (args.results.exists() or (args.roster_log and args.roster_log.exists())
+            or frame_path(args.results).exists() or (args.out / f'{session}-frames.jsonl').exists()):
         raise FileExistsError('session files already exist')
     files = launch_inputs(args)
     if 'model' in files and args.catalog is None and (args.seat or args.kit):
@@ -166,7 +168,7 @@ def freeze_launch(args, manifest):
                 raise ValueError(f'fixed duel requires explicit {k}=0')
     with manifest.open('x') as f:
         json.dump(dict(files=files, previous_log=log_stamp(args.player_log),
-                       agent=args.agent, seat=args.seat, kit=args.kit), f, indent=2, sort_keys=True)
+                       agent=args.agent, seat=args.seat, kit=args.kit, frames=args.frames), f, indent=2, sort_keys=True)
 
 
 def main():
@@ -176,6 +178,7 @@ def main():
     parser.add_argument('--game', type=Path, required=True)
     parser.add_argument('--library', type=Path, required=True)
     parser.add_argument('--kit', type=parse_kit, help='expected no-picker bot kit')
+    parser.add_argument('--frames', action='store_true', help='expect local-duel player-loop cadence stream')
     parser.add_argument('--shadow-library', type=Path)
     parser.add_argument('--catalog', type=Path)
     mode = parser.add_mutually_exclusive_group()
@@ -192,7 +195,7 @@ def main():
     before = launch_sha = None
     if args.freeze_launch:
         out.mkdir(parents=True, exist_ok=True)
-        freeze_launch(args, manifest)
+        freeze_launch(args, manifest, session)
         return 0
     if args.verify_launch:
         before = json.loads(manifest.read_text())
@@ -204,12 +207,18 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         shutil.copy2(args.player_log, out / f'{session}-Player.log')
     if args.verify_launch and (before['files'] != launch_inputs(args) or before['agent'] != args.agent
-                               or before['seat'] != args.seat or before.get('kit') != args.kit):
+                               or before['seat'] != args.seat or before.get('kit') != args.kit
+                               or before.get('frames', False) != args.frames):
         raise ValueError('launch inputs changed; leaving raw session unmerged')
+    rounds = [json.loads(line) for line in args.results.read_text().splitlines() if line.strip()] if args.results.exists() else []
+    for row in rounds:
+        row.pop('active_frames', None)  # only the independent side stream can supply this
+    if args.frames or frame_path(args.results).exists():
+        out.mkdir(parents=True, exist_ok=True)
+        archive_frames(args.results, out, session, rounds)
     if not args.results.exists():
         print('no rounds were played (no results file)', file=sys.stderr)
         return 0
-    rounds = [json.loads(line) for line in args.results.read_text().splitlines() if line.strip()]
     catalogue = map_set.load()
     rl_of = map_set.rl_indices(catalogue)
     if not rounds:
@@ -303,7 +312,7 @@ def main():
                 'agent': spec, 'agent_path': str(agent_path) if agent_path else None, 'agent_sha256': agent_sha,
                 'sidecar_sha256': shas.get(sidecar), 'seat_expected': requested, 'seat_verified': verified,
                 **{k: record.get(k) for k in ('seat_request', 'duel_seat', 'duel_match', 'base_seed', 'ability_spawns',
-                                              'observed_sudden_death', 'game_ended', 'hitstop_clock', 'timing', 'shadow', 'shadow_compared', 'shadow_report', 'search')},
+                                              'active_frames', 'observed_sudden_death', 'game_ended', 'hitstop_clock', 'timing', 'shadow', 'shadow_compared', 'shadow_report', 'search')},
                 'roster': spec_of(record) if spec_of(record).endswith('.roster') else None,
                 'bot': record.get('bot'), 'bot_kind': record.get('bot_kind'), 'bot_rating': record.get('bot_rating'),
                 'kit_expected': args.kit, 'kit_verified': kit_ok, 'fixed_policy_verified': policy_ok,
