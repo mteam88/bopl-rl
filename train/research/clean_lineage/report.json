@@ -1,0 +1,61 @@
+{
+  "folder": "/tmp/bopl-bootstrap-vmuay6hb",
+  "inputs": {
+    "native/artifacts/rl/exposure01-fp32-build/native/artifacts/rl/bopl_rl.o": "a59812c54dd46f9080fe4a0a6490d7713af8aa932c64ac6fe7da5422c04f608c",
+    "native/artifacts/rl/libbopl_sim.so": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "sim/abi/bopl_rl.c": "4e15c58762627f4d86740ac80c08c4df7985656d83005e330cd1b270eab3b319",
+    "sim/abi/bopl_rl.h": "0f613699dc53eeb403cec84646a778d6c5b0bf44627c554bd5b02e40ab35562b",
+    "train/research/clean_lineage/bootstrap.c": "505195cc626b9a11b60f153714b8201350ab9a19602cda2c53e6d11c4b2083e9",
+    "train/research/clean_lineage/bootstrap.py": "918a00c26b8c2a434d6a95e367afe942d7f3f810a911b3828a0b56632e173a73"
+  },
+  "runs": {
+    "object.absent.rep.calibrate": {
+      "calls": 11,
+      "size": 3457584,
+      "state": "cc6f6e4a2f1a1fb798076df94586057598d28ed51718e727a60c6e2b3b01db56",
+      "trace": "9fb90e3d2cee76147d757a41ca8f47b3d4970dd3ea6661c1b40b139da347b368"
+    },
+    "object.absent.rep.test": {
+      "calls": 10,
+      "size": 3457584,
+      "state": "cc6f6e4a2f1a1fb798076df94586057598d28ed51718e727a60c6e2b3b01db56",
+      "trace": "54a52ed9c58d3134a249943e135ce7e65312e038da1d0fed642072d5cc8695c4"
+    },
+    "object.bad.rep.calibrate": {
+      "calls": 11,
+      "size": 3457584,
+      "state": "cc6f6e4a2f1a1fb798076df94586057598d28ed51718e727a60c6e2b3b01db56",
+      "trace": "d87e97f44e06af68a76905cdcb28d4cc4443da9009b85dfd2fc8c3171a6031bb"
+    },
+    "object.bad.rep.test": {
+      "calls": 10,
+      "size": 3457584,
+      "state": "cc6f6e4a2f1a1fb798076df94586057598d28ed51718e727a60c6e2b3b01db56",
+      "trace": "c213eff3b373312ef219913621d657efd7b674ffb8567414876bfe8855087623"
+    },
+    "source.absent.rep.calibrate": {
+      "calls": 11,
+      "size": 3457584,
+      "state": "cc6f6e4a2f1a1fb798076df94586057598d28ed51718e727a60c6e2b3b01db56",
+      "trace": "ae9df913176418fdd9ecf766a9835945759e3cbbf97c7468a80aec7e6016d2c1"
+    },
+    "source.absent.rep.test": {
+      "calls": 10,
+      "size": 3457584,
+      "state": "cc6f6e4a2f1a1fb798076df94586057598d28ed51718e727a60c6e2b3b01db56",
+      "trace": "e9e362af4e2131579ca087e6a84c845b9da772625b5dfdf5321b672600cfb326"
+    },
+    "source.bad.rep.calibrate": {
+      "calls": 11,
+      "size": 3457584,
+      "state": "cc6f6e4a2f1a1fb798076df94586057598d28ed51718e727a60c6e2b3b01db56",
+      "trace": "5c2bb502997e6fac6d2ce8501108395a6fd7e33714883178c4a92b1bba88e32b"
+    },
+    "source.bad.rep.test": {
+      "calls": 10,
+      "size": 3457584,
+      "state": "cc6f6e4a2f1a1fb798076df94586057598d28ed51718e727a60c6e2b3b01db56",
+      "trace": "7eaa0af4645f9b86c97f9b8519b22a66a64e652503be56f7c6374111f724aa0c"
+    }
+  }
+}
