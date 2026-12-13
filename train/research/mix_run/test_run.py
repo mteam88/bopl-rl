@@ -1,5 +1,6 @@
 """Exercise paired release boundaries on invented receipts and a fake device only."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
+import json
 from io import StringIO
 import os
 from pathlib import Path
@@ -103,6 +104,23 @@ class Supervisor(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'changed receipt'):
                 r.participants(self.spec,self.test,ca,tr)
             receipt.write_bytes(data)
+
+    def test_prospective_allocations(self):
+        with patch.dict(os.environ,{},clear=True), patch.object(sys,'argv',['run.py','check']), \
+                redirect_stdout(StringIO()) as out:
+            r.main()
+        pins = json.loads(out.getvalue())
+        self.assertFalse(s.folder(True).exists())
+        ca = digest(r.launch(self.spec,True,None))
+        self.assertEqual(pins['canary_allocation'],digest(s.folder(True)/'plan.json'))
+        argv = ['run.py','verify-canary','--pin',pins['training'],'--canary-sha256',ca]
+        with patch.dict(os.environ,{},clear=True), patch.object(sys,'argv',argv), \
+                redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+            r.main()
+        self.assertEqual(set(json.loads(out.getvalue())),{j.key for j in s.jobs(True)})
+        self.assertFalse(s.folder(False).exists())
+        r.launch(self.spec,False,ca)
+        self.assertEqual(err.getvalue(),'training_allocation='+digest(s.folder(False)/'plan.json')+'\n')
 
     def test_lock_inheritance(self):
         path = self.root/'research-gpu.lock'

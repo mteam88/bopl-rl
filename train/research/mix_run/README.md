@@ -11,18 +11,22 @@ Offline from the repo root, use the RL venv with `-B`, CUDA hidden, `NVIDIA_TF32
 
 ## One stage per release
 
-This supervisor is prospective, **not a release**. `study.BR_CLOSURE` and `BR_SUMMARY` are intentionally unset pending successful BR01 closure, external seals, official and independent reconstruction and a positive `review_mix`. The latter would allow a design review, not a launch. `check` refuses missing seals before opening the panel. Record the final source commit and both pins outside the reservation. After pinning, changing these sources (including tests and READMEs) can invalidate the study.
+This supervisor is prospective, **not a release**. `study.BR_CLOSURE` and `BR_SUMMARY` bind the externally sealed [BR01 result](../br_oracle/RESULTS.md) after official and independent reconstruction. The positive `review_mix` permits design review, not a launch. `check` refuses missing seals before opening the panel. Record the final source commit and both pins outside the reservation. After pinning, changing these sources (including tests and READMEs) can invalidate the study.
 
 From the repository root use the same clean CPU environment above plus `RAYON_NUM_THREADS=1`. Start with an empty inherited environment (`env -i`, explicitly supply HOME, PATH and required flags), no loader overrides or PYTHONPATH. Only supervised launch modes have `CUDA_VISIBLE_DEVICES=0`; the supervisor supplies the worker's private dependency path. `native/artifacts/rl/venv/bin/python -B train/research/mix_run/run.py MODE` takes the following arguments:
 
 | Mode | Required evidence |
 |---|---|
-| `check` | CPU only. Reconstruct BR01, configs and task fingerprint. Print training and panel pins. |
+| `check` | CPU only. Reconstruct BR01, configs and task fingerprint. Print training and panel pins and the prospective canary plan digest `canary_allocation` (CA). |
 | `canary` | `--pin TRAIN` only. Excluded F and M, 100 updates each. |
 | `verify-canary`, `run` | `--pin TRAIN --canary-sha256 C` |
 | `verify` | `--pin TRAIN --canary-sha256 C --training-sha256 T` |
 | `panel` | `--pin PANEL --canary-sha256 C --training-sha256 T` |
 | `verify-panel` | panel arguments plus `--receipt-sha256 R --summary-sha256 S` |
+
+Freeze the [independent training check](../mix_oracle/README.md) separately. Record CA before the canary. Successful `verify-canary` emits the prospective full plan digest `training_allocation` (TA) on stderr without changing endpoint JSON on stdout. Record TA before training. Neither digest authorizes a launch.
+
+Keep the same service CPU mask `0-2,4-8,10-11` across all FM stages, excluding CPU9 and its sibling 3 for the separate QM01 CPU diagnostic, even after it ends. Do not co-run with Unity or any other training or evaluation service. Shared-host contention may affect throughput; report overlap and timings, not a controlled hardware speed claim.
 
 C/T are externally recorded hashes of the two `complete.json` files, R/S of the closed panel receipt and summary. Record hashes after successful process exit; use CPU-only verification and independent review **before** interpreting a result or releasing another stage. No automatic chaining. Pre-reservation vetoes spend nothing. After reservation, any abort invalidates that stage: keep every attempt, no restart, resume, alternate seed or partial result.
 

@@ -216,8 +216,10 @@ def main():
     test = s.prospective(spec)
     pin, test_pin = mx.checksum(spec), mx.checksum(test)
     if mode == 'check':
+        proof = s.upstream()
         print(canonical(dict(training=pin, panel=test_pin, schedule=test['panel']['schedule_sha256'],
-                             upstream=s.upstream())).decode(),end='')
+                             canary_allocation=mx.checksum(mx.allocation(spec,proof)),
+                             upstream=proof)).decode(),end='')
         return
     require(args.pin == (test_pin if mode in ('panel','verify-panel') else pin), 'wrong pin')
     def stop(signum,frame):
@@ -232,6 +234,9 @@ def main():
         short = mode == 'verify-canary'
         proof = dependencies(spec,short,args.canary)
         records = verify_group(spec,short,proof,args.canary if short else args.training)
+        if short:
+            plan = mx.allocation(spec,dict(proof,canary=args.canary))
+            print('training_allocation='+mx.checksum(plan),file=sys.stderr)
         print(canonical({k:v['endpoint'] for k,v in records.items()}).decode(),end='')
     else:
         print(launch(spec,mode=='canary',args.canary))

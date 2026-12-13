@@ -15,9 +15,9 @@ HERE = R/'mix_run'
 TRAIN_ENV = dict(rsp.TRAIN_ENV, RAYON_NUM_THREADS='1')
 BR_TRAIN = '4aaac81fea8735c45cddc4225aa5a4e1f1f00272a10dddb3d0bcba6218fc5bee'
 BR_PANEL = 'd9d1b2126cf5cd27312e05b4fedee9cdd0defa75a7a6993ec28808d3e08c9864'
-# Intentionally inoperable until both BR01 closures are externally recorded and reviewed.
-BR_CLOSURE = None
-BR_SUMMARY = None
+# Independently reconstructed BR01; external record in br_oracle/RESULTS.md and STATUS.md.
+BR_CLOSURE = '2278608c3112ef4d9105fa8120e5529b06892ac3dd993947c4aea74c5fd1a163'
+BR_SUMMARY = 'c0f63b7d5f82e2f0abcc4350588977f066b0fda857bf301f268ad7e380959107'
 
 
 def folder(short):
