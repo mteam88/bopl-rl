@@ -166,6 +166,30 @@ class Receipts(unittest.TestCase):
                 self.check(reason)
         self.assertEqual(audit.receipt(w.job, w.contract), w.receipt)
 
+    def test_packing_faults(self):
+        w = self.w
+        path = w.dest/'packing.bin'
+        self.assertEqual(path.stat().st_size, 5200)
+        for n, field, value, reason in (
+                (1,8,24576,'counters'), (26,9,1,'counters'), (51,3,-1,'counters'),
+                (37,6,221183,'capacity'), (53,2,368641,'capacity'), (2,4,73729,'capacity'),
+                (37,2,1,'metric mismatch'), (100,7,0,'metric mismatch'), (101,0,0,'trace size')):
+            with self.subTest(n=n, field=field), damaged(path, 52*(n-1)+4*field, struct.pack('<i',value)):
+                self.check('packing '+reason)
+        for change in (dict(set_overflow_updates=4), dict(set_cut=[0]*4), dict(set_cut_total=[1]*4),
+                       dict(set_overflow=[0,0,1,0]), dict(set_overflow_total=[0,0,8050,0]), dict(set_rows=[2]*4)):
+            with self.subTest(change=change), self.edit(w.out/'metrics.jsonl', lambda m:m.update(change), -1):
+                self.check('packing metric mismatch')
+        self.assertEqual(audit.receipt(w.job, w.contract), w.receipt)
+
+    def test_packing_snapshot(self):
+        path = self.w.dest/'packing.bin'
+        with self.assertRaisesRegex(ValueError, 'packing trace'):
+            audit.packing.replay(path, 0, [])
+        real = audit.digest
+        with patch.object(audit, 'digest', side_effect=lambda p: '0'*64 if p == path else real(p)):
+            self.check('packing trace changed')
+
     def test_progress_pid_and_contract(self):
         w = self.w
         with self.assertRaisesRegex(ValueError, 'pid'):

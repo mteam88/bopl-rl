@@ -41,6 +41,17 @@ class Binding(model.World):
         self.by_boundary = []
         self.native.save_momentum.side_effect = self.save_momentum
 
+        self.native.bopl_v4_overflow.side_effect = self.packing
+
+    def packing(self):
+        n = self.trainer.global_step // (128*self.vector.total_agents)
+        # Include interior bursts invisible to instantaneous metrics, and
+        # coincident overflows on two sets so total updates are not additive.
+        excess = {1:1, 37:49, 53:8000}.get(n,0)
+        slimes = 32 if n == 37 else 0
+        return [0,0,excess,slimes, 24576,73728,221184 if excess else 120005,
+                98304 if slimes else 190, 12288,0,0,0,0]
+
     def save_momentum(self, trainer, path):
         # Sparse zero arrays + synthetic Adam step for the receipt, not a
         # simulated optimizer. The actual checkpoint path is the trainer's.
@@ -306,6 +317,14 @@ class Worker(unittest.TestCase):
                 self.assertEqual(w.receipt['learner_terminals'], hist+2*w.completed[-1])
                 self.assertEqual(w.receipt['path'], str(final))
                 self.assertEqual(w.receipt['optimizer_steps'], 200)
+                p = w.receipt['packing']
+                self.assertEqual(p['observed_entity_affected_slots_bounds'], [170,7730])
+                self.assertEqual(p['overflow_updates'], 3)
+                self.assertEqual(p['by_set_updates'], [0,0,3,1])
+                self.assertEqual(p['dropped'], [0,0,8050,32])
+                self.assertEqual(p['peak_dropped'], [0,0,8000,32])
+                self.assertEqual(p['demand'][2], 97*120005 + 3*221184 + 8050)
+                self.assertEqual(w.receipt['outputs']['packing.bin'], r.digest(w.dest/'packing.bin'))
 
     def test_faults_refuse_witness(self):
         for fault, reason in [('terminals','learner terminal ledger'), ('slots','route or seat'),

@@ -7,6 +7,7 @@ import sys
 from unittest.mock import patch
 
 from mix_design import deals, design, units
+from mix_run import packing
 from response import run as r
 from response.run import canonical, expect, read, require
 
@@ -78,6 +79,8 @@ def inputs(t, job, contract):
     require((a.workers, a.buffers, a.banks, a.historical_every, a.horizon, a.team_every) ==
             (g.workers, 4, 2, g.every, 128, 0) and a.learner_delay == 0 and a.v4_ablate == 112
             and not (a.single_slot_only or a.no_idle_hold or a.renewable_hold), 'geometry or D0 settings')
+    require(a.v4_full_rows == '0' and a.v4_row_budget == ','.join(map(str, packing.BUDGET))
+            and cfg['native']['train']['minibatch_size'] == packing.SAMPLES, 'packing mode')
     require(a.opponents == 'self' and a.pool_size == 1 and not (a.n_scripted or a.pinned_bank or a.pinned_mirror
             or a.bank_kits or a.pinned_opponents or a.opponents_file or a.bot_kit or a.bank_groups)
             and a.min_games == a.snapshot_interval == a.opponent_timeout == r.STEPS + 1, 'opponent drift')
@@ -181,14 +184,24 @@ def train(t, job, contract):
             rows = t.bank_kits.read(self.bank_lib, self.gpu_obs_ptr, self.workers)
             audit.record(*rows, counts, self.live, trace, counters)
 
-    with (job.dest/'deals.bin').open('xb') as trace, (job.dest/'counts.jsonl').open('xb') as counters, \
+    accumulate = t.accumulate_overflow
+
+    def observed(total, raw):
+        # Reuse the already captured counters. No extra device reads or changes
+        # to the order of the two minibatches, trainer log or optimizer.
+        packing.validate(raw)
+        rows.write(packing.ROW.pack(*raw))
+        return accumulate(total, raw)
+
+    with (job.dest/'packing.bin').open('xb') as rows, patch.object(t, 'accumulate_overflow', observed), \
+            (job.dest/'deals.bin').open('xb') as trace, (job.dest/'counts.jsonl').open('xb') as counters, \
             patch.object(t, 'install_loadout_weights', uniform), \
             patch.object(t, 'arguments', lambda: a), patch.object(t, 'NativeVector', Vector), \
             patch.object(sp, 'CheckedBackend', Banks), patch.object(sp, 'state', preload), patch.object(sp, 'step', checked_step):
         t.main()
         expect(read(job.dest/'train/result.json'), status='complete', learner_steps=a.steps,
                step=job.clocks['game_steps'], checkpoint=job.final)
-        require(updates == job.updates, 'incomplete training')
+        require(updates == job.updates and rows.tell() == updates*packing.ROW.size, 'incomplete training')
         exposure = audit.finish(check_pool(job, pool), ledger_games)
     with (job.dest/'witness.json').open('xb') as witness:
         witness.write(canonical(dict(loads=loads, updates=updates, exposure=exposure)))

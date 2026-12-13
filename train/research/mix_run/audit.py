@@ -10,6 +10,7 @@ import numpy as np
 from mirror_train import trial as mx
 from mix_design import deals
 from mix_run.engine import check_pool
+from mix_run import packing
 from mx_clear.check import motion
 from response import run as r
 from response.run import canonical, digest, expect, read, require
@@ -238,7 +239,9 @@ def receipt(job, contract):
             'historical pool drift or no exposure')
     member = state['ledger'][job.initial]
     games = member['games']
-    row, counts = clocks(job, (root/'metrics.jsonl').read_bytes().splitlines())
+    lines = (root/'metrics.jsonl').read_bytes().splitlines()
+    row, counts = clocks(job, lines)
+    packed = packing.replay(job.dest/'packing.bin', job.updates, [json.loads(line) for line in lines])
     expect(state['counts'], **{k:counts[k] for k in ('learner_steps','game_steps','opponent_game_decisions',
                                                     'matches','map_matches')})
     live = [counts[k] for k in ('delays','flags','writers')]
@@ -254,13 +257,15 @@ def receipt(job, contract):
         exposure = deals.replay(job.arm, job.seed, cfg['training_maps'], job.updates, trace, counters, hist, games)
     witness = dict(loads=[job.initial]*2, updates=job.updates, exposure=exposure)
     require((job.dest/'witness.json').read_bytes() == canonical(witness), 'witness drift')
-    files = ['train.log','deals.bin','counts.jsonl','witness.json','train/status.json','train/result.json',
+    files = ['train.log','packing.bin','deals.bin','counts.jsonl','witness.json','train/status.json','train/result.json',
              'train/config.json','train/pool/state.json','train/metrics.jsonl','train/pool.jsonl','train/style.bin',
              str(momentum.relative_to(job.dest))]
     outputs = {f:digest(job.dest/f) for f in files}
+    require(packed['trace_sha256'] == outputs['packing.bin'], 'packing trace changed')
     require(header(job.dest/'train.log', job.geometry) == outputs['train.log'], 'log changed')
     return dict(contract_sha256=mx.checksum(contract), arm=job.arm, seed=job.seed, updates=job.updates,
                 path=job.final, initial=base, endpoint=endpoint, outputs=outputs, clocks=c, optimizer_steps=2*job.updates,
                 matches=counts['matches'], learner_terminals=counts['learner_terminals'], bank_games=hist,
                 self_matches=counts['matches']-games, elapsed=status['elapsed'], training_elapsed=row['elapsed'],
-                training_learner_sps=c['learner_steps']/row['elapsed'], motion=changed, overflow=row['set_overflow_total'])
+                training_learner_sps=c['learner_steps']/row['elapsed'], motion=changed, packing=packed,
+                overflow=row['set_overflow_total'])
