@@ -1,0 +1,22 @@
+{
+  "additional_by_journal_label_only": 9,
+  "candidate_union_sha256": "65c5afc312b0a302f4413dad04ba455eafa1e40a107336860223e51abfe9acd6",
+  "hypothesis": "330..1303 inclusive; not an index",
+  "last_mtime": "2026-10-10T19:37:05+00:00",
+  "next_mtime": "2026-10-12T05:43:51+00:00",
+  "numbered_files": 908,
+  "numbered_sha256": "9487e1d8f4f92ba2846486c2fb7442337f019e87cc80856670db2f08fbebbf6e",
+  "other_numbered": {
+    "2": 169,
+    "3": 255,
+    "4": 1,
+    "duel_any_keyboard": 47,
+    "duel_no_active_tick": 8
+  },
+  "shared_by_players": {
+    "2": 384,
+    "3": 97,
+    "4": 2
+  },
+  "unresolved_numbers": 57
+}

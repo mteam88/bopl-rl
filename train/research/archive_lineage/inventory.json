@@ -1,0 +1,66 @@
+{
+    "elsewhere_local": 0,
+    "local_files": 2416,
+    "local_recent": {
+        "14": {
+            "duel_bot_2414": 0,
+            "duel_inputs": 14,
+            "failed": 0,
+            "journal_sha256": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+            "keyboard_seats": 0,
+            "one_agent": 14,
+            "players_2": 14,
+            "replay_set_sha256": "b8eee153fc0d3e934d30be3f5451d1ed12d2da5d9b0f9c47012a819cb969394f",
+            "sessions": 1
+        }
+    },
+    "local_unique": 1592,
+    "mac": {
+        "559": {
+            "duel_bot_2414": 368,
+            "duel_inputs": 393,
+            "failed": 0,
+            "journal_sha256": "cca6dc1bae67ed62389bbb156fc18b904ffb967c383610946398a8d25d18ae2b",
+            "keyboard_seats": 0,
+            "one_agent": 559,
+            "players_2": 393,
+            "players_3": 164,
+            "players_4": 2,
+            "replay_set_sha256": "6c02770fc4ad1e28c73982d67b0581ebecff975c6d4dadc0a62c5502881f5940",
+            "sessions": 17
+        },
+        "788": {
+            "duel_bot_2414": 380,
+            "duel_inputs": 412,
+            "failed": 5,
+            "journal_sha256": "c55f22707eb7ffb41682f2d5eb39bfc4c72af3f1468349c64a52a7854092320e",
+            "keyboard_seats": 0,
+            "one_agent": 764,
+            "players_2": 412,
+            "players_3": 269,
+            "players_4": 48,
+            "players_6": 59,
+            "replay_set_sha256": "6e0ebcb6df649e1ae01a260586f70b8a849ce3cbc274e33ae791a0370ae3188f",
+            "sessions": 24
+        },
+        "818": {
+            "duel_bot_2414": 396,
+            "duel_inputs": 442,
+            "failed": 5,
+            "journal_sha256": "272103724cbbd5fcb9b313bda7fd872e1b2c716507d939dd89d9c0b9ef9cc16f",
+            "keyboard_seats": 0,
+            "one_agent": 794,
+            "players_2": 442,
+            "players_3": 269,
+            "players_4": 48,
+            "players_6": 59,
+            "replay_set_sha256": "532f9d251bf93959b955ea1ac47c41a68f8c07ec36cc791070ac64c8acf70bd6",
+            "sessions": 26
+        }
+    },
+    "missing_locally": 16,
+    "missing_set_sha256": "fbe4f5276abfcb2eef381b2a67eec667fbe456dfc470a67eee997685ad49b5ca",
+    "outside_local_journals": 16,
+    "prior_overlap": 788,
+    "recent_overlap": 14
+}

@@ -1,0 +1,61 @@
+{
+  "counts": {
+    "audit_path": {
+      "compatible": 362,
+      "compatible_not_strict": 2,
+      "excluded_compatible": 38,
+      "excluded_strict": 38,
+      "later_audit_excluded": 41,
+      "strict": 360,
+      "strict_not_compatible": 0
+    },
+    "converter_path": {
+      "compatible": 380,
+      "compatible_not_strict": 0,
+      "excluded_compatible": 39,
+      "excluded_strict": 39,
+      "later_audit_excluded": 41,
+      "strict": 380,
+      "strict_not_compatible": 0
+    }
+  },
+  "duels": 393,
+  "excluded_sha256": "e39b76f5366023c56871d4c2672820ed48553cb544327f76e78444313248ad15",
+  "form_body": 0,
+  "journal_kit_mismatch_rows": {
+    "3": 17
+  },
+  "paired": {
+    "compatible": {
+      "accepted_set_sha256": {
+        "audit_path": "c633e5ef9ec3ccbd2dbd3734de500ff82b70920564c5ca2a5fa5b0d4384edea3",
+        "converter_path": "6529c735bdd89e8b30b6cb5b85ac58d4d5ee38a5a21b8b267f8482a5c8b1d684"
+      },
+      "audit_only": 0,
+      "both": 362,
+      "converter_only": 18,
+      "neither": 13
+    },
+    "strict": {
+      "accepted_set_sha256": {
+        "audit_path": "8eb373f489242cb5ab6c53d08ec5ec712dde4705e55da6637eefb4d3a6971d98",
+        "converter_path": "6529c735bdd89e8b30b6cb5b85ac58d4d5ee38a5a21b8b267f8482a5c8b1d684"
+      },
+      "audit_only": 0,
+      "both": 360,
+      "converter_only": 20,
+      "neither": 13
+    }
+  },
+  "prefix_sha256": "cca6dc1bae67ed62389bbb156fc18b904ffb967c383610946398a8d25d18ae2b",
+  "sessions": 11,
+  "sha256": {
+    "audit_path": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "converter": "9a46acffc67dfaf583db585801d93fe9b1c868f195eab5464287066cfdd616d0",
+    "converter_path": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "decoder": "af4aeaf2e6b6df77b82f3b6e1137d077b6e7a9dddcdbde6cc9ede1710f640ece",
+    "environment": "780509301e6ab9fc3567deef17be8717b64ba068071207f471ba5000bcf814b6",
+    "research": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00"
+  },
+  "ticks": 509524
+}
