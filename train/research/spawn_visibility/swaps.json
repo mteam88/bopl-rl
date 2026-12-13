@@ -1,0 +1,238 @@
+{
+  "cells": {
+    "q32:": {
+      "aim_gap_sum_vs_donor": 0.7334657305643653,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 1.0
+    },
+    "q32:vx": {
+      "aim_gap_sum_vs_donor": 0.4885851318934212,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 1.0
+    },
+    "q32:vx,vy": {
+      "aim_gap_sum_vs_donor": 0.4231484995153376,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 1.0
+    },
+    "q32:vy": {
+      "aim_gap_sum_vs_donor": 0.6660148936474799,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 1.0
+    },
+    "q32:x": {
+      "aim_gap_sum_vs_donor": 0.49411565362832394,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 0.024227619171142578
+    },
+    "q32:x,vx": {
+      "aim_gap_sum_vs_donor": 0.23655402259530942,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 0.02255481481552124
+    },
+    "q32:x,vx,vy": {
+      "aim_gap_sum_vs_donor": 0.21590767294554888,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 0.02255481481552124
+    },
+    "q32:x,vy": {
+      "aim_gap_sum_vs_donor": 0.4686523992524,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 0.043393269181251526
+    },
+    "q32:x,y": {
+      "aim_gap_sum_vs_donor": 0.2887825579366482,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 0.008668199181556702
+    },
+    "q32:x,y,vx": {
+      "aim_gap_sum_vs_donor": 0.03333953149262203,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 0.017427533864974976
+    },
+    "q32:x,y,vx,vy": {
+      "aim_gap_sum_vs_donor": 3.133814945680539e-06,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 1.862645149230957e-09
+    },
+    "q32:x,y,vy": {
+      "aim_gap_sum_vs_donor": 0.2569166587478028,
+      "changed_vs_base": 1,
+      "changed_vs_donor": 1,
+      "entity_max_vs_donor": 0.02640528976917267
+    },
+    "q32:y": {
+      "aim_gap_sum_vs_donor": 0.4360581203552987,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 0.10303471982479095
+    },
+    "q32:y,vx": {
+      "aim_gap_sum_vs_donor": 0.24222885076905062,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 0.08899962902069092
+    },
+    "q32:y,vx,vy": {
+      "aim_gap_sum_vs_donor": 0.2127404194161396,
+      "changed_vs_base": 1,
+      "changed_vs_donor": 1,
+      "entity_max_vs_donor": 0.09056462347507477
+    },
+    "q32:y,vy": {
+      "aim_gap_sum_vs_donor": 0.3637674918387524,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 0.12017254531383514
+    },
+    "training:": {
+      "aim_gap_sum_vs_donor": 0.733465730564365,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:vx": {
+      "aim_gap_sum_vs_donor": 0.47939930528643826,
+      "changed_vs_base": 1,
+      "changed_vs_donor": 1,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:vx,vy": {
+      "aim_gap_sum_vs_donor": 0.44996086235138877,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:vy": {
+      "aim_gap_sum_vs_donor": 0.703648660191352,
+      "changed_vs_base": 0,
+      "changed_vs_donor": 2,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:x": {
+      "aim_gap_sum_vs_donor": 0.6251982914333257,
+      "changed_vs_base": 1,
+      "changed_vs_donor": 1,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:x,vx": {
+      "aim_gap_sum_vs_donor": 0.377842863586324,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:x,vx,vy": {
+      "aim_gap_sum_vs_donor": 0.3055948025547919,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:x,vy": {
+      "aim_gap_sum_vs_donor": 0.5554871935163538,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:x,y": {
+      "aim_gap_sum_vs_donor": 0.31823081638798106,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 0.01327437162399292
+    },
+    "training:x,y,vx": {
+      "aim_gap_sum_vs_donor": 0.0736108410348634,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 0.017716199159622192
+    },
+    "training:x,y,vx,vy": {
+      "aim_gap_sum_vs_donor": 1.494556185632134e-05,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 1.862645149230957e-09
+    },
+    "training:x,y,vy": {
+      "aim_gap_sum_vs_donor": 0.250567428336594,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 0.029967710375785828
+    },
+    "training:y": {
+      "aim_gap_sum_vs_donor": 0.5244602563487893,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:y,vx": {
+      "aim_gap_sum_vs_donor": 0.272518929394881,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:y,vx,vy": {
+      "aim_gap_sum_vs_donor": 0.24747130024308778,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 1.0
+    },
+    "training:y,vy": {
+      "aim_gap_sum_vs_donor": 0.5047475222763749,
+      "changed_vs_base": 2,
+      "changed_vs_donor": 0,
+      "entity_max_vs_donor": 1.0
+    }
+  },
+  "fields": [
+    "x",
+    "y",
+    "vx",
+    "vy"
+  ],
+  "flips": 2,
+  "inputs": {
+    "eval/agent_shim.py": "91deaab5cf2d00e7048150aedb1723279b3a2ba3352c7e3aa30caaf39c83b835",
+    "eval/environment.py": "780509301e6ab9fc3567deef17be8717b64ba068071207f471ba5000bcf814b6",
+    "eval/evaluation_protocol.py": "d6421115136b9d206315fa89d154601a16746283c5e1cbd1027780d54e0ed4b7",
+    "eval/layout.py": "c61213e859ff3b51b9dd37933d33b6db55e31f61ba08a47100f421d17b4d073d",
+    "eval/replay_data.py": "af4aeaf2e6b6df77b82f3b6e1137d077b6e7a9dddcdbde6cc9ede1710f640ece",
+    "eval/telemetry.py": "0ff8fccef18a25bbd67ca2226f9574423c3f86ee1dcb5c4d787cf2a58e30321d",
+    "native/artifacts/rl/libbopl_agent.so": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+    "native/artifacts/rl/libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+    "native/artifacts/rl/libbopl_sim.so": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+    "native/fixtures/movement.rep": "813fda56cec79199cb3930c12c081352c7f80d8f15483983d9ff8f1e7595e7eb",
+    "native/target-q32/release/libbopl_sim.so": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "native/tools/reference.py": "058f336a6c0c6be650abd330025e9a1b37dc547dccb3e4e9f4bd573a65befbb7",
+    "train/research/clock_residual/probe.py": "3434c971b6347b42906bb9fd7ce1d4d75d94a8279194ba63fa226a75247a3f53",
+    "train/research/form_screen/screen.py": "e0b33153860c1b7781fd67b20039b85114ed43fc3e2656901054eadad09d07a4",
+    "train/research/mac_runtime/clock.py": "cd1cf121d7526e9b986a55e758df9faf3a9c606da2af762c03207102b080ad5f",
+    "train/research/spawn_visibility/measure.py": "971cd311c940ba12e097c543323da54e7c606ba03619ad6867f6ae7b33fba9ba"
+  },
+  "prefix": "cca6dc1bae67ed62389bbb156fc18b904ffb967c383610946398a8d25d18ae2b",
+  "q32_raw": [
+    -127693134831,
+    -52763935518,
+    66903095918,
+    27779178186
+  ],
+  "script": "086ddbc82cba0a8bbfdc165d38926553528a465245cc154e8addf491b78ef86f",
+  "starts": 5,
+  "training_raw": [
+    -112756024261,
+    -46564117006,
+    70343126809,
+    29202785001
+  ]
+}

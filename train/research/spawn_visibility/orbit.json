@@ -1,0 +1,155 @@
+{
+  "actions": {
+    "aim_gap_sum_vs_q32": 1.4945561856318408e-05,
+    "matching_q32": 5,
+    "max_entity_gap_vs_q32": 1.862645149230957e-09,
+    "original_flips": 2,
+    "restored": 2
+  },
+  "actual": {
+    "q32": {
+      "crossing": 195,
+      "first_velocity": [
+        -16063,
+        0
+      ],
+      "motion240": [
+        -127693134831,
+        -52763935518,
+        66903095918,
+        27779178186
+      ],
+      "trajectory_sha256": "49dccd8005871927286e2d3d7acdc9eace89e636c96f3f05bdceea42608cfb18"
+    },
+    "training": {
+      "crossing": 182,
+      "first_velocity": [
+        -4210752235,
+        0
+      ],
+      "motion240": [
+        -112756024261,
+        -46564117006,
+        70343126809,
+        29202785001
+      ],
+      "trajectory_sha256": "890cad48ce8972fd3c3ee15737b92b7c75853f36e4bed55fc5a39ec260e6aab4"
+    }
+  },
+  "catalogue": {
+    "orbits": 22,
+    "underflow": [
+      {
+        "first_update": 271,
+        "hierarchy": 124,
+        "level": 122,
+        "offset": [
+          0,
+          -16384
+        ]
+      },
+      {
+        "first_update": 181,
+        "hierarchy": 136,
+        "level": 122,
+        "offset": [
+          -16384,
+          0
+        ]
+      }
+    ]
+  },
+  "fields": [
+    "x",
+    "y",
+    "vx",
+    "vy"
+  ],
+  "hierarchy": 136,
+  "model": {
+    "float": {
+      "crossing": 182,
+      "first_velocity": [
+        -4210752235,
+        0
+      ],
+      "max_raw_error": {
+        "q32": [
+          14937110570,
+          6199818512,
+          37383349096,
+          15470916546
+        ],
+        "training": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "motion240": [
+        -112756024261,
+        -46564117006,
+        70343126809,
+        29202785001
+      ],
+      "preserved_at": [],
+      "trajectory_sha256": "890cad48ce8972fd3c3ee15737b92b7c75853f36e4bed55fc5a39ec260e6aab4"
+    },
+    "float_with_tiny_branch": {
+      "crossing": 195,
+      "first_velocity": [
+        -16063,
+        0
+      ],
+      "max_raw_error": {
+        "q32": [
+          38,
+          32,
+          32,
+          20
+        ],
+        "training": [
+          14937110532,
+          6199818480,
+          37383349120,
+          15470916546
+        ]
+      },
+      "motion240": [
+        -127693134793,
+        -52763935486,
+        66903095950,
+        27779178205
+      ],
+      "preserved_at": [
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "trajectory_sha256": "5cb9d610e45d541322f79bacd1af6401096c8e5e52d1df25a4f62b58b075330c"
+    }
+  },
+  "prefix": "cca6dc1bae67ed62389bbb156fc18b904ffb967c383610946398a8d25d18ae2b",
+  "q32_predicted_vx": -16063,
+  "rollout_sha256": "be5ea68aa6110382a2020bb2f58f8654bcbcf27a409c33a7f84efec00af71220",
+  "script": "74ca241d08e9c815da2fe5bde3fce648264c2cf096bbcb34f117e78d3d0db8a6",
+  "sims": {
+    "q32": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "training": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a"
+  },
+  "start": 181,
+  "starts": 5
+}

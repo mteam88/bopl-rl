@@ -1,0 +1,270 @@
+{
+  "d0_sidecar_sha256": "0f441dd12d23bbf7711eb5e351f0c15ab261f36b764543b0a37f73430aea60a8",
+  "decisions_changed": {
+    "maps": 1,
+    "sampler_seeds": 2,
+    "stocks": {
+      "0": 1,
+      "2": 1
+    }
+  },
+  "duels": 393,
+  "exact_q32_controls": 393,
+  "inputs": {
+    "eval/agent_shim.py": "91deaab5cf2d00e7048150aedb1723279b3a2ba3352c7e3aa30caaf39c83b835",
+    "eval/environment.py": "780509301e6ab9fc3567deef17be8717b64ba068071207f471ba5000bcf814b6",
+    "eval/evaluation_protocol.py": "d6421115136b9d206315fa89d154601a16746283c5e1cbd1027780d54e0ed4b7",
+    "eval/layout.py": "c61213e859ff3b51b9dd37933d33b6db55e31f61ba08a47100f421d17b4d073d",
+    "eval/replay_data.py": "af4aeaf2e6b6df77b82f3b6e1137d077b6e7a9dddcdbde6cc9ede1710f640ece",
+    "eval/telemetry.py": "0ff8fccef18a25bbd67ca2226f9574423c3f86ee1dcb5c4d787cf2a58e30321d",
+    "native/artifacts/rl/libbopl_agent.so": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+    "native/artifacts/rl/libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+    "native/artifacts/rl/libbopl_sim.so": "26d86e6a698d32fd6a5f290c3e21257ba121bac2acff5c59c3be02ddf084614a",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+    "native/fixtures/movement.rep": "813fda56cec79199cb3930c12c081352c7f80d8f15483983d9ff8f1e7595e7eb",
+    "native/target-q32/release/libbopl_sim.so": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "native/tools/reference.py": "058f336a6c0c6be650abd330025e9a1b37dc547dccb3e4e9f4bd573a65befbb7",
+    "train/research/clock_residual/probe.py": "3434c971b6347b42906bb9fd7ce1d4d75d94a8279194ba63fa226a75247a3f53",
+    "train/research/form_screen/screen.py": "e0b33153860c1b7781fd67b20039b85114ed43fc3e2656901054eadad09d07a4",
+    "train/research/mac_runtime/clock.py": "cd1cf121d7526e9b986a55e758df9faf3a9c606da2af762c03207102b080ad5f",
+    "train/research/spawn_visibility/measure.py": "971cd311c940ba12e097c543323da54e7c606ba03619ad6867f6ae7b33fba9ba"
+  },
+  "large_entities": {
+    "aim_shared_uniform_gap_sum": 0.7334657305643653,
+    "decisions_changed": 2,
+    "duels_on_these_levels": 5,
+    "levels": [
+      122
+    ],
+    "n": 5
+  },
+  "map_world_seed_pairs": 393,
+  "maps": 120,
+  "metrics": {
+    "actor_fields": {
+      "changed": 359,
+      "max": 151,
+      "median": 6.0,
+      "n": 393
+    },
+    "actor_max": {
+      "changed": 359,
+      "max": 1.0,
+      "median": 7.450580596923828e-09,
+      "n": 393
+    },
+    "aim_draw": {
+      "changed": 2,
+      "n": 393
+    },
+    "aim_flip_degrees": {
+      "changed": 2,
+      "max": 1.411764705882353,
+      "median": 1.411764705882353,
+      "n": 2
+    },
+    "aim_max": {
+      "changed": 242,
+      "max": 1.26556396484375,
+      "median": 5.340576171875e-05,
+      "n": 393
+    },
+    "aim_neutral_flip": {
+      "changed": 0,
+      "n": 2
+    },
+    "aim_shared_uniform_gap": {
+      "changed": 242,
+      "max": 0.23146367876980262,
+      "mean": 0.0018920170210169208,
+      "median": 3.817313159695519e-06,
+      "n": 393
+    },
+    "aim_tv": {
+      "changed": 242,
+      "max": 0.033210697688702814,
+      "median": 2.0449313494383605e-06,
+      "n": 393
+    },
+    "body_and_context_obs_max": {
+      "changed": 195,
+      "max": 5.960464477539063e-08,
+      "median": 0.0,
+      "n": 393
+    },
+    "body_and_context_over_1e-3": {
+      "changed": 0,
+      "n": 393
+    },
+    "buttons_draw": {
+      "changed": 0,
+      "n": 393
+    },
+    "buttons_max": {
+      "changed": 242,
+      "max": 0.40549468994140625,
+      "median": 1.621246337890625e-05,
+      "n": 393
+    },
+    "buttons_shared_uniform_gap": {
+      "changed": 103,
+      "max": 0.00026618336343509075,
+      "mean": 2.5559291579232127e-06,
+      "median": 0.0,
+      "n": 393
+    },
+    "buttons_tv": {
+      "changed": 242,
+      "max": 0.0002661833634351046,
+      "median": 1.6105734446839185e-24,
+      "n": 393
+    },
+    "critic_fields": {
+      "changed": 376,
+      "max": 4,
+      "median": 2.0,
+      "n": 393
+    },
+    "decision": {
+      "changed": 2,
+      "n": 393
+    },
+    "entities_obs_max": {
+      "changed": 334,
+      "max": 1.0,
+      "median": 2.7939677238464355e-09,
+      "n": 393
+    },
+    "entities_over_1e-3": {
+      "changed": 5,
+      "n": 393
+    },
+    "entity_permutation_floor": {
+      "changed": 5,
+      "max": 0.11944432556629181,
+      "median": 0.035909295082092285,
+      "min": 0.035909295082092285,
+      "n": 5
+    },
+    "geometry_obs_max": {
+      "changed": 49,
+      "max": 4.760921001434326e-06,
+      "median": 0.0,
+      "n": 393
+    },
+    "geometry_over_1e-3": {
+      "changed": 0,
+      "n": 393
+    },
+    "hold_draw": {
+      "changed": 0,
+      "n": 393
+    },
+    "hold_max": {
+      "changed": 242,
+      "max": 0.107025146484375,
+      "median": 7.62939453125e-06,
+      "n": 393
+    },
+    "hold_shared_uniform_gap": {
+      "changed": 0,
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 393
+    },
+    "hold_tv": {
+      "changed": 242,
+      "max": 5.743129788901524e-19,
+      "median": 9.887100196147095e-39,
+      "n": 393
+    },
+    "mask_fields": {
+      "changed": 0,
+      "max": 0,
+      "median": 0.0,
+      "n": 393
+    },
+    "packet": {
+      "changed": 2,
+      "n": 393
+    },
+    "players_obs_max": {
+      "changed": 92,
+      "max": 5.960464477539063e-08,
+      "median": 0.0,
+      "n": 393
+    },
+    "players_over_1e-3": {
+      "changed": 0,
+      "n": 393
+    },
+    "privileged_obs_max": {
+      "changed": 376,
+      "max": 5.960464477539063e-08,
+      "median": 1.7462298274040222e-10,
+      "n": 393
+    },
+    "privileged_over_1e-3": {
+      "changed": 0,
+      "n": 393
+    },
+    "rays_obs_max": {
+      "changed": 60,
+      "max": 3.069639205932617e-06,
+      "median": 0.0,
+      "n": 393
+    },
+    "rays_over_1e-3": {
+      "changed": 0,
+      "n": 393
+    },
+    "slimes_obs_max": {
+      "changed": 204,
+      "max": 0.0011013559997081757,
+      "median": 1.4551915228366852e-11,
+      "n": 393
+    },
+    "slimes_over_1e-3": {
+      "changed": 3,
+      "n": 393
+    },
+    "slots_obs_max": {
+      "changed": 105,
+      "max": 5.960464477539063e-08,
+      "median": 0.0,
+      "n": 393
+    },
+    "slots_over_1e-3": {
+      "changed": 0,
+      "n": 393
+    },
+    "terrain_obs_max": {
+      "changed": 33,
+      "max": 9.5367431640625e-06,
+      "median": 0.0,
+      "n": 393
+    },
+    "terrain_over_1e-3": {
+      "changed": 0,
+      "n": 393
+    },
+    "wire": {
+      "changed": 393,
+      "n": 393
+    },
+    "xy_max_raw": {
+      "changed": 393,
+      "max": 338690,
+      "median": 33.0,
+      "n": 393
+    }
+  },
+  "prefix_sha256": "cca6dc1bae67ed62389bbb156fc18b904ffb967c383610946398a8d25d18ae2b",
+  "sampler_seeds": 255,
+  "stocks": {
+    "0": 366,
+    "2": 27
+  }
+}
