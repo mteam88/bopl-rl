@@ -1,0 +1,451 @@
+{
+  "claim": "record plumbing only: reconcile.py read one genuine headless Unity archive of two scripted-keyboard legs and refused it for the frames check alone",
+  "fixed_launch": {
+    "accepted": {
+      "1": {
+        "assembly": "e13cd583e5e6203cf7436c38e6f7e42c8f3cd46b03071b3af19dda3bc06bf6c2",
+        "game": "0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8",
+        "library": "42153fbcd015fce9fe399207bd8891d2dcc5e45db32093bff53acd3c13c1cf6c",
+        "model": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+        "shadow_library": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+        "sidecar": "da8dcae0eba1c007577154a45439baa9eed674941e7ff6795c4823f935574132"
+      },
+      "2": {
+        "assembly": "e13cd583e5e6203cf7436c38e6f7e42c8f3cd46b03071b3af19dda3bc06bf6c2",
+        "game": "0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8",
+        "library": "42153fbcd015fce9fe399207bd8891d2dcc5e45db32093bff53acd3c13c1cf6c",
+        "model": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+        "shadow_library": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+        "sidecar": "da8dcae0eba1c007577154a45439baa9eed674941e7ff6795c4823f935574132"
+      }
+    },
+    "original_sidecar_refused": "fixed duel requires explicit learner_delay_ticks=0"
+  },
+  "host": {
+    "affinity": [
+      5
+    ],
+    "cpu_busy": 0.021,
+    "cuda": "",
+    "disk_free": 63469215744,
+    "nice": 19,
+    "paused": [],
+    "ram_available": 26079010816
+  },
+  "instrumented_assembly_sha256": "e13cd583e5e6203cf7436c38e6f7e42c8f3cd46b03071b3af19dda3bc06bf6c2",
+  "instrumented_shim_sha256": "42153fbcd015fce9fe399207bd8891d2dcc5e45db32093bff53acd3c13c1cf6c",
+  "legs": [
+    {
+      "bot_seat": 1,
+      "bot_seed": 142101,
+      "bot_xy": [
+        -14.37871,
+        8.850175
+      ],
+      "button_masks": {
+        "0": 264,
+        "1": 24,
+        "14": 4,
+        "15": 147
+      },
+      "decisions": 110,
+      "delay_ticks": 0,
+      "endpoint_match": true,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "first_multi_slot": [
+        [
+          216,
+          15
+        ],
+        [
+          220,
+          15
+        ],
+        [
+          224,
+          15
+        ],
+        [
+          228,
+          14
+        ],
+        [
+          232,
+          15
+        ]
+      ],
+      "frames": {
+        "Frames": 439,
+        "MultiDecisionFrames": 0,
+        "MultiTickFrames": 0,
+        "ZeroTickFrames": 0,
+        "batch": true,
+        "capture": true,
+        "focused": [
+          true,
+          true
+        ],
+        "production_verified": false,
+        "refused_only_by": "batch, capture or focus",
+        "sha256": "09d1dced93e6d9df061d7726179326695da9cec420f95dac39ceece1aebb3985"
+      },
+      "fresh_hold_choices": {
+        "0": 110
+      },
+      "kit_request": "16,28,14",
+      "latch_sha256": "6f62718c4e8e1e1225182cf91374d18c93ba4629898ee69be1fb16b1eb9bdcba",
+      "launch_manifest_sha256": "d675b31aaeb92c2ef3836a631f59f5d973e73fccee95b218169394501ebbf101",
+      "leg": "A1",
+      "multi_slot_packets": 151,
+      "packets": 439,
+      "player_log_sha256": "bdded851459570ad8096a7f7009a57b702fafd4b00f31c7ab450f110c9b3e5aa",
+      "production": {
+        "fixed_policy_verified": true,
+        "kit_verified": true,
+        "seat_verified": true
+      },
+      "replay_sha256": "8fff6446f205b771dd2134722d8903469c4767076ba5e7f577e11b879b0a3ce4",
+      "results_sha256": "7178f4a72a63ca0047c3c5c9726eba73dfa5f152eb3a8a366ee1585f6d3c63cf",
+      "session": "synthetic-controls-20261213T013533Z-9b41d8ed-A1",
+      "shadow_compared": 440,
+      "slots_per_packet": {
+        "0": 288,
+        "3": 151
+      },
+      "spawn": 0,
+      "synthetic_device": "keyboard",
+      "trace_sha256": "c072bcd84551f709f281197aebba86631933d96e67e507126d9ea33db9623f98"
+    },
+    {
+      "bot_seat": 2,
+      "bot_seed": 142202,
+      "bot_xy": [
+        12.72236,
+        8.658801
+      ],
+      "button_masks": {
+        "0": 3272,
+        "1": 116,
+        "14": 40,
+        "15": 502,
+        "7": 12
+      },
+      "decisions": 986,
+      "delay_ticks": 0,
+      "endpoint_match": true,
+      "first_encoder_ticks": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "first_multi_slot": [
+        [
+          216,
+          14
+        ],
+        [
+          280,
+          15
+        ],
+        [
+          284,
+          15
+        ],
+        [
+          288,
+          15
+        ],
+        [
+          292,
+          15
+        ]
+      ],
+      "frames": {
+        "Frames": 3942,
+        "MultiDecisionFrames": 0,
+        "MultiTickFrames": 0,
+        "ZeroTickFrames": 0,
+        "batch": true,
+        "capture": true,
+        "focused": [
+          true,
+          true
+        ],
+        "production_verified": false,
+        "refused_only_by": "batch, capture or focus",
+        "sha256": "e4c912102659a8d1129825232b7e5da050ff7cc1b947395f640faa90dc72b956"
+      },
+      "fresh_hold_choices": {
+        "0": 986
+      },
+      "kit_request": "16,28,14",
+      "latch_sha256": "1c6c1be464a3ee5625b7d4c78253c0ab846bf0fa26fe6da35a373e180136c741",
+      "launch_manifest_sha256": "ff79de958bf300454a38e4f1e968700a7f435e49a7b362f9fa77b33e6a0172ae",
+      "leg": "A2",
+      "multi_slot_packets": 554,
+      "packets": 3942,
+      "player_log_sha256": "bc9624cfdf8f941a9ff899fa856c58371fbb9edf8574be82918c5a70558afaf5",
+      "production": {
+        "fixed_policy_verified": true,
+        "kit_verified": true,
+        "seat_verified": true
+      },
+      "replay_sha256": "d8d8faf8aab61ef819876b5b48e52a51dc0c4877c0f2dfdb1534302b1ff5e056",
+      "results_sha256": "e2f243bcd582631e2365047ca6597c4edfd1786d281951fd6f3f1c99322341ab",
+      "session": "synthetic-controls-20261213T013533Z-9b41d8ed-A2",
+      "shadow_compared": 3943,
+      "slots_per_packet": {
+        "0": 3388,
+        "2": 12,
+        "3": 542
+      },
+      "spawn": 1,
+      "synthetic_device": "keyboard",
+      "trace_sha256": "d938d4af22ef72070c4714b96b57abfdc906aad060cf8574efcc2f9ba93ba465"
+    }
+  ],
+  "legs_started_utc": "20261213T013735Z",
+  "not_claimed": [
+    "strength, outcomes or any comparison of players: winner flags are compared for replay integrity only, not scored or reported",
+    "a human, physical device, control binding or independent player: the only opponent is a scripted keyboard",
+    "latency, display presentation or real-time cadence: frame intervals are a capture clock and are not reported",
+    "the frames-verified branch of reconcile.py on genuine data: it has still only seen synthetic live-flagged frames",
+    "restarts, aborts, several rounds, other maps or kits, Mac, or an installed build",
+    "that the plan predates the legs beyond its SHA-256 being pinned where this tool cannot write"
+  ],
+  "plan_controls": {
+    "gamepad human": [
+      "round 0: human device"
+    ],
+    "other assembly": [
+      "launch files differ",
+      "round 0: policy, sidecar or build hash"
+    ],
+    "other bot kit": [
+      "launch kit",
+      "round 0: bot kit"
+    ],
+    "other game": [
+      "launch files differ",
+      "round 0: policy, sidecar or build hash"
+    ],
+    "other human kit": [
+      "round 0: human kit"
+    ],
+    "other library": [
+      "launch files differ",
+      "round 0: policy, sidecar or build hash"
+    ],
+    "other map": [
+      "round 0: map"
+    ],
+    "other model": [
+      "launch files differ",
+      "round 0: policy, sidecar or build hash"
+    ],
+    "other seed": [
+      "no terminal rows attributed by seed"
+    ],
+    "other shadow_library": [
+      "launch files differ",
+      "round 0: policy, sidecar or build hash"
+    ],
+    "other sidecar": [
+      "launch files differ",
+      "round 0: policy, sidecar or build hash"
+    ],
+    "other stocks": [
+      "round 0: rules"
+    ],
+    "seats swapped": [
+      "launch seat",
+      "round 0: bot seat"
+    ],
+    "two rounds": [
+      "1 terminal rows for 2 planned rounds"
+    ]
+  },
+  "plan_sha256": "586716f97ad4a025bfd8bccd0f18650ad5862bc33d2e3993aa1948b80877684c",
+  "player_sha256": "0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8",
+  "provenance": {
+    "bytes_changed": 2,
+    "changed": {
+      "config.learner_delay_ticks": [
+        9,
+        0
+      ],
+      "config.observation_delay_ticks": [
+        9,
+        0
+      ]
+    },
+    "derived_sidecar_sha256": "da8dcae0eba1c007577154a45439baa9eed674941e7ff6795c4823f935574132",
+    "original_sidecar": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json",
+    "original_sidecar_sha256": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+    "shim_reading": {
+      "action_flags": [],
+      "delay": 0,
+      "kit": [
+        2,
+        4,
+        14
+      ],
+      "limit": 10800,
+      "repeat": 4,
+      "warmup": 240
+    },
+    "untouched_training_record": {
+      "learner_delay": 9,
+      "observation_delay": 9
+    },
+    "weights": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin",
+    "weights_sha256": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e"
+  },
+  "reconcile": {
+    "exit": 1,
+    "failed_checks_per_leg": [
+      "round 0: frames"
+    ],
+    "reconciled": false,
+    "report": {
+      "attempts": [
+        {
+          "attribution": "machine",
+          "base_seed": 142101,
+          "evidence": {
+            "archived_replays": 1,
+            "frames": [
+              "start",
+              "frames"
+            ],
+            "frames_archived": true,
+            "journal_rows": 1,
+            "launch_manifest": true,
+            "log_first_row": true,
+            "log_level": 0,
+            "log_start": true,
+            "log_terminal_row": true,
+            "player_log": true,
+            "raw_frames": true,
+            "raw_results_unmerged": false
+          },
+          "leg": "A1",
+          "round": 0,
+          "session": "synthetic-controls-20261213T013533Z-9b41d8ed-A1",
+          "state": "terminal_row"
+        },
+        {
+          "attribution": "machine",
+          "base_seed": 142202,
+          "evidence": {
+            "archived_replays": 1,
+            "frames": [
+              "start",
+              "frames"
+            ],
+            "frames_archived": true,
+            "journal_rows": 1,
+            "launch_manifest": true,
+            "log_first_row": true,
+            "log_level": 0,
+            "log_start": true,
+            "log_terminal_row": true,
+            "player_log": true,
+            "raw_frames": true,
+            "raw_results_unmerged": false
+          },
+          "leg": "A2",
+          "round": 0,
+          "session": "synthetic-controls-20261213T013533Z-9b41d8ed-A2",
+          "state": "terminal_row"
+        }
+      ],
+      "legs": [
+        {
+          "attempts": 1,
+          "bot_seat": 1,
+          "leg": "A1",
+          "machine_consistent": false,
+          "pair": "A",
+          "problems": [
+            "round 0: frames"
+          ],
+          "session": "synthetic-controls-20261213T013533Z-9b41d8ed-A1"
+        },
+        {
+          "attempts": 1,
+          "bot_seat": 2,
+          "leg": "A2",
+          "machine_consistent": false,
+          "pair": "A",
+          "problems": [
+            "round 0: frames"
+          ],
+          "session": "synthetic-controls-20261213T013533Z-9b41d8ed-A2"
+        }
+      ],
+      "manual": [],
+      "not_checked": [
+        "who played, consent, skill, independence, and which hand or device was physically used",
+        "physical spawn side and control binding (seat checks cover IDs, roster order, team rank and shim index only)",
+        "that the hashed files were the ones loaded; journal, manifest and plan authenticity (no signatures)",
+        "that the plan was frozen before play: pin plan_sha256 somewhere this tool cannot write",
+        "environment not in the launch manifest (BOPL_LEVEL_SET, BOPL_AGENT_SEARCH): map comes from the row, search-off from a null search column plus a Player.log without BOPL_AGENT_SEARCH",
+        "display presentation and input-to-screen latency (frames are player-loop cadence only)",
+        "replay contents, world RNG and spawn equality between legs (replay files are hashed, not simulated)",
+        "order and timing of legs, breaks, first-seat randomisation",
+        "outcomes and strength: not read, not reported"
+      ],
+      "pairs": [
+        {
+          "balanced": false,
+          "pair": "A",
+          "problems": [
+            "a leg is not machine-consistent"
+          ]
+        }
+      ],
+      "plan_sha256": "586716f97ad4a025bfd8bccd0f18650ad5862bc33d2e3993aa1948b80877684c",
+      "problems": [],
+      "reconciled": false,
+      "scope": "development reconciliation of records only: not admission, not confirmation, not strength",
+      "summary": {
+        "attempts": 2,
+        "extra_attempts": 0,
+        "legs": 2,
+        "legs_machine_consistent": 0,
+        "manually_accounted_attempts": 0,
+        "pairs_balanced": 0,
+        "unaccounted_attempts": 0
+      },
+      "tool": "visit_audit/1",
+      "visit": "synthetic-controls-20261213T013533Z-9b41d8ed"
+    }
+  },
+  "reviewed_sources": {
+    "Tools/play_vs_agent_frames.py": "98045780c99377a60fafeb515b90b57b6ee84231fef98e3c11734d3f5466bda1",
+    "Tools/play_vs_agent_results.py": "a908365e149241e0c974dc27e492f8cfe2050a8a9dcdcc0fbde89e1906233b18",
+    "bridge/RlAgent.cs": "5dddc3258fb32037c66212a5b0064e006b90c1963eab54447487b22b3645a440",
+    "bridge/RlFrameLedger.cs": "91905cf01b35d44a700ffb0642e460b6986b460806d1f49c17afbc7462ab4f17",
+    "bridge/RlFrameStream.cs": "6d4ae0ddd04345876a706e4551de44015389ebad38f090bc4302868627a18357",
+    "train/research/legacy_runtime/smoke.py": "d2eb03f05593a1939af0c696b027dc8569aaab9c6471824ac4a499de87269295",
+    "train/research/seat_runtime/SeatProbe.cs": "b58666b202d9febc001b407f17c07c68cdf16cd2d48774518ea9a2e875054846",
+    "train/research/seat_runtime/probe.py": "ee8fb4e6c9acf2278998ee0c7d1afb43a35bdd032f6002312e3c58a411213d78",
+    "train/research/visit_audit/reconcile.py": "77d39fea1aaee91fd118d16e4a5109f7cdb6588e43da2c1c369b85a877514da0"
+  },
+  "run": "/tmp/visit-probe-_nhl4651",
+  "sim_sha256": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+  "synthetic": true,
+  "unsupported": "reconciled=true needs focused, non-batch, non-capture frames, so a rendered live launch. This probe is batch mode on a 60 Hz capture clock; that path was not attempted and no verifier was relaxed",
+  "visit": "synthetic-controls-20261213T013533Z-9b41d8ed",
+  "wall_seconds": 34,
+  "world_seed": 25117179
+}

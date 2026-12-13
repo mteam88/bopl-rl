@@ -1,7 +1,17 @@
 # Visit probe: one genuine Unity archive for `visit_audit/reconcile.py` · 2026-12-12
 
-**Synthetic tests only. Initial preflight refused a busy CPU 5 (34%); no Unity build or launch.**
-The [visit reconciler](../visit_audit/README.md) has only ever read made-up records. This harness produces the first genuine archive for it, from two headless legs with a scripted keyboard, under a plan frozen and pinned before either leg, and checks what the unmodified reconciler says.
+**Negative control passed, not live evidence.** The [visit reconciler](../visit_audit/README.md) read a genuine Unity archive and rejected both legs solely on capture-clock frames. The scripted keyboard is not a person. No install.
+
+## Observed on December 12, 2026 ET
+
+After an earlier idle-core preflight refusal, a separate private build succeeded. The [plan](plan.json) was pinned outside the run before either player launch: `586716f97ad4a025bfd8bccd0f18650ad5862bc33d2e3993aa1948b80877684c`. [Started](legs.started) at 20:37:35 ET. Both player exits and archives [closed](legs.closed) successfully. [Report](report.json) SHA-256 `844997db36e235604555ad787172c7045368a40ceac7b4684b925a2421055961`. Re-evaluation reproduced both legs, the reconciler and all 14 named wrong-plan refusals. Private nonshipping archive `visit-control01` sums digest `dbade74d1ad36ab21a5062489bb81a5f01b8e92395de156d001ab7c46b6df63a`; disposable build removed after review.
+
+| Leg | Decisions | Active packets | Shadow states | Recorded batch / capture | Live acceptance |
+|---|---:|---:|---:|---|---|
+| A1 | 110 | 439 | 440 | yes / yes | refused |
+| A2 | 986 | 3,942 | 3,943 | yes / yes | refused |
+
+One terminal attempt per seed, none extra or unaccounted. Seat, kit, fixed policy and q32 endpoint checks passed on both. An independent decoder matched every active bot packet to the trace and latch, D0 and repeat four, and reconstructed both frame ledgers. Neither leg exercised nonzero holds. Focus was reported true but cannot override the capture refusal.
 
 **It cannot return `reconciled: true`, and it does not try to.** Production refuses batch-mode capture-clock frames, so the frozen expected verdict is: reconciler exit 1, each leg failing `round 0: frames` and nothing else. Getting `reconciled: true` on genuine data needs a rendered, focused, non-capture launch. That is a material change to the probe (see [Unsupported](#unsupported-identified-not-worked-around)); it was not attempted and no verifier was relaxed.
 
@@ -45,7 +55,7 @@ Nothing existing was edited. `legacy_runtime/smoke.py` and `visit_audit/reconcil
 | Frames off: no `--frames`, and its production check requires a manifest without them | Frames on | The manifest must say `frames: true`; that one field is then masked for `check_production`, whose other assertions run unchanged |
 | Seat probe quits in the frame that writes the result | Two more Updates, so the terminal interval closes | The seat probe's own `frames=True` build variant, already used by [frame_ledger](../frame_ledger/README.md); the patch text is checked after the build |
 
-Two additions to the player environment against the legacy launch: `BOPL_AGENT_FRAMES=1` and the three thread caps. The latch log plus the frame variant have not been compiled together before.
+Two additions to the player environment against the legacy launch: `BOPL_AGENT_FRAMES=1` and the three thread caps. This run compiled the latch log and frame variant together.
 
 ## Unsupported (identified, not worked around)
 
@@ -99,8 +109,6 @@ A stand-in player writes made-up bridge output; the **production archiver**, the
 
 ## Residual limitations
 
-- **The real run is the open question.** Whether a genuine `Player.log`, journal row and frame stream satisfy the reconciler's regexes and joins is exactly what the tests cannot show. Every such mismatch fails closed, with the reason.
-- Assumed from earlier runs, not observed here: the level is 0 under new bot seeds; the round ends before the 10,800-tick cap; headless frames fail only the live clause (the frame-ledger controls did). `focused` in batch mode is reported, not required.
 - Plan timing rests on your external pin. The harness's own evidence (marker, visit stamp, round time) is self-reported and unsigned.
 - One round per leg, one map, one kit pair, no restart or abort leg, Linux headless Mono only. The reconciler's attempt accounting for restarts is exercised only by its own synthetic tests.
 - A pass says the record chain reconciles for scripted input. It says nothing about a person, a device, a display, timing, or how well anything plays.

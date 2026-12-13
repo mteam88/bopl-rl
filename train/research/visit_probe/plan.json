@@ -1,0 +1,38 @@
+{
+  "files": {
+    "assembly": "e13cd583e5e6203cf7436c38e6f7e42c8f3cd46b03071b3af19dda3bc06bf6c2",
+    "game": "0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8",
+    "library": "42153fbcd015fce9fe399207bd8891d2dcc5e45db32093bff53acd3c13c1cf6c",
+    "model": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "shadow_library": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "sidecar": "da8dcae0eba1c007577154a45439baa9eed674941e7ff6795c4823f935574132"
+  },
+  "legs": [
+    {
+      "bot_kit": "16,28,14",
+      "bot_seat": 1,
+      "human_keyboard": true,
+      "human_kit": "4,14,2",
+      "leg": "A1",
+      "map": 0,
+      "pair": "A",
+      "rounds": 1,
+      "seed": 142101
+    },
+    {
+      "bot_kit": "16,28,14",
+      "bot_seat": 2,
+      "human_keyboard": true,
+      "human_kit": "4,14,2",
+      "leg": "A2",
+      "map": 0,
+      "pair": "A",
+      "rounds": 1,
+      "seed": 142202
+    }
+  ],
+  "purpose": "development",
+  "schema": "visit_audit/1",
+  "stocks": 0,
+  "visit": "synthetic-controls-20261213T013533Z-9b41d8ed"
+}
