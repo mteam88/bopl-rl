@@ -1,0 +1,314 @@
+{
+  "closure": "0405733451b4c01356b1cdf86d8fb2f9c8fde49fcbb9059928eae79592e6ccad",
+  "arms": {
+    "F": {
+      "learner_steps": 1474560000,
+      "training_seconds": 8167.285192362018,
+      "learner_sps": 180544.69328180153,
+      "elapsed": 8179.252694975992,
+      "matches": 1398981,
+      "witnessed": 1324679,
+      "historical": 1398981,
+      "self_matches": 0,
+      "terminals": 1398981,
+      "observed_slots": 737280000,
+      "observed_minibatches": 60000,
+      "demand_per_slot": 14.178585362413195,
+      "dropped": 42232,
+      "peak": 11892,
+      "affected": 9,
+      "slot_bounds": [
+        884,
+        34064
+      ],
+      "nearest_rank_rows_per_slot": {
+        "500": 14.111490885416666,
+        "950": 15.661458333333334,
+        "990": 16.448404947916668,
+        "999": 17.403401692708332
+      }
+    },
+    "M": {
+      "learner_steps": 1474560000,
+      "training_seconds": 6799.2231295189995,
+      "learner_sps": 216871.83548928707,
+      "elapsed": 6811.036224282987,
+      "matches": 929500,
+      "witnessed": 879909,
+      "historical": 460181,
+      "self_matches": 469319,
+      "terminals": 1398819,
+      "observed_slots": 737280000,
+      "observed_minibatches": 60000,
+      "demand_per_slot": 14.139667167154949,
+      "dropped": 388540,
+      "peak": 25713,
+      "affected": 61,
+      "slot_bounds": [
+        8125,
+        274210
+      ],
+      "nearest_rank_rows_per_slot": {
+        "500": 14.049479166666666,
+        "950": 15.829915364583334,
+        "990": 16.722900390625,
+        "999": 18.003580729166668
+      }
+    }
+  },
+  "relative_sps": 1.2012085846842624,
+  "by_job": {
+    "f_66883": {
+      "learner_steps": 245760000,
+      "training_seconds": 1354.6664980839996,
+      "learner_sps": 181417.3454112844,
+      "elapsed": 1356.3663041050022,
+      "matches": 232559,
+      "witnessed": 220123,
+      "historical": 232559,
+      "self_matches": 0,
+      "terminals": 232559,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.179955436197917,
+      "dropped": 1136,
+      "peak": 1136,
+      "affected": 1,
+      "slot_bounds": [
+        24,
+        1136
+      ]
+    },
+    "m_66883": {
+      "learner_steps": 245760000,
+      "training_seconds": 1129.284570777003,
+      "learner_sps": 217624.50879046822,
+      "elapsed": 1131.3246371689893,
+      "matches": 152034,
+      "witnessed": 144167,
+      "historical": 75748,
+      "self_matches": 76286,
+      "terminals": 228320,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.063684171549479,
+      "dropped": 25420,
+      "peak": 9738,
+      "affected": 6,
+      "slot_bounds": [
+        532,
+        22510
+      ]
+    },
+    "f_48118": {
+      "learner_steps": 245760000,
+      "training_seconds": 1352.801453098,
+      "learner_sps": 181667.45714028782,
+      "elapsed": 1354.5253102409915,
+      "matches": 233389,
+      "witnessed": 220847,
+      "historical": 233389,
+      "self_matches": 0,
+      "terminals": 233389,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.17901962890625,
+      "dropped": 16267,
+      "peak": 11892,
+      "affected": 3,
+      "slot_bounds": [
+        340,
+        12055
+      ]
+    },
+    "m_48118": {
+      "learner_steps": 245760000,
+      "training_seconds": 1127.4756536950008,
+      "learner_sps": 217973.6646149184,
+      "elapsed": 1129.2096864170016,
+      "matches": 154570,
+      "witnessed": 146484,
+      "historical": 76503,
+      "self_matches": 78067,
+      "terminals": 232637,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.142423559570313,
+      "dropped": 101371,
+      "peak": 18368,
+      "affected": 16,
+      "slot_bounds": [
+        2119,
+        79885
+      ]
+    },
+    "m_48985": {
+      "learner_steps": 245760000,
+      "training_seconds": 1128.763122673001,
+      "learner_sps": 217725.0435131339,
+      "elapsed": 1130.7148449840024,
+      "matches": 153445,
+      "witnessed": 145288,
+      "historical": 76085,
+      "self_matches": 77360,
+      "terminals": 230805,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.089029467773438,
+      "dropped": 57284,
+      "peak": 17445,
+      "affected": 8,
+      "slot_bounds": [
+        1198,
+        39536
+      ]
+    },
+    "f_48985": {
+      "learner_steps": 245760000,
+      "training_seconds": 1370.8885446360073,
+      "learner_sps": 179270.59129759757,
+      "elapsed": 1372.625553321006,
+      "matches": 230761,
+      "witnessed": 218608,
+      "historical": 230761,
+      "self_matches": 0,
+      "terminals": 230761,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.144056013997396,
+      "dropped": 16461,
+      "peak": 11636,
+      "affected": 2,
+      "slot_bounds": [
+        344,
+        12505
+      ]
+    },
+    "f_51512": {
+      "learner_steps": 245760000,
+      "training_seconds": 1357.2901386410085,
+      "learner_sps": 181066.66585382257,
+      "elapsed": 1359.3973961750016,
+      "matches": 233379,
+      "witnessed": 221267,
+      "historical": 233379,
+      "self_matches": 0,
+      "terminals": 233379,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.177951106770834,
+      "dropped": 6625,
+      "peak": 3807,
+      "affected": 2,
+      "slot_bounds": [
+        139,
+        6625
+      ]
+    },
+    "m_51512": {
+      "learner_steps": 245760000,
+      "training_seconds": 1150.2348603110004,
+      "learner_sps": 213660.71267701924,
+      "elapsed": 1152.7334513609967,
+      "matches": 158518,
+      "witnessed": 149835,
+      "historical": 78028,
+      "self_matches": 80490,
+      "terminals": 239008,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.162343408203125,
+      "dropped": 31965,
+      "peak": 13065,
+      "affected": 10,
+      "slot_bounds": [
+        672,
+        26580
+      ]
+    },
+    "m_54837": {
+      "learner_steps": 245760000,
+      "training_seconds": 1133.122425251,
+      "learner_sps": 216887.42056760658,
+      "elapsed": 1134.9240448680066,
+      "matches": 155471,
+      "witnessed": 147153,
+      "historical": 76893,
+      "self_matches": 78578,
+      "terminals": 234049,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.175090275065104,
+      "dropped": 91132,
+      "peak": 24678,
+      "affected": 9,
+      "slot_bounds": [
+        1903,
+        55867
+      ]
+    },
+    "f_54837": {
+      "learner_steps": 245760000,
+      "training_seconds": 1377.1457397600025,
+      "learner_sps": 178456.05799341833,
+      "elapsed": 1379.9882602569996,
+      "matches": 234341,
+      "witnessed": 221865,
+      "historical": 234341,
+      "self_matches": 0,
+      "terminals": 234341,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.189146948242188,
+      "dropped": 0,
+      "peak": 0,
+      "affected": 0,
+      "slot_bounds": [
+        0,
+        0
+      ]
+    },
+    "m_50977": {
+      "learner_steps": 245760000,
+      "training_seconds": 1130.3424968119944,
+      "learner_sps": 217420.82660179443,
+      "elapsed": 1132.1295594839903,
+      "matches": 155462,
+      "witnessed": 146982,
+      "historical": 76924,
+      "self_matches": 78538,
+      "terminals": 234000,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.20543212076823,
+      "dropped": 81368,
+      "peak": 25713,
+      "affected": 12,
+      "slot_bounds": [
+        1701,
+        49832
+      ]
+    },
+    "f_50977": {
+      "learner_steps": 245760000,
+      "training_seconds": 1354.4928181430005,
+      "learner_sps": 181440.60766371217,
+      "elapsed": 1356.3498708769912,
+      "matches": 234552,
+      "witnessed": 221969,
+      "historical": 234552,
+      "self_matches": 0,
+      "terminals": 234552,
+      "observed_slots": 122880000,
+      "observed_minibatches": 10000,
+      "demand_per_slot": 14.201383040364583,
+      "dropped": 1743,
+      "peak": 1743,
+      "affected": 1,
+      "slot_bounds": [
+        37,
+        1743
+      ]
+    }
+  }
+}

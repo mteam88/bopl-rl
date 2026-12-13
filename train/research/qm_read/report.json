@@ -1,0 +1,113 @@
+{
+  "combined": 0.5315860215053764,
+  "combined_by_seed": {
+    "27579": 0.5887096774193549,
+    "30381": 0.5282258064516129,
+    "30518": 0.5201612903225806,
+    "38067": 0.5262096774193549,
+    "38683": 0.5221774193548387,
+    "38969": 0.5040322580645161
+  },
+  "cuts": {
+    "excluded_map": {
+      "False": {
+        "draws": 100,
+        "games": 1332,
+        "losses": 524,
+        "net_pp_all_starts": 6.182795698924731,
+        "score": 0.5690690690690691,
+        "wins": 708
+      },
+      "True": {
+        "draws": 7,
+        "games": 156,
+        "losses": 58,
+        "net_pp_all_starts": 1.1088709677419355,
+        "score": 0.6057692307692307,
+        "wins": 91
+      }
+    },
+    "overlap": {
+      "False": {
+        "draws": 105,
+        "games": 1396,
+        "losses": 547,
+        "net_pp_all_starts": 6.619623655913978,
+        "score": 0.5705587392550143,
+        "wins": 744
+      },
+      "True": {
+        "draws": 2,
+        "games": 92,
+        "losses": 35,
+        "net_pp_all_starts": 0.6720430107526881,
+        "score": 0.6086956521739131,
+        "wins": 55
+      }
+    },
+    "phase": {
+      "late": {
+        "draws": 86,
+        "games": 863,
+        "losses": 345,
+        "net_pp_all_starts": 2.9233870967741935,
+        "score": 0.5504055619930475,
+        "wins": 432
+      },
+      "middle": {
+        "draws": 6,
+        "games": 400,
+        "losses": 154,
+        "net_pp_all_starts": 2.889784946236559,
+        "score": 0.6075,
+        "wins": 240
+      },
+      "opening": {
+        "draws": 15,
+        "games": 225,
+        "losses": 83,
+        "net_pp_all_starts": 1.478494623655914,
+        "score": 0.5977777777777777,
+        "wins": 127
+      }
+    },
+    "warned": {
+      "False": {
+        "draws": 102,
+        "games": 1454,
+        "losses": 575,
+        "net_pp_all_starts": 6.787634408602151,
+        "score": 0.5694635488308115,
+        "wins": 777
+      },
+      "True": {
+        "draws": 5,
+        "games": 34,
+        "losses": 7,
+        "net_pp_all_starts": 0.5040322580645161,
+        "score": 0.7205882352941176,
+        "wins": 22
+      }
+    }
+  },
+  "leave_one_unit_out": {
+    "27579": 0.5544354838709677,
+    "30381": 0.5745967741935484,
+    "30518": 0.5770161290322581,
+    "38067": 0.5810483870967742,
+    "38683": 0.5741935483870968,
+    "38969": 0.5762096774193548
+  },
+  "overall": {
+    "draws": 107,
+    "games": 1488,
+    "losses": 582,
+    "net_pp_all_starts": 7.291666666666667,
+    "score": 0.5729166666666666,
+    "wins": 799
+  },
+  "receipt": "f96e4220365105cbd7899e0c24f66bd4df80ecf754ebc7ceea2f6a860631d44a",
+  "saturated_games": 1,
+  "unequal_histories": 4,
+  "warned_pairs": 22
+}

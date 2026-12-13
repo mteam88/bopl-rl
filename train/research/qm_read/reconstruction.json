@@ -1,0 +1,287 @@
+{
+  "disclosures": {
+    "both_false_non_timeout": 0,
+    "both_true_non_timeout": 47,
+    "cutoff_only": 0,
+    "distinct_traces": 1488,
+    "observed_channels": {
+      "B": {
+        "decisions_implied": 2001492,
+        "decisions_with_drops": 33792,
+        "entities": {
+          "max_capped_drop": 48,
+          "nonzero": 33792,
+          "saturated": 507
+        },
+        "games_with_drops": 34,
+        "slimes": {
+          "max_capped_drop": 0,
+          "nonzero": 0,
+          "saturated": 0
+        }
+      },
+      "G": {
+        "decisions_implied": 2001492,
+        "decisions_with_drops": 33786,
+        "entities": {
+          "max_capped_drop": 48,
+          "nonzero": 33786,
+          "saturated": 507
+        },
+        "games_with_drops": 34,
+        "slimes": {
+          "max_capped_drop": 0,
+          "nonzero": 0,
+          "saturated": 0
+        }
+      }
+    },
+    "sd_only": 0,
+    "timeout_with_winner_bit": 0,
+    "warned_without_channel_events": 0
+  },
+  "invocation": "fc3fe08246e0477bb338d733e79f394e",
+  "receipt_sha256": "f96e4220365105cbd7899e0c24f66bd4df80ecf754ebc7ceea2f6a860631d44a",
+  "release_pin": "38ea062870d146d9ea20b7aba3299323e8e6709e0d21d93ab2ccb401363b080c",
+  "schedule_sha256": {
+    "score": "f65f21f747f54e051bcbdd285128a13392b4743f2f0fd2896f1658f098c723d4",
+    "smoke": "e9aa86ab7a5231e764c0d410cd20dd5186dfdc8fedd6ab7a363e28f76e077001"
+  },
+  "smoke_sha256": "bc757897904041a52e3932833e54a2303d27c6f0085861d7bddb79fb16b2aa07",
+  "summary": {
+    "checks": {
+      "cutoff_draw_positive": true,
+      "five_positive": true,
+      "lower95_positive": true,
+      "sd_draw_positive": true
+    },
+    "limit": "Simulator-only G vs B exact ordered mirrors; no promotion or human-strength inference.",
+    "pair_counts": [
+      119,
+      25,
+      341,
+      38,
+      221
+    ],
+    "pooled": {
+      "cutoff_draw": 0.5436827956989247,
+      "cutoff_games": 863,
+      "draws": 107,
+      "games": 1488,
+      "losses": 582,
+      "max_first_overflow": 51,
+      "overflow_games": 34,
+      "overflow_lines": 68,
+      "overflow_loss": 0.5564516129032258,
+      "points": 0.5729166666666666,
+      "sd_draw": 0.5436827956989247,
+      "sd_games": 863,
+      "through_600": {
+        "draws": 15,
+        "losses": 83,
+        "starts": 1488,
+        "wins": 127
+      },
+      "timeouts": 60,
+      "wins": 799
+    },
+    "positive_signal": true,
+    "primary": {
+      "df": 5,
+      "lower95": 0.5237059844851152,
+      "points": 0.5729166666666666,
+      "positive_units": 6,
+      "unit_sd": 0.04689252042786458,
+      "upper95": 0.6221273488482181
+    },
+    "promotion": false,
+    "seats": [
+      {
+        "cutoff_draw": 0.5362903225806451,
+        "cutoff_games": 435,
+        "draws": 52,
+        "games": 744,
+        "losses": 297,
+        "max_first_overflow": 51,
+        "overflow_games": 17,
+        "overflow_lines": 34,
+        "overflow_loss": 0.5504032258064516,
+        "points": 0.5658602150537635,
+        "sd_draw": 0.5362903225806451,
+        "sd_games": 435,
+        "seat": 0,
+        "through_600": {
+          "draws": 8,
+          "losses": 42,
+          "starts": 744,
+          "wins": 58
+        },
+        "timeouts": 27,
+        "wins": 395
+      },
+      {
+        "cutoff_draw": 0.5510752688172043,
+        "cutoff_games": 428,
+        "draws": 55,
+        "games": 744,
+        "losses": 285,
+        "max_first_overflow": 50,
+        "overflow_games": 17,
+        "overflow_lines": 34,
+        "overflow_loss": 0.5625,
+        "points": 0.5799731182795699,
+        "sd_draw": 0.5510752688172043,
+        "sd_games": 428,
+        "seat": 1,
+        "through_600": {
+          "draws": 7,
+          "losses": 41,
+          "starts": 744,
+          "wins": 69
+        },
+        "timeouts": 33,
+        "wins": 404
+      }
+    ],
+    "units": [
+      {
+        "cutoff_draw": 0.5987903225806451,
+        "cutoff_games": 134,
+        "draws": 16,
+        "games": 248,
+        "losses": 75,
+        "max_first_overflow": 49,
+        "overflow_games": 5,
+        "overflow_lines": 10,
+        "overflow_loss": 0.6451612903225806,
+        "points": 0.6653225806451613,
+        "sd_draw": 0.5987903225806451,
+        "sd_games": 134,
+        "seed": 27579,
+        "through_600": {
+          "draws": 4,
+          "losses": 12,
+          "starts": 248,
+          "wins": 30
+        },
+        "timeouts": 9,
+        "wins": 157
+      },
+      {
+        "cutoff_draw": 0.530241935483871,
+        "cutoff_games": 144,
+        "draws": 16,
+        "games": 248,
+        "losses": 103,
+        "max_first_overflow": 51,
+        "overflow_games": 5,
+        "overflow_lines": 10,
+        "overflow_loss": 0.5362903225806451,
+        "points": 0.5524193548387096,
+        "sd_draw": 0.530241935483871,
+        "sd_games": 144,
+        "seed": 30518,
+        "through_600": {
+          "draws": 5,
+          "losses": 15,
+          "starts": 248,
+          "wins": 22
+        },
+        "timeouts": 6,
+        "wins": 129
+      },
+      {
+        "cutoff_draw": 0.5221774193548387,
+        "cutoff_games": 148,
+        "draws": 16,
+        "games": 248,
+        "losses": 102,
+        "max_first_overflow": 50,
+        "overflow_games": 9,
+        "overflow_lines": 18,
+        "overflow_loss": 0.532258064516129,
+        "points": 0.5564516129032258,
+        "sd_draw": 0.5221774193548387,
+        "sd_games": 148,
+        "seed": 38969,
+        "through_600": {
+          "draws": 2,
+          "losses": 17,
+          "starts": 248,
+          "wins": 18
+        },
+        "timeouts": 10,
+        "wins": 130
+      },
+      {
+        "cutoff_draw": 0.5383064516129032,
+        "cutoff_games": 135,
+        "draws": 14,
+        "games": 248,
+        "losses": 101,
+        "max_first_overflow": 51,
+        "overflow_games": 5,
+        "overflow_lines": 10,
+        "overflow_loss": 0.5524193548387096,
+        "points": 0.5645161290322581,
+        "sd_draw": 0.5383064516129032,
+        "sd_games": 135,
+        "seed": 30381,
+        "through_600": {
+          "draws": 2,
+          "losses": 16,
+          "starts": 248,
+          "wins": 23
+        },
+        "timeouts": 9,
+        "wins": 133
+      },
+      {
+        "cutoff_draw": 0.5342741935483871,
+        "cutoff_games": 160,
+        "draws": 22,
+        "games": 248,
+        "losses": 105,
+        "max_first_overflow": 51,
+        "overflow_games": 4,
+        "overflow_lines": 8,
+        "overflow_loss": 0.5201612903225806,
+        "points": 0.532258064516129,
+        "sd_draw": 0.5342741935483871,
+        "sd_games": 160,
+        "seed": 38067,
+        "through_600": {
+          "draws": 2,
+          "losses": 10,
+          "starts": 248,
+          "wins": 17
+        },
+        "timeouts": 12,
+        "wins": 121
+      },
+      {
+        "cutoff_draw": 0.5383064516129032,
+        "cutoff_games": 142,
+        "draws": 23,
+        "games": 248,
+        "losses": 96,
+        "max_first_overflow": 51,
+        "overflow_games": 6,
+        "overflow_lines": 12,
+        "overflow_loss": 0.5524193548387096,
+        "points": 0.5665322580645161,
+        "sd_draw": 0.5383064516129032,
+        "sd_games": 142,
+        "seed": 38683,
+        "through_600": {
+          "draws": 0,
+          "losses": 13,
+          "starts": 248,
+          "wins": 17
+        },
+        "timeouts": 14,
+        "wins": 129
+      }
+    ]
+  }
+}
