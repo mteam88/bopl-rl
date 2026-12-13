@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "3951eda88ae802e5d53172b349c5beae27eec311079d86a793ef807324aa0ceb",
+  "sessions": [
+    {
+      "archived": true,
+      "player_exit": 0,
+      "session": "synthetic-controls-20261213T014445Z-2ab3a114-A1"
+    },
+    {
+      "archived": true,
+      "player_exit": 0,
+      "session": "synthetic-controls-20261213T014445Z-2ab3a114-A2"
+    }
+  ],
+  "start_sha256": "1b80d27771e3ce3b3900523dd07ab6d0d38d5da2c2afe64522bb5dbb60d8ebf0"
+}

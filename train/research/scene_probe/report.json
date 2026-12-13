@@ -1,0 +1,879 @@
+{
+  "claim": "offline first-scene and record checks only; neither visit qualifies as live play",
+  "pairs": {
+    "control": {
+      "claim": "record plumbing only: reconcile.py read one genuine headless Unity archive of two scripted-keyboard legs and refused it for the frames check alone",
+      "instrumented_assembly_sha256": "43191fc0e04873846c6454c448dee70c6958c7252784b25a8554de9a915e4c71",
+      "instrumented_shim_sha256": "42153fbcd015fce9fe399207bd8891d2dcc5e45db32093bff53acd3c13c1cf6c",
+      "legs": [
+        {
+          "authored_spawns_verified": true,
+          "bot_seat": 1,
+          "bot_seed": 143101,
+          "bot_xy": [
+            -14.37871,
+            8.850175
+          ],
+          "button_masks": {
+            "0": 2208,
+            "1": 272,
+            "12": 8,
+            "14": 24,
+            "15": 2388,
+            "7": 20
+          },
+          "decisions": 1230,
+          "delay_ticks": 0,
+          "endpoint_match": true,
+          "first_encoder_ticks": [
+            0,
+            4,
+            8,
+            12,
+            16
+          ],
+          "first_multi_slot": [
+            [
+              220,
+              15
+            ],
+            [
+              224,
+              15
+            ],
+            [
+              228,
+              15
+            ],
+            [
+              232,
+              14
+            ],
+            [
+              236,
+              15
+            ]
+          ],
+          "first_tick": "FIRST_MAP tick=1 applied=False level=0 build=6 scene=Level1 path=Assets/Scenes/FFA/Level1.unity opt=unset bag=3 forced=False",
+          "frames": {
+            "Frames": 4920,
+            "MultiDecisionFrames": 0,
+            "MultiTickFrames": 0,
+            "ZeroTickFrames": 0,
+            "batch": true,
+            "capture": true,
+            "focused": [
+              true,
+              true
+            ],
+            "production_verified": false,
+            "refused_only_by": "batch, capture or focus",
+            "sha256": "d8334528dc34980eab33955886eb071499c843c9dd74ed6664cba4ccb0ab4466"
+          },
+          "fresh_hold_choices": {
+            "0": 1230
+          },
+          "kit_request": "16,28,14",
+          "latch_sha256": "e5864736432d2060e45be867693bc43d7657b69cddf7d472d8522ef6b227c169",
+          "launch_manifest_sha256": "9ce1492c43fadd8a765c82502340498e6dc979677efa52ddba55ad35e0b5eb2e",
+          "leg": "A1",
+          "level": 0,
+          "multi_slot_packets": 2440,
+          "packets": 4920,
+          "player_log_sha256": "aa67437a8e26fa90865043d52fc4946ec365655ba3a10f55ff0c2f4a7ede0c46",
+          "production": {
+            "fixed_policy_verified": true,
+            "kit_verified": true,
+            "seat_verified": true
+          },
+          "replay_sha256": "aee73649b285dde91a17bebda507da39e30ed2a88efdc4f50d0f3450fb9da9bd",
+          "results_sha256": "649a94b382c2f8bf38258fd09eafa4af7d59140daae1129e6b400850777a2934",
+          "scene": "Assets/Scenes/FFA/Level1.unity",
+          "session": "synthetic-controls-20261213T014445Z-64663327-A1",
+          "shadow_compared": 4921,
+          "slots_per_packet": {
+            "0": 2480,
+            "2": 28,
+            "3": 2412
+          },
+          "spawn": 0,
+          "synthetic_device": "keyboard",
+          "trace_sha256": "edaf4aaa6c5b18181d44ab75456478e27455422a63656d386325780f38f3f211"
+        },
+        {
+          "authored_spawns_verified": true,
+          "bot_seat": 2,
+          "bot_seed": 143102,
+          "bot_xy": [
+            12.72236,
+            8.658801
+          ],
+          "button_masks": {
+            "0": 200,
+            "1": 20,
+            "14": 4,
+            "15": 137
+          },
+          "decisions": 91,
+          "delay_ticks": 0,
+          "endpoint_match": true,
+          "first_encoder_ticks": [
+            0,
+            4,
+            8,
+            12,
+            16
+          ],
+          "first_multi_slot": [
+            [
+              220,
+              14
+            ],
+            [
+              224,
+              15
+            ],
+            [
+              228,
+              15
+            ],
+            [
+              232,
+              15
+            ],
+            [
+              236,
+              15
+            ]
+          ],
+          "first_tick": "FIRST_MAP tick=1 applied=False level=0 build=6 scene=Level1 path=Assets/Scenes/FFA/Level1.unity opt=unset bag=3 forced=False",
+          "frames": {
+            "Frames": 361,
+            "MultiDecisionFrames": 0,
+            "MultiTickFrames": 0,
+            "ZeroTickFrames": 0,
+            "batch": true,
+            "capture": true,
+            "focused": [
+              true,
+              true
+            ],
+            "production_verified": false,
+            "refused_only_by": "batch, capture or focus",
+            "sha256": "d83f5f862ca3661164e9081b84d41f3085406ec69eba53f2820718b6dfd35c52"
+          },
+          "fresh_hold_choices": {
+            "0": 91
+          },
+          "kit_request": "16,28,14",
+          "latch_sha256": "cadfe2efbc7e3234f2b199c9c1663e414cd4b2fab21bc59776c3d1c1a6f6c772",
+          "launch_manifest_sha256": "590b7f967a13f3119676dd65d58b5fa371722c482ed3775d38049d406273b2ba",
+          "leg": "A2",
+          "level": 0,
+          "multi_slot_packets": 141,
+          "packets": 361,
+          "player_log_sha256": "cd53e22ee00db4f7d99a650d01d9fe4bfa2daf89c21165da0219f01883604250",
+          "production": {
+            "fixed_policy_verified": true,
+            "kit_verified": true,
+            "seat_verified": true
+          },
+          "replay_sha256": "03b2cce52ef04ba603c317d951e8fd59ab1e1a37e4bca4eabb653a1e3124abcf",
+          "results_sha256": "4e28831e26e901e9213e294198b4a6414d5e039f0bf4a6565ce599e019117d90",
+          "scene": "Assets/Scenes/FFA/Level1.unity",
+          "session": "synthetic-controls-20261213T014445Z-64663327-A2",
+          "shadow_compared": 362,
+          "slots_per_packet": {
+            "0": 220,
+            "3": 141
+          },
+          "spawn": 1,
+          "synthetic_device": "keyboard",
+          "trace_sha256": "9f63e4ff153ab011066529fe3b84cb0faa8469c69d6bbc42c2dedfd74063e980"
+        }
+      ],
+      "legs_started_utc": "20261213T014524Z",
+      "not_claimed": [
+        "strength, outcomes or any comparison of players: winner flags are compared for replay integrity only, not scored or reported",
+        "a human, physical device, control binding or independent player: the only opponent is a scripted keyboard",
+        "latency, display presentation or real-time cadence: frame intervals are a capture clock and are not reported",
+        "the frames-verified branch of reconcile.py on genuine data: it has still only seen synthetic live-flagged frames",
+        "restarts, aborts, several rounds, other maps or kits, Mac, or an installed build",
+        "that the plan predates the legs beyond its SHA-256 being pinned where this tool cannot write"
+      ],
+      "plan_controls": {
+        "gamepad human": [
+          "round 0: human device"
+        ],
+        "other assembly": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other bot kit": [
+          "launch kit",
+          "round 0: bot kit"
+        ],
+        "other game": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other human kit": [
+          "round 0: human kit"
+        ],
+        "other library": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other map": [
+          "round 0: map"
+        ],
+        "other model": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other seed": [
+          "no terminal rows attributed by seed"
+        ],
+        "other shadow_library": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other sidecar": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other stocks": [
+          "round 0: rules"
+        ],
+        "seats swapped": [
+          "launch seat",
+          "round 0: bot seat"
+        ],
+        "two rounds": [
+          "1 terminal rows for 2 planned rounds"
+        ]
+      },
+      "plan_sha256": "a7e43e5c2e074a6be602bc4c30ccf87eb6db982065f4b0bcc04c3beea0688faa",
+      "player_sha256": "0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8",
+      "provenance": {
+        "bytes_changed": 2,
+        "changed": {
+          "config.learner_delay_ticks": [
+            9,
+            0
+          ],
+          "config.observation_delay_ticks": [
+            9,
+            0
+          ]
+        },
+        "derived_sidecar_sha256": "da8dcae0eba1c007577154a45439baa9eed674941e7ff6795c4823f935574132",
+        "original_sidecar": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json",
+        "original_sidecar_sha256": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+        "shim_reading": {
+          "action_flags": [],
+          "delay": 0,
+          "kit": [
+            2,
+            4,
+            14
+          ],
+          "limit": 10800,
+          "repeat": 4,
+          "warmup": 240
+        },
+        "untouched_training_record": {
+          "learner_delay": 9,
+          "observation_delay": 9
+        },
+        "weights": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin",
+        "weights_sha256": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e"
+      },
+      "reconcile": {
+        "exit": 1,
+        "failed_checks_per_leg": [
+          "round 0: frames"
+        ],
+        "reconciled": false,
+        "report": {
+          "attempts": [
+            {
+              "attribution": "machine",
+              "base_seed": 143101,
+              "evidence": {
+                "archived_replays": 1,
+                "frames": [
+                  "start",
+                  "frames"
+                ],
+                "frames_archived": true,
+                "journal_rows": 1,
+                "launch_manifest": true,
+                "log_first_row": true,
+                "log_level": 0,
+                "log_start": true,
+                "log_terminal_row": true,
+                "player_log": true,
+                "raw_frames": true,
+                "raw_results_unmerged": false
+              },
+              "leg": "A1",
+              "round": 0,
+              "session": "synthetic-controls-20261213T014445Z-64663327-A1",
+              "state": "terminal_row"
+            },
+            {
+              "attribution": "machine",
+              "base_seed": 143102,
+              "evidence": {
+                "archived_replays": 1,
+                "frames": [
+                  "start",
+                  "frames"
+                ],
+                "frames_archived": true,
+                "journal_rows": 1,
+                "launch_manifest": true,
+                "log_first_row": true,
+                "log_level": 0,
+                "log_start": true,
+                "log_terminal_row": true,
+                "player_log": true,
+                "raw_frames": true,
+                "raw_results_unmerged": false
+              },
+              "leg": "A2",
+              "round": 0,
+              "session": "synthetic-controls-20261213T014445Z-64663327-A2",
+              "state": "terminal_row"
+            }
+          ],
+          "legs": [
+            {
+              "attempts": 1,
+              "bot_seat": 1,
+              "leg": "A1",
+              "machine_consistent": false,
+              "pair": "A",
+              "problems": [
+                "round 0: frames"
+              ],
+              "session": "synthetic-controls-20261213T014445Z-64663327-A1"
+            },
+            {
+              "attempts": 1,
+              "bot_seat": 2,
+              "leg": "A2",
+              "machine_consistent": false,
+              "pair": "A",
+              "problems": [
+                "round 0: frames"
+              ],
+              "session": "synthetic-controls-20261213T014445Z-64663327-A2"
+            }
+          ],
+          "manual": [],
+          "not_checked": [
+            "who played, consent, skill, independence, and which hand or device was physically used",
+            "physical spawn side and control binding (seat checks cover IDs, roster order, team rank and shim index only)",
+            "that the hashed files were the ones loaded; journal, manifest and plan authenticity (no signatures)",
+            "that the plan was frozen before play: pin plan_sha256 somewhere this tool cannot write",
+            "environment not in the launch manifest (BOPL_LEVEL_SET, BOPL_AGENT_SEARCH): map comes from the row, search-off from a null search column plus a Player.log without BOPL_AGENT_SEARCH",
+            "display presentation and input-to-screen latency (frames are player-loop cadence only)",
+            "replay contents, world RNG and spawn equality between legs (replay files are hashed, not simulated)",
+            "order and timing of legs, breaks, first-seat randomisation",
+            "outcomes and strength: not read, not reported"
+          ],
+          "pairs": [
+            {
+              "balanced": false,
+              "pair": "A",
+              "problems": [
+                "a leg is not machine-consistent"
+              ]
+            }
+          ],
+          "plan_sha256": "a7e43e5c2e074a6be602bc4c30ccf87eb6db982065f4b0bcc04c3beea0688faa",
+          "problems": [],
+          "reconciled": false,
+          "scope": "development reconciliation of records only: not admission, not confirmation, not strength",
+          "summary": {
+            "attempts": 2,
+            "extra_attempts": 0,
+            "legs": 2,
+            "legs_machine_consistent": 0,
+            "manually_accounted_attempts": 0,
+            "pairs_balanced": 0,
+            "unaccounted_attempts": 0
+          },
+          "tool": "visit_audit/1",
+          "visit": "synthetic-controls-20261213T014445Z-64663327"
+        }
+      },
+      "reviewed_sources": {
+        "Tools/play_vs_agent_frames.py": "98045780c99377a60fafeb515b90b57b6ee84231fef98e3c11734d3f5466bda1",
+        "Tools/play_vs_agent_results.py": "a908365e149241e0c974dc27e492f8cfe2050a8a9dcdcc0fbde89e1906233b18",
+        "bridge/RlAgent.cs": "5dddc3258fb32037c66212a5b0064e006b90c1963eab54447487b22b3645a440",
+        "bridge/RlFrameLedger.cs": "91905cf01b35d44a700ffb0642e460b6986b460806d1f49c17afbc7462ab4f17",
+        "bridge/RlFrameStream.cs": "6d4ae0ddd04345876a706e4551de44015389ebad38f090bc4302868627a18357",
+        "game/Assets/Scenes/FFA/Level1.unity": "db5a5f5abe85a8a71297861be224ed735e2c3f16395ad1f5e49547e2e44bbde4",
+        "game/Assets/Scenes/FFA/Level4.unity": "2193733703afd093be783c115aa033ee8565992b03521cd95d550b445e628fa5",
+        "game/Assets/Scripts/Assembly-CSharp/CharacterSelectHandler.cs": "6b56b36fed3c514ff43e31a74fb292d89acf4cc00582ea1c4decdae52e098282",
+        "game/Assets/Scripts/Assembly-CSharp/Updater.cs": "8f941eb7f18d42dbca4962205bf9d67696145795cc5cc441be0b579f70835ac6",
+        "game/ProjectSettings/EditorBuildSettings.asset": "74aa933312448e9d4d2266796d6c38da02dd661d8b558b6f035b25b5debdc9b8",
+        "native/data/map-set.json": "2c9c687b256378a3bf0d794dfea1958ce3cd071a6bc84d727834795f169f3b93",
+        "train/research/first_map/FirstMap.cs": "a2a4d567e2013143997553d6e2399513fadd93bbdba74797a209e8945f4b62b7",
+        "train/research/first_map/overlay.py": "7c17d11d5d40aac107010e48521ff0a01ca00d68a65af0f90a330508c355a7c3",
+        "train/research/legacy_runtime/smoke.py": "d2eb03f05593a1939af0c696b027dc8569aaab9c6471824ac4a499de87269295",
+        "train/research/scene_probe/probe_scene.py": "23641225d872a51445a902b9375a103aac6502482ec4f94a2edb87d15ee37831",
+        "train/research/seat_runtime/SeatProbe.cs": "b58666b202d9febc001b407f17c07c68cdf16cd2d48774518ea9a2e875054846",
+        "train/research/seat_runtime/probe.py": "ee8fb4e6c9acf2278998ee0c7d1afb43a35bdd032f6002312e3c58a411213d78",
+        "train/research/visit_audit/reconcile.py": "77d39fea1aaee91fd118d16e4a5109f7cdb6588e43da2c1c369b85a877514da0",
+        "train/research/visit_probe/probe.py": "fd0e9a71d7a83a5b6d1c1389012905491733f5ba9c224d7438db5ee6cd24fa13"
+      },
+      "run": "/tmp/scene-probe-u_97fz7w/control",
+      "sim_sha256": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+      "synthetic": true,
+      "unsupported": "reconciled=true needs focused, non-batch, non-capture frames, so a rendered live launch. This probe is batch mode on a 60 Hz capture clock; that path was not attempted and no verifier was relaxed",
+      "visit": "synthetic-controls-20261213T014445Z-64663327",
+      "world_seed": 25117179
+    },
+    "treatment": {
+      "claim": "record plumbing only: reconcile.py read one genuine headless Unity archive of two scripted-keyboard legs and refused it for the frames check alone",
+      "instrumented_assembly_sha256": "43191fc0e04873846c6454c448dee70c6958c7252784b25a8554de9a915e4c71",
+      "instrumented_shim_sha256": "42153fbcd015fce9fe399207bd8891d2dcc5e45db32093bff53acd3c13c1cf6c",
+      "legs": [
+        {
+          "authored_spawns_verified": true,
+          "bot_seat": 1,
+          "bot_seed": 143201,
+          "bot_xy": [
+            -14.18198,
+            20.4104
+          ],
+          "button_masks": {
+            "0": 224,
+            "1": 28,
+            "14": 4,
+            "15": 139
+          },
+          "decisions": 99,
+          "delay_ticks": 0,
+          "endpoint_match": true,
+          "first_encoder_ticks": [
+            0,
+            4,
+            8,
+            12,
+            16
+          ],
+          "first_multi_slot": [
+            [
+              128,
+              15
+            ],
+            [
+              132,
+              15
+            ],
+            [
+              136,
+              15
+            ],
+            [
+              140,
+              15
+            ],
+            [
+              144,
+              15
+            ]
+          ],
+          "first_tick": "FIRST_MAP tick=1 applied=True level=3 build=9 scene=Level4 path=Assets/Scenes/FFA/Level4.unity opt=1 bag=3 forced=False",
+          "frames": {
+            "Frames": 395,
+            "MultiDecisionFrames": 0,
+            "MultiTickFrames": 0,
+            "ZeroTickFrames": 0,
+            "batch": true,
+            "capture": true,
+            "focused": [
+              true,
+              true
+            ],
+            "production_verified": false,
+            "refused_only_by": "batch, capture or focus",
+            "sha256": "61d017dc57999d2de34834edaa46be7fbbdff4c2f0f276b40e88f0b618fabf96"
+          },
+          "fresh_hold_choices": {
+            "0": 99
+          },
+          "kit_request": "16,28,14",
+          "latch_sha256": "86a3370e0c29e17d03fe283e3c89086b65bbd035b7f1331434a0ef4ddd7a8ca1",
+          "launch_manifest_sha256": "2c8375a1259a436f0b55efaea689e9268d52a3cf5d07834e322b8254dc0d15b6",
+          "leg": "A1",
+          "level": 3,
+          "multi_slot_packets": 143,
+          "packets": 395,
+          "player_log_sha256": "b0a1f027ca071fff0f260ad5bd7d195a210fb21b2d997bfe83685b295d39335c",
+          "production": {
+            "fixed_policy_verified": true,
+            "kit_verified": true,
+            "seat_verified": true
+          },
+          "replay_sha256": "b59a8a24c84edb9afb5b6ec225d0eb24d635346d69d47255b80ef9a10c19a695",
+          "results_sha256": "71d4f4134bbea1857c40271b89c311398d8aab064bbbb8932bfd90b79a18f37c",
+          "scene": "Assets/Scenes/FFA/Level4.unity",
+          "session": "synthetic-controls-20261213T014445Z-2ab3a114-A1",
+          "shadow_compared": 396,
+          "slots_per_packet": {
+            "0": 252,
+            "3": 143
+          },
+          "spawn": 0,
+          "synthetic_device": "keyboard",
+          "trace_sha256": "249fde1381896fbfe60e39e8380e6b9147a6e0b49a0ccf1e3df0d88ed7a76d25"
+        },
+        {
+          "authored_spawns_verified": true,
+          "bot_seat": 2,
+          "bot_seed": 143202,
+          "bot_xy": [
+            13.45772,
+            19.68103
+          ],
+          "button_masks": {
+            "0": 204,
+            "1": 44,
+            "14": 4,
+            "15": 148
+          },
+          "decisions": 100,
+          "delay_ticks": 0,
+          "endpoint_match": true,
+          "first_encoder_ticks": [
+            0,
+            4,
+            8,
+            12,
+            16
+          ],
+          "first_multi_slot": [
+            [
+              192,
+              14
+            ],
+            [
+              252,
+              15
+            ],
+            [
+              256,
+              15
+            ],
+            [
+              260,
+              15
+            ],
+            [
+              264,
+              15
+            ]
+          ],
+          "first_tick": "FIRST_MAP tick=1 applied=True level=3 build=9 scene=Level4 path=Assets/Scenes/FFA/Level4.unity opt=1 bag=3 forced=False",
+          "frames": {
+            "Frames": 400,
+            "MultiDecisionFrames": 0,
+            "MultiTickFrames": 0,
+            "ZeroTickFrames": 0,
+            "batch": true,
+            "capture": true,
+            "focused": [
+              true,
+              true
+            ],
+            "production_verified": false,
+            "refused_only_by": "batch, capture or focus",
+            "sha256": "3144ee1cfe1e6e9e42d91100c46bd30661b741903dab83bdef0d5d8beb34b27e"
+          },
+          "fresh_hold_choices": {
+            "0": 100
+          },
+          "kit_request": "16,28,14",
+          "latch_sha256": "370bbe3b2720cff61adeba6c7ca6703c36aaca04c01de171ad505c97d01ce3dc",
+          "launch_manifest_sha256": "aaa807e26216ec9d0e14c7e38204d87e5db4f885fb2a1f6ae3bdc8dc9bf8a18c",
+          "leg": "A2",
+          "level": 3,
+          "multi_slot_packets": 152,
+          "packets": 400,
+          "player_log_sha256": "5df7692d880c6c4ee1766b45e6f58b2f6bbf924dd0910ea3bbb785ffa2a3c864",
+          "production": {
+            "fixed_policy_verified": true,
+            "kit_verified": true,
+            "seat_verified": true
+          },
+          "replay_sha256": "6fe0a74c43f10897bdf2da71e75f12b60b077452ef1ba93c89208baaf36e6a37",
+          "results_sha256": "6fcf06a0168146f01f9c8834f31099d1fa841ed138cb351d74808ef4cdf36852",
+          "scene": "Assets/Scenes/FFA/Level4.unity",
+          "session": "synthetic-controls-20261213T014445Z-2ab3a114-A2",
+          "shadow_compared": 401,
+          "slots_per_packet": {
+            "0": 248,
+            "3": 152
+          },
+          "spawn": 1,
+          "synthetic_device": "keyboard",
+          "trace_sha256": "acdd418a835d12da111373099cd5b49e19120f4a2129d353e2208c7c13534dba"
+        }
+      ],
+      "legs_started_utc": "20261213T014601Z",
+      "not_claimed": [
+        "strength, outcomes or any comparison of players: winner flags are compared for replay integrity only, not scored or reported",
+        "a human, physical device, control binding or independent player: the only opponent is a scripted keyboard",
+        "latency, display presentation or real-time cadence: frame intervals are a capture clock and are not reported",
+        "the frames-verified branch of reconcile.py on genuine data: it has still only seen synthetic live-flagged frames",
+        "restarts, aborts, several rounds, other maps or kits, Mac, or an installed build",
+        "that the plan predates the legs beyond its SHA-256 being pinned where this tool cannot write"
+      ],
+      "plan_controls": {
+        "gamepad human": [
+          "round 0: human device"
+        ],
+        "other assembly": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other bot kit": [
+          "launch kit",
+          "round 0: bot kit"
+        ],
+        "other game": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other human kit": [
+          "round 0: human kit"
+        ],
+        "other library": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other map": [
+          "round 0: map"
+        ],
+        "other model": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other seed": [
+          "no terminal rows attributed by seed"
+        ],
+        "other shadow_library": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other sidecar": [
+          "launch files differ",
+          "round 0: policy, sidecar or build hash"
+        ],
+        "other stocks": [
+          "round 0: rules"
+        ],
+        "seats swapped": [
+          "launch seat",
+          "round 0: bot seat"
+        ],
+        "two rounds": [
+          "1 terminal rows for 2 planned rounds"
+        ]
+      },
+      "plan_sha256": "3951eda88ae802e5d53172b349c5beae27eec311079d86a793ef807324aa0ceb",
+      "player_sha256": "0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8",
+      "provenance": {
+        "bytes_changed": 2,
+        "changed": {
+          "config.learner_delay_ticks": [
+            9,
+            0
+          ],
+          "config.observation_delay_ticks": [
+            9,
+            0
+          ]
+        },
+        "derived_sidecar_sha256": "da8dcae0eba1c007577154a45439baa9eed674941e7ff6795c4823f935574132",
+        "original_sidecar": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json",
+        "original_sidecar_sha256": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+        "shim_reading": {
+          "action_flags": [],
+          "delay": 0,
+          "kit": [
+            2,
+            4,
+            14
+          ],
+          "limit": 10800,
+          "repeat": 4,
+          "warmup": 240
+        },
+        "untouched_training_record": {
+          "learner_delay": 9,
+          "observation_delay": 9
+        },
+        "weights": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin",
+        "weights_sha256": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e"
+      },
+      "reconcile": {
+        "exit": 1,
+        "failed_checks_per_leg": [
+          "round 0: frames"
+        ],
+        "reconciled": false,
+        "report": {
+          "attempts": [
+            {
+              "attribution": "machine",
+              "base_seed": 143201,
+              "evidence": {
+                "archived_replays": 1,
+                "frames": [
+                  "start",
+                  "frames"
+                ],
+                "frames_archived": true,
+                "journal_rows": 1,
+                "launch_manifest": true,
+                "log_first_row": true,
+                "log_level": 3,
+                "log_start": true,
+                "log_terminal_row": true,
+                "player_log": true,
+                "raw_frames": true,
+                "raw_results_unmerged": false
+              },
+              "leg": "A1",
+              "round": 0,
+              "session": "synthetic-controls-20261213T014445Z-2ab3a114-A1",
+              "state": "terminal_row"
+            },
+            {
+              "attribution": "machine",
+              "base_seed": 143202,
+              "evidence": {
+                "archived_replays": 1,
+                "frames": [
+                  "start",
+                  "frames"
+                ],
+                "frames_archived": true,
+                "journal_rows": 1,
+                "launch_manifest": true,
+                "log_first_row": true,
+                "log_level": 3,
+                "log_start": true,
+                "log_terminal_row": true,
+                "player_log": true,
+                "raw_frames": true,
+                "raw_results_unmerged": false
+              },
+              "leg": "A2",
+              "round": 0,
+              "session": "synthetic-controls-20261213T014445Z-2ab3a114-A2",
+              "state": "terminal_row"
+            }
+          ],
+          "legs": [
+            {
+              "attempts": 1,
+              "bot_seat": 1,
+              "leg": "A1",
+              "machine_consistent": false,
+              "pair": "A",
+              "problems": [
+                "round 0: frames"
+              ],
+              "session": "synthetic-controls-20261213T014445Z-2ab3a114-A1"
+            },
+            {
+              "attempts": 1,
+              "bot_seat": 2,
+              "leg": "A2",
+              "machine_consistent": false,
+              "pair": "A",
+              "problems": [
+                "round 0: frames"
+              ],
+              "session": "synthetic-controls-20261213T014445Z-2ab3a114-A2"
+            }
+          ],
+          "manual": [],
+          "not_checked": [
+            "who played, consent, skill, independence, and which hand or device was physically used",
+            "physical spawn side and control binding (seat checks cover IDs, roster order, team rank and shim index only)",
+            "that the hashed files were the ones loaded; journal, manifest and plan authenticity (no signatures)",
+            "that the plan was frozen before play: pin plan_sha256 somewhere this tool cannot write",
+            "environment not in the launch manifest (BOPL_LEVEL_SET, BOPL_AGENT_SEARCH): map comes from the row, search-off from a null search column plus a Player.log without BOPL_AGENT_SEARCH",
+            "display presentation and input-to-screen latency (frames are player-loop cadence only)",
+            "replay contents, world RNG and spawn equality between legs (replay files are hashed, not simulated)",
+            "order and timing of legs, breaks, first-seat randomisation",
+            "outcomes and strength: not read, not reported"
+          ],
+          "pairs": [
+            {
+              "balanced": false,
+              "pair": "A",
+              "problems": [
+                "a leg is not machine-consistent"
+              ]
+            }
+          ],
+          "plan_sha256": "3951eda88ae802e5d53172b349c5beae27eec311079d86a793ef807324aa0ceb",
+          "problems": [],
+          "reconciled": false,
+          "scope": "development reconciliation of records only: not admission, not confirmation, not strength",
+          "summary": {
+            "attempts": 2,
+            "extra_attempts": 0,
+            "legs": 2,
+            "legs_machine_consistent": 0,
+            "manually_accounted_attempts": 0,
+            "pairs_balanced": 0,
+            "unaccounted_attempts": 0
+          },
+          "tool": "visit_audit/1",
+          "visit": "synthetic-controls-20261213T014445Z-2ab3a114"
+        }
+      },
+      "reviewed_sources": {
+        "Tools/play_vs_agent_frames.py": "98045780c99377a60fafeb515b90b57b6ee84231fef98e3c11734d3f5466bda1",
+        "Tools/play_vs_agent_results.py": "a908365e149241e0c974dc27e492f8cfe2050a8a9dcdcc0fbde89e1906233b18",
+        "bridge/RlAgent.cs": "5dddc3258fb32037c66212a5b0064e006b90c1963eab54447487b22b3645a440",
+        "bridge/RlFrameLedger.cs": "91905cf01b35d44a700ffb0642e460b6986b460806d1f49c17afbc7462ab4f17",
+        "bridge/RlFrameStream.cs": "6d4ae0ddd04345876a706e4551de44015389ebad38f090bc4302868627a18357",
+        "game/Assets/Scenes/FFA/Level1.unity": "db5a5f5abe85a8a71297861be224ed735e2c3f16395ad1f5e49547e2e44bbde4",
+        "game/Assets/Scenes/FFA/Level4.unity": "2193733703afd093be783c115aa033ee8565992b03521cd95d550b445e628fa5",
+        "game/Assets/Scripts/Assembly-CSharp/CharacterSelectHandler.cs": "6b56b36fed3c514ff43e31a74fb292d89acf4cc00582ea1c4decdae52e098282",
+        "game/Assets/Scripts/Assembly-CSharp/Updater.cs": "8f941eb7f18d42dbca4962205bf9d67696145795cc5cc441be0b579f70835ac6",
+        "game/ProjectSettings/EditorBuildSettings.asset": "74aa933312448e9d4d2266796d6c38da02dd661d8b558b6f035b25b5debdc9b8",
+        "native/data/map-set.json": "2c9c687b256378a3bf0d794dfea1958ce3cd071a6bc84d727834795f169f3b93",
+        "train/research/first_map/FirstMap.cs": "a2a4d567e2013143997553d6e2399513fadd93bbdba74797a209e8945f4b62b7",
+        "train/research/first_map/overlay.py": "7c17d11d5d40aac107010e48521ff0a01ca00d68a65af0f90a330508c355a7c3",
+        "train/research/legacy_runtime/smoke.py": "d2eb03f05593a1939af0c696b027dc8569aaab9c6471824ac4a499de87269295",
+        "train/research/scene_probe/probe_scene.py": "23641225d872a51445a902b9375a103aac6502482ec4f94a2edb87d15ee37831",
+        "train/research/seat_runtime/SeatProbe.cs": "b58666b202d9febc001b407f17c07c68cdf16cd2d48774518ea9a2e875054846",
+        "train/research/seat_runtime/probe.py": "ee8fb4e6c9acf2278998ee0c7d1afb43a35bdd032f6002312e3c58a411213d78",
+        "train/research/visit_audit/reconcile.py": "77d39fea1aaee91fd118d16e4a5109f7cdb6588e43da2c1c369b85a877514da0",
+        "train/research/visit_probe/probe.py": "fd0e9a71d7a83a5b6d1c1389012905491733f5ba9c224d7438db5ee6cd24fa13"
+      },
+      "run": "/tmp/scene-probe-u_97fz7w/treatment",
+      "sim_sha256": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+      "synthetic": true,
+      "unsupported": "reconciled=true needs focused, non-batch, non-capture frames, so a rendered live launch. This probe is batch mode on a 60 Hz capture clock; that path was not attempted and no verifier was relaxed",
+      "visit": "synthetic-controls-20261213T014445Z-2ab3a114",
+      "world_seed": 25117179
+    }
+  },
+  "plan_sha256": "076f69e52a6960df44ceb7096f625ab5a1d40efd4ae77b1ab02d62d75038164e",
+  "run": "/tmp/scene-probe-u_97fz7w",
+  "synthetic": true
+}

@@ -1,6 +1,6 @@
-# Offline first-scene integration · prospective only
+# Offline first-scene integration · frozen protocol
 
-**Synthetic tests only. No Unity build or launch, no measured result.** This is a separate headless Linux experiment, not a change to `visit_probe`, `first_map`, the game or the live benchmark. A pass would establish that the opt-in changed the active first scene in this private build and the scripted record chain agreed. It cannot establish live cadence, human skill, physical binding or score.
+**[Closed scripted result](RESULTS.md).** The contract below predates the run. This is a separate headless Linux experiment, not a change to `visit_probe`, `first_map`, the game or the live benchmark. A pass would establish that the opt-in changed the active first scene in this private build and the scripted record chain agreed. It cannot establish live cadence, human skill, physical binding or score.
 
 ## Fixed contract
 
