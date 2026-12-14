@@ -9,6 +9,7 @@ import numpy as np
 
 A = Path(__file__).resolve().parents[3]/'native/artifacts/rl'
 PINS = {'ks02':'d9729c54aee3f7c9d8bb8946adb536f641775a6bdf7fd5954a3d752a20194719',
+        'ks04':'4b0da1f4e5e1bc5babaf5e578fb270a43507938a022d26719b6fe014b94ecbc9',
         'ks03':'0f5f4b03622b43392df60587a741d00db89d046f01f51cf321a3a327d3745187'}
 
 
