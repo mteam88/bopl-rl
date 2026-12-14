@@ -1,0 +1,67 @@
+{
+  "seal": "a5f78fc7b985a62c7a5a46978a13880d85e8016f18410db2aab02cf69805cbab",
+  "source": "1db55cd87c17933811a53b2d69effba7a07b7a3e3b8db70077a44f096352cbee",
+  "groups": {
+    "dc": {
+      "other_first": 705,
+      "no_opening": 325,
+      "eligible": 194,
+      "illegal": 10,
+      "ended_or_censored": 180,
+      "timer_low": 49,
+      "requested": 18,
+      "ambiguous": 7
+    },
+    "r2": {
+      "other_first": 713,
+      "no_opening": 395,
+      "ended_or_censored": 127,
+      "illegal": 31,
+      "eligible": 179,
+      "ambiguous": 4,
+      "requested": 22,
+      "timer_low": 17
+    },
+    "all": {
+      "other_first": 1418,
+      "no_opening": 720,
+      "eligible": 373,
+      "illegal": 41,
+      "ended_or_censored": 307,
+      "timer_low": 66,
+      "requested": 40,
+      "ambiguous": 11
+    }
+  },
+  "eligible_by_rival_order": [
+    [
+      6,
+      12,
+      22,
+      45,
+      56,
+      53
+    ],
+    [
+      7,
+      15,
+      8,
+      40,
+      57,
+      52
+    ]
+  ],
+  "starts_per_order_stratum": 1488,
+  "drill_earlier": 303,
+  "bow_earlier": 70,
+  "drill_earlier_minus_bow_earlier_pp": [
+    15.658602150537636,
+    2.7270973509112397
+  ],
+  "eligible_sha256": "a7354cdbff6112e46957ee418a8bc3f9791cbb5e09fca537a32d52fc1811faf2",
+  "eligible_codes": {
+    "0": 340,
+    "1": 32,
+    "11": 1
+  }
+}
