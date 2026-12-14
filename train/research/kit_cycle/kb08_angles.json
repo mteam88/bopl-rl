@@ -1,0 +1,31 @@
+{
+  "pin": "7e89cf8966f963e4802f7c00b9e4f5ea6d3e81ef8af4775544f839f53c6adcf0",
+  "seal": "c61c13a3df7198e67bd0a3465aa557d43053576036fd8540a66b7adb738c6095",
+  "source": "1ded89a803a64065bedf523edceb8ce476cf8c71f52af5cbbf3a162b580c1c71",
+  "results": {
+    "ordinary": {
+      "pairs": 992,
+      "angle_only": {
+        "rival": 243,
+        "pilot_other": 531,
+        "both_other": 50
+      },
+      "angle_only_total": 824,
+      "pilot_ability_changed": 10,
+      "coincides_with_cast": 1,
+      "median_first_difference": 1.0
+    },
+    "mixed": {
+      "pairs": 992,
+      "angle_only": {
+        "rival": 257,
+        "pilot_other": 509,
+        "both_other": 59
+      },
+      "angle_only_total": 825,
+      "pilot_ability_changed": 10,
+      "coincides_with_cast": 0,
+      "median_first_difference": 1.0
+    }
+  }
+}

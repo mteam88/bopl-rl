@@ -1,0 +1,719 @@
+{
+  "contrasts": {
+    "mixed": {
+      "contested": [
+        12.701612903225806,
+        4.132676496021598
+      ],
+      "dash": [
+        48.38709677419355,
+        5.010615365243855
+      ],
+      "dash_contested": [
+        -9.274193548387096,
+        5.232711325777649
+      ],
+      "dash_won": [
+        53.42741935483871,
+        4.722485572465982
+      ],
+      "early_pp": [
+        0.6048387096774194,
+        2.311043367066959
+      ],
+      "meteor": [
+        -31.149193548387096,
+        6.425231217791666
+      ],
+      "multi_pressed": [
+        15.524193548387096,
+        3.463130018295033
+      ],
+      "rock": [
+        -11.088709677419354,
+        3.114154063288052
+      ]
+    },
+    "ordinary": {
+      "contested": [
+        19.254032258064516,
+        3.3945876439433276
+      ],
+      "dash": [
+        35.78629032258065,
+        4.42116138518293
+      ],
+      "dash_contested": [
+        -5.443548387096774,
+        4.796107972950299
+      ],
+      "dash_won": [
+        45.766129032258064,
+        4.188515698985627
+      ],
+      "early_pp": [
+        -2.368951612903226,
+        2.5774143294870044
+      ],
+      "meteor": [
+        -12.399193548387096,
+        4.614217709048391
+      ],
+      "multi_pressed": [
+        21.875,
+        3.0685178875091816
+      ],
+      "rock": [
+        -12.399193548387096,
+        3.3016896515401672
+      ]
+    }
+  },
+  "games": 5952,
+  "groups": {
+    "all": {
+      "mixed": {
+        "contested": 2087,
+        "dash": 1026,
+        "dash_contested": 1869,
+        "dash_won": 875,
+        "draws": 7,
+        "earliest": 2087,
+        "early_pp": [
+          14.045698924731184,
+          2.1518707485081494
+        ],
+        "losses": 316,
+        "meteor": 855,
+        "multi_pressed": 2364,
+        "multiple": 0,
+        "none": 496,
+        "ongoing": 1501,
+        "rock": 599,
+        "starts": 2976,
+        "unknown": 0,
+        "wins": 1152
+      },
+      "ordinary": {
+        "contested": 1810,
+        "dash": 945,
+        "dash_contested": 1565,
+        "dash_won": 819,
+        "draws": 5,
+        "earliest": 1810,
+        "early_pp": [
+          11.911962365591398,
+          2.108603779183172
+        ],
+        "losses": 371,
+        "meteor": 536,
+        "multi_pressed": 2016,
+        "multiple": 1,
+        "none": 814,
+        "ongoing": 1520,
+        "rock": 680,
+        "starts": 2976,
+        "unknown": 0,
+        "wins": 1080
+      }
+    },
+    "dash0": {
+      "mixed": {
+        "contested": 748,
+        "dash": 575,
+        "dash_contested": 530,
+        "dash_won": 530,
+        "draws": 2,
+        "earliest": 748,
+        "early_pp": [
+          14.768145161290322,
+          2.4870461017810275
+        ],
+        "losses": 102,
+        "meteor": 131,
+        "multi_pressed": 864,
+        "multiple": 0,
+        "none": 126,
+        "ongoing": 493,
+        "rock": 160,
+        "starts": 992,
+        "unknown": 0,
+        "wins": 395
+      },
+      "ordinary": {
+        "contested": 699,
+        "dash": 464,
+        "dash_contested": 454,
+        "dash_won": 454,
+        "draws": 1,
+        "earliest": 699,
+        "early_pp": [
+          11.995967741935484,
+          2.428042334625407
+        ],
+        "losses": 127,
+        "meteor": 138,
+        "multi_pressed": 787,
+        "multiple": 0,
+        "none": 204,
+        "ongoing": 499,
+        "rock": 186,
+        "starts": 992,
+        "unknown": 0,
+        "wins": 365
+      }
+    },
+    "dash1": {
+      "mixed": {
+        "contested": 717,
+        "dash": 356,
+        "dash_contested": 717,
+        "dash_won": 345,
+        "draws": 1,
+        "earliest": 717,
+        "early_pp": [
+          13.205645161290322,
+          2.4426386091681556
+        ],
+        "losses": 103,
+        "meteor": 284,
+        "multi_pressed": 790,
+        "multiple": 0,
+        "none": 183,
+        "ongoing": 523,
+        "rock": 169,
+        "starts": 992,
+        "unknown": 0,
+        "wins": 365
+      },
+      "ordinary": {
+        "contested": 603,
+        "dash": 372,
+        "dash_contested": 603,
+        "dash_won": 365,
+        "draws": 2,
+        "earliest": 603,
+        "early_pp": [
+          9.375,
+          2.5034700871095286
+        ],
+        "losses": 132,
+        "meteor": 137,
+        "multi_pressed": 659,
+        "multiple": 0,
+        "none": 298,
+        "ongoing": 540,
+        "rock": 185,
+        "starts": 992,
+        "unknown": 0,
+        "wins": 318
+      }
+    },
+    "dash2": {
+      "mixed": {
+        "contested": 622,
+        "dash": 95,
+        "dash_contested": 622,
+        "dash_won": 0,
+        "draws": 4,
+        "earliest": 622,
+        "early_pp": [
+          14.163306451612904,
+          2.7313016158716232
+        ],
+        "losses": 111,
+        "meteor": 440,
+        "multi_pressed": 710,
+        "multiple": 0,
+        "none": 187,
+        "ongoing": 485,
+        "rock": 270,
+        "starts": 992,
+        "unknown": 0,
+        "wins": 392
+      },
+      "ordinary": {
+        "contested": 508,
+        "dash": 109,
+        "dash_contested": 508,
+        "dash_won": 0,
+        "draws": 2,
+        "earliest": 508,
+        "early_pp": [
+          14.36491935483871,
+          2.7272315093387096
+        ],
+        "losses": 112,
+        "meteor": 261,
+        "multi_pressed": 570,
+        "multiple": 1,
+        "none": 312,
+        "ongoing": 481,
+        "rock": 309,
+        "starts": 992,
+        "unknown": 0,
+        "wins": 397
+      }
+    },
+    "dc": {
+      "mixed": {
+        "contested": 1060,
+        "dash": 542,
+        "dash_contested": 960,
+        "dash_won": 470,
+        "draws": 6,
+        "earliest": 1060,
+        "early_pp": [
+          8.938172043010754,
+          2.7083081727851575
+        ],
+        "losses": 184,
+        "meteor": 449,
+        "multi_pressed": 1157,
+        "multiple": 0,
+        "none": 278,
+        "ongoing": 848,
+        "rock": 219,
+        "starts": 1488,
+        "unknown": 0,
+        "wins": 450
+      },
+      "ordinary": {
+        "contested": 838,
+        "dash": 465,
+        "dash_contested": 734,
+        "dash_won": 404,
+        "draws": 3,
+        "earliest": 838,
+        "early_pp": [
+          7.022849462365591,
+          2.544602424950985
+        ],
+        "losses": 206,
+        "meteor": 274,
+        "multi_pressed": 903,
+        "multiple": 1,
+        "none": 509,
+        "ongoing": 864,
+        "rock": 239,
+        "starts": 1488,
+        "unknown": 0,
+        "wins": 415
+      }
+    },
+    "order0": {
+      "mixed": {
+        "contested": 299,
+        "dash": 53,
+        "dash_contested": 299,
+        "dash_won": 0,
+        "draws": 0,
+        "earliest": 299,
+        "early_pp": [
+          13.608870967741936,
+          3.16184245604545
+        ],
+        "losses": 58,
+        "meteor": 203,
+        "multi_pressed": 350,
+        "multiple": 0,
+        "none": 93,
+        "ongoing": 245,
+        "rock": 147,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 193
+      },
+      "ordinary": {
+        "contested": 291,
+        "dash": 38,
+        "dash_contested": 291,
+        "dash_won": 0,
+        "draws": 2,
+        "earliest": 291,
+        "early_pp": [
+          14.71774193548387,
+          3.5270589468322493
+        ],
+        "losses": 58,
+        "meteor": 149,
+        "multi_pressed": 326,
+        "multiple": 0,
+        "none": 132,
+        "ongoing": 232,
+        "rock": 177,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 204
+      }
+    },
+    "order1": {
+      "mixed": {
+        "contested": 339,
+        "dash": 237,
+        "dash_contested": 339,
+        "dash_won": 229,
+        "draws": 1,
+        "earliest": 339,
+        "early_pp": [
+          16.22983870967742,
+          3.3664217592254544
+        ],
+        "losses": 53,
+        "meteor": 16,
+        "multi_pressed": 381,
+        "multiple": 0,
+        "none": 99,
+        "ongoing": 228,
+        "rock": 144,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 214
+      },
+      "ordinary": {
+        "contested": 296,
+        "dash": 175,
+        "dash_contested": 296,
+        "dash_won": 174,
+        "draws": 0,
+        "earliest": 296,
+        "early_pp": [
+          12.298387096774194,
+          3.1112990985803752
+        ],
+        "losses": 65,
+        "meteor": 19,
+        "multi_pressed": 329,
+        "multiple": 0,
+        "none": 148,
+        "ongoing": 244,
+        "rock": 154,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 187
+      }
+    },
+    "order2": {
+      "mixed": {
+        "contested": 323,
+        "dash": 42,
+        "dash_contested": 323,
+        "dash_won": 0,
+        "draws": 4,
+        "earliest": 323,
+        "early_pp": [
+          14.71774193548387,
+          3.402105809418443
+        ],
+        "losses": 53,
+        "meteor": 237,
+        "multi_pressed": 360,
+        "multiple": 0,
+        "none": 94,
+        "ongoing": 240,
+        "rock": 123,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 199
+      },
+      "ordinary": {
+        "contested": 217,
+        "dash": 71,
+        "dash_contested": 217,
+        "dash_won": 0,
+        "draws": 0,
+        "earliest": 217,
+        "early_pp": [
+          14.012096774193548,
+          2.990150001166282
+        ],
+        "losses": 54,
+        "meteor": 112,
+        "multi_pressed": 244,
+        "multiple": 1,
+        "none": 180,
+        "ongoing": 249,
+        "rock": 132,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 193
+      }
+    },
+    "order3": {
+      "mixed": {
+        "contested": 378,
+        "dash": 119,
+        "dash_contested": 378,
+        "dash_won": 116,
+        "draws": 0,
+        "earliest": 378,
+        "early_pp": [
+          10.181451612903226,
+          2.7109046102643437
+        ],
+        "losses": 50,
+        "meteor": 268,
+        "multi_pressed": 409,
+        "multiple": 0,
+        "none": 84,
+        "ongoing": 295,
+        "rock": 25,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 151
+      },
+      "ordinary": {
+        "contested": 307,
+        "dash": 197,
+        "dash_contested": 307,
+        "dash_won": 191,
+        "draws": 2,
+        "earliest": 307,
+        "early_pp": [
+          6.451612903225806,
+          3.040932692917044
+        ],
+        "losses": 67,
+        "meteor": 118,
+        "multi_pressed": 330,
+        "multiple": 0,
+        "none": 150,
+        "ongoing": 296,
+        "rock": 31,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 131
+      }
+    },
+    "order4": {
+      "mixed": {
+        "contested": 357,
+        "dash": 286,
+        "dash_contested": 265,
+        "dash_won": 265,
+        "draws": 1,
+        "earliest": 357,
+        "early_pp": [
+          16.028225806451612,
+          3.217958322031626
+        ],
+        "losses": 42,
+        "meteor": 1,
+        "multi_pressed": 419,
+        "multiple": 0,
+        "none": 76,
+        "ongoing": 252,
+        "rock": 133,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 201
+      },
+      "ordinary": {
+        "contested": 309,
+        "dash": 200,
+        "dash_contested": 197,
+        "dash_won": 197,
+        "draws": 0,
+        "earliest": 309,
+        "early_pp": [
+          14.818548387096774,
+          2.9205596444507567
+        ],
+        "losses": 52,
+        "meteor": 0,
+        "multi_pressed": 356,
+        "multiple": 0,
+        "none": 140,
+        "ongoing": 245,
+        "rock": 156,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 199
+      }
+    },
+    "order5": {
+      "mixed": {
+        "contested": 391,
+        "dash": 289,
+        "dash_contested": 265,
+        "dash_won": 265,
+        "draws": 1,
+        "earliest": 391,
+        "early_pp": [
+          13.508064516129032,
+          2.640746048832413
+        ],
+        "losses": 60,
+        "meteor": 130,
+        "multi_pressed": 445,
+        "multiple": 0,
+        "none": 50,
+        "ongoing": 241,
+        "rock": 27,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 194
+      },
+      "ordinary": {
+        "contested": 390,
+        "dash": 264,
+        "dash_contested": 257,
+        "dash_won": 257,
+        "draws": 1,
+        "earliest": 390,
+        "early_pp": [
+          9.173387096774194,
+          3.20015591424495
+        ],
+        "losses": 75,
+        "meteor": 138,
+        "multi_pressed": 431,
+        "multiple": 0,
+        "none": 64,
+        "ongoing": 254,
+        "rock": 30,
+        "starts": 496,
+        "unknown": 0,
+        "wins": 166
+      }
+    },
+    "r2": {
+      "mixed": {
+        "contested": 1027,
+        "dash": 484,
+        "dash_contested": 909,
+        "dash_won": 405,
+        "draws": 1,
+        "earliest": 1027,
+        "early_pp": [
+          19.153225806451612,
+          2.764598754960011
+        ],
+        "losses": 132,
+        "meteor": 406,
+        "multi_pressed": 1207,
+        "multiple": 0,
+        "none": 218,
+        "ongoing": 653,
+        "rock": 380,
+        "starts": 1488,
+        "unknown": 0,
+        "wins": 702
+      },
+      "ordinary": {
+        "contested": 972,
+        "dash": 480,
+        "dash_contested": 831,
+        "dash_won": 415,
+        "draws": 2,
+        "earliest": 972,
+        "early_pp": [
+          16.8010752688172,
+          2.740795934366761
+        ],
+        "losses": 165,
+        "meteor": 262,
+        "multi_pressed": 1113,
+        "multiple": 0,
+        "none": 305,
+        "ongoing": 656,
+        "rock": 441,
+        "starts": 1488,
+        "unknown": 0,
+        "wins": 665
+      }
+    },
+    "seat0": {
+      "mixed": {
+        "contested": 1073,
+        "dash": 506,
+        "dash_contested": 953,
+        "dash_won": 441,
+        "draws": 5,
+        "earliest": 1073,
+        "early_pp": [
+          13.844086021505378,
+          2.6853722853466135
+        ],
+        "losses": 167,
+        "meteor": 428,
+        "multi_pressed": 1206,
+        "multiple": 0,
+        "none": 225,
+        "ongoing": 737,
+        "rock": 329,
+        "starts": 1488,
+        "unknown": 0,
+        "wins": 579
+      },
+      "ordinary": {
+        "contested": 926,
+        "dash": 462,
+        "dash_contested": 788,
+        "dash_won": 394,
+        "draws": 4,
+        "earliest": 926,
+        "early_pp": [
+          12.365591397849462,
+          2.545579272981191
+        ],
+        "losses": 188,
+        "meteor": 281,
+        "multi_pressed": 1029,
+        "multiple": 1,
+        "none": 381,
+        "ongoing": 740,
+        "rock": 363,
+        "starts": 1488,
+        "unknown": 0,
+        "wins": 556
+      }
+    },
+    "seat1": {
+      "mixed": {
+        "contested": 1014,
+        "dash": 520,
+        "dash_contested": 916,
+        "dash_won": 434,
+        "draws": 2,
+        "earliest": 1014,
+        "early_pp": [
+          14.247311827956988,
+          2.4761982573456156
+        ],
+        "losses": 149,
+        "meteor": 427,
+        "multi_pressed": 1158,
+        "multiple": 0,
+        "none": 271,
+        "ongoing": 764,
+        "rock": 270,
+        "starts": 1488,
+        "unknown": 0,
+        "wins": 573
+      },
+      "ordinary": {
+        "contested": 884,
+        "dash": 483,
+        "dash_contested": 777,
+        "dash_won": 425,
+        "draws": 1,
+        "earliest": 884,
+        "early_pp": [
+          11.458333333333332,
+          2.524343570518069
+        ],
+        "losses": 183,
+        "meteor": 255,
+        "multi_pressed": 987,
+        "multiple": 0,
+        "none": 433,
+        "ongoing": 780,
+        "rock": 317,
+        "starts": 1488,
+        "unknown": 0,
+        "wins": 524
+      }
+    }
+  }
+}

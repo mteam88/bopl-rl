@@ -1,0 +1,125 @@
+{
+  "pin": "7e89cf8966f963e4802f7c00b9e4f5ea6d3e81ef8af4775544f839f53c6adcf0",
+  "seal": "c61c13a3df7198e67bd0a3465aa557d43053576036fd8540a66b7adb738c6095",
+  "source": "493880268ead809bbf6e447055286eed220d7458ee2bb1a81c1f19d8ff263126",
+  "results": {
+    "ordinary": {
+      "pairs": 992,
+      "dash_requests_first_last": [
+        0,
+        9
+      ],
+      "dash_request_delta_pp": [
+        -0.907258064516129,
+        0.9788663517009646
+      ],
+      "overall": {
+        "early_pp": [
+          -2.368951612903226,
+          2.5774143294870044
+        ],
+        "dash": [
+          35.78629032258065,
+          4.42116138518293
+        ]
+      },
+      "partitions": {
+        "both_other": {
+          "pairs": 74,
+          "same_code_different_abilities": 0,
+          "early_pp": [
+            -0.6048387096774194,
+            0.747816073346023
+          ],
+          "dash": [
+            2.318548387096774,
+            1.135014393872433
+          ]
+        },
+        "pilot_other": {
+          "pairs": 637,
+          "same_code_different_abilities": 0,
+          "early_pp": [
+            -1.965725806451613,
+            2.1058759648517293
+          ],
+          "dash": [
+            23.08467741935484,
+            3.50462629305391
+          ]
+        },
+        "rival": {
+          "pairs": 281,
+          "same_code_different_abilities": 0,
+          "early_pp": [
+            0.20161290322580644,
+            1.1476669939623456
+          ],
+          "dash": [
+            10.383064516129032,
+            2.149895091936031
+          ]
+        }
+      }
+    },
+    "mixed": {
+      "pairs": 992,
+      "dash_requests_first_last": [
+        2,
+        12
+      ],
+      "dash_request_delta_pp": [
+        -1.0080645161290323,
+        0.9132812130151066
+      ],
+      "overall": {
+        "early_pp": [
+          0.6048387096774194,
+          2.311043367066959
+        ],
+        "dash": [
+          48.38709677419355,
+          5.010615365243855
+        ]
+      },
+      "partitions": {
+        "both_other": {
+          "pairs": 80,
+          "same_code_different_abilities": 0,
+          "early_pp": [
+            -0.5040322580645161,
+            0.8008939264889786
+          ],
+          "dash": [
+            3.4274193548387095,
+            1.2652588462664325
+          ]
+        },
+        "pilot_other": {
+          "pairs": 615,
+          "same_code_different_abilities": 0,
+          "early_pp": [
+            0.05040322580645161,
+            1.8208846899770417
+          ],
+          "dash": [
+            29.93951612903226,
+            3.975754833666675
+          ]
+        },
+        "rival": {
+          "pairs": 297,
+          "same_code_different_abilities": 0,
+          "early_pp": [
+            1.0584677419354838,
+            1.40082113811552
+          ],
+          "dash": [
+            15.02016129032258,
+            2.6464487679214823
+          ]
+        }
+      }
+    }
+  }
+}

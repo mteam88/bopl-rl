@@ -1,0 +1,333 @@
+{
+  "pin": "6497aed4551611e663022e9fb226f6d8e91ad8809242eb5122fcf51d1657745d",
+  "seal": "e92614a68520dd844d9e244a37284f52967d144049ec311c3391a0b1295b11aa",
+  "source": "90ea238494acf75194e95d9d80a41412aad2eaba8f708821cc677bc364a0c900",
+  "groups": {
+    "earlier_drill": {
+      "edits": 477,
+      "hits": 26,
+      "closing": 270,
+      "quartiles": {
+        "distance": [
+          6.003133773803711,
+          8.78159236907959,
+          14.407022476196289
+        ],
+        "closing": [
+          -6.456393003463745,
+          2.936510555446148,
+          17.96860247850418
+        ],
+        "abs_tangent": [
+          2.699076198041439,
+          11.075050383806229,
+          19.589290022850037
+        ]
+      }
+    },
+    "other_history": {
+      "edits": 1477,
+      "hits": 19,
+      "closing": 990,
+      "quartiles": {
+        "distance": [
+          7.782464981079102,
+          12.64858341217041,
+          19.201723098754883
+        ],
+        "closing": [
+          -2.5228429585695267,
+          6.65716752409935,
+          18.904094398021698
+        ],
+        "abs_tangent": [
+          2.9670439660549164,
+          8.10517817735672,
+          16.742345690727234
+        ]
+      }
+    }
+  },
+  "history_order": [
+    "earlier_drill",
+    "other_history"
+  ],
+  "edges": [
+    4.936645936965943,
+    6.785943508148193,
+    7.933022594451904,
+    9.440081787109376,
+    11.361220836639404,
+    13.831949615478516,
+    16.5390323638916,
+    20.233668518066406,
+    27.66466293334961
+  ],
+  "cells": [
+    {
+      "decile": 1,
+      "approaching": false,
+      "starts": [
+        27,
+        51
+      ],
+      "hits": [
+        3,
+        2
+      ]
+    },
+    {
+      "decile": 1,
+      "approaching": true,
+      "starts": [
+        57,
+        61
+      ],
+      "hits": [
+        12,
+        12
+      ]
+    },
+    {
+      "decile": 2,
+      "approaching": false,
+      "starts": [
+        25,
+        59
+      ],
+      "hits": [
+        0,
+        1
+      ]
+    },
+    {
+      "decile": 2,
+      "approaching": true,
+      "starts": [
+        34,
+        77
+      ],
+      "hits": [
+        6,
+        3
+      ]
+    },
+    {
+      "decile": 3,
+      "approaching": false,
+      "starts": [
+        22,
+        70
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 3,
+      "approaching": true,
+      "starts": [
+        36,
+        67
+      ],
+      "hits": [
+        3,
+        0
+      ]
+    },
+    {
+      "decile": 4,
+      "approaching": false,
+      "starts": [
+        25,
+        46
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 4,
+      "approaching": true,
+      "starts": [
+        31,
+        94
+      ],
+      "hits": [
+        1,
+        1
+      ]
+    },
+    {
+      "decile": 5,
+      "approaching": false,
+      "starts": [
+        15,
+        42
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 5,
+      "approaching": true,
+      "starts": [
+        33,
+        105
+      ],
+      "hits": [
+        1,
+        0
+      ]
+    },
+    {
+      "decile": 6,
+      "approaching": false,
+      "starts": [
+        18,
+        50
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 6,
+      "approaching": true,
+      "starts": [
+        28,
+        99
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 7,
+      "approaching": false,
+      "starts": [
+        11,
+        42
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 7,
+      "approaching": true,
+      "starts": [
+        20,
+        123
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 8,
+      "approaching": false,
+      "starts": [
+        23,
+        37
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 8,
+      "approaching": true,
+      "starts": [
+        15,
+        120
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 9,
+      "approaching": false,
+      "starts": [
+        23,
+        37
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 9,
+      "approaching": true,
+      "starts": [
+        11,
+        124
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 10,
+      "approaching": false,
+      "starts": [
+        18,
+        53
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "decile": 10,
+      "approaching": true,
+      "starts": [
+        5,
+        120
+      ],
+      "hits": [
+        0,
+        0
+      ]
+    }
+  ],
+  "per_100": {
+    "raw": [
+      5.450733752620545,
+      1.2863913337846988
+    ],
+    "standardized": [
+      3.576991648086482,
+      1.7067620089962807
+    ],
+    "raw_gap": 4.164342418835846,
+    "standardized_gap": 1.8702296390902011,
+    "common_cells": 20,
+    "common_starts": [
+      477,
+      1477
+    ],
+    "common_hits": [
+      26,
+      19
+    ]
+  },
+  "leave_one_map_out_range": [
+    1.5507771060344866,
+    2.083727601090895
+  ]
+}

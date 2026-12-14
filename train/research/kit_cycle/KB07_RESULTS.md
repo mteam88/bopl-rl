@@ -44,3 +44,11 @@ python -B "$d/kb07_follow.py" "$P" "$C"
 ```
 
 Report SHA-256 `b84ef802e422c47b9937fa409d65d469f4333b8a4d061525adec389bef19fd14`. Secondary SHA-256 `df29a5d16b53a772d6584983a65981dec5ee855171845f1b9e11d1ebe5a642f7`.
+
+## Exploratory release geometry
+
+[Plan](KB07_GEOMETRY.md) · [All 20 cells](kb07_geometry.json). Both synthetic tests and an independent source review passed. Replaying the original 12 batches reproduced the opening packets, bearings, active flags and outcomes through 600. Use `kb07_geometry.py P C` in the same CPU environment.
+
+Releases after earlier Drill were closer to the opponent. Median separation was 8.78 simulator units versus 12.65 in the other histories. The nearest fifth of releases accounted for 39 of 45 local lethal hits in 391 of 1,954 windows. The farther half had zero in 977. The short observation window itself favors close shots.
+
+Earlier Drill had 26 hits in 477 windows versus 19 in 1,477. Standardizing to the same mix of distance deciles and closing speed signs reduced the gap from 4.16 to 1.87 hits per 100 windows. All 20 cells had both histories. Leaving out one map at a time gave gaps from 1.55 to 2.08, a sensitivity check only. With 45 events and selected trajectories, the remainder does not establish a benefit from using Drill. Check approach and distance on fresh releases before testing changes to timing.
