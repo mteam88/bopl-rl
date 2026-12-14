@@ -1,0 +1,24 @@
+{
+  "seal": "16350a2161d8090c517707b11249408c1457e509e5c9c2e2a2e72b2aeb599e5d",
+  "replayed": 1984,
+  "triggered": 47,
+  "maps": 39,
+  "raw": {
+    "points": 29.0,
+    "losses_by_tick": {
+      "20": 8,
+      "84": 9,
+      "180": 9
+    },
+    "games_past_180": 10
+  },
+  "release": {
+    "points": 28.0,
+    "losses_by_tick": {
+      "20": 5,
+      "84": 6,
+      "180": 6
+    },
+    "games_past_180": 29
+  }
+}

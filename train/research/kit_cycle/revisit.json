@@ -1,0 +1,163 @@
+{
+  "platform_without_beam_when_both_ready": {
+    "parent": {
+      "n": 262,
+      "mean": 2.0411425094682272e-05,
+      "median": 1.6804823769646147e-27,
+      "below_1pct": 262,
+      "max": 0.000991436150483103
+    },
+    "teacher": {
+      "n": 262,
+      "mean": 8.029883497779019e-05,
+      "median": 9.488695428551697e-28,
+      "below_1pct": 261,
+      "max": 0.010014556324023906
+    },
+    "student": {
+      "n": 262,
+      "mean": 5.791272583923548e-05,
+      "median": 2.571639817177236e-28,
+      "below_1pct": 262,
+      "max": 0.007525411993936124
+    }
+  },
+  "sha": {
+    "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-000000000.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "native/artifacts/rl/ks02/film/train/checkpoints/policy-029491200.bin": "d660c74543be13699d82ad21db06375dc5059f70a4fa00c26a7c7fda377d7b6d",
+    "native/artifacts/rl/kc03/round12.bin": "192837f59a47a76ceca54a09d534e56d943fec42669dfd5729c34d0594b0f62c",
+    "native/artifacts/rl/human/20261211-204153/games.jsonl": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+    "native/target-q32/release/libbopl_sim.so": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+    "native/artifacts/rl/menu00/x01.so": "fac43bf7487d92d36bd8d15397ed3198b1d5d1b30c9c7a14432e7c837040ce23",
+    "native/artifacts/rl/libbopl_agent.so": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+    "train/research/actor_drift/probe.py": "be9064555a81640cb131796d1cb85fafeba77486efbe38cfd1d1c35a1a1411c3",
+    "train/research/consolidate/film.py": "eab986c82439dc702fa32ac7d4a8369fb778b54023fec5b91177fa1ff378f647",
+    "native/artifacts/rl/human/20261211-204153/film/branch1.rep": "8f9919806f41db78d1740cb9d1650bda3183279976ac52be0079212c591ca97a",
+    "native/artifacts/rl/human/20261211-204153/film/branch4.rep": "e076d3b4d2845f017bfd601d5d58a082fbe41ca3ee9aad554a9db7b2f31f6d4c"
+  },
+  "shots": {
+    "1": {
+      "tick": 2172,
+      "edit": 2173,
+      "kit": [
+        16,
+        28,
+        14
+      ],
+      "buttons": 15,
+      "ready": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "policies": {
+        "parent": {
+          "slot2": 0.0011193169644754621,
+          "slot3_without_2": 1.701321791609483e-11,
+          "original": 0.0011192721170083472,
+          "edited_chord": 1.701235410246067e-11
+        },
+        "teacher": {
+          "slot2": 2.5075147018355137e-06,
+          "slot3_without_2": 1.2955653822783619e-12,
+          "original": 2.5073151090468466e-06,
+          "edited_chord": 1.295463035049937e-12
+        },
+        "student": {
+          "slot2": 7.873673187888515e-06,
+          "slot3_without_2": 1.714218120338079e-12,
+          "original": 7.873118155912001e-06,
+          "edited_chord": 1.7140479335439164e-12
+        }
+      }
+    },
+    "4": {
+      "tick": 936,
+      "edit": 937,
+      "kit": [
+        4,
+        37,
+        26
+      ],
+      "buttons": 13,
+      "ready": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "policies": {
+        "parent": {
+          "slot2": 0.9906572966637656,
+          "slot3_without_2": 3.6365702124837e-11,
+          "original": 0.9906568674071722,
+          "edited_chord": null
+        },
+        "teacher": {
+          "slot2": 0.999999738597043,
+          "slot3_without_2": 4.837260639508418e-13,
+          "original": 0.9999997140307839,
+          "edited_chord": null
+        },
+        "student": {
+          "slot2": 0.9999995693710558,
+          "slot3_without_2": 8.369096201370495e-13,
+          "original": 0.9999995234358574,
+          "edited_chord": null
+        }
+      }
+    }
+  },
+  "forced_kl": {
+    "(4, 37, 26) opening": {
+      "n": 1357,
+      "parent_student_kl": [
+        4.751022673008778,
+        0.04105773260516187
+      ]
+    },
+    "(4, 37, 26) later": {
+      "n": 1298,
+      "parent_student_kl": [
+        3.572445598043318,
+        0.0330273295220058
+      ]
+    },
+    "(16, 28, 14) opening": {
+      "n": 388,
+      "parent_student_kl": [
+        1.4296705045711458,
+        0.032530561249180634
+      ]
+    },
+    "(16, 28, 14) later": {
+      "n": 955,
+      "parent_student_kl": [
+        1.1855519673063122,
+        0.034249115219001626
+      ]
+    }
+  },
+  "errors": {
+    "actor_row": 7.5897802844338e-05,
+    "shim_parent_buttons_hold": 0.000213623046875,
+    "aim_openers": 0.00015975036462290149
+  }
+}

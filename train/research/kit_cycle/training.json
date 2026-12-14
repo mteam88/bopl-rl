@@ -1,0 +1,186 @@
+{
+  "kl": {
+    "mean": {
+      "brawl": {
+        "kl": [
+          0.010794568806886673,
+          -9.129829306211273e-23,
+          0.09862498193979263
+        ],
+        "n": 10688
+      },
+      "film": {
+        "kl": [
+          0.015335960313677788,
+          -5.309000590847612e-20,
+          0.07264159619808197
+        ],
+        "n": 8076
+      },
+      "parent": {
+        "kl": [
+          0.010840027593076229,
+          -7.942978050597837e-19,
+          0.061318814754486084
+        ],
+        "n": 11729
+      }
+    },
+    "prior": {
+      "brawl": {
+        "kl": [
+          0.027956616133451462,
+          1.6571102475885695e-23,
+          0.44961124658584595
+        ],
+        "n": 10688
+      },
+      "film": {
+        "kl": [
+          0.03602587804198265,
+          2.2309101510233504e-20,
+          0.10421356558799744
+        ],
+        "n": 8076
+      },
+      "parent": {
+        "kl": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 11729
+      }
+    },
+    "student": {
+      "brawl": {
+        "kl": [
+          0.00464014895260334,
+          -1.4303166500876185e-22,
+          0.019427141174674034
+        ],
+        "n": 10688
+      },
+      "film": {
+        "kl": [
+          0.004761501681059599,
+          -4.409661394546404e-20,
+          0.017753012478351593
+        ],
+        "n": 8076
+      },
+      "parent": {
+        "kl": [
+          0.007565340492874384,
+          -3.9170861318931303e-19,
+          0.03492587432265282
+        ],
+        "n": 11729
+      }
+    }
+  },
+  "mean": [
+    "bc028fec46268d7f49a61d760929e7cf2e38273b5eda7d0353d50546fd571ee7",
+    "33a0a77f1f9c3882a785f3ad155a934d75ae400c2283fea15b6518c381ca9be9"
+  ],
+  "pin": "84976ef71efa7fd47e6029540234cc4b7c80f6f0e83915dfa188c955f9b617db",
+  "probe": "078478bb4eaaf0c95b68f9ffe6f80adabbab6a269dd4bcb72a342adcd59a7afd",
+  "rounds": [
+    {
+      "raw": "751fdbda39f7ab0d5a30537cb3d5cba0214431852bef6bc493d08ae7272caeda",
+      "steps": 31304,
+      "weights": [
+        "044e0f82f224adc33af80e619660aeb091962d20a3cd92be8ecc77b537e9bd7f",
+        "d50cc0c8ed46331edb99673fafd4d596899160d2b2e19a6ec3b8ec4fba063715"
+      ]
+    },
+    {
+      "raw": "6937942cd95e5ff1154277d8e524e5b8277dc20a8dddb3979ba46102a8da4ced",
+      "steps": 62835,
+      "weights": [
+        "954de2767eada247841007101691e62223453bccedc2c37d168e2498a24ea67f",
+        "7aca978b29b73bdde5c01fbef823194fc0a93d4dcde6b1c70f7c31b54348d83a"
+      ]
+    },
+    {
+      "raw": "be149c2cb9defcdbfd01f99f9546e5c479f4d863f7b29ee1f4c8225c85dd08ee",
+      "steps": 111534,
+      "weights": [
+        "d1c75abf387134a5dfff279a41a819e883cdfa3f13377c46190ddf5011c3da26",
+        "72a916b161eba3815a7cd002231de01b3dbed110d8eaf08eff568b277b95f49c"
+      ]
+    },
+    {
+      "raw": "bf89babb50ab593e07b4c28355894871df1c3ebbd183525c37dd27b0c269a733",
+      "steps": 142704,
+      "weights": [
+        "5a41f4354a43390a05aeb825d32b74f2ac7f6a25519fb28c49fb7e5acb227f63",
+        "91cef57a304d1f2d75731469e8773896b15a377cd3fd1c7cacf7dad29ac35e29"
+      ]
+    },
+    {
+      "raw": "9281a43bbd3df1544e6e729834f900cc06dd426adb8cf0291724dcc6a563a81c",
+      "steps": 173249,
+      "weights": [
+        "9487888b96fca9b4413d0134d27f36c3dabbf0fcf92ff43264b5594cfc17ab91",
+        "65a26e698b6f59431cf80c495d1680911356a04b2fed31294c5eb3ce30b5b286"
+      ]
+    },
+    {
+      "raw": "93941cc845f9b4cba13843d3997bc7dd9d58782065ffb4dfc6009555a6da0cfa",
+      "steps": 219929,
+      "weights": [
+        "517bf2dad1ad26d16a21b02d7a5126c3c966235fead8bd842c659b7696087897",
+        "a5958d46a5462ab839020515ca72e49170b16dff1d148800b30a47bbb87588eb"
+      ]
+    },
+    {
+      "raw": "80a793fe4e92c977912bd1d4202af37b5f25026abe15beebdb067a36be53b540",
+      "steps": 250381,
+      "weights": [
+        "af68cbec7f4757a8b502ff494ea047ac254bd3641c5ca3d408aad3fd06de7e04",
+        "c0f0141bfbea86141e6bd5f4d74f19b3fa3ae4bb4311ae0865f43d150d1387c1"
+      ]
+    },
+    {
+      "raw": "985271fa69545903f74ab53c96f44bfe05e42ca0e443a6e22d3ba70323b74d3f",
+      "steps": 280759,
+      "weights": [
+        "d2cbf979cae86f37b54bf17188599427cbbd33817f722431c29e82a6a55becd9",
+        "bfb315e05853b77f3175700cd8d71b7d251a586cdafcdaf98cf867b0508deec0"
+      ]
+    },
+    {
+      "raw": "d4f85c80d24cf1d28626536165fbd41bf929c39bd9e1c06269602a355b3d197f",
+      "steps": 327661,
+      "weights": [
+        "f43a4712158b9b08f94f58ee1a51cbf8c45f67be0a61114c9dc8ed46e1d7bdbb",
+        "741a647236dbe70fc50f1770ca0feefc2911753907c37efeaa8a1badb970ddef"
+      ]
+    },
+    {
+      "raw": "359e5948fea35f3549b8a5b6ec54bb01445a587bbeec8d93507bcc531b466ebd",
+      "steps": 359069,
+      "weights": [
+        "3326d0827b56c08ccd808595dcf3dee0c232383928c4a68d671ce1844e300970",
+        "3a0f70f31b82fc61a29c470efb8eb1677f08ff942e5f020b08ed6f0a6641a75c"
+      ]
+    },
+    {
+      "raw": "82a0edcc9687fcb475ed031371296be55886a1aabc5a3a7e8866fdb2fd48fb63",
+      "steps": 390887,
+      "weights": [
+        "0777623c535d108ec5439eb38d956ee1ffa7c5a978ee3e4852eb26269412226d",
+        "b279e953dc6f968625ebc627c97bf6f47a4c58ccdfb521ded4ad9fb5d724d4fd"
+      ]
+    },
+    {
+      "raw": "702ce0a45693b6bdf572c410d2f06802f1dca5ba2595c188ef810231f3df76af",
+      "steps": 439060,
+      "weights": [
+        "192837f59a47a76ceca54a09d534e56d943fec42669dfd5729c34d0594b0f62c",
+        "2d71a17b4834a70459809c6d12172c2310f378e13a536476ac178176f4523991"
+      ]
+    }
+  ]
+}
