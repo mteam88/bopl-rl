@@ -1,0 +1,588 @@
+{
+  "games": 5952,
+  "groups": {
+    "all": {
+      "aim_changed": 655,
+      "aim_changed_same_buttons": 507,
+      "base": {
+        "draws": 7,
+        "early_losses": 360,
+        "early_wins": 1137,
+        "late_losses": 202,
+        "late_wins": 90,
+        "losses": 858,
+        "timeouts": 0,
+        "wins": 2111
+      },
+      "better": 92,
+      "both_continue": 1153,
+      "buttons_changed": 162,
+      "delta_pp": [
+        0.571236559139785,
+        0.803575375826044
+      ],
+      "early": {
+        "draws": 9,
+        "early_losses": 354,
+        "early_wins": 1150,
+        "late_losses": 200,
+        "late_wins": 89,
+        "losses": 840,
+        "timeouts": 0,
+        "wins": 2127
+      },
+      "early_pp": [
+        0.3192204301075269,
+        0.4629965235063549
+      ],
+      "edits": 1254,
+      "equal": 1086,
+      "late_as_draw_pp": [
+        0.5544354838709677,
+        0.7881499106343683
+      ],
+      "over45": 176,
+      "repeat_base": 274,
+      "repeat_early": 187,
+      "repeat_pp": [
+        -2.9233870967741935,
+        0.7767075315985579
+      ],
+      "rival_changed": 0,
+      "same_activation": 1254,
+      "same_buttons": 991,
+      "starts": 2976,
+      "worse": 76
+    },
+    "dc": {
+      "aim_changed": 323,
+      "aim_changed_same_buttons": 245,
+      "base": {
+        "draws": 6,
+        "early_losses": 205,
+        "early_wins": 437,
+        "late_losses": 118,
+        "late_wins": 64,
+        "losses": 535,
+        "timeouts": 0,
+        "wins": 947
+      },
+      "better": 59,
+      "both_continue": 557,
+      "buttons_changed": 85,
+      "delta_pp": [
+        1.0080645161290323,
+        1.29370261411041
+      ],
+      "early": {
+        "draws": 6,
+        "early_losses": 203,
+        "early_wins": 436,
+        "late_losses": 117,
+        "late_wins": 63,
+        "losses": 520,
+        "timeouts": 0,
+        "wins": 962
+      },
+      "early_pp": [
+        0.033602150537634407,
+        0.6024199945937275
+      ],
+      "edits": 585,
+      "equal": 482,
+      "late_as_draw_pp": [
+        1.0080645161290323,
+        1.2454826927601608
+      ],
+      "over45": 95,
+      "repeat_base": 160,
+      "repeat_early": 107,
+      "repeat_pp": [
+        -3.5618279569892475,
+        1.1403613564835233
+      ],
+      "rival_changed": 0,
+      "same_activation": 585,
+      "same_buttons": 472,
+      "starts": 1488,
+      "worse": 44
+    },
+    "order0": {
+      "aim_changed": 110,
+      "aim_changed_same_buttons": 66,
+      "base": {
+        "draws": 0,
+        "early_losses": 77,
+        "early_wins": 209,
+        "late_losses": 32,
+        "late_wins": 7,
+        "losses": 150,
+        "timeouts": 0,
+        "wins": 346
+      },
+      "better": 10,
+      "both_continue": 180,
+      "buttons_changed": 47,
+      "delta_pp": [
+        -0.20161290322580644,
+        1.7290887887525797
+      ],
+      "early": {
+        "draws": 0,
+        "early_losses": 75,
+        "early_wins": 210,
+        "late_losses": 33,
+        "late_wins": 8,
+        "losses": 151,
+        "timeouts": 0,
+        "wins": 345
+      },
+      "early_pp": [
+        0.3024193548387097,
+        0.8630747045853664
+      ],
+      "edits": 209,
+      "equal": 188,
+      "late_as_draw_pp": [
+        -0.20161290322580644,
+        1.659402022784561
+      ],
+      "over45": 32,
+      "repeat_base": 77,
+      "repeat_early": 36,
+      "repeat_pp": [
+        -8.266129032258064,
+        2.789892678764371
+      ],
+      "rival_changed": 0,
+      "same_activation": 209,
+      "same_buttons": 133,
+      "starts": 496,
+      "worse": 11
+    },
+    "order1": {
+      "aim_changed": 92,
+      "aim_changed_same_buttons": 88,
+      "base": {
+        "draws": 0,
+        "early_losses": 60,
+        "early_wins": 199,
+        "late_losses": 27,
+        "late_wins": 14,
+        "losses": 137,
+        "timeouts": 0,
+        "wins": 359
+      },
+      "better": 14,
+      "both_continue": 173,
+      "buttons_changed": 4,
+      "delta_pp": [
+        0.8064516129032258,
+        1.855524451626546
+      ],
+      "early": {
+        "draws": 0,
+        "early_losses": 55,
+        "early_wins": 204,
+        "late_losses": 26,
+        "late_wins": 12,
+        "losses": 133,
+        "timeouts": 0,
+        "wins": 363
+      },
+      "early_pp": [
+        1.0080645161290323,
+        1.0345122233278423
+      ],
+      "edits": 210,
+      "equal": 186,
+      "late_as_draw_pp": [
+        0.907258064516129,
+        1.778225806451613
+      ],
+      "over45": 19,
+      "repeat_base": 4,
+      "repeat_early": 6,
+      "repeat_pp": [
+        0.4032258064516129,
+        0.7903225806451613
+      ],
+      "rival_changed": 0,
+      "same_activation": 210,
+      "same_buttons": 169,
+      "starts": 496,
+      "worse": 10
+    },
+    "order2": {
+      "aim_changed": 89,
+      "aim_changed_same_buttons": 46,
+      "base": {
+        "draws": 0,
+        "early_losses": 53,
+        "early_wins": 184,
+        "late_losses": 35,
+        "late_wins": 13,
+        "losses": 133,
+        "timeouts": 0,
+        "wins": 363
+      },
+      "better": 12,
+      "both_continue": 165,
+      "buttons_changed": 47,
+      "delta_pp": [
+        1.4112903225806452,
+        1.6167765908876672
+      ],
+      "early": {
+        "draws": 0,
+        "early_losses": 52,
+        "early_wins": 184,
+        "late_losses": 33,
+        "late_wins": 12,
+        "losses": 126,
+        "timeouts": 0,
+        "wins": 370
+      },
+      "early_pp": [
+        0.10080645161290322,
+        0.90892683895364
+      ],
+      "edits": 199,
+      "equal": 182,
+      "late_as_draw_pp": [
+        1.310483870967742,
+        1.5825515483775991
+      ],
+      "over45": 37,
+      "repeat_base": 103,
+      "repeat_early": 73,
+      "repeat_pp": [
+        -6.048387096774194,
+        2.404992336588398
+      ],
+      "rival_changed": 0,
+      "same_activation": 199,
+      "same_buttons": 118,
+      "starts": 496,
+      "worse": 5
+    },
+    "order3": {
+      "aim_changed": 181,
+      "aim_changed_same_buttons": 125,
+      "base": {
+        "draws": 1,
+        "early_losses": 51,
+        "early_wins": 138,
+        "late_losses": 44,
+        "late_wins": 31,
+        "losses": 152,
+        "timeouts": 0,
+        "wins": 343
+      },
+      "better": 21,
+      "both_continue": 266,
+      "buttons_changed": 63,
+      "delta_pp": [
+        -0.907258064516129,
+        2.722587080289843
+      ],
+      "early": {
+        "draws": 2,
+        "early_losses": 56,
+        "early_wins": 139,
+        "late_losses": 45,
+        "late_wins": 35,
+        "losses": 156,
+        "timeouts": 0,
+        "wins": 338
+      },
+      "early_pp": [
+        -0.4032258064516129,
+        1.4560626934341276
+      ],
+      "edits": 266,
+      "equal": 219,
+      "late_as_draw_pp": [
+        -1.2096774193548387,
+        2.5929600605134113
+      ],
+      "over45": 37,
+      "repeat_base": 90,
+      "repeat_early": 71,
+      "repeat_pp": [
+        -3.8306451612903225,
+        2.102802944004545
+      ],
+      "rival_changed": 0,
+      "same_activation": 266,
+      "same_buttons": 203,
+      "starts": 496,
+      "worse": 26
+    },
+    "order4": {
+      "aim_changed": 89,
+      "aim_changed_same_buttons": 88,
+      "base": {
+        "draws": 0,
+        "early_losses": 59,
+        "early_wins": 212,
+        "late_losses": 36,
+        "late_wins": 10,
+        "losses": 143,
+        "timeouts": 0,
+        "wins": 353
+      },
+      "better": 14,
+      "both_continue": 172,
+      "buttons_changed": 1,
+      "delta_pp": [
+        1.4112903225806452,
+        1.8010148402011215
+      ],
+      "early": {
+        "draws": 0,
+        "early_losses": 57,
+        "early_wins": 215,
+        "late_losses": 35,
+        "late_wins": 8,
+        "losses": 136,
+        "timeouts": 0,
+        "wins": 360
+      },
+      "early_pp": [
+        0.5040322580645161,
+        1.1702596836483539
+      ],
+      "edits": 173,
+      "equal": 152,
+      "late_as_draw_pp": [
+        1.5120967741935485,
+        1.7874828258506468
+      ],
+      "over45": 23,
+      "repeat_base": 0,
+      "repeat_early": 1,
+      "repeat_pp": [
+        0.20161290322580644,
+        0.3951612903225806
+      ],
+      "rival_changed": 0,
+      "same_activation": 173,
+      "same_buttons": 171,
+      "starts": 496,
+      "worse": 7
+    },
+    "order5": {
+      "aim_changed": 94,
+      "aim_changed_same_buttons": 94,
+      "base": {
+        "draws": 6,
+        "early_losses": 60,
+        "early_wins": 195,
+        "late_losses": 28,
+        "late_wins": 15,
+        "losses": 143,
+        "timeouts": 0,
+        "wins": 347
+      },
+      "better": 21,
+      "both_continue": 197,
+      "buttons_changed": 0,
+      "delta_pp": [
+        0.907258064516129,
+        2.12136131458503
+      ],
+      "early": {
+        "draws": 7,
+        "early_losses": 59,
+        "early_wins": 198,
+        "late_losses": 28,
+        "late_wins": 14,
+        "losses": 138,
+        "timeouts": 0,
+        "wins": 351
+      },
+      "early_pp": [
+        0.4032258064516129,
+        1.2208319529846532
+      ],
+      "edits": 197,
+      "equal": 159,
+      "late_as_draw_pp": [
+        1.0080645161290323,
+        1.9557863240938107
+      ],
+      "over45": 28,
+      "repeat_base": 0,
+      "repeat_early": 0,
+      "repeat_pp": [
+        0.0,
+        0.0
+      ],
+      "rival_changed": 0,
+      "same_activation": 197,
+      "same_buttons": 197,
+      "starts": 496,
+      "worse": 17
+    },
+    "r2": {
+      "aim_changed": 332,
+      "aim_changed_same_buttons": 262,
+      "base": {
+        "draws": 1,
+        "early_losses": 155,
+        "early_wins": 700,
+        "late_losses": 84,
+        "late_wins": 26,
+        "losses": 323,
+        "timeouts": 0,
+        "wins": 1164
+      },
+      "better": 33,
+      "both_continue": 596,
+      "buttons_changed": 77,
+      "delta_pp": [
+        0.13440860215053763,
+        0.891791072036073
+      ],
+      "early": {
+        "draws": 3,
+        "early_losses": 151,
+        "early_wins": 714,
+        "late_losses": 83,
+        "late_wins": 26,
+        "losses": 320,
+        "timeouts": 0,
+        "wins": 1165
+      },
+      "early_pp": [
+        0.6048387096774194,
+        0.659244376092998
+      ],
+      "edits": 669,
+      "equal": 604,
+      "late_as_draw_pp": [
+        0.10080645161290322,
+        0.8795874067359059
+      ],
+      "over45": 81,
+      "repeat_base": 114,
+      "repeat_early": 80,
+      "repeat_pp": [
+        -2.28494623655914,
+        1.0799429617554892
+      ],
+      "rival_changed": 0,
+      "same_activation": 669,
+      "same_buttons": 519,
+      "starts": 1488,
+      "worse": 32
+    },
+    "seat0": {
+      "aim_changed": 312,
+      "aim_changed_same_buttons": 238,
+      "base": {
+        "draws": 3,
+        "early_losses": 181,
+        "early_wins": 565,
+        "late_losses": 91,
+        "late_wins": 39,
+        "losses": 420,
+        "timeouts": 0,
+        "wins": 1065
+      },
+      "better": 37,
+      "both_continue": 548,
+      "buttons_changed": 82,
+      "delta_pp": [
+        -0.20161290322580644,
+        1.0109269614171452
+      ],
+      "early": {
+        "draws": 5,
+        "early_losses": 182,
+        "early_wins": 566,
+        "late_losses": 91,
+        "late_wins": 42,
+        "losses": 422,
+        "timeouts": 0,
+        "wins": 1061
+      },
+      "early_pp": [
+        0.0,
+        0.6612739755064985
+      ],
+      "edits": 602,
+      "equal": 524,
+      "late_as_draw_pp": [
+        -0.3024193548387097,
+        0.9816005200875773
+      ],
+      "over45": 77,
+      "repeat_base": 130,
+      "repeat_early": 89,
+      "repeat_pp": [
+        -2.7553763440860215,
+        0.8915537778533181
+      ],
+      "rival_changed": 0,
+      "same_activation": 602,
+      "same_buttons": 466,
+      "starts": 1488,
+      "worse": 41
+    },
+    "seat1": {
+      "aim_changed": 343,
+      "aim_changed_same_buttons": 269,
+      "base": {
+        "draws": 4,
+        "early_losses": 179,
+        "early_wins": 572,
+        "late_losses": 111,
+        "late_wins": 51,
+        "losses": 438,
+        "timeouts": 0,
+        "wins": 1046
+      },
+      "better": 55,
+      "both_continue": 605,
+      "buttons_changed": 80,
+      "delta_pp": [
+        1.3440860215053763,
+        1.4013654279743255
+      ],
+      "early": {
+        "draws": 4,
+        "early_losses": 172,
+        "early_wins": 584,
+        "late_losses": 109,
+        "late_wins": 47,
+        "losses": 418,
+        "timeouts": 0,
+        "wins": 1066
+      },
+      "early_pp": [
+        0.6384408602150538,
+        0.7484053039977787
+      ],
+      "edits": 652,
+      "equal": 562,
+      "late_as_draw_pp": [
+        1.4112903225806452,
+        1.3483734616940515
+      ],
+      "over45": 99,
+      "repeat_base": 144,
+      "repeat_early": 98,
+      "repeat_pp": [
+        -3.0913978494623655,
+        1.129486023567948
+      ],
+      "rival_changed": 0,
+      "same_activation": 652,
+      "same_buttons": 525,
+      "starts": 1488,
+      "worse": 35
+    }
+  }
+}
