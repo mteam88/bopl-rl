@@ -59,3 +59,16 @@ python -B "$d/check_kc09.py" "$P" "$R"
 ```
 
 Score SHA-256 `c183ff83d73b0746182960eb101d89c3a2397c7e14b03d77502581a51e89ce5c`.
+
+## When games ended
+
+The [post hoc split](kc09_phases.json) recomputed from [all raw games](kc09_phases.py) agreed with a separate analyst's timing counts. Each phase gets 50 × (wins − losses) divided by all starts for that family. Differences sum to the full score gap, and widths reflect the 124 paired maps. These numbers describe when games ended. They cannot tell when the decisive input occurred.
+
+| Student minus ordinary | Through 600 | 601–6,959 | From 6,960 |
+|---|---:|---:|---:|
+| Roll | +0.60 ± 1.01 | +2.43 ± 1.15 | −0.40 ± 0.68 |
+| Bow | +4.51 ± 1.13 | +0.82 ± 1.32 | +0.88 ± 0.46 |
+| Other | −0.28 ± 0.85 | +0.20 ± 1.35 | +0.01 ± 1.05 |
+| Brawl | −3.78 ± 1.77 | −1.97 ± 2.14 | −0.08 ± 0.58 |
+
+Brawl lost 116 early wins (712 vs 828) and added 34 early losses (267 vs 233), with eight early draws each. That leaves 997 games still playing for the student and 915 for ordinary. Reduced early wins explain most of the opening gap. Compare opening conversions on fresh games after rehearsal, including kit rotations. The favorable Bow opening effect also appears in the [separate opening diagnostic](KB04_RESULTS.md) against different rivals.
