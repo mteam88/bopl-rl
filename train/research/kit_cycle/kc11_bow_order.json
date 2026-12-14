@@ -1,0 +1,179 @@
+{
+  "pin": "55b4234e2306c94060407d9f320acc1690e7774220dd9f6b85c1432ad715c1a4",
+  "receipt": "fd711c52d452279e9ef5f64159d5e98af13a74bdc4186a7f87c69d30fce35bee",
+  "score": "e0c810ee98f9bf549098dd7567d7e9e66040169bc96cf65368acf8e31168cf5b",
+  "source": "4eabcd607375c134928cfe7ce2459a0ba6515d873b83f82328247e84eecb780a",
+  "groups": {
+    "bow": {
+      "games_per_half": 2976,
+      "ordinary": {
+        "own_order_change": [
+          -3.9146505376344094,
+          2.2398515788742728
+        ],
+        "mixed_minus_bow_earlier": [
+          9.828629032258062,
+          2.3461533224911815
+        ],
+        "mixed_minus_drill_earlier": [
+          4.149865591397848,
+          1.9686071650346477
+        ],
+        "interaction": [
+          5.678763440860216,
+          2.8753401177294102
+        ]
+      },
+      "blend": {
+        "own_order_change": [
+          -4.469086021505376,
+          2.326563315327411
+        ],
+        "mixed_minus_bow_earlier": [
+          5.829973118279571,
+          2.006277255429693
+        ],
+        "mixed_minus_drill_earlier": [
+          -0.4032258064516133,
+          1.8083621233328107
+        ],
+        "interaction": [
+          6.233198924731183,
+          2.7402989161028724
+        ]
+      },
+      "mixed": {
+        "own_order_change": [
+          1.7641129032258072,
+          1.8391528149860978
+        ],
+        "mixed_minus_bow_earlier": [
+          0.0,
+          0.0
+        ],
+        "mixed_minus_drill_earlier": [
+          0.0,
+          0.0
+        ],
+        "interaction": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "bow/dc": {
+      "games_per_half": 1488,
+      "ordinary": {
+        "own_order_change": [
+          -4.805107526881722,
+          3.4879232363910737
+        ],
+        "mixed_minus_bow_earlier": [
+          13.172043010752688,
+          3.7714503021323167
+        ],
+        "mixed_minus_drill_earlier": [
+          7.56048387096774,
+          3.0076946541624854
+        ],
+        "interaction": [
+          5.611559139784946,
+          4.588159169342151
+        ]
+      },
+      "blend": {
+        "own_order_change": [
+          -5.981182795698927,
+          3.4300198057947093
+        ],
+        "mixed_minus_bow_earlier": [
+          9.307795698924734,
+          2.8444142906189427
+        ],
+        "mixed_minus_drill_earlier": [
+          2.5201612903225805,
+          2.751755681945611
+        ],
+        "interaction": [
+          6.787634408602152,
+          3.940513522839972
+        ]
+      },
+      "mixed": {
+        "own_order_change": [
+          0.8064516129032263,
+          2.685582391933693
+        ],
+        "mixed_minus_bow_earlier": [
+          0.0,
+          0.0
+        ],
+        "mixed_minus_drill_earlier": [
+          0.0,
+          0.0
+        ],
+        "interaction": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "bow/r2": {
+      "games_per_half": 1488,
+      "ordinary": {
+        "own_order_change": [
+          -3.024193548387097,
+          2.8646808547390696
+        ],
+        "mixed_minus_bow_earlier": [
+          6.485215053763439,
+          3.020657856315753
+        ],
+        "mixed_minus_drill_earlier": [
+          0.7392473118279567,
+          2.5076994655995595
+        ],
+        "interaction": [
+          5.745967741935483,
+          3.8825204996692455
+        ]
+      },
+      "blend": {
+        "own_order_change": [
+          -2.9569892473118276,
+          2.7596194932652107
+        ],
+        "mixed_minus_bow_earlier": [
+          2.3521505376344067,
+          2.948780647649999
+        ],
+        "mixed_minus_drill_earlier": [
+          -3.3266129032258065,
+          2.7168300066834417
+        ],
+        "interaction": [
+          5.678763440860213,
+          4.024909852754311
+        ]
+      },
+      "mixed": {
+        "own_order_change": [
+          2.7217741935483866,
+          2.9647565925873973
+        ],
+        "mixed_minus_bow_earlier": [
+          0.0,
+          0.0
+        ],
+        "mixed_minus_drill_earlier": [
+          0.0,
+          0.0
+        ],
+        "interaction": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}
