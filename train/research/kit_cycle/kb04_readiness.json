@@ -1,0 +1,283 @@
+{
+  "seal": "a5f78fc7b985a62c7a5a46978a13880d85e8016f18410db2aab02cf69805cbab",
+  "starts_per_pilot": 2976,
+  "counts": {
+    "ordinary": {
+      "none": 1039,
+      "mjolnir": 122,
+      "unknown": 0,
+      "simultaneous": 2,
+      "bow": 1102,
+      "bow_unpressed": 0,
+      "bow_other_timer_low": 510,
+      "bow_other_absent": 160,
+      "bow_own_timer_low": 0,
+      "bow_earlier": 432,
+      "bow_later": 0,
+      "bow_not_ready": 11,
+      "bow_also_pressed_previously": 0,
+      "bow_locked": 0,
+      "bow_other_pressed_timer_low": 447,
+      "bow_other_restricted": 0,
+      "bow_pair_previously_pressed": 0,
+      "drill": 711,
+      "drill_unpressed": 0,
+      "drill_other_timer_low": 0,
+      "drill_other_absent": 206,
+      "drill_own_timer_low": 23,
+      "drill_earlier": 482,
+      "drill_later": 0,
+      "drill_not_ready": 42,
+      "drill_also_pressed_previously": 13,
+      "drill_locked": 0,
+      "drill_other_pressed_timer_low": 0,
+      "drill_other_restricted": 1,
+      "drill_pair_previously_pressed": 0
+    },
+    "joint": {
+      "none": 721,
+      "mjolnir": 102,
+      "unknown": 0,
+      "simultaneous": 0,
+      "bow": 1200,
+      "bow_unpressed": 0,
+      "bow_other_timer_low": 548,
+      "bow_other_absent": 110,
+      "bow_own_timer_low": 0,
+      "bow_earlier": 542,
+      "bow_later": 0,
+      "bow_not_ready": 5,
+      "bow_also_pressed_previously": 0,
+      "bow_locked": 0,
+      "bow_other_pressed_timer_low": 508,
+      "bow_other_restricted": 0,
+      "bow_pair_previously_pressed": 0,
+      "drill": 953,
+      "drill_unpressed": 0,
+      "drill_other_timer_low": 0,
+      "drill_other_absent": 219,
+      "drill_own_timer_low": 27,
+      "drill_earlier": 707,
+      "drill_later": 0,
+      "drill_not_ready": 49,
+      "drill_also_pressed_previously": 9,
+      "drill_locked": 0,
+      "drill_other_pressed_timer_low": 0,
+      "drill_other_restricted": 1,
+      "drill_pair_previously_pressed": 0
+    },
+    "student": {
+      "none": 720,
+      "mjolnir": 102,
+      "unknown": 0,
+      "simultaneous": 0,
+      "bow": 1316,
+      "bow_unpressed": 0,
+      "bow_other_timer_low": 615,
+      "bow_other_absent": 118,
+      "bow_own_timer_low": 0,
+      "bow_earlier": 583,
+      "bow_later": 0,
+      "bow_not_ready": 10,
+      "bow_also_pressed_previously": 0,
+      "bow_locked": 0,
+      "bow_other_pressed_timer_low": 568,
+      "bow_other_restricted": 0,
+      "bow_pair_previously_pressed": 0,
+      "drill": 838,
+      "drill_unpressed": 0,
+      "drill_other_timer_low": 0,
+      "drill_other_absent": 181,
+      "drill_own_timer_low": 42,
+      "drill_earlier": 615,
+      "drill_later": 0,
+      "drill_not_ready": 61,
+      "drill_also_pressed_previously": 12,
+      "drill_locked": 0,
+      "drill_other_pressed_timer_low": 0,
+      "drill_other_restricted": 1,
+      "drill_pair_previously_pressed": 0
+    }
+  },
+  "student_minus_joint_pp": {
+    "none": [
+      -0.03360215053763445,
+      1.2529212572899764
+    ],
+    "mjolnir": [
+      -1.4325458382260084e-17,
+      0.7422781965405783
+    ],
+    "unknown": [
+      0.0,
+      0.0
+    ],
+    "simultaneous": [
+      0.0,
+      0.0
+    ],
+    "bow": [
+      3.89784946236559,
+      1.4778901879022162
+    ],
+    "bow_unpressed": [
+      0.0,
+      0.0
+    ],
+    "bow_other_timer_low": [
+      2.251344086021505,
+      1.3467902412156312
+    ],
+    "bow_other_absent": [
+      0.26881720430107536,
+      0.752470136266963
+    ],
+    "bow_own_timer_low": [
+      0.0,
+      0.0
+    ],
+    "bow_earlier": [
+      1.3776881720430108,
+      1.2290511977731602
+    ],
+    "bow_later": [
+      0.0,
+      0.0
+    ],
+    "bow_not_ready": [
+      0.16801075268817206,
+      0.17241870388797362
+    ],
+    "bow_also_pressed_previously": [
+      0.0,
+      0.0
+    ],
+    "bow_locked": [
+      0.0,
+      0.0
+    ],
+    "bow_other_pressed_timer_low": [
+      2.0161290322580645,
+      1.3340171860050585
+    ],
+    "bow_other_restricted": [
+      0.0,
+      0.0
+    ],
+    "bow_pair_previously_pressed": [
+      0.0,
+      0.0
+    ],
+    "drill": [
+      -3.8642473118279566,
+      1.418809159356327
+    ],
+    "drill_unpressed": [
+      0.0,
+      0.0
+    ],
+    "drill_other_timer_low": [
+      0.0,
+      0.0
+    ],
+    "drill_other_absent": [
+      -1.2768817204301073,
+      1.0036449436351051
+    ],
+    "drill_own_timer_low": [
+      0.5040322580645161,
+      0.4345605784362966
+    ],
+    "drill_earlier": [
+      -3.091397849462364,
+      1.1099596165478807
+    ],
+    "drill_later": [
+      0.0,
+      0.0
+    ],
+    "drill_not_ready": [
+      0.4032258064516129,
+      0.5565661026207632
+    ],
+    "drill_also_pressed_previously": [
+      0.10080645161290322,
+      0.19758064516129023
+    ],
+    "drill_locked": [
+      0.0,
+      0.0
+    ],
+    "drill_other_pressed_timer_low": [
+      0.0,
+      0.0
+    ],
+    "drill_other_restricted": [
+      0.0,
+      0.09351826246056641
+    ],
+    "drill_pair_previously_pressed": [
+      0.0,
+      0.0
+    ]
+  },
+  "first_ready_pre_step_tick": {
+    "ordinary": {
+      "bow": {
+        "64": 2965,
+        "276": 1,
+        "unseen": 4,
+        "248": 3,
+        "244": 1,
+        "264": 1,
+        "232": 1
+      },
+      "drill": {
+        "156": 2444,
+        "164": 88,
+        "176": 17,
+        "180": 29,
+        "184": 279,
+        "unseen": 110,
+        "168": 6,
+        "172": 3
+      }
+    },
+    "joint": {
+      "bow": {
+        "64": 2971,
+        "unseen": 3,
+        "248": 2
+      },
+      "drill": {
+        "156": 2420,
+        "184": 427,
+        "unseen": 108,
+        "180": 9,
+        "168": 1,
+        "172": 1,
+        "164": 4,
+        "176": 4,
+        "228": 2
+      }
+    },
+    "student": {
+      "bow": {
+        "64": 2966,
+        "248": 5,
+        "unseen": 4,
+        "280": 1
+      },
+      "drill": {
+        "156": 2338,
+        "184": 451,
+        "176": 16,
+        "168": 2,
+        "180": 24,
+        "164": 28,
+        "unseen": 116,
+        "172": 1
+      }
+    }
+  }
+}
