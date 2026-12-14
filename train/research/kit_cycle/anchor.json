@@ -1,0 +1,247 @@
+{
+  "blend": [
+    "c4a4b175aeed890d734914a5ba96a8256c92191345032e03dc4bbd1842a8986d",
+    "ecd19289a13e44814e088288e365858bcb32217e8c8824f0930013c4395e836d"
+  ],
+  "broad": [
+    "0e5973c48df1ad7aef7e1c444de8c6600defdaf4c1c447f8ffe1bc1511921eb8",
+    "5a2a990170e5b2776315fc39bb620f9636bee450bbe7429bd4a3085d3a021485"
+  ],
+  "pin": "6fb9addd2ce7e1db254c471d1cd54940882fc3912f95d9ede5e4bad81abb634d",
+  "rounds": [
+    {
+      "raw": "1cbee6286f1cec8e1388827b1481b22b20914e3fd3e7215dac773ecc20df645f",
+      "steps": 33482,
+      "teachers": {
+        "brawl": "r12881",
+        "film": "film",
+        "parent": "27579"
+      },
+      "weights": [
+        "7ad4050ab4a3b6f1d179e7307a8f6f78d144f7c31b5dd62e579f2e9f5f24b78f",
+        "25a98ec179955204afef619d3878f3247f0aefdf2efdcaddd55837fd1d76e5b1"
+      ]
+    },
+    {
+      "raw": "fbf85780907ae7481caba55d00f2fcb3a867895766a97ec5594b9e1de4a82ff0",
+      "steps": 67769,
+      "teachers": {
+        "brawl": "r13137",
+        "film": "film",
+        "parent": "30381"
+      },
+      "weights": [
+        "a6c23aa31349dee702c41240658675ccff77997ca84f02d760fd0d049563d53e",
+        "e7ef4cbba8cd9e0a1edd3afd2bafe508221468ad996c40dbde2724983875fc94"
+      ]
+    },
+    {
+      "raw": "533ca4a4ce71e5184623c131f60543f815236fdf72f73e701f19e538fb428517",
+      "steps": 118224,
+      "teachers": {
+        "brawl": "r12881",
+        "film": "film",
+        "parent": "30518"
+      },
+      "weights": [
+        "9d047780f0801ee087d824c2220a992d9a623d03bb68941da974a3d28f5b7b01",
+        "a12ebfc1113d60773d7da7fb929d21859dcb94a67c75c7a1bdfee7ad35397ea3"
+      ]
+    },
+    {
+      "raw": "3da9b1a799be35edc6f0966c28f401012fb1857e950dd02d2e7981078200ddad",
+      "steps": 151537,
+      "teachers": {
+        "brawl": "r13137",
+        "film": "film",
+        "parent": "38067"
+      },
+      "weights": [
+        "127420d797df5ca47042b7c32c979b9b620d1d71d273e6da37f946f3bfdcd37a",
+        "5b55a8323deec8da92942b5efed877a3d4c254de22b2056c14acb33837123983"
+      ]
+    },
+    {
+      "raw": "f7dc917bad4b0f3336e70bce69fd0d6a6f6a8ee0c0daec60f2d171bfe4b95860",
+      "steps": 184415,
+      "teachers": {
+        "brawl": "r12881",
+        "film": "film",
+        "parent": "38683"
+      },
+      "weights": [
+        "eb7cf7b8bbccb4e64506fbaddda1f2d008427ac6d5414aa1c79cffd40cbfe867",
+        "cafacfa8964d43abe146df6b212d0696d0565dd728e34fc5b249c6ae41d397c5"
+      ]
+    },
+    {
+      "raw": "3b28fb1f80e45a668d5eaf204126061c641505b7c25d4cd231e54d3a70ffc42b",
+      "steps": 233117,
+      "teachers": {
+        "brawl": "r13137",
+        "film": "film",
+        "parent": "38969"
+      },
+      "weights": [
+        "842aefa31e4c5b984d84461d574455859d090ed409f9442e646552e9874eee8c",
+        "362203b4e007802dbf4b95afd5f4c88a798c55cb5d15ba7521fc9a9a1094451b"
+      ]
+    },
+    {
+      "raw": "9523d36be6eb875b6ec6c65e5ca312f5f6676c5d20469efe7d0da57a8f885942",
+      "steps": 266998,
+      "teachers": {
+        "brawl": "r12881",
+        "film": "film",
+        "parent": "27579"
+      },
+      "weights": [
+        "06fe6f937eb6af1b65a6a0cec66ebbfeb264f3032f8ae9d147188e5f12fea2d1",
+        "10f9f7090ac549fe79e8df389c9205bda352486a2cead6a61d80a138433a0389"
+      ]
+    },
+    {
+      "raw": "49eb4d5cd9e217906286876d71a4d6066b6a1aae6a9753be1197ec57074ae715",
+      "steps": 299938,
+      "teachers": {
+        "brawl": "r13137",
+        "film": "film",
+        "parent": "30381"
+      },
+      "weights": [
+        "43fb6d5b74dedce905da76f1b293f58839622c5fa15d056b863a55a7170832bd",
+        "3d926b5dde129cf4e27f46dd498a80ba78ef3b8b64c8d299791967dbbd957eee"
+      ]
+    },
+    {
+      "raw": "84f58e650b7f95583656bada72ffabd474ac9aa04490f506108c14689ddb4444",
+      "steps": 347689,
+      "teachers": {
+        "brawl": "r12881",
+        "film": "film",
+        "parent": "30518"
+      },
+      "weights": [
+        "d0ff856f4162510184aa6de5d070eff849e2b52acbbcdcf1a481159a99305dba",
+        "04e9f294b8a9c3a4c6744736543aaba063346dd22a3e6c424124d23a2f649db5"
+      ]
+    },
+    {
+      "raw": "acbe29d9c29f7bce32325e31e41fe87cb114f22ec686d48fd8ba4d749d6fa162",
+      "steps": 381779,
+      "teachers": {
+        "brawl": "r13137",
+        "film": "film",
+        "parent": "38067"
+      },
+      "weights": [
+        "2364ecfefeea209f74eb0ecbb0e49e4f59e3aa6b8e8626ac7c6b3287b5e0b9e7",
+        "a9a1206fa26007ea8a6d2d4b543b1f834e3e7540394036636232b47dbbc6de7f"
+      ]
+    },
+    {
+      "raw": "8ca0c2f31e8b68cb83113bf3c9a665998cb0a588ef9a4e309e4e53bc5d7f7f9f",
+      "steps": 415979,
+      "teachers": {
+        "brawl": "r12881",
+        "film": "film",
+        "parent": "38683"
+      },
+      "weights": [
+        "07ad0a9ecd67eff9146aa1b59f64bcadd91a382d8920ba21be09265eada849a0",
+        "8a2e2133c6b3f469ed09fc862da1452229e697ee3012d92af277fe3273b8b963"
+      ]
+    },
+    {
+      "raw": "894f0f5da023be7b7349fee2f7b08a4debba1eaeec88772ef46cad26bc090b6f",
+      "steps": 465370,
+      "teachers": {
+        "brawl": "r13137",
+        "film": "film",
+        "parent": "38969"
+      },
+      "weights": [
+        "7210eeeb881ab393c90fc14b0adf07a352f8d6cc4c2e7e3bbf7def36dbcff900",
+        "08b31b68a35594a8bb97eb12dfbcf232bfcdb3a07e33b4a7e6671e41767bb964"
+      ]
+    },
+    {
+      "raw": "a7fc27bdd1078621af34bd647e5eb0b326a314f9e68ff2d88eae051ed5e6ff77",
+      "steps": 498890,
+      "teachers": {
+        "brawl": "r12881",
+        "film": "film",
+        "parent": "27579"
+      },
+      "weights": [
+        "3b39fde9f464c26b43abd4c3e88db9c62f11f3738b562c72865df14010aaed91",
+        "f35891f81c74d7e6eacae24b133a013844c26fd9db171a590f7f62727e789700"
+      ]
+    },
+    {
+      "raw": "72ad66e664719b39a1b2d0453a8bb9835630290a6e408a214683a715c72adeb5",
+      "steps": 533391,
+      "teachers": {
+        "brawl": "r13137",
+        "film": "film",
+        "parent": "30381"
+      },
+      "weights": [
+        "dd671c159d8f96d2c463ba5df7b3b50224af24789b94b1d620e592497328d605",
+        "a89b0714adfd07d931517f7fb30b9cfe861d4a20cee64a5b63135eae7553f0e1"
+      ]
+    },
+    {
+      "raw": "e4329feddc8f64756dd6077c0369b01bc661ff798e056408f289ca81e7ac8875",
+      "steps": 579753,
+      "teachers": {
+        "brawl": "r12881",
+        "film": "film",
+        "parent": "30518"
+      },
+      "weights": [
+        "24c9b34b8359b47f603199a470c8f1471bc101debb31b42e61b06c28f06964a2",
+        "fa11bc733d1787549041718ae5cf616c8143443bc9a763340deabbcae2f043ad"
+      ]
+    },
+    {
+      "raw": "09ffeee3c30754c46a0664ed4ba2658966fb7fb84d50af2c77708d4f22fe7964",
+      "steps": 614141,
+      "teachers": {
+        "brawl": "r13137",
+        "film": "film",
+        "parent": "38067"
+      },
+      "weights": [
+        "75cf04fa9d21f382f87a1ab2a8a140385ae2a36fb8cedb6052938af0af9aeffd",
+        "39bb1869a84fbe38596e05ee098d00bd4ff32ec8e6a30d798df14e2b9421cd74"
+      ]
+    },
+    {
+      "raw": "ed99ee51db274dd82904e56f3db077cfc8a117038ef86fe06f0df420b75f10ec",
+      "steps": 647531,
+      "teachers": {
+        "brawl": "r12881",
+        "film": "film",
+        "parent": "38683"
+      },
+      "weights": [
+        "9a83d097794b5855165eda4a6fc0dc8fcdf82db34dce1122b146051e1acf42f7",
+        "282a21c493e35d0f04f5a7ceb2918eb7ac54402cc50b5f28743eed1bedb88352"
+      ]
+    },
+    {
+      "raw": "2086f5b61880094ef43aeb4eeb4a541f9ca1d7f38741b409434543aabbc229db",
+      "steps": 693519,
+      "teachers": {
+        "brawl": "r13137",
+        "film": "film",
+        "parent": "38969"
+      },
+      "weights": [
+        "50e2c58d31ed54f1cbb8bcab7e1b392748c80495ac8485b213371856b18334ba",
+        "5133ede99686a0e2f141d58a3a39f694d2885b6d4222100a6b03b9c04d5d4ef0"
+      ]
+    }
+  ]
+}
