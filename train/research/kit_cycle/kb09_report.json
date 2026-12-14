@@ -1,0 +1,1202 @@
+{
+  "groups": {
+    "all": {
+      "arms": {
+        "base": {
+          "draws": 7,
+          "losses": 316,
+          "ongoing": 1501,
+          "root_dash": 610,
+          "root_meteor": 472,
+          "root_multiple": 0,
+          "root_none": 9,
+          "root_rock": 200,
+          "wins": 1152
+        },
+        "dash": {
+          "draws": 6,
+          "losses": 331,
+          "ongoing": 1537,
+          "root_dash": 1282,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 9,
+          "root_rock": 0,
+          "wins": 1102
+        },
+        "other": {
+          "draws": 7,
+          "losses": 391,
+          "ongoing": 1465,
+          "root_dash": 0,
+          "root_meteor": 972,
+          "root_multiple": 0,
+          "root_none": 9,
+          "root_rock": 310,
+          "wins": 1113
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 163,
+          "early_pp": [
+            -1.092069892473118,
+            0.9519402464094241
+          ],
+          "meteor_pp": [
+            0.2352150537634408,
+            0.7186464370909925
+          ],
+          "rock_pp": [
+            -1.327284946236559,
+            0.5994197412015836
+          ],
+          "tied": 912,
+          "worse": 216
+        },
+        "dash-other": {
+          "better": 325,
+          "early_pp": [
+            0.8232526881720431,
+            1.3798448880388847
+          ],
+          "meteor_pp": [
+            1.4112903225806455,
+            1.0891449242709001
+          ],
+          "rock_pp": [
+            -0.5880376344086023,
+            0.7222136409768843
+          ],
+          "tied": 674,
+          "worse": 292
+        },
+        "other-base": {
+          "better": 152,
+          "early_pp": [
+            -1.915322580645161,
+            0.9566748834279081
+          ],
+          "meteor_pp": [
+            -1.1760752688172045,
+            0.843275925517224
+          ],
+          "rock_pp": [
+            -0.7392473118279569,
+            0.3746382574925028
+          ],
+          "tied": 903,
+          "worse": 236
+        }
+      },
+      "starts": 2976,
+      "triggered": 1291
+    },
+    "dc": {
+      "arms": {
+        "base": {
+          "draws": 6,
+          "losses": 184,
+          "ongoing": 848,
+          "root_dash": 319,
+          "root_meteor": 249,
+          "root_multiple": 0,
+          "root_none": 8,
+          "root_rock": 84,
+          "wins": 450
+        },
+        "dash": {
+          "draws": 5,
+          "losses": 187,
+          "ongoing": 864,
+          "root_dash": 652,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 8,
+          "root_rock": 0,
+          "wins": 432
+        },
+        "other": {
+          "draws": 6,
+          "losses": 228,
+          "ongoing": 818,
+          "root_dash": 0,
+          "root_meteor": 510,
+          "root_multiple": 0,
+          "root_none": 8,
+          "root_rock": 142,
+          "wins": 436
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 83,
+          "early_pp": [
+            -0.7056451612903225,
+            1.3735466717714053
+          ],
+          "meteor_pp": [
+            0.43682795698924726,
+            0.9889022253149408
+          ],
+          "rock_pp": [
+            -1.14247311827957,
+            0.8839267296135657
+          ],
+          "tied": 480,
+          "worse": 97
+        },
+        "dash-other": {
+          "better": 160,
+          "early_pp": [
+            1.2432795698924735,
+            1.7693987380420682
+          ],
+          "meteor_pp": [
+            1.646505376344086,
+            1.2505547544777669
+          ],
+          "rock_pp": [
+            -0.4032258064516129,
+            1.0962771997894012
+          ],
+          "tied": 372,
+          "worse": 128
+        },
+        "other-base": {
+          "better": 70,
+          "early_pp": [
+            -1.9489247311827955,
+            1.2315878826899962
+          ],
+          "meteor_pp": [
+            -1.2096774193548387,
+            1.0856749067597573
+          ],
+          "rock_pp": [
+            -0.7392473118279568,
+            0.5536438086317259
+          ],
+          "tied": 477,
+          "worse": 113
+        }
+      },
+      "starts": 1488,
+      "triggered": 660
+    },
+    "meteor_earlier": {
+      "arms": {
+        "base": {
+          "draws": 5,
+          "losses": 163,
+          "ongoing": 776,
+          "root_dash": 259,
+          "root_meteor": 332,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 64,
+          "wins": 544
+        },
+        "dash": {
+          "draws": 4,
+          "losses": 166,
+          "ongoing": 788,
+          "root_dash": 655,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 0,
+          "wins": 530
+        },
+        "other": {
+          "draws": 5,
+          "losses": 189,
+          "ongoing": 768,
+          "root_dash": 0,
+          "root_meteor": 524,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 131,
+          "wins": 526
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 93,
+          "early_pp": [
+            -0.571236559139785,
+            1.369123579247273
+          ],
+          "meteor_pp": [
+            0.1008064516129032,
+            1.0844236326805092
+          ],
+          "rock_pp": [
+            -0.672043010752688,
+            0.69598636238089
+          ],
+          "tied": 449,
+          "worse": 114
+        },
+        "dash-other": {
+          "better": 165,
+          "early_pp": [
+            0.9072580645161286,
+            1.7584429747425256
+          ],
+          "meteor_pp": [
+            0.7056451612903226,
+            1.3543103289322
+          ],
+          "rock_pp": [
+            0.20161290322580644,
+            0.9108066107686895
+          ],
+          "tied": 342,
+          "worse": 149
+        },
+        "other-base": {
+          "better": 79,
+          "early_pp": [
+            -1.4784946236559138,
+            1.115157925216092
+          ],
+          "meteor_pp": [
+            -0.6048387096774194,
+            0.9148244402276546
+          ],
+          "rock_pp": [
+            -0.8736559139784944,
+            0.5860707774363648
+          ],
+          "tied": 463,
+          "worse": 114
+        }
+      },
+      "starts": 1488,
+      "triggered": 656
+    },
+    "order0": {
+      "arms": {
+        "base": {
+          "draws": 0,
+          "losses": 58,
+          "ongoing": 245,
+          "root_dash": 0,
+          "root_meteor": 140,
+          "root_multiple": 0,
+          "root_none": 4,
+          "root_rock": 69,
+          "wins": 193
+        },
+        "dash": {
+          "draws": 0,
+          "losses": 69,
+          "ongoing": 248,
+          "root_dash": 209,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 4,
+          "root_rock": 0,
+          "wins": 179
+        },
+        "other": {
+          "draws": 0,
+          "losses": 62,
+          "ongoing": 245,
+          "root_dash": 0,
+          "root_meteor": 140,
+          "root_multiple": 0,
+          "root_none": 4,
+          "root_rock": 69,
+          "wins": 189
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 37,
+          "early_pp": [
+            -2.5201612903225805,
+            2.6760256087486742
+          ],
+          "meteor_pp": [
+            0.0,
+            1.9838219265194954
+          ],
+          "rock_pp": [
+            -2.5201612903225805,
+            1.7516111569334134
+          ],
+          "tied": 121,
+          "worse": 55
+        },
+        "dash-other": {
+          "better": 43,
+          "early_pp": [
+            -1.7137096774193548,
+            2.7961993266104734
+          ],
+          "meteor_pp": [
+            0.8064516129032258,
+            2.2222690602888333
+          ],
+          "rock_pp": [
+            -2.5201612903225805,
+            1.7516111569334134
+          ],
+          "tied": 115,
+          "worse": 55
+        },
+        "other-base": {
+          "better": 9,
+          "early_pp": [
+            -0.8064516129032258,
+            1.2777395078652831
+          ],
+          "meteor_pp": [
+            -0.8064516129032258,
+            1.2777395078652831
+          ],
+          "rock_pp": [
+            0.0,
+            0.0
+          ],
+          "tied": 192,
+          "worse": 12
+        }
+      },
+      "starts": 496,
+      "triggered": 213
+    },
+    "order1": {
+      "arms": {
+        "base": {
+          "draws": 1,
+          "losses": 53,
+          "ongoing": 228,
+          "root_dash": 165,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 3,
+          "root_rock": 67,
+          "wins": 214
+        },
+        "dash": {
+          "draws": 1,
+          "losses": 54,
+          "ongoing": 250,
+          "root_dash": 232,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 3,
+          "root_rock": 0,
+          "wins": 191
+        },
+        "other": {
+          "draws": 1,
+          "losses": 70,
+          "ongoing": 217,
+          "root_dash": 0,
+          "root_meteor": 165,
+          "root_multiple": 0,
+          "root_none": 3,
+          "root_rock": 67,
+          "wins": 208
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 22,
+          "early_pp": [
+            -2.4193548387096775,
+            1.8752610087670705
+          ],
+          "meteor_pp": [
+            1.2096774193548387,
+            1.1368305298263115
+          ],
+          "rock_pp": [
+            -3.629032258064516,
+            1.4785581609026062
+          ],
+          "tied": 175,
+          "worse": 38
+        },
+        "dash-other": {
+          "better": 60,
+          "early_pp": [
+            -0.10080645161290322,
+            3.155411651498731
+          ],
+          "meteor_pp": [
+            3.528225806451613,
+            2.684551398915838
+          ],
+          "rock_pp": [
+            -3.629032258064516,
+            1.4785581609026062
+          ],
+          "tied": 114,
+          "worse": 61
+        },
+        "other-base": {
+          "better": 35,
+          "early_pp": [
+            -2.318548387096774,
+            2.530705818794232
+          ],
+          "meteor_pp": [
+            -2.318548387096774,
+            2.530705818794232
+          ],
+          "rock_pp": [
+            0.0,
+            0.0
+          ],
+          "tied": 148,
+          "worse": 52
+        }
+      },
+      "starts": 496,
+      "triggered": 235
+    },
+    "order2": {
+      "arms": {
+        "base": {
+          "draws": 4,
+          "losses": 53,
+          "ongoing": 240,
+          "root_dash": 0,
+          "root_meteor": 148,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 64,
+          "wins": 199
+        },
+        "dash": {
+          "draws": 3,
+          "losses": 52,
+          "ongoing": 267,
+          "root_dash": 212,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 0,
+          "wins": 174
+        },
+        "other": {
+          "draws": 4,
+          "losses": 52,
+          "ongoing": 241,
+          "root_dash": 0,
+          "root_meteor": 148,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 64,
+          "wins": 199
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 33,
+          "early_pp": [
+            -2.4193548387096775,
+            2.8977034271669515
+          ],
+          "meteor_pp": [
+            -0.5040322580645161,
+            2.08818708420457
+          ],
+          "rock_pp": [
+            -1.9153225806451613,
+            1.7753677822133351
+          ],
+          "tied": 124,
+          "worse": 56
+        },
+        "dash-other": {
+          "better": 32,
+          "early_pp": [
+            -2.5201612903225805,
+            2.8331844159230806
+          ],
+          "meteor_pp": [
+            -0.6048387096774194,
+            2.000708533539243
+          ],
+          "rock_pp": [
+            -1.9153225806451613,
+            1.7753677822133351
+          ],
+          "tied": 126,
+          "worse": 55
+        },
+        "other-base": {
+          "better": 8,
+          "early_pp": [
+            0.10080645161290322,
+            0.9917509647163631
+          ],
+          "meteor_pp": [
+            0.10080645161290322,
+            0.9917509647163631
+          ],
+          "rock_pp": [
+            0.0,
+            0.0
+          ],
+          "tied": 196,
+          "worse": 9
+        }
+      },
+      "starts": 496,
+      "triggered": 213
+    },
+    "order3": {
+      "arms": {
+        "base": {
+          "draws": 0,
+          "losses": 50,
+          "ongoing": 295,
+          "root_dash": 67,
+          "root_meteor": 184,
+          "root_multiple": 0,
+          "root_none": 0,
+          "root_rock": 0,
+          "wins": 151
+        },
+        "dash": {
+          "draws": 0,
+          "losses": 58,
+          "ongoing": 280,
+          "root_dash": 251,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 0,
+          "root_rock": 0,
+          "wins": 158
+        },
+        "other": {
+          "draws": 0,
+          "losses": 71,
+          "ongoing": 287,
+          "root_dash": 0,
+          "root_meteor": 184,
+          "root_multiple": 0,
+          "root_none": 0,
+          "root_rock": 67,
+          "wins": 138
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 42,
+          "early_pp": [
+            -0.10080645161290322,
+            2.2531181481673217
+          ],
+          "meteor_pp": [
+            0.0,
+            2.244438299053594
+          ],
+          "rock_pp": [
+            -0.10080645161290322,
+            0.6577180664664032
+          ],
+          "tied": 163,
+          "worse": 46
+        },
+        "dash-other": {
+          "better": 79,
+          "early_pp": [
+            3.3266129032258065,
+            2.917080068077588
+          ],
+          "meteor_pp": [
+            0.8064516129032258,
+            2.4416639059693064
+          ],
+          "rock_pp": [
+            2.5201612903225805,
+            1.8815970815853094
+          ],
+          "tied": 119,
+          "worse": 53
+        },
+        "other-base": {
+          "better": 23,
+          "early_pp": [
+            -3.4274193548387095,
+            2.215116582578141
+          ],
+          "meteor_pp": [
+            -0.8064516129032258,
+            1.477699283013749
+          ],
+          "rock_pp": [
+            -2.620967741935484,
+            1.758212332309095
+          ],
+          "tied": 178,
+          "worse": 50
+        }
+      },
+      "starts": 496,
+      "triggered": 251
+    },
+    "order4": {
+      "arms": {
+        "base": {
+          "draws": 1,
+          "losses": 42,
+          "ongoing": 252,
+          "root_dash": 186,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 0,
+          "wins": 201
+        },
+        "dash": {
+          "draws": 1,
+          "losses": 42,
+          "ongoing": 251,
+          "root_dash": 186,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 0,
+          "wins": 202
+        },
+        "other": {
+          "draws": 1,
+          "losses": 70,
+          "ongoing": 235,
+          "root_dash": 0,
+          "root_meteor": 143,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 43,
+          "wins": 190
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 11,
+          "early_pp": [
+            0.10080645161290322,
+            1.104401621777245
+          ],
+          "meteor_pp": [
+            -0.10080645161290322,
+            0.8645443943762897
+          ],
+          "rock_pp": [
+            0.20161290322580644,
+            0.6263269206554817
+          ],
+          "tied": 167,
+          "worse": 9
+        },
+        "dash-other": {
+          "better": 57,
+          "early_pp": [
+            4.032258064516129,
+            2.502265413518391
+          ],
+          "meteor_pp": [
+            2.0161290322580645,
+            2.1620400330412055
+          ],
+          "rock_pp": [
+            2.0161290322580645,
+            1.203023926128822
+          ],
+          "tied": 103,
+          "worse": 27
+        },
+        "other-base": {
+          "better": 29,
+          "early_pp": [
+            -3.931451612903226,
+            2.6669965953829227
+          ],
+          "meteor_pp": [
+            -2.1169354838709675,
+            2.325759831444025
+          ],
+          "rock_pp": [
+            -1.814516129032258,
+            1.180117234669048
+          ],
+          "tied": 100,
+          "worse": 58
+        }
+      },
+      "starts": 496,
+      "triggered": 187
+    },
+    "order5": {
+      "arms": {
+        "base": {
+          "draws": 1,
+          "losses": 60,
+          "ongoing": 241,
+          "root_dash": 192,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 0,
+          "root_rock": 0,
+          "wins": 194
+        },
+        "dash": {
+          "draws": 1,
+          "losses": 56,
+          "ongoing": 241,
+          "root_dash": 192,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 0,
+          "root_rock": 0,
+          "wins": 198
+        },
+        "other": {
+          "draws": 1,
+          "losses": 66,
+          "ongoing": 240,
+          "root_dash": 0,
+          "root_meteor": 192,
+          "root_multiple": 0,
+          "root_none": 0,
+          "root_rock": 0,
+          "wins": 189
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 18,
+          "early_pp": [
+            0.8064516129032258,
+            1.477699283013749
+          ],
+          "meteor_pp": [
+            0.8064516129032258,
+            1.477699283013749
+          ],
+          "rock_pp": [
+            0.0,
+            0.0
+          ],
+          "tied": 162,
+          "worse": 12
+        },
+        "dash-other": {
+          "better": 54,
+          "early_pp": [
+            1.9153225806451613,
+            2.4303940765684
+          ],
+          "meteor_pp": [
+            1.9153225806451613,
+            2.4303940765684
+          ],
+          "rock_pp": [
+            0.0,
+            0.0
+          ],
+          "tied": 97,
+          "worse": 41
+        },
+        "other-base": {
+          "better": 48,
+          "early_pp": [
+            -1.1088709677419355,
+            2.3972597535145903
+          ],
+          "meteor_pp": [
+            -1.1088709677419355,
+            2.3972597535145903
+          ],
+          "rock_pp": [
+            0.0,
+            0.0
+          ],
+          "tied": 89,
+          "worse": 55
+        }
+      },
+      "starts": 496,
+      "triggered": 192
+    },
+    "r2": {
+      "arms": {
+        "base": {
+          "draws": 1,
+          "losses": 132,
+          "ongoing": 653,
+          "root_dash": 291,
+          "root_meteor": 223,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 116,
+          "wins": 702
+        },
+        "dash": {
+          "draws": 1,
+          "losses": 144,
+          "ongoing": 673,
+          "root_dash": 630,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 0,
+          "wins": 670
+        },
+        "other": {
+          "draws": 1,
+          "losses": 163,
+          "ongoing": 647,
+          "root_dash": 0,
+          "root_meteor": 462,
+          "root_multiple": 0,
+          "root_none": 1,
+          "root_rock": 168,
+          "wins": 677
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 80,
+          "early_pp": [
+            -1.4784946236559138,
+            1.230728575273689
+          ],
+          "meteor_pp": [
+            0.03360215053763439,
+            0.9605375767555808
+          ],
+          "rock_pp": [
+            -1.5120967741935485,
+            0.7442472020711345
+          ],
+          "tied": 432,
+          "worse": 119
+        },
+        "dash-other": {
+          "better": 165,
+          "early_pp": [
+            0.40322580645161293,
+            1.811985669707466
+          ],
+          "meteor_pp": [
+            1.1760752688172045,
+            1.4684466269366072
+          ],
+          "rock_pp": [
+            -0.7728494623655913,
+            0.8939041601938524
+          ],
+          "tied": 302,
+          "worse": 164
+        },
+        "other-base": {
+          "better": 82,
+          "early_pp": [
+            -1.881720430107527,
+            1.2454260631789935
+          ],
+          "meteor_pp": [
+            -1.14247311827957,
+            1.087946263541049
+          ],
+          "rock_pp": [
+            -0.7392473118279568,
+            0.5294189934213854
+          ],
+          "tied": 426,
+          "worse": 123
+        }
+      },
+      "starts": 1488,
+      "triggered": 631
+    },
+    "rock_earlier": {
+      "arms": {
+        "base": {
+          "draws": 2,
+          "losses": 153,
+          "ongoing": 725,
+          "root_dash": 351,
+          "root_meteor": 140,
+          "root_multiple": 0,
+          "root_none": 8,
+          "root_rock": 136,
+          "wins": 608
+        },
+        "dash": {
+          "draws": 2,
+          "losses": 165,
+          "ongoing": 749,
+          "root_dash": 627,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 8,
+          "root_rock": 0,
+          "wins": 572
+        },
+        "other": {
+          "draws": 2,
+          "losses": 202,
+          "ongoing": 697,
+          "root_dash": 0,
+          "root_meteor": 448,
+          "root_multiple": 0,
+          "root_none": 8,
+          "root_rock": 179,
+          "wins": 587
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 70,
+          "early_pp": [
+            -1.612903225806451,
+            1.2431587646244269
+          ],
+          "meteor_pp": [
+            0.36962365591397844,
+            0.8099572213166167
+          ],
+          "rock_pp": [
+            -1.98252688172043,
+            0.8943774384058031
+          ],
+          "tied": 463,
+          "worse": 102
+        },
+        "dash-other": {
+          "better": 160,
+          "early_pp": [
+            0.7392473118279571,
+            1.856398489100392
+          ],
+          "meteor_pp": [
+            2.1169354838709684,
+            1.5323758999616754
+          ],
+          "rock_pp": [
+            -1.3776881720430105,
+            1.0060138757343091
+          ],
+          "tied": 332,
+          "worse": 143
+        },
+        "other-base": {
+          "better": 73,
+          "early_pp": [
+            -2.352150537634409,
+            1.44043000171029
+          ],
+          "meteor_pp": [
+            -1.7473118279569892,
+            1.374740005988194
+          ],
+          "rock_pp": [
+            -0.6048387096774193,
+            0.3933724115563494
+          ],
+          "tied": 440,
+          "worse": 122
+        }
+      },
+      "starts": 1488,
+      "triggered": 635
+    },
+    "seat0": {
+      "arms": {
+        "base": {
+          "draws": 5,
+          "losses": 167,
+          "ongoing": 737,
+          "root_dash": 302,
+          "root_meteor": 226,
+          "root_multiple": 0,
+          "root_none": 0,
+          "root_rock": 103,
+          "wins": 579
+        },
+        "dash": {
+          "draws": 4,
+          "losses": 175,
+          "ongoing": 744,
+          "root_dash": 631,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 0,
+          "root_rock": 0,
+          "wins": 565
+        },
+        "other": {
+          "draws": 5,
+          "losses": 208,
+          "ongoing": 710,
+          "root_dash": 0,
+          "root_meteor": 474,
+          "root_multiple": 0,
+          "root_none": 0,
+          "root_rock": 157,
+          "wins": 565
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 82,
+          "early_pp": [
+            -0.7392473118279568,
+            1.2583277066123029
+          ],
+          "meteor_pp": [
+            0.2352150537634408,
+            0.9412529231136608
+          ],
+          "rock_pp": [
+            -0.9744623655913977,
+            0.7429192890998751
+          ],
+          "tied": 453,
+          "worse": 96
+        },
+        "dash-other": {
+          "better": 160,
+          "early_pp": [
+            1.1088709677419355,
+            1.9529624342023697
+          ],
+          "meteor_pp": [
+            1.3776881720430105,
+            1.616329387490899
+          ],
+          "rock_pp": [
+            -0.26881720430107525,
+            0.8659505064725886
+          ],
+          "tied": 330,
+          "worse": 141
+        },
+        "other-base": {
+          "better": 75,
+          "early_pp": [
+            -1.8481182795698927,
+            1.455711471615762
+          ],
+          "meteor_pp": [
+            -1.1424731182795702,
+            1.2488757684972491
+          ],
+          "rock_pp": [
+            -0.7056451612903225,
+            0.5510580910075192
+          ],
+          "tied": 446,
+          "worse": 110
+        }
+      },
+      "starts": 1488,
+      "triggered": 631
+    },
+    "seat1": {
+      "arms": {
+        "base": {
+          "draws": 2,
+          "losses": 149,
+          "ongoing": 764,
+          "root_dash": 308,
+          "root_meteor": 246,
+          "root_multiple": 0,
+          "root_none": 9,
+          "root_rock": 97,
+          "wins": 573
+        },
+        "dash": {
+          "draws": 2,
+          "losses": 156,
+          "ongoing": 793,
+          "root_dash": 651,
+          "root_meteor": 0,
+          "root_multiple": 0,
+          "root_none": 9,
+          "root_rock": 0,
+          "wins": 537
+        },
+        "other": {
+          "draws": 2,
+          "losses": 183,
+          "ongoing": 755,
+          "root_dash": 0,
+          "root_meteor": 498,
+          "root_multiple": 0,
+          "root_none": 9,
+          "root_rock": 153,
+          "wins": 548
+        }
+      },
+      "contrasts": {
+        "dash-base": {
+          "better": 81,
+          "early_pp": [
+            -1.4448924731182793,
+            1.2443354414279575
+          ],
+          "meteor_pp": [
+            0.23521505376344073,
+            0.9732300463741934
+          ],
+          "rock_pp": [
+            -1.68010752688172,
+            0.85157790820014
+          ],
+          "tied": 459,
+          "worse": 120
+        },
+        "dash-other": {
+          "better": 165,
+          "early_pp": [
+            0.5376344086021505,
+            1.6169946940049684
+          ],
+          "meteor_pp": [
+            1.4448924731182795,
+            1.1756713179858076
+          ],
+          "rock_pp": [
+            -0.9072580645161289,
+            1.0767217091738022
+          ],
+          "tied": 344,
+          "worse": 151
+        },
+        "other-base": {
+          "better": 77,
+          "early_pp": [
+            -1.9825268817204302,
+            1.1585086352613931
+          ],
+          "meteor_pp": [
+            -1.2096774193548385,
+            1.0105780651301648
+          ],
+          "rock_pp": [
+            -0.7728494623655914,
+            0.4710103293043724
+          ],
+          "tied": 457,
+          "worse": 126
+        }
+      },
+      "starts": 1488,
+      "triggered": 660
+    }
+  },
+  "starts": 2976,
+  "triggered": 1291
+}

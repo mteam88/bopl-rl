@@ -1,0 +1,169 @@
+{
+  "pin": "95172cc51fa89bb0339a268a13abd34130c3a4e47556074e8b2e1e7dcd4fadce",
+  "seal": "af3b33f4a6ee1bde96cb4c12e02b97dcf2b9db8595f1aa0faed6ef920eab3783",
+  "report": "3e0ab218d2a74755a9672c3182fddecd2c0234bef2777e2ff82d608b4edbef6c",
+  "groups": {
+    "all": {
+      "starts": 2976,
+      "triggered": 1291,
+      "dash_earlier": 611,
+      "same_activation": 1291,
+      "same_telemetry": 1291,
+      "same_outcome": 1138,
+      "both_continue": 1171,
+      "pilot_next_changed": 689,
+      "rival_next_changed": 0,
+      "same_next_buttons": 1011,
+      "aim_changed_same_buttons": 529,
+      "two_dropped": 252,
+      "repeat_original_only": 89,
+      "repeat_edited_only": 7,
+      "repeat_both": 185,
+      "later_packet_changed": 1016,
+      "aim_median_degrees": 4.235294117647059,
+      "aim_changed": 675,
+      "aim_change_median_degrees": 12.705882352941176,
+      "over_45": 162,
+      "over_90": 37,
+      "repeat_pp_all_starts": [
+        -2.7553763440860215,
+        0.8200175748199038
+      ],
+      "earlier_base": {
+        "early_pp": [
+          0.08400537634408602,
+          0.5359975238741225
+        ],
+        "better": 79,
+        "worse": 74,
+        "tied": 1138
+      },
+      "later_base": {
+        "early_pp": [
+          -3.0913978494623655,
+          1.0930879527097228
+        ],
+        "better": 236,
+        "worse": 378,
+        "tied": 677
+      },
+      "earlier_later": {
+        "early_pp": [
+          3.1754032258064515,
+          1.1069810388312973
+        ],
+        "better": 377,
+        "worse": 240,
+        "tied": 674
+      }
+    },
+    "dc": {
+      "starts": 1488,
+      "triggered": 660,
+      "dash_earlier": 319,
+      "same_activation": 660,
+      "same_telemetry": 660,
+      "same_outcome": 592,
+      "both_continue": 613,
+      "pilot_next_changed": 361,
+      "rival_next_changed": 0,
+      "same_next_buttons": 520,
+      "aim_changed_same_buttons": 268,
+      "two_dropped": 123,
+      "repeat_original_only": 54,
+      "repeat_edited_only": 4,
+      "repeat_both": 111,
+      "later_packet_changed": 517,
+      "aim_median_degrees": 4.235294117647059,
+      "aim_changed": 354,
+      "aim_change_median_degrees": 11.294117647058824,
+      "over_45": 84,
+      "over_90": 25,
+      "repeat_pp_all_starts": [
+        -3.360215053763441,
+        1.196439695699711
+      ],
+      "earlier_base": {
+        "early_pp": [
+          0.26881720430107525,
+          0.6982122293764491
+        ],
+        "better": 37,
+        "worse": 31,
+        "tied": 592
+      },
+      "later_base": {
+        "early_pp": [
+          -2.9233870967741935,
+          1.6597313883270983
+        ],
+        "better": 116,
+        "worse": 179,
+        "tied": 365
+      },
+      "earlier_later": {
+        "early_pp": [
+          3.192204301075269,
+          1.6758015237004225
+        ],
+        "better": 177,
+        "worse": 111,
+        "tied": 372
+      }
+    },
+    "r2": {
+      "starts": 1488,
+      "triggered": 631,
+      "dash_earlier": 292,
+      "same_activation": 631,
+      "same_telemetry": 631,
+      "same_outcome": 546,
+      "both_continue": 558,
+      "pilot_next_changed": 328,
+      "rival_next_changed": 0,
+      "same_next_buttons": 491,
+      "aim_changed_same_buttons": 261,
+      "two_dropped": 129,
+      "repeat_original_only": 35,
+      "repeat_edited_only": 3,
+      "repeat_both": 74,
+      "later_packet_changed": 499,
+      "aim_median_degrees": 4.235294117647059,
+      "aim_changed": 321,
+      "aim_change_median_degrees": 12.705882352941176,
+      "over_45": 78,
+      "over_90": 12,
+      "repeat_pp_all_starts": [
+        -2.150537634408602,
+        0.83375016717544
+      ],
+      "earlier_base": {
+        "early_pp": [
+          -0.10080645161290322,
+          0.756652959800329
+        ],
+        "better": 42,
+        "worse": 43,
+        "tied": 546
+      },
+      "later_base": {
+        "early_pp": [
+          -3.2594086021505375,
+          1.3857137258442411
+        ],
+        "better": 120,
+        "worse": 199,
+        "tied": 312
+      },
+      "earlier_later": {
+        "early_pp": [
+          3.1586021505376345,
+          1.4619120085282864
+        ],
+        "better": 200,
+        "worse": 129,
+        "tied": 302
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "changed_columns": {
+    "pilot": {
+      "171": 507,
+      "172": 916,
+      "176": 507,
+      "177": 916
+    },
+    "pilot_mask": {},
+    "rival": {
+      "4801": 507,
+      "4802": 916
+    },
+    "rival_mask": {}
+  },
+  "counts": {
+    "aim_changed": 675,
+    "both_continue": 1171,
+    "buttons_changed": 160,
+    "hold_changed": 0,
+    "neither_continues": 120,
+    "pilot_changed": 689,
+    "repeated_edited": 192,
+    "repeated_original": 274,
+    "rival_changed": 0,
+    "triggers": 1291
+  },
+  "pin": "95172cc51fa89bb0339a268a13abd34130c3a4e47556074e8b2e1e7dcd4fadce",
+  "seal": "af3b33f4a6ee1bde96cb4c12e02b97dcf2b9db8595f1aa0faed6ef920eab3783"
+}
