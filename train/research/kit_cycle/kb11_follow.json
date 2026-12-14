@@ -1,0 +1,2329 @@
+{
+  "pin": "4e6de1cafa20ccc857c75f88e42e6e8a4e40b963cb19c2e2770bb0f9ea715df0",
+  "seal": "bd6b55cbdd2d3249b2a8ab502828b29ccf90ef0927f5580919170cdaa89e5c2c",
+  "report": "402ee85643030e75d0d20920ebe9e9abd9df55855d595af4be5513546969b420",
+  "groups": {
+    "all": {
+      "starts": 2976,
+      "edits": 247,
+      "delta_pp": [
+        -0.20161290322580652,
+        0.5521129933277649
+      ],
+      "windows": {
+        "4": {
+          "dash": {
+            "base": 3,
+            "release": 162,
+            "gain": 159,
+            "loss": 0,
+            "pp": [
+              5.342741935483872,
+              1.1775894614681646
+            ]
+          },
+          "rock": {
+            "base": 1,
+            "release": 50,
+            "gain": 49,
+            "loss": 0,
+            "pp": [
+              1.6465053763440862,
+              0.543843459985185
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 6,
+            "either": 6
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "12": {
+          "dash": {
+            "base": 4,
+            "release": 162,
+            "gain": 158,
+            "loss": 0,
+            "pp": [
+              5.309139784946238,
+              1.1655644043234152
+            ]
+          },
+          "rock": {
+            "base": 1,
+            "release": 52,
+            "gain": 51,
+            "loss": 0,
+            "pp": [
+              1.7137096774193548,
+              0.5453974866127973
+            ]
+          },
+          "short": {
+            "base": 1,
+            "release": 8,
+            "either": 8
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "60": {
+          "dash": {
+            "base": 18,
+            "release": 165,
+            "gain": 147,
+            "loss": 0,
+            "pp": [
+              4.939516129032259,
+              1.127532961801392
+            ]
+          },
+          "rock": {
+            "base": 16,
+            "release": 65,
+            "gain": 57,
+            "loss": 8,
+            "pp": [
+              1.6465053763440862,
+              0.611945011983469
+            ]
+          },
+          "short": {
+            "base": 15,
+            "release": 19,
+            "either": 26
+          },
+          "changed": {
+            "base": 0,
+            "release": 1,
+            "either": 1
+          }
+        }
+      },
+      "dash_60_minus_4_pp": [
+        -0.4032258064516129,
+        0.21770591213185775
+      ]
+    },
+    "order0": {
+      "starts": 496,
+      "edits": 80,
+      "delta_pp": [
+        -0.8064516129032258,
+        1.7686511910755138
+      ],
+      "windows": {
+        "4": {
+          "dash": {
+            "base": 3,
+            "release": 44,
+            "gain": 41,
+            "loss": 0,
+            "pp": [
+              8.266129032258064,
+              2.7328844110448354
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 7,
+            "gain": 7,
+            "loss": 0,
+            "pp": [
+              1.4112903225806452,
+              1.1638688608592036
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 2,
+            "either": 2
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "12": {
+          "dash": {
+            "base": 3,
+            "release": 44,
+            "gain": 41,
+            "loss": 0,
+            "pp": [
+              8.266129032258064,
+              2.7328844110448354
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 7,
+            "gain": 7,
+            "loss": 0,
+            "pp": [
+              1.4112903225806452,
+              1.1638688608592036
+            ]
+          },
+          "short": {
+            "base": 1,
+            "release": 3,
+            "either": 3
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "60": {
+          "dash": {
+            "base": 8,
+            "release": 46,
+            "gain": 38,
+            "loss": 0,
+            "pp": [
+              7.661290322580645,
+              2.6424281293835072
+            ]
+          },
+          "rock": {
+            "base": 7,
+            "release": 11,
+            "gain": 6,
+            "loss": 2,
+            "pp": [
+              0.8064516129032258,
+              1.2465581660063139
+            ]
+          },
+          "short": {
+            "base": 7,
+            "release": 7,
+            "either": 9
+          },
+          "changed": {
+            "base": 0,
+            "release": 1,
+            "either": 1
+          }
+        }
+      },
+      "dash_60_minus_4_pp": [
+        -0.6048387096774194,
+        0.6788520778867634
+      ],
+      "rock_request": {
+        "no": {
+          "starts": 496,
+          "edits": 73,
+          "delta_pp": [
+            -0.8064516129032258,
+            1.6772844364631996
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 3,
+                "release": 44,
+                "gain": 41,
+                "loss": 0,
+                "pp": [
+                  8.266129032258064,
+                  2.7328844110448354
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 2,
+                "either": 2
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 3,
+                "release": 44,
+                "gain": 41,
+                "loss": 0,
+                "pp": [
+                  8.266129032258064,
+                  2.7328844110448354
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 1,
+                "release": 3,
+                "either": 3
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 8,
+                "release": 46,
+                "gain": 38,
+                "loss": 0,
+                "pp": [
+                  7.661290322580645,
+                  2.6424281293835072
+                ]
+              },
+              "rock": {
+                "base": 6,
+                "release": 4,
+                "gain": 0,
+                "loss": 2,
+                "pp": [
+                  -0.4032258064516129,
+                  0.556566102620763
+                ]
+              },
+              "short": {
+                "base": 7,
+                "release": 7,
+                "either": 9
+              },
+              "changed": {
+                "base": 0,
+                "release": 1,
+                "either": 1
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            -0.6048387096774194,
+            0.6788520778867634
+          ]
+        },
+        "yes": {
+          "starts": 496,
+          "edits": 7,
+          "delta_pp": [
+            0.0,
+            0.5611095747633985
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 7,
+                "gain": 7,
+                "loss": 0,
+                "pp": [
+                  1.4112903225806452,
+                  1.1638688608592036
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 7,
+                "gain": 7,
+                "loss": 0,
+                "pp": [
+                  1.4112903225806452,
+                  1.1638688608592036
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 1,
+                "release": 7,
+                "gain": 6,
+                "loss": 0,
+                "pp": [
+                  1.2096774193548387,
+                  1.1016681282593146
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "order1": {
+      "starts": 496,
+      "edits": 0,
+      "delta_pp": [
+        0.0,
+        0.0
+      ],
+      "windows": {
+        "4": {
+          "dash": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "12": {
+          "dash": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "60": {
+          "dash": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        }
+      },
+      "dash_60_minus_4_pp": [
+        0.0,
+        0.0
+      ],
+      "rock_request": {
+        "no": {
+          "starts": 496,
+          "edits": 0,
+          "delta_pp": [
+            0.0,
+            0.0
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "yes": {
+          "starts": 496,
+          "edits": 0,
+          "delta_pp": [
+            0.0,
+            0.0
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "order2": {
+      "starts": 496,
+      "edits": 87,
+      "delta_pp": [
+        -2.620967741935484,
+        2.0089406338061044
+      ],
+      "windows": {
+        "4": {
+          "dash": {
+            "base": 0,
+            "release": 40,
+            "gain": 40,
+            "loss": 0,
+            "pp": [
+              8.064516129032258,
+              2.6644367828802453
+            ]
+          },
+          "rock": {
+            "base": 1,
+            "release": 43,
+            "gain": 42,
+            "loss": 0,
+            "pp": [
+              8.46774193548387,
+              2.799205596976787
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 1,
+            "either": 1
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "12": {
+          "dash": {
+            "base": 0,
+            "release": 40,
+            "gain": 40,
+            "loss": 0,
+            "pp": [
+              8.064516129032258,
+              2.6644367828802453
+            ]
+          },
+          "rock": {
+            "base": 1,
+            "release": 43,
+            "gain": 42,
+            "loss": 0,
+            "pp": [
+              8.46774193548387,
+              2.799205596976787
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 1,
+            "either": 1
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "60": {
+          "dash": {
+            "base": 0,
+            "release": 40,
+            "gain": 40,
+            "loss": 0,
+            "pp": [
+              8.064516129032258,
+              2.6644367828802453
+            ]
+          },
+          "rock": {
+            "base": 8,
+            "release": 46,
+            "gain": 43,
+            "loss": 5,
+            "pp": [
+              7.661290322580645,
+              3.0308965840482496
+            ]
+          },
+          "short": {
+            "base": 5,
+            "release": 5,
+            "either": 9
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        }
+      },
+      "dash_60_minus_4_pp": [
+        0.0,
+        0.0
+      ],
+      "rock_request": {
+        "no": {
+          "starts": 496,
+          "edits": 43,
+          "delta_pp": [
+            -0.6048387096774194,
+            1.0442835119992557
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 40,
+                "gain": 40,
+                "loss": 0,
+                "pp": [
+                  8.064516129032258,
+                  2.6644367828802453
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 0,
+                "release": 40,
+                "gain": 40,
+                "loss": 0,
+                "pp": [
+                  8.064516129032258,
+                  2.6644367828802453
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 0,
+                "release": 40,
+                "gain": 40,
+                "loss": 0,
+                "pp": [
+                  8.064516129032258,
+                  2.6644367828802453
+                ]
+              },
+              "rock": {
+                "base": 5,
+                "release": 3,
+                "gain": 3,
+                "loss": 5,
+                "pp": [
+                  -0.4032258064516129,
+                  1.1199543255240147
+                ]
+              },
+              "short": {
+                "base": 4,
+                "release": 4,
+                "either": 7
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "yes": {
+          "starts": 496,
+          "edits": 44,
+          "delta_pp": [
+            -2.0161290322580645,
+            1.738242313745185
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 1,
+                "release": 43,
+                "gain": 42,
+                "loss": 0,
+                "pp": [
+                  8.46774193548387,
+                  2.799205596976787
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 1,
+                "either": 1
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 1,
+                "release": 43,
+                "gain": 42,
+                "loss": 0,
+                "pp": [
+                  8.46774193548387,
+                  2.799205596976787
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 1,
+                "either": 1
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 3,
+                "release": 43,
+                "gain": 40,
+                "loss": 0,
+                "pp": [
+                  8.064516129032258,
+                  2.722878499833658
+                ]
+              },
+              "short": {
+                "base": 1,
+                "release": 1,
+                "either": 2
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "order3": {
+      "starts": 496,
+      "edits": 80,
+      "delta_pp": [
+        2.217741935483871,
+        1.8620129161827261
+      ],
+      "windows": {
+        "4": {
+          "dash": {
+            "base": 0,
+            "release": 78,
+            "gain": 78,
+            "loss": 0,
+            "pp": [
+              15.725806451612904,
+              3.741710803368869
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 3,
+            "either": 3
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "12": {
+          "dash": {
+            "base": 1,
+            "release": 78,
+            "gain": 77,
+            "loss": 0,
+            "pp": [
+              15.524193548387096,
+              3.6619758765762485
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 2,
+            "gain": 2,
+            "loss": 0,
+            "pp": [
+              0.4032258064516129,
+              0.556566102620763
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 4,
+            "either": 4
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "60": {
+          "dash": {
+            "base": 10,
+            "release": 79,
+            "gain": 69,
+            "loss": 0,
+            "pp": [
+              13.911290322580646,
+              3.562158489084887
+            ]
+          },
+          "rock": {
+            "base": 1,
+            "release": 8,
+            "gain": 8,
+            "loss": 1,
+            "pp": [
+              1.4112903225806452,
+              1.292066051008563
+            ]
+          },
+          "short": {
+            "base": 3,
+            "release": 7,
+            "either": 8
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        }
+      },
+      "dash_60_minus_4_pp": [
+        -1.814516129032258,
+        1.146283428668552
+      ],
+      "rock_request": {
+        "no": {
+          "starts": 496,
+          "edits": 31,
+          "delta_pp": [
+            0.8064516129032258,
+            1.1131322052415262
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 30,
+                "gain": 30,
+                "loss": 0,
+                "pp": [
+                  6.048387096774194,
+                  2.3386201453330906
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 1,
+                "either": 1
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 1,
+                "release": 30,
+                "gain": 29,
+                "loss": 0,
+                "pp": [
+                  5.846774193548387,
+                  2.3209102953812
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 1,
+                "gain": 1,
+                "loss": 0,
+                "pp": [
+                  0.20161290322580644,
+                  0.3951612903225804
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 1,
+                "either": 1
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 8,
+                "release": 30,
+                "gain": 22,
+                "loss": 0,
+                "pp": [
+                  4.435483870967742,
+                  2.1031047889704295
+                ]
+              },
+              "rock": {
+                "base": 1,
+                "release": 3,
+                "gain": 3,
+                "loss": 1,
+                "pp": [
+                  0.4032258064516129,
+                  0.7903225806451613
+                ]
+              },
+              "short": {
+                "base": 2,
+                "release": 3,
+                "either": 4
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            -1.6129032258064515,
+            1.0854150204827224
+          ]
+        },
+        "yes": {
+          "starts": 496,
+          "edits": 49,
+          "delta_pp": [
+            1.4112903225806452,
+            1.6167765908876675
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 48,
+                "gain": 48,
+                "loss": 0,
+                "pp": [
+                  9.67741935483871,
+                  2.9536798112639095
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 2,
+                "either": 2
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 0,
+                "release": 48,
+                "gain": 48,
+                "loss": 0,
+                "pp": [
+                  9.67741935483871,
+                  2.9536798112639095
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 1,
+                "gain": 1,
+                "loss": 0,
+                "pp": [
+                  0.20161290322580644,
+                  0.3951612903225804
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 3,
+                "either": 3
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 2,
+                "release": 49,
+                "gain": 47,
+                "loss": 0,
+                "pp": [
+                  9.475806451612904,
+                  2.9474409234552876
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 5,
+                "gain": 5,
+                "loss": 0,
+                "pp": [
+                  1.0080645161290323,
+                  1.0345122233278423
+                ]
+              },
+              "short": {
+                "base": 1,
+                "release": 4,
+                "either": 4
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            -0.20161290322580644,
+            0.3951612903225803
+          ]
+        }
+      }
+    },
+    "order3/dc": {
+      "starts": 248,
+      "edits": 45,
+      "delta_pp": [
+        2.4193548387096775,
+        3.1451858351372683
+      ],
+      "windows": {
+        "4": {
+          "dash": {
+            "base": 0,
+            "release": 43,
+            "gain": 43,
+            "loss": 0,
+            "pp": [
+              17.338709677419356,
+              5.0242786350524575
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 1,
+            "either": 1
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "12": {
+          "dash": {
+            "base": 0,
+            "release": 43,
+            "gain": 43,
+            "loss": 0,
+            "pp": [
+              17.338709677419356,
+              5.0242786350524575
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 2,
+            "either": 2
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "60": {
+          "dash": {
+            "base": 5,
+            "release": 44,
+            "gain": 39,
+            "loss": 0,
+            "pp": [
+              15.725806451612904,
+              4.80945677056058
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 4,
+            "gain": 4,
+            "loss": 0,
+            "pp": [
+              1.6129032258064515,
+              1.92272655513435
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 4,
+            "either": 4
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        }
+      },
+      "dash_60_minus_4_pp": [
+        -1.6129032258064515,
+        1.5612500076074165
+      ]
+    },
+    "order3/r2": {
+      "starts": 248,
+      "edits": 35,
+      "delta_pp": [
+        2.0161290322580645,
+        2.838835962071921
+      ],
+      "windows": {
+        "4": {
+          "dash": {
+            "base": 0,
+            "release": 35,
+            "gain": 35,
+            "loss": 0,
+            "pp": [
+              14.112903225806452,
+              4.426793097471631
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 2,
+            "either": 2
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "12": {
+          "dash": {
+            "base": 1,
+            "release": 35,
+            "gain": 34,
+            "loss": 0,
+            "pp": [
+              13.709677419354838,
+              4.395133680681873
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 2,
+            "gain": 2,
+            "loss": 0,
+            "pp": [
+              0.8064516129032258,
+              1.113132205241526
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 2,
+            "either": 2
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "60": {
+          "dash": {
+            "base": 5,
+            "release": 35,
+            "gain": 30,
+            "loss": 0,
+            "pp": [
+              12.096774193548388,
+              4.254227224530574
+            ]
+          },
+          "rock": {
+            "base": 1,
+            "release": 4,
+            "gain": 4,
+            "loss": 1,
+            "pp": [
+              1.2096774193548387,
+              1.761458598482903
+            ]
+          },
+          "short": {
+            "base": 3,
+            "release": 3,
+            "either": 4
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        }
+      },
+      "dash_60_minus_4_pp": [
+        -2.0161290322580645,
+        1.7382423137451852
+      ]
+    },
+    "order4": {
+      "starts": 496,
+      "edits": 0,
+      "delta_pp": [
+        0.0,
+        0.0
+      ],
+      "windows": {
+        "4": {
+          "dash": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "12": {
+          "dash": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "60": {
+          "dash": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        }
+      },
+      "dash_60_minus_4_pp": [
+        0.0,
+        0.0
+      ],
+      "rock_request": {
+        "no": {
+          "starts": 496,
+          "edits": 0,
+          "delta_pp": [
+            0.0,
+            0.0
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "yes": {
+          "starts": 496,
+          "edits": 0,
+          "delta_pp": [
+            0.0,
+            0.0
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "order5": {
+      "starts": 496,
+      "edits": 0,
+      "delta_pp": [
+        0.0,
+        0.0
+      ],
+      "windows": {
+        "4": {
+          "dash": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "12": {
+          "dash": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        },
+        "60": {
+          "dash": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "rock": {
+            "base": 0,
+            "release": 0,
+            "gain": 0,
+            "loss": 0,
+            "pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "short": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          },
+          "changed": {
+            "base": 0,
+            "release": 0,
+            "either": 0
+          }
+        }
+      },
+      "dash_60_minus_4_pp": [
+        0.0,
+        0.0
+      ],
+      "rock_request": {
+        "no": {
+          "starts": 496,
+          "edits": 0,
+          "delta_pp": [
+            0.0,
+            0.0
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "yes": {
+          "starts": 496,
+          "edits": 0,
+          "delta_pp": [
+            0.0,
+            0.0
+          ],
+          "windows": {
+            "4": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "12": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            },
+            "60": {
+              "dash": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rock": {
+                "base": 0,
+                "release": 0,
+                "gain": 0,
+                "loss": 0,
+                "pp": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "short": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              },
+              "changed": {
+                "base": 0,
+                "release": 0,
+                "either": 0
+              }
+            }
+          },
+          "dash_60_minus_4_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}
