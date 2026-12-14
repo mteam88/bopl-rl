@@ -1,0 +1,108 @@
+{
+  "pin": "4131cba7a2326514c049c87e5ecb2fe2cc85d25436ce6bca0ee827b5500f5760",
+  "seal": "c4afe984b4b55a2fc3ec46befd25997e0c149ce02e1829476ad9505afd49bcac",
+  "groups": {
+    "all": {
+      "bow_earlier": {
+        "starts": 1488,
+        "drill_first": 150,
+        "edits": 79,
+        "add_bow_at_edit": 69,
+        "net_half_points": -9
+      },
+      "drill_earlier": {
+        "starts": 1488,
+        "drill_first": 737,
+        "edits": 317,
+        "add_bow_at_edit": 297,
+        "net_half_points": -13
+      },
+      "drill_earlier_minus_bow_earlier_pp": {
+        "drill_first": [
+          39.4489247311828,
+          3.9769299294928193
+        ],
+        "edits": [
+          15.994623655913976,
+          2.4285724011578163
+        ],
+        "add_bow_at_edit": [
+          15.322580645161288,
+          2.434257894123406
+        ],
+        "change": [
+          -0.13440860215053768,
+          1.3056954159305916
+        ]
+      }
+    },
+    "dc": {
+      "bow_earlier": {
+        "starts": 744,
+        "drill_first": 69,
+        "edits": 34,
+        "add_bow_at_edit": 32,
+        "net_half_points": 0
+      },
+      "drill_earlier": {
+        "starts": 744,
+        "drill_first": 385,
+        "edits": 160,
+        "add_bow_at_edit": 157,
+        "net_half_points": -11
+      },
+      "drill_earlier_minus_bow_earlier_pp": {
+        "drill_first": [
+          42.47311827956989,
+          5.347476481502502
+        ],
+        "edits": [
+          16.935483870967737,
+          3.6264616137781545
+        ],
+        "add_bow_at_edit": [
+          16.801075268817204,
+          3.5189910470532224
+        ],
+        "change": [
+          -0.7392473118279568,
+          2.048985743217251
+        ]
+      }
+    },
+    "r2": {
+      "bow_earlier": {
+        "starts": 744,
+        "drill_first": 81,
+        "edits": 45,
+        "add_bow_at_edit": 37,
+        "net_half_points": -9
+      },
+      "drill_earlier": {
+        "starts": 744,
+        "drill_first": 352,
+        "edits": 157,
+        "add_bow_at_edit": 140,
+        "net_half_points": -2
+      },
+      "drill_earlier_minus_bow_earlier_pp": {
+        "drill_first": [
+          36.424731182795696,
+          5.281812586278104
+        ],
+        "edits": [
+          15.053763440860218,
+          3.576642201284317
+        ],
+        "add_bow_at_edit": [
+          13.84408602150538,
+          3.360870431760076
+        ],
+        "change": [
+          0.4704301075268817,
+          1.6760645471860562
+        ]
+      }
+    }
+  }
+}

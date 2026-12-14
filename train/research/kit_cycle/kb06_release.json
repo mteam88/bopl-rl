@@ -1,0 +1,54 @@
+{
+  "pin": "4131cba7a2326514c049c87e5ecb2fe2cc85d25436ce6bca0ee827b5500f5760",
+  "seal": "c4afe984b4b55a2fc3ec46befd25997e0c149ce02e1829476ad9505afd49bcac",
+  "groups": {
+    "all": {
+      "starts": 2976,
+      "edits": 396,
+      "base_arrows_24": 30,
+      "base_hits_24": 2,
+      "add_arrows_24": 363,
+      "add_hits_24": 2,
+      "paired_next": 395,
+      "release_mask_vs_free": 395,
+      "casts": 366,
+      "cast_next": 365,
+      "nonzero_release": 365,
+      "aim_changed": 336,
+      "arrows_at_plus_two": 363,
+      "different_aim_when_fired": 318
+    },
+    "dc": {
+      "starts": 1488,
+      "edits": 194,
+      "base_arrows_24": 10,
+      "base_hits_24": 0,
+      "add_arrows_24": 188,
+      "add_hits_24": 2,
+      "paired_next": 194,
+      "release_mask_vs_free": 194,
+      "casts": 189,
+      "cast_next": 189,
+      "nonzero_release": 189,
+      "aim_changed": 172,
+      "arrows_at_plus_two": 188,
+      "different_aim_when_fired": 163
+    },
+    "r2": {
+      "starts": 1488,
+      "edits": 202,
+      "base_arrows_24": 20,
+      "base_hits_24": 2,
+      "add_arrows_24": 175,
+      "add_hits_24": 0,
+      "paired_next": 201,
+      "release_mask_vs_free": 201,
+      "casts": 177,
+      "cast_next": 176,
+      "nonzero_release": 176,
+      "aim_changed": 164,
+      "arrows_at_plus_two": 175,
+      "different_aim_when_fired": 155
+    }
+  }
+}
