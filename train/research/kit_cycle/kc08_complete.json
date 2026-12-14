@@ -1,0 +1,558 @@
+{
+  "blend": [
+    "d1e8ce466643c655cd2555b7d6e747645a71c02ad346d0dc17c21bc94857966b",
+    "af952c96f69764ef93ccea27ab53a14f94fe0febeda7435d33d4a02dba6f808d"
+  ],
+  "pin": "ccc7b4e72ae34f00d49a0679397cca90f08c742e0c8119eb38717f46a0cc74b0",
+  "probe": {
+    "raw": "4c78164028dfe7b3453587bd4f9fc8f51dde31f890adc1d75ecfadf1ca19974a",
+    "stats": {
+      "bow": {
+        "decisions": 21372,
+        "distributions": {
+          "blend": {
+            "change": 966.2094856466738,
+            "jump_only": 2283.4410225117936,
+            "release": 93.3586328283561,
+            "repeat": 16197.324228617648,
+            "start": 407.66663039552964
+          },
+          "student": {
+            "change": 981.9653887432185,
+            "jump_only": 2279.251840460086,
+            "release": 77.89516702110386,
+            "repeat": 16157.61767985866,
+            "start": 451.26992391693324
+          },
+          "teacher": {
+            "change": 979.8587734745076,
+            "jump_only": 2257.7407300102886,
+            "release": 79.58030324667277,
+            "repeat": 16244.164001472855,
+            "start": 386.65619179567636
+          }
+        },
+        "first": 64,
+        "forced_change": 1360,
+        "from_held": 1066,
+        "from_idle": 18882,
+        "latched": 0,
+        "mean_tv_to_teacher": {
+          "blend": {
+            "all": 0.05342695211302188,
+            "voluntary": 0.05297153756808778
+          },
+          "student": {
+            "all": 0.02747100023506952,
+            "voluntary": 0.026765167511381655
+          }
+        },
+        "student_counts": {
+          "change": 986,
+          "jump_only": 2278,
+          "release": 72,
+          "repeat": 16156,
+          "start": 456
+        },
+        "voluntary": 19948
+      },
+      "rehearsal": {
+        "decisions": 43756,
+        "distributions": {
+          "blend": {
+            "change": 177.5927470833861,
+            "jump_only": 3322.7758796342705,
+            "release": 501.83720052146975,
+            "repeat": 38916.79087882028,
+            "start": 514.0032939405943
+          },
+          "student": {
+            "change": 184.43973078354443,
+            "jump_only": 3254.101899599092,
+            "release": 469.4789529946882,
+            "repeat": 38889.18810629593,
+            "start": 635.7913103267472
+          },
+          "teacher": {
+            "change": 175.53971322923675,
+            "jump_only": 3339.4325422128127,
+            "release": 487.9877537680864,
+            "repeat": 38758.719359987736,
+            "start": 671.3206308021269
+          }
+        },
+        "first": 120,
+        "forced_change": 203,
+        "from_held": 3178,
+        "from_idle": 40255,
+        "latched": 0,
+        "mean_tv_to_teacher": {
+          "blend": {
+            "all": 0.026620705976537026,
+            "voluntary": 0.026050626416857483
+          },
+          "student": {
+            "all": 0.02408110745789593,
+            "voluntary": 0.02381473085056637
+          }
+        },
+        "student_counts": {
+          "change": 185,
+          "jump_only": 3252,
+          "release": 466,
+          "repeat": 38906,
+          "start": 624
+        },
+        "voluntary": 43433
+      },
+      "roll": {
+        "decisions": 20925,
+        "distributions": {
+          "blend": {
+            "change": 68.64350881927984,
+            "jump_only": 1582.7515593593419,
+            "release": 246.44469092167543,
+            "repeat": 18521.359222485753,
+            "start": 441.8010184139504
+          },
+          "student": {
+            "change": 88.52552947224787,
+            "jump_only": 1638.8427774184834,
+            "release": 279.97759907234104,
+            "repeat": 18544.570141974567,
+            "start": 309.08395206236196
+          },
+          "teacher": {
+            "change": 92.36568488985759,
+            "jump_only": 1671.7621133809155,
+            "release": 297.1582466569304,
+            "repeat": 18511.64668730422,
+            "start": 288.06726776807756
+          }
+        },
+        "first": 64,
+        "forced_change": 0,
+        "from_held": 4988,
+        "from_idle": 15873,
+        "latched": 0,
+        "mean_tv_to_teacher": {
+          "blend": {
+            "all": 0.02970671038652762,
+            "voluntary": 0.0297902183514137
+          },
+          "student": {
+            "all": 0.020603294778516218,
+            "voluntary": 0.020654948227960747
+          }
+        },
+        "student_counts": {
+          "change": 88,
+          "jump_only": 1663,
+          "release": 279,
+          "repeat": 18526,
+          "start": 305
+        },
+        "voluntary": 20861
+      }
+    },
+    "trace": "4e01d385b4b8292ccc6ffbfdfb35ba8386bf5d13271e50a985ffd6000ec66a58"
+  },
+  "rounds": [
+    {
+      "counts": {
+        "bow": {
+          "decisions": 8288,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 17416,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9344,
+          "from_2220": 0
+        }
+      },
+      "raw": "e550f6cde2fdc513aceec700305f05ff649af42a2e3b131cd3777696a672567f",
+      "steps": 35048,
+      "weights": [
+        "0cffece170adc7326ea5e177477df102ca401af6cdaa9dedc2effdfed88aaa9e",
+        "5c52c91a08f6263d8208756aa9cecbca8475ca79a39c3b432b72483d25193040"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 8197,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 17842,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9228,
+          "from_2220": 0
+        }
+      },
+      "raw": "7cb59229cddb916164b9628b6c01a5636759aa4b8b892d33b4a4bc1155afc7ff",
+      "steps": 70315,
+      "weights": [
+        "38ff5fc9a19d70a94451333bdd9b53d067e8500d67c0e43238af0107e67b2270",
+        "4ad4c76ecaa7665303f409286c09b58f5bd572a630aaad26738bc621621e3d2c"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 16711,
+          "from_2220": 861
+        },
+        "rehearsal": {
+          "decisions": 52835,
+          "from_2220": 5383
+        },
+        "roll": {
+          "decisions": 24670,
+          "from_2220": 2305
+        }
+      },
+      "raw": "77a666c017b3e0f349148a36a58658d4523fac96e8ee931cc399eb3ea2e3d086",
+      "steps": 164531,
+      "weights": [
+        "846e42ee3cfc12a82716a0e4302df57a16a0240ae1f4e7f122ef7c278886bd8b",
+        "f69b5326345b93e7b678aceb1c444f79149e2140df65bf91eddf9f1203cf9b78"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 8423,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 16969,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9311,
+          "from_2220": 0
+        }
+      },
+      "raw": "b1c727622d7dc461365db07d6874662d2fc778da81f8355272b5c03151771c32",
+      "steps": 199234,
+      "weights": [
+        "19b36c474a733f2dfabc88ebdba4927669fdfde893cfb2f22177c3ce88cc64a0",
+        "3a1f71f1d62c5607962426d4b0a37c48182f7a5751d1a4ee726f07299b1eb64f"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 8161,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 17809,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9263,
+          "from_2220": 0
+        }
+      },
+      "raw": "b45c54c8578889d968ea8c99c523890d8e995fc51200188953f043fb00422e22",
+      "steps": 234467,
+      "weights": [
+        "1bf3d6aa0c639464372b25c18a89d71f804e47435801075d54908435cfd0cd66",
+        "5064477851f77db7d186e87a48b9ddc20ff5b9442815ea0da35940eb5b5d3bdb"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 17874,
+          "from_2220": 1027
+        },
+        "rehearsal": {
+          "decisions": 48412,
+          "from_2220": 4544
+        },
+        "roll": {
+          "decisions": 21760,
+          "from_2220": 1350
+        }
+      },
+      "raw": "8fd9878bf643a64a4783bfab951cdf31f84501814da8ab4baf26dc052d8bd4e2",
+      "steps": 322513,
+      "weights": [
+        "14da1c22916d3395f842c87957523965307402f09034364c7a124b7025b09ac4",
+        "fe9b8328887b791021b725e0e579d5730264e04dbf591bee0fe7a5483433de27"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 7483,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 18098,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9477,
+          "from_2220": 0
+        }
+      },
+      "raw": "a3754f9b4f04e8d49796f9e04c3313f5dde84119c09673721bdb9ef158385d59",
+      "steps": 357571,
+      "weights": [
+        "59cb8f100e2b189631c4fe35030ddca7797728ff50e7337a0402fffcaa3b899b",
+        "2ba32370d8b569c4746a9930d78269deaee068c21d522bc4e9d411db34424b7c"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 8450,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 17176,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9532,
+          "from_2220": 0
+        }
+      },
+      "raw": "f7e4a5ec3744cc236010cffba1e2eeb140dda6c5018c93cebded9912d5e51861",
+      "steps": 392729,
+      "weights": [
+        "da10d94ccc42529c9e34d8791ec13bab92864a14fc30f35dc94496830d827416",
+        "294e2ac56ea26b58f0143defa302ef477b7d4c8a1feb52759cfea2c830821d42"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 15296,
+          "from_2220": 748
+        },
+        "rehearsal": {
+          "decisions": 49059,
+          "from_2220": 4864
+        },
+        "roll": {
+          "decisions": 22494,
+          "from_2220": 1539
+        }
+      },
+      "raw": "4544fbebd2606e4954356f24561cfe2a86cfe54770335f5ad1e92f12795f7a76",
+      "steps": 479578,
+      "weights": [
+        "4babf169e26934b3e75fdc12c19b1b88d239d5a78dd5c38c48cd13000818ab1a",
+        "850f4cf1348de069e586675544167ede138cbfd78d7d184b58713912b971e872"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 8264,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 18137,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9027,
+          "from_2220": 0
+        }
+      },
+      "raw": "9a4fe5718ab450ca5230d63bdfe30b51dc043b00fae18cc71989346b2835150a",
+      "steps": 515006,
+      "weights": [
+        "9005f92f2f44f83aafcb6fb08a678ac7312606b66e3724097f97e7998e4dbe28",
+        "29d7ef36244f07885ebf4be818fca903ccbb91fb65f775fc17ebf830877a923b"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 8498,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 17881,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9149,
+          "from_2220": 0
+        }
+      },
+      "raw": "6a8ab2d41aef35650560bf98642a14205ace50b2191cf155ee40c5610458ecd7",
+      "steps": 550534,
+      "weights": [
+        "9b43fba394afadacfa76bf2b2e5f21248ccc320da75a5d4ac25ef401755b4d53",
+        "690a8de6044406914dae8b37ffbd45cab7ef5dccef2fc1f09d54395fe5442036"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 19171,
+          "from_2220": 1432
+        },
+        "rehearsal": {
+          "decisions": 53195,
+          "from_2220": 5128
+        },
+        "roll": {
+          "decisions": 24905,
+          "from_2220": 1901
+        }
+      },
+      "raw": "788ebeaf973c11562b58979165b61f4ef0c95e42b864b53ac1701373c8aec6b9",
+      "steps": 647805,
+      "weights": [
+        "7003b0834456422643b129c28d903d4b3557898f9a6343fa39c8da2920af3ec6",
+        "64318e18dd2bc16c179da871096f03a0014ced94d5235e175a69b48c024dcfcc"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 7822,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 17915,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9543,
+          "from_2220": 0
+        }
+      },
+      "raw": "9fd2bc74fa2876120414132662ee72491d29d250d011e3e49a884b671262882e",
+      "steps": 683085,
+      "weights": [
+        "6272d708351a6195ca4dbedfd5e1b1e3740e7311ad091e7ac3cbf3101c626e66",
+        "cb64fedf74495c9f206b181a33e17950d5f42590fcc9eb93709c735953eea87b"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 8517,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 17397,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9409,
+          "from_2220": 0
+        }
+      },
+      "raw": "32ebf1fe177bdfc5cf23b249a733c82208b41249f15326a5087b341d9485ed0b",
+      "steps": 718408,
+      "weights": [
+        "a3ae4b19d275837fdc1871d2c56996384e9397d568f3deda5c6690ee5ddb258b",
+        "26c39d59cb0bd35f93940054735f9a192a4eac898e52bebf275d4b74df83978b"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 16503,
+          "from_2220": 1280
+        },
+        "rehearsal": {
+          "decisions": 50690,
+          "from_2220": 4375
+        },
+        "roll": {
+          "decisions": 29392,
+          "from_2220": 2788
+        }
+      },
+      "raw": "c0e4a1bb6facf45474267fa5b398b22413586610825ab896286c2fe2d0f53358",
+      "steps": 814993,
+      "weights": [
+        "a455fe85e1a0b8b5ae68c7dc747fe05330857c002c7dde85e4ab4fdfb88c1461",
+        "7b522041d51a5e912955e6c71623b489fd495df91cbf913b95b817fff54af0cb"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 8343,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 17625,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9432,
+          "from_2220": 0
+        }
+      },
+      "raw": "42fc102fb73ad6b637d1625a7b00c71727a5b35f5185783cd5327c536a75adb7",
+      "steps": 850393,
+      "weights": [
+        "f48bed455a2dcb00595539d875f2ccb1b32d7bec8c0dd85eedcfa42743cf0bb2",
+        "5340f65b259143cd7e5ccd219c859ed0eb53fb3c2bc33f21859d172fb2676b7b"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 7949,
+          "from_2220": 0
+        },
+        "rehearsal": {
+          "decisions": 17582,
+          "from_2220": 0
+        },
+        "roll": {
+          "decisions": 9293,
+          "from_2220": 0
+        }
+      },
+      "raw": "c26e5cb750f7e801bb1efb69ac1e9754cc6dd60324c6ab54807978aee7b70dbc",
+      "steps": 885217,
+      "weights": [
+        "7978bb264fbcb659046df4e4f3b27db79a30c4e70cc52b760a2e19772559bcc8",
+        "e06b758809f07678e77637ae53dd890b711dde3a79dbdfc9c1741b95442eef36"
+      ]
+    },
+    {
+      "counts": {
+        "bow": {
+          "decisions": 19924,
+          "from_2220": 1612
+        },
+        "rehearsal": {
+          "decisions": 53241,
+          "from_2220": 5461
+        },
+        "roll": {
+          "decisions": 23013,
+          "from_2220": 1609
+        }
+      },
+      "raw": "8dbfb67488c5539f53981b3f13c033ffa936278adc48ea2dcc9d5fbc2872f1b7",
+      "steps": 981395,
+      "weights": [
+        "c1fe445fee56c04a46c8627de3f7ca20e627a480d457a4324574dee635eb32e9",
+        "2bbc62663c65d6ce745f2f48b09add1f597ec9cb6376cfc3684877d8bbcadf7f"
+      ]
+    }
+  ]
+}
