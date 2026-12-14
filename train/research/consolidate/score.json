@@ -1,0 +1,518 @@
+{
+  "brawl": {
+    "brawl": {
+      "[20, 11, 2]": {
+        "draws": 0,
+        "games": 124,
+        "late": 6,
+        "late_as_draw": 0.8629032258064516,
+        "losses": 18,
+        "score": 0.8548387096774194,
+        "timeouts": 0,
+        "wins": 106
+      },
+      "[20, 6, 2]": {
+        "draws": 0,
+        "games": 124,
+        "late": 3,
+        "late_as_draw": 0.8104838709677419,
+        "losses": 25,
+        "score": 0.7983870967741935,
+        "timeouts": 0,
+        "wins": 99
+      },
+      "[9, 20, 2]": {
+        "draws": 0,
+        "games": 124,
+        "late": 4,
+        "late_as_draw": 0.7580645161290323,
+        "losses": 31,
+        "score": 0.75,
+        "timeouts": 0,
+        "wins": 93
+      },
+      "[9, 37, 2]": {
+        "draws": 2,
+        "games": 124,
+        "late": 7,
+        "late_as_draw": 0.7459677419354839,
+        "losses": 31,
+        "score": 0.7419354838709677,
+        "timeouts": 0,
+        "wins": 91
+      },
+      "draws": 2,
+      "games": 496,
+      "late": 20,
+      "late_as_draw": 0.7943548387096774,
+      "losses": 105,
+      "score": 0.7862903225806451,
+      "timeouts": 0,
+      "vs_parent": {
+        "early_pp": 12.600806451612904,
+        "half95": 5.7948317977194534,
+        "pp": 15.625
+      },
+      "wins": 389
+    },
+    "mean": {
+      "[20, 11, 2]": {
+        "draws": 3,
+        "games": 124,
+        "late": 17,
+        "late_as_draw": 0.7258064516129032,
+        "losses": 33,
+        "score": 0.7217741935483871,
+        "timeouts": 0,
+        "wins": 88
+      },
+      "[20, 6, 2]": {
+        "draws": 0,
+        "games": 124,
+        "late": 4,
+        "late_as_draw": 0.7741935483870968,
+        "losses": 28,
+        "score": 0.7741935483870968,
+        "timeouts": 0,
+        "wins": 96
+      },
+      "[9, 20, 2]": {
+        "draws": 1,
+        "games": 124,
+        "late": 12,
+        "late_as_draw": 0.7540322580645161,
+        "losses": 31,
+        "score": 0.7459677419354839,
+        "timeouts": 0,
+        "wins": 92
+      },
+      "[9, 37, 2]": {
+        "draws": 0,
+        "games": 124,
+        "late": 4,
+        "late_as_draw": 0.8387096774193549,
+        "losses": 19,
+        "score": 0.8467741935483871,
+        "timeouts": 0,
+        "wins": 105
+      },
+      "draws": 4,
+      "games": 496,
+      "late": 37,
+      "late_as_draw": 0.7731854838709677,
+      "losses": 111,
+      "score": 0.7721774193548387,
+      "timeouts": 0,
+      "vs_parent": {
+        "early_pp": 6.552419354838709,
+        "half95": 5.585328488531864,
+        "pp": 14.213709677419356
+      },
+      "wins": 381
+    },
+    "parent": {
+      "[20, 11, 2]": {
+        "draws": 0,
+        "games": 124,
+        "late": 19,
+        "late_as_draw": 0.5766129032258065,
+        "losses": 56,
+        "score": 0.5483870967741935,
+        "timeouts": 0,
+        "wins": 68
+      },
+      "[20, 6, 2]": {
+        "draws": 1,
+        "games": 124,
+        "late": 14,
+        "late_as_draw": 0.6975806451612904,
+        "losses": 38,
+        "score": 0.6895161290322581,
+        "timeouts": 0,
+        "wins": 85
+      },
+      "[9, 20, 2]": {
+        "draws": 0,
+        "games": 124,
+        "late": 21,
+        "late_as_draw": 0.5846774193548387,
+        "losses": 48,
+        "score": 0.6129032258064516,
+        "timeouts": 0,
+        "wins": 76
+      },
+      "[9, 37, 2]": {
+        "draws": 0,
+        "games": 124,
+        "late": 9,
+        "late_as_draw": 0.6653225806451613,
+        "losses": 41,
+        "score": 0.6693548387096774,
+        "timeouts": 0,
+        "wins": 83
+      },
+      "draws": 1,
+      "games": 496,
+      "late": 63,
+      "late_as_draw": 0.6310483870967742,
+      "losses": 183,
+      "score": 0.6300403225806451,
+      "timeouts": 0,
+      "vs_parent": {
+        "early_pp": 0.0,
+        "half95": 0.0,
+        "pp": 0.0
+      },
+      "wins": 312
+    },
+    "student": {
+      "[20, 11, 2]": {
+        "draws": 3,
+        "games": 124,
+        "late": 7,
+        "late_as_draw": 0.7096774193548387,
+        "losses": 38,
+        "score": 0.6814516129032258,
+        "timeouts": 0,
+        "wins": 83
+      },
+      "[20, 6, 2]": {
+        "draws": 1,
+        "games": 124,
+        "late": 3,
+        "late_as_draw": 0.717741935483871,
+        "losses": 36,
+        "score": 0.7056451612903226,
+        "timeouts": 0,
+        "wins": 87
+      },
+      "[9, 20, 2]": {
+        "draws": 1,
+        "games": 124,
+        "late": 6,
+        "late_as_draw": 0.8104838709677419,
+        "losses": 24,
+        "score": 0.8024193548387096,
+        "timeouts": 0,
+        "wins": 99
+      },
+      "[9, 37, 2]": {
+        "draws": 0,
+        "games": 124,
+        "late": 7,
+        "late_as_draw": 0.7459677419354839,
+        "losses": 30,
+        "score": 0.7580645161290323,
+        "timeouts": 0,
+        "wins": 94
+      },
+      "draws": 5,
+      "games": 496,
+      "late": 23,
+      "late_as_draw": 0.7459677419354839,
+      "losses": 128,
+      "score": 0.7368951612903226,
+      "timeouts": 0,
+      "vs_mean": {
+        "early_pp": 2.1169354838709675,
+        "half95": 4.774054040386797,
+        "pp": -3.5282258064516134
+      },
+      "vs_parent": {
+        "early_pp": 8.669354838709678,
+        "half95": 5.720109282105852,
+        "pp": 10.685483870967742
+      },
+      "vs_teacher": {
+        "early_pp": -3.931451612903226,
+        "half95": 4.159583546841792,
+        "pp": -4.939516129032258
+      },
+      "wins": 363
+    }
+  },
+  "film": {
+    "film": {
+      "[16, 28, 14]": {
+        "draws": 11,
+        "games": 248,
+        "late": 55,
+        "late_as_draw": 0.5685483870967742,
+        "losses": 99,
+        "score": 0.5786290322580645,
+        "timeouts": 0,
+        "wins": 138
+      },
+      "[4, 37, 26]": {
+        "draws": 3,
+        "games": 248,
+        "late": 32,
+        "late_as_draw": 0.6491935483870968,
+        "losses": 85,
+        "score": 0.6512096774193549,
+        "timeouts": 0,
+        "wins": 160
+      },
+      "counter": {
+        "draws": 12,
+        "games": 248,
+        "late": 44,
+        "late_as_draw": 0.5846774193548387,
+        "losses": 103,
+        "score": 0.5604838709677419,
+        "timeouts": 0,
+        "wins": 133
+      },
+      "draws": 14,
+      "games": 496,
+      "late": 87,
+      "late_as_draw": 0.6088709677419355,
+      "losses": 184,
+      "random": {
+        "draws": 2,
+        "games": 248,
+        "late": 43,
+        "late_as_draw": 0.6330645161290323,
+        "losses": 81,
+        "score": 0.6693548387096774,
+        "timeouts": 0,
+        "wins": 165
+      },
+      "score": 0.6149193548387096,
+      "timeouts": 0,
+      "vs_parent": {
+        "early_pp": 2.5201612903225805,
+        "half95": 6.231976032874022,
+        "pp": 11.29032258064516
+      },
+      "wins": 298
+    },
+    "mean": {
+      "[16, 28, 14]": {
+        "draws": 7,
+        "games": 248,
+        "late": 76,
+        "late_as_draw": 0.5745967741935484,
+        "losses": 102,
+        "score": 0.5745967741935484,
+        "timeouts": 0,
+        "wins": 139
+      },
+      "[4, 37, 26]": {
+        "draws": 1,
+        "games": 248,
+        "late": 55,
+        "late_as_draw": 0.5766129032258065,
+        "losses": 115,
+        "score": 0.5342741935483871,
+        "timeouts": 0,
+        "wins": 132
+      },
+      "counter": {
+        "draws": 7,
+        "games": 248,
+        "late": 67,
+        "late_as_draw": 0.5725806451612904,
+        "losses": 112,
+        "score": 0.5342741935483871,
+        "timeouts": 0,
+        "wins": 129
+      },
+      "draws": 8,
+      "games": 496,
+      "late": 131,
+      "late_as_draw": 0.5756048387096774,
+      "losses": 217,
+      "random": {
+        "draws": 1,
+        "games": 248,
+        "late": 64,
+        "late_as_draw": 0.5786290322580645,
+        "losses": 105,
+        "score": 0.5745967741935484,
+        "timeouts": 0,
+        "wins": 142
+      },
+      "score": 0.5544354838709677,
+      "timeouts": 0,
+      "vs_parent": {
+        "early_pp": 0.6048387096774194,
+        "half95": 5.562466697474574,
+        "pp": 5.241935483870968
+      },
+      "wins": 271
+    },
+    "parent": {
+      "[16, 28, 14]": {
+        "draws": 12,
+        "games": 248,
+        "late": 73,
+        "late_as_draw": 0.5342741935483871,
+        "losses": 109,
+        "score": 0.5362903225806451,
+        "timeouts": 0,
+        "wins": 127
+      },
+      "[4, 37, 26]": {
+        "draws": 4,
+        "games": 248,
+        "late": 89,
+        "late_as_draw": 0.5383064516129032,
+        "losses": 130,
+        "score": 0.46774193548387094,
+        "timeouts": 0,
+        "wins": 114
+      },
+      "counter": {
+        "draws": 13,
+        "games": 248,
+        "late": 99,
+        "late_as_draw": 0.5161290322580645,
+        "losses": 127,
+        "score": 0.46169354838709675,
+        "timeouts": 0,
+        "wins": 108
+      },
+      "draws": 16,
+      "games": 496,
+      "late": 162,
+      "late_as_draw": 0.5362903225806451,
+      "losses": 239,
+      "random": {
+        "draws": 3,
+        "games": 248,
+        "late": 63,
+        "late_as_draw": 0.5564516129032258,
+        "losses": 112,
+        "score": 0.5423387096774194,
+        "timeouts": 0,
+        "wins": 133
+      },
+      "score": 0.5020161290322581,
+      "timeouts": 0,
+      "vs_parent": {
+        "early_pp": 0.0,
+        "half95": 0.0,
+        "pp": 0.0
+      },
+      "wins": 241
+    },
+    "student": {
+      "[16, 28, 14]": {
+        "draws": 14,
+        "games": 248,
+        "late": 53,
+        "late_as_draw": 0.5766129032258065,
+        "losses": 100,
+        "score": 0.5685483870967742,
+        "timeouts": 0,
+        "wins": 134
+      },
+      "[4, 37, 26]": {
+        "draws": 3,
+        "games": 248,
+        "late": 46,
+        "late_as_draw": 0.5866935483870968,
+        "losses": 108,
+        "score": 0.5584677419354839,
+        "timeouts": 0,
+        "wins": 137
+      },
+      "counter": {
+        "draws": 13,
+        "games": 248,
+        "late": 52,
+        "late_as_draw": 0.5604838709677419,
+        "losses": 112,
+        "score": 0.5221774193548387,
+        "timeouts": 0,
+        "wins": 123
+      },
+      "draws": 17,
+      "games": 496,
+      "late": 99,
+      "late_as_draw": 0.5816532258064516,
+      "losses": 208,
+      "random": {
+        "draws": 4,
+        "games": 248,
+        "late": 47,
+        "late_as_draw": 0.6028225806451613,
+        "losses": 96,
+        "score": 0.6048387096774194,
+        "timeouts": 0,
+        "wins": 148
+      },
+      "score": 0.563508064516129,
+      "timeouts": 0,
+      "vs_mean": {
+        "early_pp": 0.3024193548387097,
+        "half95": 6.0639656334252106,
+        "pp": 0.9072580645161291
+      },
+      "vs_parent": {
+        "early_pp": 0.9072580645161291,
+        "half95": 5.901634953706959,
+        "pp": 6.149193548387097
+      },
+      "vs_teacher": {
+        "early_pp": -1.6129032258064515,
+        "half95": 5.763418203642236,
+        "pp": -5.141129032258065
+      },
+      "wins": 271
+    }
+  },
+  "other": {
+    "mean": {
+      "draws": 12,
+      "games": 496,
+      "late": 164,
+      "late_as_draw": 0.6229838709677419,
+      "losses": 183,
+      "score": 0.6189516129032258,
+      "timeouts": 3,
+      "vs_parent": {
+        "early_pp": 0.8064516129032258,
+        "half95": 5.258938951578769,
+        "pp": 3.931451612903226
+      },
+      "wins": 301
+    },
+    "parent": {
+      "draws": 9,
+      "games": 496,
+      "late": 187,
+      "late_as_draw": 0.5877016129032258,
+      "losses": 204,
+      "score": 0.5796370967741935,
+      "timeouts": 1,
+      "vs_parent": {
+        "early_pp": 0.0,
+        "half95": 0.0,
+        "pp": 0.0
+      },
+      "wins": 283
+    },
+    "student": {
+      "draws": 5,
+      "games": 496,
+      "late": 178,
+      "late_as_draw": 0.5987903225806451,
+      "losses": 197,
+      "score": 0.5977822580645161,
+      "timeouts": 1,
+      "vs_mean": {
+        "early_pp": 0.5040322580645161,
+        "half95": 5.658044978776831,
+        "pp": -2.1169354838709675
+      },
+      "vs_parent": {
+        "early_pp": 1.310483870967742,
+        "half95": 5.552529736065044,
+        "pp": 1.8145161290322582
+      },
+      "wins": 294
+    }
+  }
+}
