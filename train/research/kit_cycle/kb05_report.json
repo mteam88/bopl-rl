@@ -1,0 +1,5649 @@
+{
+  "groups": {
+    "all": {
+      "arms": {
+        "base": {
+          "any_drill_300": 1579,
+          "arrow_hits": 90,
+          "arrows_fired": 2538,
+          "draws": 12,
+          "early_pp": 9.290994623655914,
+          "fired": 1943,
+          "first_300_bow": 1316,
+          "first_300_drill": 838,
+          "first_300_mjolnir": 102,
+          "first_300_none": 720,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 1441,
+          "first_600_drill": 1033,
+          "first_600_mjolnir": 306,
+          "first_600_none": 196,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 90,
+          "losses": 374,
+          "ongoing": 1663,
+          "root_bow": 583,
+          "root_drill": 614,
+          "root_mjolnir": 47,
+          "root_none": 9,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 927
+        },
+        "bow": {
+          "any_drill_300": 1216,
+          "arrow_hits": 88,
+          "arrows_fired": 3009,
+          "draws": 15,
+          "early_pp": 7.325268817204301,
+          "fired": 2348,
+          "first_300_bow": 1977,
+          "first_300_drill": 224,
+          "first_300_mjolnir": 55,
+          "first_300_none": 720,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 2102,
+          "first_600_drill": 419,
+          "first_600_mjolnir": 259,
+          "first_600_none": 196,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 88,
+          "losses": 408,
+          "ongoing": 1709,
+          "root_bow": 1244,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 9,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 844
+        },
+        "drill": {
+          "any_drill_300": 1948,
+          "arrow_hits": 99,
+          "arrows_fired": 2153,
+          "draws": 15,
+          "early_pp": 9.55981182795699,
+          "fired": 1667,
+          "first_300_bow": 734,
+          "first_300_drill": 1468,
+          "first_300_mjolnir": 55,
+          "first_300_none": 719,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 859,
+          "first_600_drill": 1663,
+          "first_600_mjolnir": 259,
+          "first_600_none": 195,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 99,
+          "losses": 387,
+          "ongoing": 1618,
+          "root_bow": 0,
+          "root_drill": 1244,
+          "root_mjolnir": 0,
+          "root_none": 9,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 956
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 238,
+          "regresses": 342,
+          "ties": 673
+        },
+        "drill-base": {
+          "improves": 261,
+          "regresses": 250,
+          "ties": 742
+        },
+        "drill-bow": {
+          "improves": 378,
+          "regresses": 266,
+          "ties": 609
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            -12.19758064516129,
+            1.52286497108277
+          ],
+          "draws": [
+            0.10080645161290322,
+            0.21859500624670078
+          ],
+          "early_pp": [
+            -1.965725806451613,
+            0.949454976409243
+          ],
+          "fired": [
+            13.608870967741936,
+            1.4995293129390572
+          ],
+          "first_300_bow": [
+            22.211021505376344,
+            1.8813721648607709
+          ],
+          "first_300_drill": [
+            -20.631720430107528,
+            1.8417515164694334
+          ],
+          "first_300_mjolnir": [
+            -1.5793010752688172,
+            0.4912401539092148
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            22.211021505376344,
+            1.8813721648607709
+          ],
+          "first_600_drill": [
+            -20.631720430107528,
+            1.8417515164694334
+          ],
+          "first_600_mjolnir": [
+            -1.5793010752688172,
+            0.4912401539092148
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            -0.06720430107526881,
+            0.48578998245002575
+          ],
+          "losses": [
+            1.14247311827957,
+            1.0258860029985202
+          ],
+          "ongoing": [
+            1.5456989247311828,
+            1.5063923979499194
+          ],
+          "root_bow": [
+            22.211021505376344,
+            1.8813721648607709
+          ],
+          "root_drill": [
+            -20.631720430107528,
+            1.8417515164694334
+          ],
+          "root_mjolnir": [
+            -1.5793010752688172,
+            0.4912401539092148
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -2.788978494623656,
+            1.3703593667796274
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            12.399193548387096,
+            1.5605609359075474
+          ],
+          "draws": [
+            0.10080645161290322,
+            0.21859500624670064
+          ],
+          "early_pp": [
+            0.26881720430107525,
+            0.8258882325741151
+          ],
+          "fired": [
+            -9.274193548387096,
+            1.373918897952576
+          ],
+          "first_300_bow": [
+            -19.556451612903224,
+            1.69156266232638
+          ],
+          "first_300_drill": [
+            21.169354838709676,
+            1.8124137820984865
+          ],
+          "first_300_mjolnir": [
+            -1.5793010752688172,
+            0.4912401539092148
+          ],
+          "first_300_none": [
+            -0.033602150537634407,
+            0.06586021505376352
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -19.556451612903224,
+            1.69156266232638
+          ],
+          "first_600_drill": [
+            21.169354838709676,
+            1.8124137820984865
+          ],
+          "first_600_mjolnir": [
+            -1.5793010752688172,
+            0.4912401539092148
+          ],
+          "first_600_none": [
+            -0.033602150537634407,
+            0.06586021505376352
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.3024193548387097,
+            0.5304504489318661
+          ],
+          "losses": [
+            0.4368279569892473,
+            0.851060111999842
+          ],
+          "ongoing": [
+            -1.5120967741935485,
+            1.3335280483367364
+          ],
+          "root_bow": [
+            -19.59005376344086,
+            1.6910518224944846
+          ],
+          "root_drill": [
+            21.169354838709676,
+            1.8124137820984865
+          ],
+          "root_mjolnir": [
+            -1.5793010752688172,
+            0.4912401539092148
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            0.9744623655913979,
+            1.233976471020043
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            24.596774193548388,
+            2.278123597919892
+          ],
+          "draws": [
+            0.0,
+            0.2645095902025994
+          ],
+          "early_pp": [
+            2.234543010752688,
+            1.1027359561020436
+          ],
+          "fired": [
+            -22.883064516129032,
+            2.112966381390166
+          ],
+          "first_300_bow": [
+            -41.76747311827957,
+            3.1816332807652694
+          ],
+          "first_300_drill": [
+            41.80107526881721,
+            3.18365544271587
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            -0.033602150537634407,
+            0.06586021505376352
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -41.76747311827957,
+            3.1816332807652694
+          ],
+          "first_600_drill": [
+            41.80107526881721,
+            3.18365544271587
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            -0.033602150537634407,
+            0.06586021505376352
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.3696236559139785,
+            0.606154882610627
+          ],
+          "losses": [
+            -0.7056451612903226,
+            1.1929418228108215
+          ],
+          "ongoing": [
+            -3.057795698924731,
+            1.6862068107119104
+          ],
+          "root_bow": [
+            -41.80107526881721,
+            3.18365544271587
+          ],
+          "root_drill": [
+            41.80107526881721,
+            3.18365544271587
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            3.763440860215054,
+            1.5688210600137724
+          ]
+        }
+      },
+      "non_triggered": 1723,
+      "starts": 2976,
+      "triggered": 1253
+    },
+    "bow_earlier": {
+      "arms": {
+        "base": {
+          "any_drill_300": 683,
+          "arrow_hits": 49,
+          "arrows_fired": 1695,
+          "draws": 6,
+          "early_pp": 7.594086021505376,
+          "fired": 1262,
+          "first_300_bow": 993,
+          "first_300_drill": 149,
+          "first_300_mjolnir": 46,
+          "first_300_none": 300,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 1101,
+          "first_600_drill": 175,
+          "first_600_mjolnir": 133,
+          "first_600_none": 79,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 49,
+          "losses": 186,
+          "ongoing": 884,
+          "root_bow": 583,
+          "root_drill": 0,
+          "root_mjolnir": 17,
+          "root_none": 2,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 412
+        },
+        "bow": {
+          "any_drill_300": 688,
+          "arrow_hits": 39,
+          "arrows_fired": 1694,
+          "draws": 5,
+          "early_pp": 6.384408602150538,
+          "fired": 1266,
+          "first_300_bow": 1010,
+          "first_300_drill": 149,
+          "first_300_mjolnir": 29,
+          "first_300_none": 300,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 1118,
+          "first_600_drill": 175,
+          "first_600_mjolnir": 116,
+          "first_600_none": 79,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 39,
+          "losses": 218,
+          "ongoing": 857,
+          "root_bow": 600,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 2,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 408
+        },
+        "drill": {
+          "any_drill_300": 1022,
+          "arrow_hits": 52,
+          "arrows_fired": 1301,
+          "draws": 9,
+          "early_pp": 8.568548387096774,
+          "fired": 978,
+          "first_300_bow": 410,
+          "first_300_drill": 749,
+          "first_300_mjolnir": 29,
+          "first_300_none": 300,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 518,
+          "first_600_drill": 775,
+          "first_600_mjolnir": 116,
+          "first_600_none": 79,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 52,
+          "losses": 188,
+          "ongoing": 848,
+          "root_bow": 0,
+          "root_drill": 600,
+          "root_mjolnir": 0,
+          "root_none": 2,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 443
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 109,
+          "regresses": 138,
+          "ties": 355
+        },
+        "drill-base": {
+          "improves": 174,
+          "regresses": 151,
+          "ties": 277
+        },
+        "drill-bow": {
+          "improves": 181,
+          "regresses": 132,
+          "ties": 289
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            0.33602150537634407,
+            1.3145779831991786
+          ],
+          "draws": [
+            -0.06720430107526881,
+            0.131720430107527
+          ],
+          "early_pp": [
+            -1.2096774193548387,
+            1.1857813052677704
+          ],
+          "fired": [
+            0.26881720430107525,
+            0.2602083346012364
+          ],
+          "first_300_bow": [
+            1.14247311827957,
+            0.5065437182580891
+          ],
+          "first_300_drill": [
+            0.0,
+            0.0
+          ],
+          "first_300_mjolnir": [
+            -1.14247311827957,
+            0.5065437182580891
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            1.14247311827957,
+            0.5065437182580891
+          ],
+          "first_600_drill": [
+            0.0,
+            0.0
+          ],
+          "first_600_mjolnir": [
+            -1.14247311827957,
+            0.5065437182580891
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            -0.6720430107526881,
+            0.6369348694312422
+          ],
+          "losses": [
+            2.150537634408602,
+            1.3854719409555525
+          ],
+          "ongoing": [
+            -1.814516129032258,
+            2.0621613122702875
+          ],
+          "root_bow": [
+            1.14247311827957,
+            0.5065437182580891
+          ],
+          "root_drill": [
+            0.0,
+            0.0
+          ],
+          "root_mjolnir": [
+            -1.14247311827957,
+            0.5065437182580891
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -0.26881720430107525,
+            1.7439135924794829
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            22.782258064516128,
+            2.7622506832156914
+          ],
+          "draws": [
+            0.20161290322580644,
+            0.3480945039997517
+          ],
+          "early_pp": [
+            0.9744623655913979,
+            1.26546786595072
+          ],
+          "fired": [
+            -19.086021505376344,
+            2.080853366883627
+          ],
+          "first_300_bow": [
+            -39.18010752688172,
+            3.382103644988969
+          ],
+          "first_300_drill": [
+            40.32258064516129,
+            3.4150795022154576
+          ],
+          "first_300_mjolnir": [
+            -1.14247311827957,
+            0.5065437182580891
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -39.18010752688172,
+            3.382103644988969
+          ],
+          "first_600_drill": [
+            40.32258064516129,
+            3.4150795022154576
+          ],
+          "first_600_mjolnir": [
+            -1.14247311827957,
+            0.5065437182580891
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.20161290322580644,
+            0.9059928348537333
+          ],
+          "losses": [
+            0.13440860215053763,
+            1.3868965911427
+          ],
+          "ongoing": [
+            -2.4193548387096775,
+            2.3493320818322863
+          ],
+          "root_bow": [
+            -39.18010752688172,
+            3.382103644988969
+          ],
+          "root_drill": [
+            40.32258064516129,
+            3.4150795022154576
+          ],
+          "root_mjolnir": [
+            -1.14247311827957,
+            0.5065437182580891
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            2.0833333333333335,
+            1.9937163615973355
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            22.446236559139784,
+            2.639650785714169
+          ],
+          "draws": [
+            0.26881720430107525,
+            0.32045442585572503
+          ],
+          "early_pp": [
+            2.1841397849462365,
+            1.4441342798143464
+          ],
+          "fired": [
+            -19.35483870967742,
+            2.062058704417888
+          ],
+          "first_300_bow": [
+            -40.32258064516129,
+            3.4150795022154576
+          ],
+          "first_300_drill": [
+            40.32258064516129,
+            3.4150795022154576
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -40.32258064516129,
+            3.4150795022154576
+          ],
+          "first_600_drill": [
+            40.32258064516129,
+            3.4150795022154576
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.8736559139784946,
+            0.8113710070344062
+          ],
+          "losses": [
+            -2.0161290322580645,
+            1.535192421117731
+          ],
+          "ongoing": [
+            -0.6048387096774194,
+            2.206503005238707
+          ],
+          "root_bow": [
+            -40.32258064516129,
+            3.4150795022154576
+          ],
+          "root_drill": [
+            40.32258064516129,
+            3.4150795022154576
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            2.3521505376344085,
+            2.070625977688604
+          ]
+        }
+      },
+      "non_triggered": 886,
+      "starts": 1488,
+      "triggered": 602
+    },
+    "dc": {
+      "arms": {
+        "base": {
+          "any_drill_300": 817,
+          "arrow_hits": 36,
+          "arrows_fired": 1270,
+          "draws": 9,
+          "early_pp": 9.543010752688172,
+          "fired": 971,
+          "first_300_bow": 655,
+          "first_300_drill": 458,
+          "first_300_mjolnir": 50,
+          "first_300_none": 325,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 717,
+          "first_600_drill": 554,
+          "first_600_mjolnir": 145,
+          "first_600_none": 72,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 36,
+          "losses": 178,
+          "ongoing": 839,
+          "root_bow": 298,
+          "root_drill": 330,
+          "root_mjolnir": 25,
+          "root_none": 3,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 462
+        },
+        "bow": {
+          "any_drill_300": 625,
+          "arrow_hits": 44,
+          "arrows_fired": 1540,
+          "draws": 13,
+          "early_pp": 6.014784946236559,
+          "fired": 1201,
+          "first_300_bow": 1010,
+          "first_300_drill": 128,
+          "first_300_mjolnir": 25,
+          "first_300_none": 325,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 1072,
+          "first_600_drill": 224,
+          "first_600_mjolnir": 120,
+          "first_600_none": 72,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 44,
+          "losses": 211,
+          "ongoing": 874,
+          "root_bow": 653,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 3,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 390
+        },
+        "drill": {
+          "any_drill_300": 998,
+          "arrow_hits": 39,
+          "arrows_fired": 1061,
+          "draws": 9,
+          "early_pp": 9.711021505376344,
+          "fired": 829,
+          "first_300_bow": 357,
+          "first_300_drill": 781,
+          "first_300_mjolnir": 25,
+          "first_300_none": 325,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 419,
+          "first_600_drill": 877,
+          "first_600_mjolnir": 120,
+          "first_600_none": 72,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 39,
+          "losses": 188,
+          "ongoing": 814,
+          "root_bow": 0,
+          "root_drill": 653,
+          "root_mjolnir": 0,
+          "root_none": 3,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 477
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 109,
+          "regresses": 200,
+          "ties": 347
+        },
+        "drill-base": {
+          "improves": 140,
+          "regresses": 139,
+          "ties": 377
+        },
+        "drill-bow": {
+          "improves": 216,
+          "regresses": 124,
+          "ties": 316
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            -12.903225806451612,
+            2.184045601068024
+          ],
+          "draws": [
+            0.26881720430107525,
+            0.41551938866877103
+          ],
+          "early_pp": [
+            -3.528225806451613,
+            1.4060257096021525
+          ],
+          "fired": [
+            15.456989247311828,
+            2.1545239629604005
+          ],
+          "first_300_bow": [
+            23.857526881720432,
+            2.539393165968248
+          ],
+          "first_300_drill": [
+            -22.177419354838708,
+            2.4521558166720463
+          ],
+          "first_300_mjolnir": [
+            -1.6801075268817205,
+            0.7930842415433874
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            23.857526881720432,
+            2.539393165968248
+          ],
+          "first_600_drill": [
+            -22.177419354838708,
+            2.4521558166720463
+          ],
+          "first_600_mjolnir": [
+            -1.6801075268817205,
+            0.7930842415433874
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.5376344086021505,
+            0.7420881368276826
+          ],
+          "losses": [
+            2.217741935483871,
+            1.5091989940944852
+          ],
+          "ongoing": [
+            2.3521505376344085,
+            1.9755208582241228
+          ],
+          "root_bow": [
+            23.857526881720432,
+            2.539393165968248
+          ],
+          "root_drill": [
+            -22.177419354838708,
+            2.4521558166720463
+          ],
+          "root_mjolnir": [
+            -1.6801075268817205,
+            0.7930842415433874
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -4.838709677419355,
+            1.908293014960083
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            12.163978494623656,
+            2.0522875654709645
+          ],
+          "draws": [
+            0.0,
+            0.2645095902025994
+          ],
+          "early_pp": [
+            0.16801075268817203,
+            1.2560696587631146
+          ],
+          "fired": [
+            -9.543010752688172,
+            2.1463901894380752
+          ],
+          "first_300_bow": [
+            -20.026881720430108,
+            2.3652493911510204
+          ],
+          "first_300_drill": [
+            21.706989247311828,
+            2.6106074699695783
+          ],
+          "first_300_mjolnir": [
+            -1.6801075268817205,
+            0.7930842415433874
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -20.026881720430108,
+            2.3652493911510204
+          ],
+          "first_600_drill": [
+            21.706989247311828,
+            2.6106074699695783
+          ],
+          "first_600_mjolnir": [
+            -1.6801075268817205,
+            0.7930842415433874
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.20161290322580644,
+            0.6603133639462365
+          ],
+          "losses": [
+            0.6720430107526881,
+            1.2767455446593374
+          ],
+          "ongoing": [
+            -1.6801075268817205,
+            1.934538575847351
+          ],
+          "root_bow": [
+            -20.026881720430108,
+            2.3652493911510204
+          ],
+          "root_drill": [
+            21.706989247311828,
+            2.6106074699695783
+          ],
+          "root_mjolnir": [
+            -1.6801075268817205,
+            0.7930842415433874
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            1.0080645161290323,
+            1.8286849230422377
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            25.067204301075268,
+            3.018748466152295
+          ],
+          "draws": [
+            -0.26881720430107525,
+            0.41551938866877103
+          ],
+          "early_pp": [
+            3.696236559139785,
+            1.5821169605488974
+          ],
+          "fired": [
+            -25.0,
+            3.0274506360134534
+          ],
+          "first_300_bow": [
+            -43.884408602150536,
+            4.273728814503314
+          ],
+          "first_300_drill": [
+            43.884408602150536,
+            4.273728814503314
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -43.884408602150536,
+            4.273728814503314
+          ],
+          "first_600_drill": [
+            43.884408602150536,
+            4.273728814503314
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            -0.33602150537634407,
+            0.8447591881296037
+          ],
+          "losses": [
+            -1.5456989247311828,
+            1.8265238123456802
+          ],
+          "ongoing": [
+            -4.032258064516129,
+            2.1446808086748317
+          ],
+          "root_bow": [
+            -43.884408602150536,
+            4.273728814503314
+          ],
+          "root_drill": [
+            43.884408602150536,
+            4.273728814503314
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            5.846774193548387,
+            2.022935025646456
+          ]
+        }
+      },
+      "non_triggered": 832,
+      "starts": 1488,
+      "triggered": 656
+    },
+    "drill_earlier": {
+      "arms": {
+        "base": {
+          "any_drill_300": 896,
+          "arrow_hits": 41,
+          "arrows_fired": 843,
+          "draws": 6,
+          "early_pp": 10.987903225806452,
+          "fired": 681,
+          "first_300_bow": 323,
+          "first_300_drill": 689,
+          "first_300_mjolnir": 56,
+          "first_300_none": 420,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 340,
+          "first_600_drill": 858,
+          "first_600_mjolnir": 173,
+          "first_600_none": 117,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 41,
+          "losses": 188,
+          "ongoing": 779,
+          "root_bow": 0,
+          "root_drill": 614,
+          "root_mjolnir": 30,
+          "root_none": 7,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 515
+        },
+        "bow": {
+          "any_drill_300": 528,
+          "arrow_hits": 49,
+          "arrows_fired": 1315,
+          "draws": 10,
+          "early_pp": 8.266129032258064,
+          "fired": 1082,
+          "first_300_bow": 967,
+          "first_300_drill": 75,
+          "first_300_mjolnir": 26,
+          "first_300_none": 420,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 984,
+          "first_600_drill": 244,
+          "first_600_mjolnir": 143,
+          "first_600_none": 117,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 49,
+          "losses": 190,
+          "ongoing": 852,
+          "root_bow": 644,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 7,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 436
+        },
+        "drill": {
+          "any_drill_300": 926,
+          "arrow_hits": 47,
+          "arrows_fired": 852,
+          "draws": 6,
+          "early_pp": 10.551075268817204,
+          "fired": 689,
+          "first_300_bow": 324,
+          "first_300_drill": 719,
+          "first_300_mjolnir": 26,
+          "first_300_none": 419,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 341,
+          "first_600_drill": 888,
+          "first_600_mjolnir": 143,
+          "first_600_none": 116,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 47,
+          "losses": 199,
+          "ongoing": 770,
+          "root_bow": 0,
+          "root_drill": 644,
+          "root_mjolnir": 0,
+          "root_none": 7,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 513
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 129,
+          "regresses": 204,
+          "ties": 318
+        },
+        "drill-base": {
+          "improves": 87,
+          "regresses": 99,
+          "ties": 465
+        },
+        "drill-bow": {
+          "improves": 197,
+          "regresses": 134,
+          "ties": 320
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            -24.731182795698924,
+            2.7228784998336555
+          ],
+          "draws": [
+            0.26881720430107525,
+            0.41551938866877103
+          ],
+          "early_pp": [
+            -2.721774193548387,
+            1.5788928258330877
+          ],
+          "fired": [
+            26.948924731182796,
+            3.0107005770689086
+          ],
+          "first_300_bow": [
+            43.27956989247312,
+            3.7578864510362364
+          ],
+          "first_300_drill": [
+            -41.263440860215056,
+            3.6835030329388667
+          ],
+          "first_300_mjolnir": [
+            -2.0161290322580645,
+            0.7795400484443636
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            43.27956989247312,
+            3.7578864510362364
+          ],
+          "first_600_drill": [
+            -41.263440860215056,
+            3.6835030329388667
+          ],
+          "first_600_mjolnir": [
+            -2.0161290322580645,
+            0.7795400484443636
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.5376344086021505,
+            0.8518263385768551
+          ],
+          "losses": [
+            0.13440860215053763,
+            1.4606088197908036
+          ],
+          "ongoing": [
+            4.905913978494624,
+            2.4026157308990044
+          ],
+          "root_bow": [
+            43.27956989247312,
+            3.7578864510362364
+          ],
+          "root_drill": [
+            -41.263440860215056,
+            3.6835030329388667
+          ],
+          "root_mjolnir": [
+            -2.0161290322580645,
+            0.7795400484443636
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -5.309139784946237,
+            2.375692832272526
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            2.0161290322580645,
+            0.7795400484443636
+          ],
+          "draws": [
+            0.0,
+            0.2645095902025994
+          ],
+          "early_pp": [
+            -0.4368279569892473,
+            1.0236664176097545
+          ],
+          "fired": [
+            0.5376344086021505,
+            1.62777593731287
+          ],
+          "first_300_bow": [
+            0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_300_drill": [
+            2.0161290322580645,
+            0.7795400484443636
+          ],
+          "first_300_mjolnir": [
+            -2.0161290322580645,
+            0.7795400484443636
+          ],
+          "first_300_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_600_drill": [
+            2.0161290322580645,
+            0.7795400484443636
+          ],
+          "first_600_mjolnir": [
+            -2.0161290322580645,
+            0.7795400484443636
+          ],
+          "first_600_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.4032258064516129,
+            0.556566102620762
+          ],
+          "losses": [
+            0.739247311827957,
+            0.9899180287714656
+          ],
+          "ongoing": [
+            -0.6048387096774194,
+            1.5443077849485578
+          ],
+          "root_bow": [
+            0.0,
+            0.0
+          ],
+          "root_drill": [
+            2.0161290322580645,
+            0.7795400484443636
+          ],
+          "root_mjolnir": [
+            -2.0161290322580645,
+            0.7795400484443636
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -0.13440860215053763,
+            1.5193062340172079
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            26.747311827956988,
+            2.982480189438442
+          ],
+          "draws": [
+            -0.26881720430107525,
+            0.41551938866877103
+          ],
+          "early_pp": [
+            2.28494623655914,
+            1.5147500252534127
+          ],
+          "fired": [
+            -26.411290322580644,
+            2.9438014557852856
+          ],
+          "first_300_bow": [
+            -43.21236559139785,
+            3.7517817587141007
+          ],
+          "first_300_drill": [
+            43.27956989247312,
+            3.7578864510362364
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -43.21236559139785,
+            3.7517817587141007
+          ],
+          "first_600_drill": [
+            43.27956989247312,
+            3.7578864510362364
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            -0.13440860215053763,
+            0.8567798190128805
+          ],
+          "losses": [
+            0.6048387096774194,
+            1.599937449691577
+          ],
+          "ongoing": [
+            -5.510752688172043,
+            2.387095346723165
+          ],
+          "root_bow": [
+            -43.27956989247312,
+            3.7578864510362364
+          ],
+          "root_drill": [
+            43.27956989247312,
+            3.7578864510362364
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            5.174731182795699,
+            2.177933656920002
+          ]
+        }
+      },
+      "non_triggered": 837,
+      "starts": 1488,
+      "triggered": 651
+    },
+    "order0": {
+      "arms": {
+        "base": {
+          "any_drill_300": 237,
+          "arrow_hits": 18,
+          "arrows_fired": 621,
+          "draws": 0,
+          "early_pp": 8.568548387096774,
+          "fired": 452,
+          "first_300_bow": 387,
+          "first_300_drill": 26,
+          "first_300_mjolnir": 6,
+          "first_300_none": 77,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 430,
+          "first_600_drill": 30,
+          "first_600_mjolnir": 16,
+          "first_600_none": 20,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 18,
+          "losses": 58,
+          "ongoing": 295,
+          "root_bow": 250,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 0,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 143
+        },
+        "bow": {
+          "any_drill_300": 237,
+          "arrow_hits": 14,
+          "arrows_fired": 620,
+          "draws": 0,
+          "early_pp": 6.55241935483871,
+          "fired": 452,
+          "first_300_bow": 387,
+          "first_300_drill": 26,
+          "first_300_mjolnir": 6,
+          "first_300_none": 77,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 430,
+          "first_600_drill": 30,
+          "first_600_mjolnir": 16,
+          "first_600_none": 20,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 14,
+          "losses": 70,
+          "ongoing": 291,
+          "root_bow": 250,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 0,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 135
+        },
+        "drill": {
+          "any_drill_300": 374,
+          "arrow_hits": 22,
+          "arrows_fired": 458,
+          "draws": 2,
+          "early_pp": 10.28225806451613,
+          "fired": 346,
+          "first_300_bow": 137,
+          "first_300_drill": 276,
+          "first_300_mjolnir": 6,
+          "first_300_none": 77,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 180,
+          "first_600_drill": 280,
+          "first_600_mjolnir": 16,
+          "first_600_none": 20,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 22,
+          "losses": 53,
+          "ongoing": 286,
+          "root_bow": 0,
+          "root_drill": 250,
+          "root_mjolnir": 0,
+          "root_none": 0,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 155
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 35,
+          "regresses": 50,
+          "ties": 165
+        },
+        "drill-base": {
+          "improves": 69,
+          "regresses": 55,
+          "ties": 126
+        },
+        "drill-bow": {
+          "improves": 77,
+          "regresses": 48,
+          "ties": 125
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            0.0,
+            2.445819932646734
+          ],
+          "draws": [
+            0.0,
+            0.0
+          ],
+          "early_pp": [
+            -2.0161290322580645,
+            1.9312910810645116
+          ],
+          "fired": [
+            0.0,
+            0.0
+          ],
+          "first_300_bow": [
+            0.0,
+            0.0
+          ],
+          "first_300_drill": [
+            0.0,
+            0.0
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            0.0,
+            0.0
+          ],
+          "first_600_drill": [
+            0.0,
+            0.0
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            -0.8064516129032258,
+            0.7806250038037083
+          ],
+          "losses": [
+            2.4193548387096775,
+            2.2033362565186287
+          ],
+          "ongoing": [
+            -0.8064516129032258,
+            3.220176702944971
+          ],
+          "root_bow": [
+            0.0,
+            0.0
+          ],
+          "root_drill": [
+            0.0,
+            0.0
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -1.6129032258064515,
+            2.7910300642243016
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            27.620967741935484,
+            4.688491004465457
+          ],
+          "draws": [
+            0.4032258064516129,
+            0.5565661026207632
+          ],
+          "early_pp": [
+            1.7137096774193548,
+            2.435090746725859
+          ],
+          "fired": [
+            -21.370967741935484,
+            3.623114912287431
+          ],
+          "first_300_bow": [
+            -50.403225806451616,
+            5.233196532448055
+          ],
+          "first_300_drill": [
+            50.403225806451616,
+            5.233196532448055
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -50.403225806451616,
+            5.233196532448055
+          ],
+          "first_600_drill": [
+            50.403225806451616,
+            5.233196532448055
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.8064516129032258,
+            1.6772844364632002
+          ],
+          "losses": [
+            -1.0080645161290323,
+            2.3405193672967086
+          ],
+          "ongoing": [
+            -1.814516129032258,
+            4.494953057853869
+          ],
+          "root_bow": [
+            -50.403225806451616,
+            5.233196532448055
+          ],
+          "root_drill": [
+            50.403225806451616,
+            5.233196532448055
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            2.4193548387096775,
+            4.062501321878248
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            27.620967741935484,
+            4.552205188629888
+          ],
+          "draws": [
+            0.4032258064516129,
+            0.5565661026207632
+          ],
+          "early_pp": [
+            3.7298387096774195,
+            2.3636609918139495
+          ],
+          "fired": [
+            -21.370967741935484,
+            3.623114912287431
+          ],
+          "first_300_bow": [
+            -50.403225806451616,
+            5.233196532448055
+          ],
+          "first_300_drill": [
+            50.403225806451616,
+            5.233196532448055
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -50.403225806451616,
+            5.233196532448055
+          ],
+          "first_600_drill": [
+            50.403225806451616,
+            5.233196532448055
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            1.6129032258064515,
+            1.4569343263726748
+          ],
+          "losses": [
+            -3.4274193548387095,
+            2.402615730899004
+          ],
+          "ongoing": [
+            -1.0080645161290323,
+            4.324520437472783
+          ],
+          "root_bow": [
+            -50.403225806451616,
+            5.233196532448055
+          ],
+          "root_drill": [
+            50.403225806451616,
+            5.233196532448055
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            4.032258064516129,
+            3.903125019018541
+          ]
+        }
+      },
+      "non_triggered": 246,
+      "starts": 496,
+      "triggered": 250
+    },
+    "order1": {
+      "arms": {
+        "base": {
+          "any_drill_300": 206,
+          "arrow_hits": 18,
+          "arrows_fired": 570,
+          "draws": 1,
+          "early_pp": 5.342741935483871,
+          "fired": 422,
+          "first_300_bow": 314,
+          "first_300_drill": 59,
+          "first_300_mjolnir": 0,
+          "first_300_none": 123,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 378,
+          "first_600_drill": 81,
+          "first_600_mjolnir": 5,
+          "first_600_none": 32,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 18,
+          "losses": 76,
+          "ongoing": 290,
+          "root_bow": 152,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 2,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 129
+        },
+        "bow": {
+          "any_drill_300": 208,
+          "arrow_hits": 11,
+          "arrows_fired": 561,
+          "draws": 1,
+          "early_pp": 5.241935483870968,
+          "fired": 422,
+          "first_300_bow": 314,
+          "first_300_drill": 59,
+          "first_300_mjolnir": 0,
+          "first_300_none": 123,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 378,
+          "first_600_drill": 81,
+          "first_600_mjolnir": 5,
+          "first_600_none": 32,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 11,
+          "losses": 81,
+          "ongoing": 281,
+          "root_bow": 152,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 2,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 133
+        },
+        "drill": {
+          "any_drill_300": 303,
+          "arrow_hits": 13,
+          "arrows_fired": 473,
+          "draws": 3,
+          "early_pp": 6.451612903225806,
+          "fired": 346,
+          "first_300_bow": 162,
+          "first_300_drill": 211,
+          "first_300_mjolnir": 0,
+          "first_300_none": 123,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 226,
+          "first_600_drill": 233,
+          "first_600_mjolnir": 5,
+          "first_600_none": 32,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 13,
+          "losses": 79,
+          "ongoing": 271,
+          "root_bow": 0,
+          "root_drill": 152,
+          "root_mjolnir": 0,
+          "root_none": 2,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 143
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 33,
+          "regresses": 35,
+          "ties": 86
+        },
+        "drill-base": {
+          "improves": 52,
+          "regresses": 43,
+          "ties": 59
+        },
+        "drill-bow": {
+          "improves": 48,
+          "regresses": 35,
+          "ties": 71
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            0.4032258064516129,
+            2.0982700589227243
+          ],
+          "draws": [
+            0.0,
+            0.0
+          ],
+          "early_pp": [
+            -0.10080645161290322,
+            1.9936367641779362
+          ],
+          "fired": [
+            0.0,
+            0.0
+          ],
+          "first_300_bow": [
+            0.0,
+            0.0
+          ],
+          "first_300_drill": [
+            0.0,
+            0.0
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            0.0,
+            0.0
+          ],
+          "first_600_drill": [
+            0.0,
+            0.0
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            -1.4112903225806452,
+            1.2920660510085618
+          ],
+          "losses": [
+            1.0080645161290323,
+            2.1292015038547905
+          ],
+          "ongoing": [
+            -1.814516129032258,
+            2.758775959853096
+          ],
+          "root_bow": [
+            0.0,
+            0.0
+          ],
+          "root_drill": [
+            0.0,
+            0.0
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            0.8064516129032258,
+            2.687210160980702
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            19.556451612903224,
+            3.484327086318439
+          ],
+          "draws": [
+            0.4032258064516129,
+            0.5565661026207626
+          ],
+          "early_pp": [
+            1.1088709677419355,
+            2.209306101442291
+          ],
+          "fired": [
+            -15.32258064516129,
+            2.899893182959823
+          ],
+          "first_300_bow": [
+            -30.64516129032258,
+            3.9612392583017693
+          ],
+          "first_300_drill": [
+            30.64516129032258,
+            3.9612392583017693
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -30.64516129032258,
+            3.9612392583017693
+          ],
+          "first_600_drill": [
+            30.64516129032258,
+            3.9612392583017693
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            -1.0080645161290323,
+            1.4194179810359588
+          ],
+          "losses": [
+            0.6048387096774194,
+            2.2065030052387056
+          ],
+          "ongoing": [
+            -3.8306451612903225,
+            3.5061202337617035
+          ],
+          "root_bow": [
+            -30.64516129032258,
+            3.9612392583017693
+          ],
+          "root_drill": [
+            30.64516129032258,
+            3.9612392583017693
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            2.8225806451612905,
+            3.329497573080914
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            19.153225806451612,
+            3.078895258496388
+          ],
+          "draws": [
+            0.4032258064516129,
+            0.5565661026207626
+          ],
+          "early_pp": [
+            1.2096774193548387,
+            2.0885670239985106
+          ],
+          "fired": [
+            -15.32258064516129,
+            2.899893182959823
+          ],
+          "first_300_bow": [
+            -30.64516129032258,
+            3.9612392583017693
+          ],
+          "first_300_drill": [
+            30.64516129032258,
+            3.9612392583017693
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -30.64516129032258,
+            3.9612392583017693
+          ],
+          "first_600_drill": [
+            30.64516129032258,
+            3.9612392583017693
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.4032258064516129,
+            0.7903225806451617
+          ],
+          "losses": [
+            -0.4032258064516129,
+            2.0218539228342904
+          ],
+          "ongoing": [
+            -2.0161290322580645,
+            3.618907694016441
+          ],
+          "root_bow": [
+            -30.64516129032258,
+            3.9612392583017693
+          ],
+          "root_drill": [
+            30.64516129032258,
+            3.9612392583017693
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            2.0161290322580645,
+            3.3477498664721677
+          ]
+        }
+      },
+      "non_triggered": 342,
+      "starts": 496,
+      "triggered": 154
+    },
+    "order2": {
+      "arms": {
+        "base": {
+          "any_drill_300": 240,
+          "arrow_hits": 13,
+          "arrows_fired": 504,
+          "draws": 5,
+          "early_pp": 8.870967741935484,
+          "fired": 388,
+          "first_300_bow": 292,
+          "first_300_drill": 64,
+          "first_300_mjolnir": 40,
+          "first_300_none": 100,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 293,
+          "first_600_drill": 64,
+          "first_600_mjolnir": 112,
+          "first_600_none": 27,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 13,
+          "losses": 52,
+          "ongoing": 299,
+          "root_bow": 181,
+          "root_drill": 0,
+          "root_mjolnir": 17,
+          "root_none": 0,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 140
+        },
+        "bow": {
+          "any_drill_300": 243,
+          "arrow_hits": 14,
+          "arrows_fired": 513,
+          "draws": 4,
+          "early_pp": 7.358870967741935,
+          "fired": 392,
+          "first_300_bow": 309,
+          "first_300_drill": 64,
+          "first_300_mjolnir": 23,
+          "first_300_none": 100,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 310,
+          "first_600_drill": 64,
+          "first_600_mjolnir": 95,
+          "first_600_none": 27,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 14,
+          "losses": 67,
+          "ongoing": 285,
+          "root_bow": 198,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 0,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 140
+        },
+        "drill": {
+          "any_drill_300": 345,
+          "arrow_hits": 17,
+          "arrows_fired": 370,
+          "draws": 4,
+          "early_pp": 8.971774193548388,
+          "fired": 286,
+          "first_300_bow": 111,
+          "first_300_drill": 262,
+          "first_300_mjolnir": 23,
+          "first_300_none": 100,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 112,
+          "first_600_drill": 262,
+          "first_600_mjolnir": 95,
+          "first_600_none": 27,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 17,
+          "losses": 56,
+          "ongoing": 291,
+          "root_bow": 0,
+          "root_drill": 198,
+          "root_mjolnir": 0,
+          "root_none": 0,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 145
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 41,
+          "regresses": 53,
+          "ties": 104
+        },
+        "drill-base": {
+          "improves": 53,
+          "regresses": 53,
+          "ties": 92
+        },
+        "drill-bow": {
+          "improves": 56,
+          "regresses": 49,
+          "ties": 93
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            0.6048387096774194,
+            2.2065030052387047
+          ],
+          "draws": [
+            -0.20161290322580644,
+            0.395161290322581
+          ],
+          "early_pp": [
+            -1.5120967741935485,
+            2.2372857647907187
+          ],
+          "fired": [
+            0.8064516129032258,
+            0.7806250038037091
+          ],
+          "first_300_bow": [
+            3.4274193548387095,
+            1.5196311547742674
+          ],
+          "first_300_drill": [
+            0.0,
+            0.0
+          ],
+          "first_300_mjolnir": [
+            -3.4274193548387095,
+            1.5196311547742674
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            3.4274193548387095,
+            1.5196311547742674
+          ],
+          "first_600_drill": [
+            0.0,
+            0.0
+          ],
+          "first_600_mjolnir": [
+            -3.4274193548387095,
+            1.5196311547742674
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.20161290322580644,
+            1.0491350294613624
+          ],
+          "losses": [
+            3.024193548387097,
+            2.483677990024001
+          ],
+          "ongoing": [
+            -2.8225806451612905,
+            3.6884015139733637
+          ],
+          "root_bow": [
+            3.4274193548387095,
+            1.5196311547742674
+          ],
+          "root_drill": [
+            0.0,
+            0.0
+          ],
+          "root_mjolnir": [
+            -3.4274193548387095,
+            1.5196311547742674
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            0.0,
+            3.271802938182479
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            21.169354838709676,
+            3.3687308038666037
+          ],
+          "draws": [
+            -0.20161290322580644,
+            0.686291774874629
+          ],
+          "early_pp": [
+            0.10080645161290322,
+            2.0900101653092085
+          ],
+          "fired": [
+            -20.56451612903226,
+            3.5509143302198343
+          ],
+          "first_300_bow": [
+            -36.49193548387097,
+            4.21389904357547
+          ],
+          "first_300_drill": [
+            39.91935483870968,
+            4.233286523172359
+          ],
+          "first_300_mjolnir": [
+            -3.4274193548387095,
+            1.5196311547742674
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -36.49193548387097,
+            4.21389904357547
+          ],
+          "first_600_drill": [
+            39.91935483870968,
+            4.233286523172359
+          ],
+          "first_600_mjolnir": [
+            -3.4274193548387095,
+            1.5196311547742674
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.8064516129032258,
+            1.6772844364631991
+          ],
+          "losses": [
+            0.8064516129032258,
+            2.4416639059693037
+          ],
+          "ongoing": [
+            -1.6129032258064515,
+            3.7110489032530922
+          ],
+          "root_bow": [
+            -36.49193548387097,
+            4.21389904357547
+          ],
+          "root_drill": [
+            39.91935483870968,
+            4.233286523172359
+          ],
+          "root_mjolnir": [
+            -3.4274193548387095,
+            1.5196311547742674
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            1.0080645161290323,
+            3.093703657798545
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            20.56451612903226,
+            3.225691382684096
+          ],
+          "draws": [
+            0.0,
+            0.5611095747633985
+          ],
+          "early_pp": [
+            1.6129032258064515,
+            2.4931163320126273
+          ],
+          "fired": [
+            -21.370967741935484,
+            3.579401865221117
+          ],
+          "first_300_bow": [
+            -39.91935483870968,
+            4.233286523172359
+          ],
+          "first_300_drill": [
+            39.91935483870968,
+            4.233286523172359
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -39.91935483870968,
+            4.233286523172359
+          ],
+          "first_600_drill": [
+            39.91935483870968,
+            4.233286523172359
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.6048387096774194,
+            1.632405534139513
+          ],
+          "losses": [
+            -2.217741935483871,
+            2.916263941808063
+          ],
+          "ongoing": [
+            1.2096774193548387,
+            3.7996208719096143
+          ],
+          "root_bow": [
+            -39.91935483870968,
+            4.233286523172359
+          ],
+          "root_drill": [
+            39.91935483870968,
+            4.233286523172359
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            1.0080645161290323,
+            3.338446060180082
+          ]
+        }
+      },
+      "non_triggered": 298,
+      "starts": 496,
+      "triggered": 198
+    },
+    "order3": {
+      "arms": {
+        "base": {
+          "any_drill_300": 279,
+          "arrow_hits": 7,
+          "arrows_fired": 230,
+          "draws": 3,
+          "early_pp": 12.5,
+          "fired": 191,
+          "first_300_bow": 89,
+          "first_300_drill": 221,
+          "first_300_mjolnir": 39,
+          "first_300_none": 147,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 90,
+          "first_600_drill": 247,
+          "first_600_mjolnir": 118,
+          "first_600_none": 41,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 7,
+          "losses": 57,
+          "ongoing": 255,
+          "root_bow": 0,
+          "root_drill": 207,
+          "root_mjolnir": 30,
+          "root_none": 2,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 181
+        },
+        "bow": {
+          "any_drill_300": 167,
+          "arrow_hits": 7,
+          "arrows_fired": 413,
+          "draws": 4,
+          "early_pp": 7.963709677419355,
+          "fired": 353,
+          "first_300_bow": 326,
+          "first_300_drill": 14,
+          "first_300_mjolnir": 9,
+          "first_300_none": 147,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 327,
+          "first_600_drill": 40,
+          "first_600_mjolnir": 88,
+          "first_600_none": 41,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 7,
+          "losses": 57,
+          "ongoing": 299,
+          "root_bow": 237,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 2,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 136
+        },
+        "drill": {
+          "any_drill_300": 310,
+          "arrow_hits": 7,
+          "arrows_fired": 236,
+          "draws": 2,
+          "early_pp": 10.584677419354838,
+          "fired": 195,
+          "first_300_bow": 89,
+          "first_300_drill": 252,
+          "first_300_mjolnir": 9,
+          "first_300_none": 146,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 90,
+          "first_600_drill": 278,
+          "first_600_mjolnir": 88,
+          "first_600_none": 40,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 7,
+          "losses": 63,
+          "ongoing": 263,
+          "root_bow": 0,
+          "root_drill": 237,
+          "root_mjolnir": 0,
+          "root_none": 2,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 168
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 42,
+          "regresses": 88,
+          "ties": 109
+        },
+        "drill-base": {
+          "improves": 28,
+          "regresses": 44,
+          "ties": 167
+        },
+        "drill-bow": {
+          "improves": 74,
+          "regresses": 46,
+          "ties": 119
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            -22.580645161290324,
+            3.904425843923516
+          ],
+          "draws": [
+            0.20161290322580644,
+            0.6862917748746288
+          ],
+          "early_pp": [
+            -4.536290322580645,
+            2.5457108763269694
+          ],
+          "fired": [
+            32.66129032258065,
+            4.529979743804289
+          ],
+          "first_300_bow": [
+            47.78225806451613,
+            4.6613347319966945
+          ],
+          "first_300_drill": [
+            -41.733870967741936,
+            4.651519662888051
+          ],
+          "first_300_mjolnir": [
+            -6.048387096774194,
+            2.338620145333091
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            47.78225806451613,
+            4.6613347319966945
+          ],
+          "first_600_drill": [
+            -41.733870967741936,
+            4.651519662888051
+          ],
+          "first_600_mjolnir": [
+            -6.048387096774194,
+            2.338620145333091
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.0,
+            1.3744321479603752
+          ],
+          "losses": [
+            0.0,
+            2.3805863118233943
+          ],
+          "ongoing": [
+            8.870967741935484,
+            4.130679254526924
+          ],
+          "root_bow": [
+            47.78225806451613,
+            4.6613347319966945
+          ],
+          "root_drill": [
+            -41.733870967741936,
+            4.651519662888051
+          ],
+          "root_mjolnir": [
+            -6.048387096774194,
+            2.338620145333091
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -9.07258064516129,
+            3.9809005145670935
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            6.25,
+            2.3556580195259085
+          ],
+          "draws": [
+            -0.20161290322580644,
+            0.395161290322581
+          ],
+          "early_pp": [
+            -1.9153225806451613,
+            2.0044329966531165
+          ],
+          "fired": [
+            0.8064516129032258,
+            3.316508089538134
+          ],
+          "first_300_bow": [
+            0.0,
+            0.0
+          ],
+          "first_300_drill": [
+            6.25,
+            2.3556580195259085
+          ],
+          "first_300_mjolnir": [
+            -6.048387096774194,
+            2.338620145333091
+          ],
+          "first_300_none": [
+            -0.20161290322580644,
+            0.3951612903225811
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            0.0,
+            0.0
+          ],
+          "first_600_drill": [
+            6.25,
+            2.3556580195259085
+          ],
+          "first_600_mjolnir": [
+            -6.048387096774194,
+            2.338620145333091
+          ],
+          "first_600_none": [
+            -0.20161290322580644,
+            0.3951612903225811
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.0,
+            1.122219149526797
+          ],
+          "losses": [
+            1.2096774193548387,
+            1.7614585984829014
+          ],
+          "ongoing": [
+            1.6129032258064515,
+            2.9553985660274993
+          ],
+          "root_bow": [
+            0.0,
+            0.0
+          ],
+          "root_drill": [
+            6.048387096774194,
+            2.338620145333091
+          ],
+          "root_mjolnir": [
+            -6.048387096774194,
+            2.338620145333091
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -2.620967741935484,
+            3.064015290971474
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            28.830645161290324,
+            4.419761312117427
+          ],
+          "draws": [
+            -0.4032258064516129,
+            0.5565661026207628
+          ],
+          "early_pp": [
+            2.620967741935484,
+            2.6209612862798495
+          ],
+          "fired": [
+            -31.85483870967742,
+            4.248852330123374
+          ],
+          "first_300_bow": [
+            -47.78225806451613,
+            4.6613347319966945
+          ],
+          "first_300_drill": [
+            47.983870967741936,
+            4.714548503266788
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            -0.20161290322580644,
+            0.3951612903225811
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -47.78225806451613,
+            4.6613347319966945
+          ],
+          "first_600_drill": [
+            47.983870967741936,
+            4.714548503266788
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            -0.20161290322580644,
+            0.3951612903225811
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.0,
+            1.122219149526797
+          ],
+          "losses": [
+            1.2096774193548387,
+            2.682481650963237
+          ],
+          "ongoing": [
+            -7.258064516129032,
+            3.9982431020616396
+          ],
+          "root_bow": [
+            -47.78225806451613,
+            4.6613347319966945
+          ],
+          "root_drill": [
+            47.78225806451613,
+            4.6613347319966945
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            6.451612903225806,
+            3.800289054605697
+          ]
+        }
+      },
+      "non_triggered": 257,
+      "starts": 496,
+      "triggered": 239
+    },
+    "order4": {
+      "arms": {
+        "base": {
+          "any_drill_300": 326,
+          "arrow_hits": 19,
+          "arrows_fired": 353,
+          "draws": 1,
+          "early_pp": 8.870967741935484,
+          "fired": 276,
+          "first_300_bow": 123,
+          "first_300_drill": 243,
+          "first_300_mjolnir": 1,
+          "first_300_none": 129,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 138,
+          "first_600_drill": 308,
+          "first_600_mjolnir": 7,
+          "first_600_none": 43,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 19,
+          "losses": 77,
+          "ongoing": 253,
+          "root_bow": 0,
+          "root_drill": 197,
+          "root_mjolnir": 0,
+          "root_none": 4,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 165
+        },
+        "bow": {
+          "any_drill_300": 199,
+          "arrow_hits": 25,
+          "arrows_fired": 464,
+          "draws": 3,
+          "early_pp": 7.963709677419355,
+          "fired": 377,
+          "first_300_bow": 320,
+          "first_300_drill": 46,
+          "first_300_mjolnir": 1,
+          "first_300_none": 129,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 335,
+          "first_600_drill": 111,
+          "first_600_mjolnir": 7,
+          "first_600_none": 43,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 25,
+          "losses": 75,
+          "ongoing": 264,
+          "root_bow": 197,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 4,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 154
+        },
+        "drill": {
+          "any_drill_300": 325,
+          "arrow_hits": 21,
+          "arrows_fired": 347,
+          "draws": 2,
+          "early_pp": 8.77016129032258,
+          "fired": 276,
+          "first_300_bow": 124,
+          "first_300_drill": 242,
+          "first_300_mjolnir": 1,
+          "first_300_none": 129,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 139,
+          "first_600_drill": 307,
+          "first_600_mjolnir": 7,
+          "first_600_none": 43,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 21,
+          "losses": 78,
+          "ongoing": 251,
+          "root_bow": 0,
+          "root_drill": 197,
+          "root_mjolnir": 0,
+          "root_none": 4,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 165
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 47,
+          "regresses": 55,
+          "ties": 99
+        },
+        "drill-base": {
+          "improves": 29,
+          "regresses": 29,
+          "ties": 143
+        },
+        "drill-bow": {
+          "improves": 55,
+          "regresses": 48,
+          "ties": 98
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            -25.60483870967742,
+            4.064219709009395
+          ],
+          "draws": [
+            0.4032258064516129,
+            0.556566102620763
+          ],
+          "early_pp": [
+            -0.907258064516129,
+            2.3999061745373655
+          ],
+          "fired": [
+            20.362903225806452,
+            4.021513287107367
+          ],
+          "first_300_bow": [
+            39.71774193548387,
+            4.728396069863543
+          ],
+          "first_300_drill": [
+            -39.71774193548387,
+            4.728396069863543
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            39.71774193548387,
+            4.728396069863543
+          ],
+          "first_600_drill": [
+            -39.71774193548387,
+            4.728396069863543
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            1.2096774193548387,
+            1.357704155773525
+          ],
+          "losses": [
+            -0.4032258064516129,
+            2.3124162914244173
+          ],
+          "ongoing": [
+            2.217741935483871,
+            3.9282518231263452
+          ],
+          "root_bow": [
+            39.71774193548387,
+            4.728396069863543
+          ],
+          "root_drill": [
+            -39.71774193548387,
+            4.728396069863543
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -2.217741935483871,
+            3.6799590563684914
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            -0.20161290322580644,
+            0.3951612903225811
+          ],
+          "draws": [
+            0.20161290322580644,
+            0.3951612903225807
+          ],
+          "early_pp": [
+            -0.10080645161290322,
+            1.7179478147154517
+          ],
+          "fired": [
+            0.0,
+            2.3805863118233943
+          ],
+          "first_300_bow": [
+            0.20161290322580644,
+            0.3951612903225811
+          ],
+          "first_300_drill": [
+            -0.20161290322580644,
+            0.3951612903225811
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            0.20161290322580644,
+            0.3951612903225811
+          ],
+          "first_600_drill": [
+            -0.20161290322580644,
+            0.3951612903225811
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.4032258064516129,
+            0.7903225806451626
+          ],
+          "losses": [
+            0.20161290322580644,
+            1.9835019294327247
+          ],
+          "ongoing": [
+            -0.4032258064516129,
+            2.8046427123564848
+          ],
+          "root_bow": [
+            0.0,
+            0.0
+          ],
+          "root_drill": [
+            0.0,
+            0.0
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            0.0,
+            2.445819932646734
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            25.403225806451612,
+            4.045591121954329
+          ],
+          "draws": [
+            -0.20161290322580644,
+            0.686291774874629
+          ],
+          "early_pp": [
+            0.8064516129032258,
+            2.150264128293511
+          ],
+          "fired": [
+            -20.362903225806452,
+            3.737467248571278
+          ],
+          "first_300_bow": [
+            -39.516129032258064,
+            4.7312143860853135
+          ],
+          "first_300_drill": [
+            39.516129032258064,
+            4.7312143860853135
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -39.516129032258064,
+            4.7312143860853135
+          ],
+          "first_600_drill": [
+            39.516129032258064,
+            4.7312143860853135
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            -0.8064516129032258,
+            1.4776992830137496
+          ],
+          "losses": [
+            0.6048387096774194,
+            2.475486079882513
+          ],
+          "ongoing": [
+            -2.620967741935484,
+            3.99998909448781
+          ],
+          "root_bow": [
+            -39.71774193548387,
+            4.728396069863543
+          ],
+          "root_drill": [
+            39.71774193548387,
+            4.728396069863543
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            2.217741935483871,
+            3.3201426200419744
+          ]
+        }
+      },
+      "non_triggered": 295,
+      "starts": 496,
+      "triggered": 201
+    },
+    "order5": {
+      "arms": {
+        "base": {
+          "any_drill_300": 291,
+          "arrow_hits": 15,
+          "arrows_fired": 260,
+          "draws": 2,
+          "early_pp": 11.59274193548387,
+          "fired": 214,
+          "first_300_bow": 111,
+          "first_300_drill": 225,
+          "first_300_mjolnir": 16,
+          "first_300_none": 144,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 112,
+          "first_600_drill": 303,
+          "first_600_mjolnir": 48,
+          "first_600_none": 33,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 15,
+          "losses": 54,
+          "ongoing": 271,
+          "root_bow": 0,
+          "root_drill": 210,
+          "root_mjolnir": 0,
+          "root_none": 1,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 169
+        },
+        "bow": {
+          "any_drill_300": 162,
+          "arrow_hits": 17,
+          "arrows_fired": 438,
+          "draws": 3,
+          "early_pp": 8.870967741935484,
+          "fired": 352,
+          "first_300_bow": 321,
+          "first_300_drill": 15,
+          "first_300_mjolnir": 16,
+          "first_300_none": 144,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 322,
+          "first_600_drill": 93,
+          "first_600_mjolnir": 48,
+          "first_600_none": 33,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 17,
+          "losses": 58,
+          "ongoing": 289,
+          "root_bow": 210,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 1,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 146
+        },
+        "drill": {
+          "any_drill_300": 291,
+          "arrow_hits": 19,
+          "arrows_fired": 269,
+          "draws": 2,
+          "early_pp": 12.298387096774194,
+          "fired": 218,
+          "first_300_bow": 111,
+          "first_300_drill": 225,
+          "first_300_mjolnir": 16,
+          "first_300_none": 144,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 112,
+          "first_600_drill": 303,
+          "first_600_mjolnir": 48,
+          "first_600_none": 33,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 19,
+          "losses": 58,
+          "ongoing": 256,
+          "root_bow": 0,
+          "root_drill": 210,
+          "root_mjolnir": 0,
+          "root_none": 1,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 180
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 40,
+          "regresses": 61,
+          "ties": 110
+        },
+        "drill-base": {
+          "improves": 30,
+          "regresses": 26,
+          "ties": 155
+        },
+        "drill-bow": {
+          "improves": 68,
+          "regresses": 40,
+          "ties": 103
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            -26.008064516129032,
+            4.138509059995396
+          ],
+          "draws": [
+            0.20161290322580644,
+            0.8864763703290321
+          ],
+          "early_pp": [
+            -2.721774193548387,
+            2.236718249843474
+          ],
+          "fired": [
+            27.822580645161292,
+            4.281000473212825
+          ],
+          "first_300_bow": [
+            42.33870967741935,
+            4.495094273136662
+          ],
+          "first_300_drill": [
+            -42.33870967741935,
+            4.495094273136662
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            42.33870967741935,
+            4.495094273136662
+          ],
+          "first_600_drill": [
+            -42.33870967741935,
+            4.495094273136662
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.4032258064516129,
+            1.3725835497492567
+          ],
+          "losses": [
+            0.8064516129032258,
+            2.309119901592587
+          ],
+          "ongoing": [
+            3.629032258064516,
+            3.8750516637828905
+          ],
+          "root_bow": [
+            42.33870967741935,
+            4.495094273136662
+          ],
+          "root_drill": [
+            -42.33870967741935,
+            4.495094273136662
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -4.637096774193548,
+            3.4755715651955716
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            0.0,
+            0.0
+          ],
+          "draws": [
+            0.0,
+            0.5611095747633985
+          ],
+          "early_pp": [
+            0.7056451612903226,
+            1.5696637782769822
+          ],
+          "fired": [
+            0.8064516129032258,
+            2.3763161984092354
+          ],
+          "first_300_bow": [
+            0.0,
+            0.0
+          ],
+          "first_300_drill": [
+            0.0,
+            0.0
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            0.0,
+            0.0
+          ],
+          "first_600_drill": [
+            0.0,
+            0.0
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.8064516129032258,
+            1.246558166006314
+          ],
+          "losses": [
+            0.8064516129032258,
+            1.367022756258354
+          ],
+          "ongoing": [
+            -3.024193548387097,
+            2.9474409234552854
+          ],
+          "root_bow": [
+            0.0,
+            0.0
+          ],
+          "root_drill": [
+            0.0,
+            0.0
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            2.217741935483871,
+            2.6916945515279505
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            26.008064516129032,
+            4.138509059995396
+          ],
+          "draws": [
+            -0.20161290322580644,
+            0.8864763703290299
+          ],
+          "early_pp": [
+            3.4274193548387095,
+            2.435155914476307
+          ],
+          "fired": [
+            -27.016129032258064,
+            4.221273767617879
+          ],
+          "first_300_bow": [
+            -42.33870967741935,
+            4.495094273136662
+          ],
+          "first_300_drill": [
+            42.33870967741935,
+            4.495094273136662
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -42.33870967741935,
+            4.495094273136662
+          ],
+          "first_600_drill": [
+            42.33870967741935,
+            4.495094273136662
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.4032258064516129,
+            1.5854568776301023
+          ],
+          "losses": [
+            0.0,
+            2.313514044294901
+          ],
+          "ongoing": [
+            -6.653225806451613,
+            3.7265817287787786
+          ],
+          "root_bow": [
+            -42.33870967741935,
+            4.495094273136662
+          ],
+          "root_drill": [
+            42.33870967741935,
+            4.495094273136662
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            6.854838709677419,
+            3.6510391397282236
+          ]
+        }
+      },
+      "non_triggered": 285,
+      "starts": 496,
+      "triggered": 211
+    },
+    "r2": {
+      "arms": {
+        "base": {
+          "any_drill_300": 762,
+          "arrow_hits": 54,
+          "arrows_fired": 1268,
+          "draws": 3,
+          "early_pp": 9.038978494623656,
+          "fired": 972,
+          "first_300_bow": 661,
+          "first_300_drill": 380,
+          "first_300_mjolnir": 52,
+          "first_300_none": 395,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 724,
+          "first_600_drill": 479,
+          "first_600_mjolnir": 161,
+          "first_600_none": 124,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 54,
+          "losses": 196,
+          "ongoing": 824,
+          "root_bow": 285,
+          "root_drill": 284,
+          "root_mjolnir": 22,
+          "root_none": 6,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 465
+        },
+        "bow": {
+          "any_drill_300": 591,
+          "arrow_hits": 44,
+          "arrows_fired": 1469,
+          "draws": 2,
+          "early_pp": 8.635752688172044,
+          "fired": 1147,
+          "first_300_bow": 967,
+          "first_300_drill": 96,
+          "first_300_mjolnir": 30,
+          "first_300_none": 395,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 1030,
+          "first_600_drill": 195,
+          "first_600_mjolnir": 139,
+          "first_600_none": 124,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 44,
+          "losses": 197,
+          "ongoing": 835,
+          "root_bow": 591,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 6,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 454
+        },
+        "drill": {
+          "any_drill_300": 950,
+          "arrow_hits": 60,
+          "arrows_fired": 1092,
+          "draws": 6,
+          "early_pp": 9.408602150537634,
+          "fired": 838,
+          "first_300_bow": 377,
+          "first_300_drill": 687,
+          "first_300_mjolnir": 30,
+          "first_300_none": 394,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 440,
+          "first_600_drill": 786,
+          "first_600_mjolnir": 139,
+          "first_600_none": 123,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 60,
+          "losses": 199,
+          "ongoing": 804,
+          "root_bow": 0,
+          "root_drill": 591,
+          "root_mjolnir": 0,
+          "root_none": 6,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 479
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 129,
+          "regresses": 142,
+          "ties": 326
+        },
+        "drill-base": {
+          "improves": 121,
+          "regresses": 111,
+          "ties": 365
+        },
+        "drill-bow": {
+          "improves": 162,
+          "regresses": 142,
+          "ties": 293
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            -11.491935483870968,
+            2.2255990168654307
+          ],
+          "draws": [
+            -0.06720430107526881,
+            0.131720430107527
+          ],
+          "early_pp": [
+            -0.4032258064516129,
+            1.3206267278924724
+          ],
+          "fired": [
+            11.760752688172044,
+            2.0145500562878187
+          ],
+          "first_300_bow": [
+            20.56451612903226,
+            2.700301466330269
+          ],
+          "first_300_drill": [
+            -19.086021505376344,
+            2.5901296737773443
+          ],
+          "first_300_mjolnir": [
+            -1.478494623655914,
+            0.6216928402637507
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            20.56451612903226,
+            2.700301466330269
+          ],
+          "first_600_drill": [
+            -19.086021505376344,
+            2.5901296737773443
+          ],
+          "first_600_mjolnir": [
+            -1.478494623655914,
+            0.6216928402637507
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            -0.6720430107526881,
+            0.5483958815797878
+          ],
+          "losses": [
+            0.06720430107526881,
+            1.315864997931708
+          ],
+          "ongoing": [
+            0.739247311827957,
+            2.04898574321725
+          ],
+          "root_bow": [
+            20.56451612903226,
+            2.700301466330269
+          ],
+          "root_drill": [
+            -19.086021505376344,
+            2.5901296737773443
+          ],
+          "root_mjolnir": [
+            -1.478494623655914,
+            0.6216928402637507
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -0.739247311827957,
+            1.9617634820135208
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            12.634408602150538,
+            2.2559727467906523
+          ],
+          "draws": [
+            0.20161290322580644,
+            0.3480945039997517
+          ],
+          "early_pp": [
+            0.3696236559139785,
+            1.0116069630720996
+          ],
+          "fired": [
+            -9.005376344086022,
+            1.966969631616151
+          ],
+          "first_300_bow": [
+            -19.086021505376344,
+            2.4937951928371946
+          ],
+          "first_300_drill": [
+            20.631720430107528,
+            2.6481605181079604
+          ],
+          "first_300_mjolnir": [
+            -1.478494623655914,
+            0.6216928402637507
+          ],
+          "first_300_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -19.086021505376344,
+            2.4937951928371946
+          ],
+          "first_600_drill": [
+            20.631720430107528,
+            2.6481605181079604
+          ],
+          "first_600_mjolnir": [
+            -1.478494623655914,
+            0.6216928402637507
+          ],
+          "first_600_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.4032258064516129,
+            0.8541415377098504
+          ],
+          "losses": [
+            0.20161290322580644,
+            1.0323282658090491
+          ],
+          "ongoing": [
+            -1.3440860215053763,
+            1.817116361438943
+          ],
+          "root_bow": [
+            -19.153225806451612,
+            2.495237158852083
+          ],
+          "root_drill": [
+            20.631720430107528,
+            2.6481605181079604
+          ],
+          "root_mjolnir": [
+            -1.478494623655914,
+            0.6216928402637507
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            0.9408602150537635,
+            1.6220464538079395
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            24.126344086021504,
+            3.5082116871746787
+          ],
+          "draws": [
+            0.26881720430107525,
+            0.32045442585572487
+          ],
+          "early_pp": [
+            0.7728494623655914,
+            1.5602897423117248
+          ],
+          "fired": [
+            -20.766129032258064,
+            3.081826013923749
+          ],
+          "first_300_bow": [
+            -39.6505376344086,
+            4.666068257981831
+          ],
+          "first_300_drill": [
+            39.71774193548387,
+            4.665085652522711
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -39.6505376344086,
+            4.666068257981831
+          ],
+          "first_600_drill": [
+            39.71774193548387,
+            4.665085652522711
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            1.075268817204301,
+            0.8564504783053398
+          ],
+          "losses": [
+            0.13440860215053763,
+            1.424229665288209
+          ],
+          "ongoing": [
+            -2.0833333333333335,
+            2.5413921200742786
+          ],
+          "root_bow": [
+            -39.71774193548387,
+            4.665085652522711
+          ],
+          "root_drill": [
+            39.71774193548387,
+            4.665085652522711
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            1.6801075268817205,
+            2.459938042033446
+          ]
+        }
+      },
+      "non_triggered": 891,
+      "starts": 1488,
+      "triggered": 597
+    },
+    "seat0": {
+      "arms": {
+        "base": {
+          "any_drill_300": 791,
+          "arrow_hits": 38,
+          "arrows_fired": 1275,
+          "draws": 8,
+          "early_pp": 9.61021505376344,
+          "fired": 992,
+          "first_300_bow": 671,
+          "first_300_drill": 434,
+          "first_300_mjolnir": 58,
+          "first_300_none": 325,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 722,
+          "first_600_drill": 530,
+          "first_600_mjolnir": 160,
+          "first_600_none": 76,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 38,
+          "losses": 187,
+          "ongoing": 820,
+          "root_bow": 308,
+          "root_drill": 324,
+          "root_mjolnir": 27,
+          "root_none": 4,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 473
+        },
+        "bow": {
+          "any_drill_300": 616,
+          "arrow_hits": 38,
+          "arrows_fired": 1512,
+          "draws": 10,
+          "early_pp": 7.728494623655914,
+          "fired": 1202,
+          "first_300_bow": 1022,
+          "first_300_drill": 110,
+          "first_300_mjolnir": 31,
+          "first_300_none": 325,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 1073,
+          "first_600_drill": 206,
+          "first_600_mjolnir": 133,
+          "first_600_none": 76,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 38,
+          "losses": 211,
+          "ongoing": 826,
+          "root_bow": 659,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 4,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 441
+        },
+        "drill": {
+          "any_drill_300": 1003,
+          "arrow_hits": 39,
+          "arrows_fired": 1070,
+          "draws": 8,
+          "early_pp": 9.240591397849462,
+          "fired": 847,
+          "first_300_bow": 364,
+          "first_300_drill": 769,
+          "first_300_mjolnir": 31,
+          "first_300_none": 324,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 415,
+          "first_600_drill": 865,
+          "first_600_mjolnir": 133,
+          "first_600_none": 75,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 39,
+          "losses": 206,
+          "ongoing": 793,
+          "root_bow": 0,
+          "root_drill": 659,
+          "root_mjolnir": 0,
+          "root_none": 4,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 481
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 131,
+          "regresses": 179,
+          "ties": 353
+        },
+        "drill-base": {
+          "improves": 128,
+          "regresses": 136,
+          "ties": 399
+        },
+        "drill-bow": {
+          "improves": 190,
+          "regresses": 148,
+          "ties": 325
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            -11.760752688172044,
+            2.0489857432172505
+          ],
+          "draws": [
+            0.13440860215053763,
+            0.32308473886183625
+          ],
+          "early_pp": [
+            -1.881720430107527,
+            1.3850646288959043
+          ],
+          "fired": [
+            14.112903225806452,
+            1.872023708909332
+          ],
+          "first_300_bow": [
+            23.588709677419356,
+            2.385883645621643
+          ],
+          "first_300_drill": [
+            -21.774193548387096,
+            2.3636982904174495
+          ],
+          "first_300_mjolnir": [
+            -1.814516129032258,
+            0.6628719012567901
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            23.588709677419356,
+            2.385883645621643
+          ],
+          "first_600_drill": [
+            -21.774193548387096,
+            2.3636982904174495
+          ],
+          "first_600_mjolnir": [
+            -1.814516129032258,
+            0.6628719012567901
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.0,
+            0.6743697809877427
+          ],
+          "losses": [
+            1.6129032258064515,
+            1.504190239956797
+          ],
+          "ongoing": [
+            0.4032258064516129,
+            2.1148764889422544
+          ],
+          "root_bow": [
+            23.588709677419356,
+            2.385883645621643
+          ],
+          "root_drill": [
+            -21.774193548387096,
+            2.3636982904174495
+          ],
+          "root_mjolnir": [
+            -1.814516129032258,
+            0.6628719012567901
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -2.150537634408602,
+            1.9335539571506584
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            14.24731182795699,
+            1.9685467058115396
+          ],
+          "draws": [
+            0.0,
+            0.2645095902025994
+          ],
+          "early_pp": [
+            -0.3696236559139785,
+            1.1829675652876634
+          ],
+          "fired": [
+            -9.744623655913978,
+            2.0293400395175305
+          ],
+          "first_300_bow": [
+            -20.631720430107528,
+            2.111639133204807
+          ],
+          "first_300_drill": [
+            22.513440860215052,
+            2.204968179903702
+          ],
+          "first_300_mjolnir": [
+            -1.814516129032258,
+            0.6628719012567901
+          ],
+          "first_300_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -20.631720430107528,
+            2.111639133204807
+          ],
+          "first_600_drill": [
+            22.513440860215052,
+            2.204968179903702
+          ],
+          "first_600_mjolnir": [
+            -1.814516129032258,
+            0.6628719012567901
+          ],
+          "first_600_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.06720430107526881,
+            0.6611673098109084
+          ],
+          "losses": [
+            1.2768817204301075,
+            1.1536432694681302
+          ],
+          "ongoing": [
+            -1.814516129032258,
+            2.0706259776886045
+          ],
+          "root_bow": [
+            -20.698924731182796,
+            2.120072589826681
+          ],
+          "root_drill": [
+            22.513440860215052,
+            2.204968179903702
+          ],
+          "root_mjolnir": [
+            -1.814516129032258,
+            0.6628719012567901
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            0.5376344086021505,
+            1.9141974010214888
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            26.008064516129032,
+            2.95489736582615
+          ],
+          "draws": [
+            -0.13440860215053763,
+            0.32308473886183614
+          ],
+          "early_pp": [
+            1.5120967741935485,
+            1.3975730263473363
+          ],
+          "fired": [
+            -23.857526881720432,
+            3.1203986679423115
+          ],
+          "first_300_bow": [
+            -44.22043010752688,
+            3.8247822386213084
+          ],
+          "first_300_drill": [
+            44.28763440860215,
+            3.8256488275184193
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -44.22043010752688,
+            3.8247822386213084
+          ],
+          "first_600_drill": [
+            44.28763440860215,
+            3.8256488275184193
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            -0.06720430107526881,
+            0.13172043010752704
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.06720430107526881,
+            0.7823397726278918
+          ],
+          "losses": [
+            -0.33602150537634407,
+            1.5125600352994906
+          ],
+          "ongoing": [
+            -2.217741935483871,
+            2.467952942040085
+          ],
+          "root_bow": [
+            -44.28763440860215,
+            3.8256488275184193
+          ],
+          "root_drill": [
+            44.28763440860215,
+            3.8256488275184193
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            2.6881720430107525,
+            2.1533451601324596
+          ]
+        }
+      },
+      "non_triggered": 825,
+      "starts": 1488,
+      "triggered": 663
+    },
+    "seat1": {
+      "arms": {
+        "base": {
+          "any_drill_300": 788,
+          "arrow_hits": 52,
+          "arrows_fired": 1263,
+          "draws": 4,
+          "early_pp": 8.971774193548388,
+          "fired": 951,
+          "first_300_bow": 645,
+          "first_300_drill": 404,
+          "first_300_mjolnir": 44,
+          "first_300_none": 395,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 719,
+          "first_600_drill": 503,
+          "first_600_mjolnir": 146,
+          "first_600_none": 120,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 52,
+          "losses": 187,
+          "ongoing": 843,
+          "root_bow": 275,
+          "root_drill": 290,
+          "root_mjolnir": 20,
+          "root_none": 5,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 454
+        },
+        "bow": {
+          "any_drill_300": 600,
+          "arrow_hits": 50,
+          "arrows_fired": 1497,
+          "draws": 5,
+          "early_pp": 6.922043010752688,
+          "fired": 1146,
+          "first_300_bow": 955,
+          "first_300_drill": 114,
+          "first_300_mjolnir": 24,
+          "first_300_none": 395,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 1029,
+          "first_600_drill": 213,
+          "first_600_mjolnir": 126,
+          "first_600_none": 120,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 50,
+          "losses": 197,
+          "ongoing": 883,
+          "root_bow": 585,
+          "root_drill": 0,
+          "root_mjolnir": 0,
+          "root_none": 5,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 403
+        },
+        "drill": {
+          "any_drill_300": 945,
+          "arrow_hits": 60,
+          "arrows_fired": 1083,
+          "draws": 7,
+          "early_pp": 9.879032258064516,
+          "fired": 820,
+          "first_300_bow": 370,
+          "first_300_drill": 699,
+          "first_300_mjolnir": 24,
+          "first_300_none": 395,
+          "first_300_simultaneous": 0,
+          "first_300_unknown": 0,
+          "first_600_bow": 444,
+          "first_600_drill": 798,
+          "first_600_mjolnir": 126,
+          "first_600_none": 120,
+          "first_600_simultaneous": 0,
+          "first_600_unknown": 0,
+          "hit": 60,
+          "losses": 181,
+          "ongoing": 825,
+          "root_bow": 0,
+          "root_drill": 585,
+          "root_mjolnir": 0,
+          "root_none": 5,
+          "root_simultaneous": 0,
+          "root_unknown": 0,
+          "wins": 475
+        }
+      },
+      "changes": {
+        "bow-base": {
+          "improves": 107,
+          "regresses": 163,
+          "ties": 320
+        },
+        "drill-base": {
+          "improves": 133,
+          "regresses": 114,
+          "ties": 343
+        },
+        "drill-bow": {
+          "improves": 188,
+          "regresses": 118,
+          "ties": 284
+        }
+      },
+      "deltas_pp": {
+        "bow-base": {
+          "any_drill_300": [
+            -12.634408602150538,
+            2.2168670970514426
+          ],
+          "draws": [
+            0.06720430107526881,
+            0.22876392495820966
+          ],
+          "early_pp": [
+            -2.049731182795699,
+            1.2873493430710743
+          ],
+          "fired": [
+            13.10483870967742,
+            2.1257537241133337
+          ],
+          "first_300_bow": [
+            20.833333333333332,
+            2.5197922712606875
+          ],
+          "first_300_drill": [
+            -19.489247311827956,
+            2.4378479907347383
+          ],
+          "first_300_mjolnir": [
+            -1.3440860215053763,
+            0.6311505000231705
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            20.833333333333332,
+            2.5197922712606875
+          ],
+          "first_600_drill": [
+            -19.489247311827956,
+            2.4378479907347383
+          ],
+          "first_600_mjolnir": [
+            -1.3440860215053763,
+            0.6311505000231705
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            -0.13440860215053763,
+            0.6739513076114307
+          ],
+          "losses": [
+            0.6720430107526881,
+            1.2903727552385944
+          ],
+          "ongoing": [
+            2.6881720430107525,
+            1.9930441056908381
+          ],
+          "root_bow": [
+            20.833333333333332,
+            2.5197922712606875
+          ],
+          "root_drill": [
+            -19.489247311827956,
+            2.4378479907347383
+          ],
+          "root_mjolnir": [
+            -1.3440860215053763,
+            0.6311505000231705
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            -3.4274193548387095,
+            1.9075167075112012
+          ]
+        },
+        "drill-base": {
+          "any_drill_300": [
+            10.551075268817204,
+            1.9266475369442404
+          ],
+          "draws": [
+            0.20161290322580644,
+            0.3480945039997517
+          ],
+          "early_pp": [
+            0.907258064516129,
+            1.256631043250579
+          ],
+          "fired": [
+            -8.803763440860216,
+            1.8354604198421653
+          ],
+          "first_300_bow": [
+            -18.481182795698924,
+            2.2643047098808613
+          ],
+          "first_300_drill": [
+            19.8252688172043,
+            2.457184058055918
+          ],
+          "first_300_mjolnir": [
+            -1.3440860215053763,
+            0.6311505000231705
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -18.481182795698924,
+            2.2643047098808613
+          ],
+          "first_600_drill": [
+            19.8252688172043,
+            2.457184058055918
+          ],
+          "first_600_mjolnir": [
+            -1.3440860215053763,
+            0.6311505000231705
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.5376344086021505,
+            0.7878198563945508
+          ],
+          "losses": [
+            -0.4032258064516129,
+            1.1954961311241528
+          ],
+          "ongoing": [
+            -1.2096774193548387,
+            1.810428043983582
+          ],
+          "root_bow": [
+            -18.481182795698924,
+            2.2643047098808613
+          ],
+          "root_drill": [
+            19.8252688172043,
+            2.457184058055918
+          ],
+          "root_mjolnir": [
+            -1.3440860215053763,
+            0.6311505000231705
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            1.4112903225806452,
+            1.8394523916761119
+          ]
+        },
+        "drill-bow": {
+          "any_drill_300": [
+            23.18548387096774,
+            3.0364530677706445
+          ],
+          "draws": [
+            0.13440860215053763,
+            0.37331810850800495
+          ],
+          "early_pp": [
+            2.956989247311828,
+            1.3895384948755967
+          ],
+          "fired": [
+            -21.908602150537636,
+            2.83326532057413
+          ],
+          "first_300_bow": [
+            -39.314516129032256,
+            4.180425263445468
+          ],
+          "first_300_drill": [
+            39.314516129032256,
+            4.180425263445468
+          ],
+          "first_300_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_300_none": [
+            0.0,
+            0.0
+          ],
+          "first_300_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_300_unknown": [
+            0.0,
+            0.0
+          ],
+          "first_600_bow": [
+            -39.314516129032256,
+            4.180425263445468
+          ],
+          "first_600_drill": [
+            39.314516129032256,
+            4.180425263445468
+          ],
+          "first_600_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "first_600_none": [
+            0.0,
+            0.0
+          ],
+          "first_600_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "first_600_unknown": [
+            0.0,
+            0.0
+          ],
+          "hit": [
+            0.6720430107526881,
+            0.8488403753289276
+          ],
+          "losses": [
+            -1.075268817204301,
+            1.7442371085925499
+          ],
+          "ongoing": [
+            -3.8978494623655915,
+            2.24003459828595
+          ],
+          "root_bow": [
+            -39.314516129032256,
+            4.180425263445468
+          ],
+          "root_drill": [
+            39.314516129032256,
+            4.180425263445468
+          ],
+          "root_mjolnir": [
+            0.0,
+            0.0
+          ],
+          "root_none": [
+            0.0,
+            0.0
+          ],
+          "root_simultaneous": [
+            0.0,
+            0.0
+          ],
+          "root_unknown": [
+            0.0,
+            0.0
+          ],
+          "wins": [
+            4.838709677419355,
+            1.8524811094901887
+          ]
+        }
+      },
+      "non_triggered": 898,
+      "starts": 1488,
+      "triggered": 590
+    }
+  },
+  "non_triggered": 1723,
+  "starts": 2976,
+  "triggered": 1253
+}

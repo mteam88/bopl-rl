@@ -1,0 +1,400 @@
+{
+  "pin": "3c9940736d1a7e6f4fc2ec0fac9a8694f0f37b7c70058bd6fdc705ebdc8f0c2f",
+  "seal": "5a28ba8cc7a72d0b2d70a53a84259de81b2cfe22cee3fa51ee5b1b4b78afe6b8",
+  "groups": {
+    "dc": {
+      "starts": 1488,
+      "arms": {
+        "base": {
+          "points": 14200,
+          "triggered": 656,
+          "same_activation": 656,
+          "restricted": 655,
+          "next_bow_request": 0,
+          "bow_first_300": 234,
+          "sequence_300": 346,
+          "bow_first_60": 52,
+          "sequence_60": 94,
+          "ended": 1,
+          "drill_first_300": 112,
+          "drill_first_60": 42
+        },
+        "bow": {
+          "points": 8950,
+          "triggered": 656,
+          "same_activation": 301,
+          "restricted": 651,
+          "next_bow_request": 0,
+          "bow_first_300": 517,
+          "sequence_300": 518,
+          "bow_first_60": 134,
+          "sequence_60": 134,
+          "ended": 3,
+          "changed_controller": 2,
+          "drill_first_300": 1
+        },
+        "drill": {
+          "points": 14450,
+          "triggered": 656,
+          "same_activation": 333,
+          "legal": 656,
+          "next_bow_request": 646,
+          "drill_first_60": 90,
+          "sequence_60": 90,
+          "drill_first_300": 258,
+          "sequence_300": 258
+        },
+        "earlier": {
+          "points": 12100,
+          "triggered": 656,
+          "same_activation": 631,
+          "restricted": 305,
+          "next_bow_request": 344,
+          "bow_first_300": 255,
+          "sequence_300": 372,
+          "bow_first_60": 70,
+          "sequence_60": 110,
+          "ended": 1,
+          "legal": 350,
+          "drill_first_300": 117,
+          "drill_first_60": 40
+        },
+        "later": {
+          "points": 11300,
+          "triggered": 656,
+          "same_activation": 3,
+          "legal": 306,
+          "next_bow_request": 302,
+          "drill_first_60": 50,
+          "sequence_60": 114,
+          "drill_first_300": 142,
+          "sequence_300": 404,
+          "restricted": 346,
+          "bow_first_60": 64,
+          "bow_first_300": 262,
+          "changed_controller": 2,
+          "ended": 2
+        }
+      },
+      "deltas_pp": {
+        "drill-bow": {
+          "points": [
+            3.6962365591397845,
+            1.5821169605488972
+          ],
+          "sequence_12": [
+            0.0,
+            0.0
+          ],
+          "sequence_60": [
+            -2.9569892473118284,
+            2.261468425450007
+          ],
+          "sequence_300": [
+            -17.473118279569892,
+            2.845288208713183
+          ]
+        },
+        "earlier-base": {
+          "points": [
+            -1.4112903225806452,
+            1.1713590636969462
+          ],
+          "sequence_12": [
+            0.0,
+            0.0
+          ],
+          "sequence_60": [
+            1.075268817204301,
+            1.2402050797527944
+          ],
+          "sequence_300": [
+            1.7473118279569895,
+            1.5900766205627912
+          ]
+        },
+        "later-base": {
+          "points": [
+            -1.9489247311827955,
+            1.5004814585775035
+          ],
+          "sequence_12": [
+            0.0,
+            0.0
+          ],
+          "sequence_60": [
+            1.3440860215053763,
+            1.7880055609660124
+          ],
+          "sequence_300": [
+            3.897849462365591,
+            2.2555975538263136
+          ]
+        }
+      }
+    },
+    "r2": {
+      "starts": 1488,
+      "arms": {
+        "base": {
+          "points": 13450,
+          "triggered": 597,
+          "same_activation": 597,
+          "restricted": 596,
+          "next_bow_request": 0,
+          "bow_first_300": 211,
+          "sequence_300": 326,
+          "bow_first_60": 51,
+          "sequence_60": 92,
+          "changed_controller": 1,
+          "drill_first_300": 115,
+          "drill_first_60": 41
+        },
+        "bow": {
+          "points": 12850,
+          "triggered": 597,
+          "same_activation": 291,
+          "restricted": 596,
+          "next_bow_request": 0,
+          "bow_first_300": 451,
+          "sequence_300": 451,
+          "bow_first_60": 103,
+          "sequence_60": 103,
+          "changed_controller": 1
+        },
+        "drill": {
+          "points": 14000,
+          "triggered": 597,
+          "same_activation": 290,
+          "legal": 596,
+          "next_bow_request": 573,
+          "drill_first_300": 249,
+          "sequence_300": 249,
+          "drill_first_60": 93,
+          "sequence_60": 93,
+          "changed_controller": 1
+        },
+        "earlier": {
+          "points": 13100,
+          "triggered": 597,
+          "same_activation": 575,
+          "restricted": 295,
+          "next_bow_request": 291,
+          "bow_first_300": 201,
+          "sequence_300": 316,
+          "bow_first_60": 47,
+          "sequence_60": 83,
+          "changed_controller": 1,
+          "legal": 301,
+          "drill_first_300": 115,
+          "drill_first_60": 36
+        },
+        "later": {
+          "points": 13750,
+          "triggered": 597,
+          "same_activation": 6,
+          "legal": 295,
+          "next_bow_request": 282,
+          "drill_first_300": 134,
+          "sequence_300": 384,
+          "drill_first_60": 57,
+          "sequence_60": 113,
+          "changed_controller": 1,
+          "restricted": 301,
+          "bow_first_60": 56,
+          "bow_first_300": 250
+        }
+      },
+      "deltas_pp": {
+        "drill-bow": {
+          "points": [
+            0.7728494623655915,
+            1.5602897423117255
+          ],
+          "sequence_12": [
+            0.0,
+            0.0
+          ],
+          "sequence_60": [
+            -0.6720430107526882,
+            2.185982327174464
+          ],
+          "sequence_300": [
+            -13.5752688172043,
+            3.012784795899839
+          ]
+        },
+        "earlier-base": {
+          "points": [
+            -0.23521505376344082,
+            0.9504990247745109
+          ],
+          "sequence_12": [
+            0.0,
+            0.0
+          ],
+          "sequence_60": [
+            -0.6048387096774192,
+            1.140361356483523
+          ],
+          "sequence_300": [
+            -0.6720430107526879,
+            1.3304171648117593
+          ]
+        },
+        "later-base": {
+          "points": [
+            0.20161290322580674,
+            1.281762679160532
+          ],
+          "sequence_12": [
+            0.0,
+            0.0
+          ],
+          "sequence_60": [
+            1.411290322580645,
+            1.741768780492183
+          ],
+          "sequence_300": [
+            3.8978494623655906,
+            1.9832530071138974
+          ]
+        }
+      }
+    },
+    "all": {
+      "starts": 2976,
+      "arms": {
+        "base": {
+          "points": 27650,
+          "triggered": 1253,
+          "same_activation": 1253,
+          "restricted": 1251,
+          "next_bow_request": 0,
+          "bow_first_300": 445,
+          "sequence_300": 672,
+          "bow_first_60": 103,
+          "sequence_60": 186,
+          "ended": 1,
+          "drill_first_300": 227,
+          "drill_first_60": 83,
+          "changed_controller": 1
+        },
+        "bow": {
+          "points": 21800,
+          "triggered": 1253,
+          "same_activation": 592,
+          "restricted": 1247,
+          "next_bow_request": 0,
+          "bow_first_300": 968,
+          "sequence_300": 969,
+          "bow_first_60": 237,
+          "sequence_60": 237,
+          "ended": 3,
+          "changed_controller": 3,
+          "drill_first_300": 1
+        },
+        "drill": {
+          "points": 28450,
+          "triggered": 1253,
+          "same_activation": 623,
+          "legal": 1252,
+          "next_bow_request": 1219,
+          "drill_first_60": 183,
+          "sequence_60": 183,
+          "drill_first_300": 507,
+          "sequence_300": 507,
+          "changed_controller": 1
+        },
+        "earlier": {
+          "points": 25200,
+          "triggered": 1253,
+          "same_activation": 1206,
+          "restricted": 600,
+          "next_bow_request": 635,
+          "bow_first_300": 456,
+          "sequence_300": 688,
+          "bow_first_60": 117,
+          "sequence_60": 193,
+          "ended": 1,
+          "legal": 651,
+          "drill_first_300": 232,
+          "drill_first_60": 76,
+          "changed_controller": 1
+        },
+        "later": {
+          "points": 25050,
+          "triggered": 1253,
+          "same_activation": 9,
+          "legal": 601,
+          "next_bow_request": 584,
+          "drill_first_60": 107,
+          "sequence_60": 227,
+          "drill_first_300": 276,
+          "sequence_300": 788,
+          "restricted": 647,
+          "bow_first_60": 120,
+          "bow_first_300": 512,
+          "changed_controller": 3,
+          "ended": 2
+        }
+      },
+      "deltas_pp": {
+        "drill-bow": {
+          "points": [
+            2.234543010752688,
+            1.1027359561020436
+          ],
+          "sequence_12": [
+            0.0,
+            0.0
+          ],
+          "sequence_60": [
+            -1.8145161290322576,
+            1.7046045887897954
+          ],
+          "sequence_300": [
+            -15.524193548387087,
+            2.165788286796271
+          ]
+        },
+        "earlier-base": {
+          "points": [
+            -0.8232526881720427,
+            0.760922863948817
+          ],
+          "sequence_12": [
+            0.0,
+            0.0
+          ],
+          "sequence_60": [
+            0.23521505376344098,
+            0.8061166783423094
+          ],
+          "sequence_300": [
+            0.5376344086021504,
+            1.0702336431584145
+          ]
+        },
+        "later-base": {
+          "points": [
+            -0.8736559139784945,
+            0.9399594647948095
+          ],
+          "sequence_12": [
+            0.0,
+            0.0
+          ],
+          "sequence_60": [
+            1.3776881720430105,
+            1.298260434204365
+          ],
+          "sequence_300": [
+            3.8978494623655915,
+            1.5444447908589816
+          ]
+        }
+      }
+    }
+  }
+}
