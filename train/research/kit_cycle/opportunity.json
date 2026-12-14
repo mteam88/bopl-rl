@@ -1,0 +1,1779 @@
+{
+  "seal": "16350a2161d8090c517707b11249408c1457e509e5c9c2e2a2e72b2aeb599e5d",
+  "all_starts": 992,
+  "all_triggers": {
+    "n": 47,
+    "maps": 39,
+    "keep": {
+      "points": 29.0,
+      "early": {
+        "a": 26,
+        "b": 9,
+        "draw": 2
+      }
+    },
+    "release": {
+      "points": 28.0,
+      "early": {
+        "a": 11,
+        "b": 6,
+        "draw": 1
+      }
+    },
+    "better": 7,
+    "worse": 9,
+    "net": -1.0
+  },
+  "splits": {
+    "clear": {
+      "True": {
+        "n": 47,
+        "maps": 39,
+        "keep": {
+          "points": 29.0,
+          "early": {
+            "a": 26,
+            "b": 9,
+            "draw": 2
+          }
+        },
+        "release": {
+          "points": 28.0,
+          "early": {
+            "a": 11,
+            "b": 6,
+            "draw": 1
+          }
+        },
+        "better": 7,
+        "worse": 9,
+        "net": -1.0
+      },
+      "False": {
+        "n": 0,
+        "maps": 0,
+        "keep": {
+          "points": 0,
+          "early": {
+            "a": 0,
+            "b": 0,
+            "draw": 0
+          }
+        },
+        "release": {
+          "points": 0,
+          "early": {
+            "a": 0,
+            "b": 0,
+            "draw": 0
+          }
+        },
+        "better": 0,
+        "worse": 0,
+        "net": 0
+      }
+    },
+    "facing": {
+      "True": {
+        "n": 33,
+        "maps": 28,
+        "keep": {
+          "points": 20.0,
+          "early": {
+            "a": 18,
+            "b": 7,
+            "draw": 2
+          }
+        },
+        "release": {
+          "points": 18.0,
+          "early": {
+            "a": 7,
+            "b": 5,
+            "draw": 1
+          }
+        },
+        "better": 4,
+        "worse": 7,
+        "net": -2.0
+      },
+      "False": {
+        "n": 14,
+        "maps": 13,
+        "keep": {
+          "points": 9.0,
+          "early": {
+            "a": 8,
+            "b": 2,
+            "draw": 0
+          }
+        },
+        "release": {
+          "points": 10.0,
+          "early": {
+            "a": 4,
+            "b": 1,
+            "draw": 0
+          }
+        },
+        "better": 3,
+        "worse": 2,
+        "net": 1.0
+      }
+    },
+    "closing": {
+      "True": {
+        "n": 34,
+        "maps": 30,
+        "keep": {
+          "points": 22.0,
+          "early": {
+            "a": 20,
+            "b": 8,
+            "draw": 2
+          }
+        },
+        "release": {
+          "points": 21.5,
+          "early": {
+            "a": 8,
+            "b": 5,
+            "draw": 1
+          }
+        },
+        "better": 5,
+        "worse": 6,
+        "net": -0.5
+      },
+      "False": {
+        "n": 13,
+        "maps": 12,
+        "keep": {
+          "points": 7.0,
+          "early": {
+            "a": 6,
+            "b": 1,
+            "draw": 0
+          }
+        },
+        "release": {
+          "points": 6.5,
+          "early": {
+            "a": 3,
+            "b": 1,
+            "draw": 0
+          }
+        },
+        "better": 2,
+        "worse": 3,
+        "net": -0.5
+      }
+    },
+    "first_active": {
+      "True": {
+        "n": 0,
+        "maps": 0,
+        "keep": {
+          "points": 0,
+          "early": {
+            "a": 0,
+            "b": 0,
+            "draw": 0
+          }
+        },
+        "release": {
+          "points": 0,
+          "early": {
+            "a": 0,
+            "b": 0,
+            "draw": 0
+          }
+        },
+        "better": 0,
+        "worse": 0,
+        "net": 0
+      },
+      "False": {
+        "n": 47,
+        "maps": 39,
+        "keep": {
+          "points": 29.0,
+          "early": {
+            "a": 26,
+            "b": 9,
+            "draw": 2
+          }
+        },
+        "release": {
+          "points": 28.0,
+          "early": {
+            "a": 11,
+            "b": 6,
+            "draw": 1
+          }
+        },
+        "better": 7,
+        "worse": 9,
+        "net": -1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "seed": 619000072,
+      "map": 107,
+      "side": 0,
+      "tick": 376,
+      "active_samples": 23,
+      "observation": "5b5c1a7053a3344cc1d44669163eb493f4e7f5d91fce0b8171a0134410964a30",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.134885371872767,
+      "closing": false,
+      "box_distance": 4.9485650062561035,
+      "keep": "b",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 2491,
+      "release_remaining": 3380
+    },
+    {
+      "seed": 619000121,
+      "map": 77,
+      "side": 1,
+      "tick": 428,
+      "active_samples": 25,
+      "observation": "c8a764e8888de45a60106475a3d6f56eeff7a1f00683c54e8768e0d813cb0d16",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.7383967015606681,
+      "closing": true,
+      "box_distance": 6.543422698974609,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 66,
+      "release_remaining": 78
+    },
+    {
+      "seed": 619000091,
+      "map": 0,
+      "side": 1,
+      "tick": 460,
+      "active_samples": 24,
+      "observation": "d68b6237f090e0aa8e66d0e524460e1cf31da7ee8c2641ffa9a49ac96e2badd6",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.5908229154750892,
+      "closing": true,
+      "box_distance": 6.641623497009277,
+      "keep": "b",
+      "release": "a",
+      "keep_active": [
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 7,
+      "release_remaining": 651
+    },
+    {
+      "seed": 619000111,
+      "map": 15,
+      "side": 0,
+      "tick": 552,
+      "active_samples": 22,
+      "observation": "69588aa3ba49ec7d271b7935c75aa9c28ecfd96031c4ecd5ed89aefc9fb54911",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.4060617275369591,
+      "closing": false,
+      "box_distance": 4.748941421508789,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 6775,
+      "release_remaining": 1540
+    },
+    {
+      "seed": 619000098,
+      "map": 61,
+      "side": 1,
+      "tick": 604,
+      "active_samples": 21,
+      "observation": "d984322f5981c38029022731350523aedd2d54f4de02395af89576aa53285bc7",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.4819145670143389,
+      "closing": true,
+      "box_distance": 5.311495780944824,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 65,
+      "release_remaining": 559
+    },
+    {
+      "seed": 619000087,
+      "map": 111,
+      "side": 0,
+      "tick": 672,
+      "active_samples": 88,
+      "observation": "92331c89b6cd0ac963ad73941058c953b24d7165a8894e03a83fb7f374e2174c",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.7759395971530814,
+      "closing": true,
+      "box_distance": 6.41765832901001,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 19,
+      "release_remaining": 19
+    },
+    {
+      "seed": 619000058,
+      "map": 14,
+      "side": 1,
+      "tick": 1024,
+      "active_samples": 27,
+      "observation": "0e36652dd39ebfa9dd7f97d519a6874239d1a7dc95088d3fb5bc598594cd8d73",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.6848309434584069,
+      "closing": true,
+      "box_distance": 6.5969462394714355,
+      "keep": "b",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 6459,
+      "release_remaining": 1730
+    },
+    {
+      "seed": 619000024,
+      "map": 16,
+      "side": 1,
+      "tick": 1040,
+      "active_samples": 25,
+      "observation": "cdb570a8bf2f23924bed420a0e5b283cc1e99337163ec6ad796be8d3ddf4cd02",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.6895596609729687,
+      "closing": true,
+      "box_distance": 4.909042835235596,
+      "keep": "a",
+      "release": "draw",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 20,
+      "release_remaining": 6049
+    },
+    {
+      "seed": 619000006,
+      "map": 91,
+      "side": 1,
+      "tick": 1508,
+      "active_samples": 20,
+      "observation": "3ffb421e15530bdfbb4558a253082228387a8878806cf1209049c2093bb9a7d2",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.439019792173162,
+      "closing": false,
+      "box_distance": 2.7553393840789795,
+      "keep": "a",
+      "release": "b",
+      "keep_active": [],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 4,
+      "release_remaining": 423
+    },
+    {
+      "seed": 619000081,
+      "map": 98,
+      "side": 1,
+      "tick": 1536,
+      "active_samples": 22,
+      "observation": "f0737c972ac11507480da9fc11f46a9ae534e8a38075ec6b0f985814a3d18805",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.4041213931756781,
+      "closing": false,
+      "box_distance": 3.5605039596557617,
+      "keep": "b",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 5629,
+      "release_remaining": 1026
+    },
+    {
+      "seed": 619000100,
+      "map": 36,
+      "side": 0,
+      "tick": 2520,
+      "active_samples": 88,
+      "observation": "51ed1486611ce3d945c23c08a2468dfa1110ff466a4845830765b911879ed92c",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9907790164173942,
+      "closing": true,
+      "box_distance": 4.462973117828369,
+      "keep": "b",
+      "release": "b",
+      "keep_active": [
+        1
+      ],
+      "release_active": [
+        1
+      ],
+      "keep_remaining": 6,
+      "release_remaining": 6
+    },
+    {
+      "seed": 619001003,
+      "map": 87,
+      "side": 1,
+      "tick": 352,
+      "active_samples": 19,
+      "observation": "b102c01c1c9b158c33e769ba04ba23fb3859fa73d21da7617b27a26c54e05670",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.32474672275057415,
+      "closing": true,
+      "box_distance": 4.248316287994385,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 25,
+      "release_remaining": 512
+    },
+    {
+      "seed": 619001059,
+      "map": 76,
+      "side": 0,
+      "tick": 412,
+      "active_samples": 27,
+      "observation": "e7593510b542e6c2bab794c8f22b6e7f0ed6f3380640b70405a3b61028fb89a3",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.6156564594850005,
+      "closing": true,
+      "box_distance": 6.759074687957764,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 81,
+      "release_remaining": 59
+    },
+    {
+      "seed": 619001002,
+      "map": 37,
+      "side": 0,
+      "tick": 436,
+      "active_samples": 15,
+      "observation": "7d2cea6846cb36878eb16ab6e166e6b3293004be9ec4eb386476443de07c48e1",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9721528815748706,
+      "closing": true,
+      "box_distance": 6.992205619812012,
+      "keep": "b",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0
+      ],
+      "keep_remaining": 16,
+      "release_remaining": 16
+    },
+    {
+      "seed": 619001051,
+      "map": 106,
+      "side": 1,
+      "tick": 484,
+      "active_samples": 25,
+      "observation": "d0d3cdc637ffaa3efc22269782c5f809f0a707e626e38efd32cefac867381052",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.7943114666025249,
+      "closing": true,
+      "box_distance": 6.954005718231201,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 837,
+      "release_remaining": 875
+    },
+    {
+      "seed": 619001076,
+      "map": 120,
+      "side": 1,
+      "tick": 516,
+      "active_samples": 13,
+      "observation": "398ac6bf7c833f74686067f219aaaa10bb3cd93cbe8cd59538b0b1007f432aab",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9878405540788042,
+      "closing": true,
+      "box_distance": 2.6156132221221924,
+      "keep": "draw",
+      "release": "draw",
+      "keep_active": [],
+      "release_active": [],
+      "keep_remaining": 4,
+      "release_remaining": 4
+    },
+    {
+      "seed": 619001073,
+      "map": 73,
+      "side": 0,
+      "tick": 1068,
+      "active_samples": 21,
+      "observation": "49945d8546cfa4f78bb2e2963cea637316e874d7632087c26123cceaae8fe3da",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.13604123268598595,
+      "closing": true,
+      "box_distance": 6.70898962020874,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 6,
+      "release_remaining": 1449
+    },
+    {
+      "seed": 619001043,
+      "map": 84,
+      "side": 0,
+      "tick": 1264,
+      "active_samples": 25,
+      "observation": "ea324929db0e521fad1bc3d8192ff5c4d1e733374b19d6498e747d74269a09ad",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9287417299032937,
+      "closing": false,
+      "box_distance": 2.373643636703491,
+      "keep": "a",
+      "release": "b",
+      "keep_active": [],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 2,
+      "release_remaining": 6171
+    },
+    {
+      "seed": 619001105,
+      "map": 60,
+      "side": 1,
+      "tick": 1380,
+      "active_samples": 25,
+      "observation": "60401aa7f8c1ea011c540715fae2c8497b20e3887477d1f7276d01836f3464f1",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.3342676308767471,
+      "closing": true,
+      "box_distance": 4.37878942489624,
+      "keep": "a",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 63,
+      "release_remaining": 780
+    },
+    {
+      "seed": 619001109,
+      "map": 113,
+      "side": 0,
+      "tick": 1708,
+      "active_samples": 28,
+      "observation": "415df13783cca40eccc524b501b65b8566283905d90345f714110ad45a48d3b0",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9783498018806756,
+      "closing": false,
+      "box_distance": 3.4125866889953613,
+      "keep": "b",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 6049,
+      "release_remaining": 806
+    },
+    {
+      "seed": 619001122,
+      "map": 64,
+      "side": 0,
+      "tick": 2872,
+      "active_samples": 38,
+      "observation": "9a463326aa90c3553f7d9ee6469b83dd70ea8aab35df47b0eba7cdae46871ba0",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.3679652372166544,
+      "closing": true,
+      "box_distance": 6.918698310852051,
+      "keep": "a",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 115,
+      "release_remaining": 4598
+    },
+    {
+      "seed": 619001034,
+      "map": 63,
+      "side": 1,
+      "tick": 7136,
+      "active_samples": 20,
+      "observation": "c4b5c5063fc73d0253ae14e27ea3b5626cd15763a20e1a291b49a670cf97738b",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.6887349062044598,
+      "closing": true,
+      "box_distance": 6.2883710861206055,
+      "keep": "b",
+      "release": "a",
+      "keep_active": [],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 3,
+      "release_remaining": 566
+    },
+    {
+      "seed": 619001060,
+      "map": 47,
+      "side": 1,
+      "tick": 8420,
+      "active_samples": 24,
+      "observation": "7cf96f847e5f6c245224e09e0a13aaacf9e40c6ae493cfdec2c56acb5e7de6d2",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9333178855486608,
+      "closing": false,
+      "box_distance": 6.290020942687988,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 22,
+      "release_remaining": 22
+    },
+    {
+      "seed": 619002119,
+      "map": 70,
+      "side": 0,
+      "tick": 340,
+      "active_samples": 24,
+      "observation": "cf1be93c237ead9df2744c571eca0be26af320f3e99952542d4bc6b6fa84814e",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.2699705587704658,
+      "closing": true,
+      "box_distance": 5.10952615737915,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 24,
+      "release_remaining": 626
+    },
+    {
+      "seed": 619002022,
+      "map": 2,
+      "side": 1,
+      "tick": 500,
+      "active_samples": 29,
+      "observation": "c5e43d2c4e058cf1617b4ab1b2542150994e3d20e6302589aff797c1712d6889",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9617868593208385,
+      "closing": true,
+      "box_distance": 6.314090728759766,
+      "keep": "b",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 16,
+      "release_remaining": 18
+    },
+    {
+      "seed": 619002082,
+      "map": 119,
+      "side": 0,
+      "tick": 524,
+      "active_samples": 15,
+      "observation": "76fe31b53beca8ae76dd4c50634867c0c4667731bae6e433bc5ce8be990c0956",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.2036276839845937,
+      "closing": true,
+      "box_distance": 6.413092136383057,
+      "keep": "b",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 18,
+      "release_remaining": 532
+    },
+    {
+      "seed": 619002042,
+      "map": 0,
+      "side": 0,
+      "tick": 568,
+      "active_samples": 25,
+      "observation": "e4f4635083949c273148209e78505eead4973a3481a26589cf74abd8c1aa05e5",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.707547393931476,
+      "closing": true,
+      "box_distance": 3.5791077613830566,
+      "keep": "b",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 6560,
+      "release_remaining": 1013
+    },
+    {
+      "seed": 619002097,
+      "map": 97,
+      "side": 1,
+      "tick": 1008,
+      "active_samples": 33,
+      "observation": "970147dc7ea7f6c3ac097757e3abb3c73d2f417e1d5bf001d486a04aa529df63",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.7285899635746012,
+      "closing": true,
+      "box_distance": 5.949519634246826,
+      "keep": "a",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 79,
+      "release_remaining": 49
+    },
+    {
+      "seed": 619002085,
+      "map": 32,
+      "side": 1,
+      "tick": 1128,
+      "active_samples": 25,
+      "observation": "1c1638c6eb6e4fcbaa71e22fee87ff322365c6f2b4c7f0df12fc496d002ff238",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9827995792901231,
+      "closing": true,
+      "box_distance": 4.1997785568237305,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 36,
+      "release_remaining": 160
+    },
+    {
+      "seed": 619002020,
+      "map": 52,
+      "side": 0,
+      "tick": 1292,
+      "active_samples": 30,
+      "observation": "7c06a05856727e6a1b8876d68fe70496e94d92db449f8ae96b927148037937b1",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.6521905538631069,
+      "closing": true,
+      "box_distance": 6.39841890335083,
+      "keep": "b",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 6512,
+      "release_remaining": 6282
+    },
+    {
+      "seed": 619002022,
+      "map": 2,
+      "side": 0,
+      "tick": 1720,
+      "active_samples": 20,
+      "observation": "0044a5e53baa5e0776d7fb7238ea1816086c4588cfefc61141f58f37c0403401",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.5494448766131232,
+      "closing": true,
+      "box_distance": 6.745978832244873,
+      "keep": "a",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 46,
+      "release_remaining": 5733
+    },
+    {
+      "seed": 619002005,
+      "map": 34,
+      "side": 1,
+      "tick": 2232,
+      "active_samples": 19,
+      "observation": "9b8ad7f26b62ef1abed2bbc186d16fc1f3194a10d6ef66e42a563fa8c8387a22",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.6329036463481448,
+      "closing": true,
+      "box_distance": 6.00499963760376,
+      "keep": "a",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 35,
+      "release_remaining": 841
+    },
+    {
+      "seed": 619002095,
+      "map": 41,
+      "side": 1,
+      "tick": 7588,
+      "active_samples": 32,
+      "observation": "a49965592836dd6a7573c5b6e1c0e707ddf4461e0617808bdc2aa32923a41f92",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9087501128151446,
+      "closing": false,
+      "box_distance": 6.3390889167785645,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 21,
+      "release_remaining": 21
+    },
+    {
+      "seed": 619002102,
+      "map": 25,
+      "side": 1,
+      "tick": 7944,
+      "active_samples": 26,
+      "observation": "b3b3b3399f0255ba800b64e42eb2d822ad9ffbe14cf7db0d8b1fd8dcd997905d",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.7192824349787968,
+      "closing": true,
+      "box_distance": 6.386194229125977,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 69,
+      "release_remaining": 56
+    },
+    {
+      "seed": 619002014,
+      "map": 120,
+      "side": 1,
+      "tick": 8476,
+      "active_samples": 35,
+      "observation": "802ec80c8074c9462be5759ff0859ccaee308970976348719992e3091013d79f",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9707030023437077,
+      "closing": false,
+      "box_distance": 3.4563827514648438,
+      "keep": "b",
+      "release": "b",
+      "keep_active": [
+        1
+      ],
+      "release_active": [
+        1
+      ],
+      "keep_remaining": 7,
+      "release_remaining": 7
+    },
+    {
+      "seed": 619003025,
+      "map": 9,
+      "side": 0,
+      "tick": 436,
+      "active_samples": 26,
+      "observation": "9a37e1daf2df640b620cc3eed1cc53fbdf6f36e0fedaa06b862e9f816e3b9561",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.8210957331110547,
+      "closing": false,
+      "box_distance": 5.079761028289795,
+      "keep": "b",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 7049,
+      "release_remaining": 901
+    },
+    {
+      "seed": 619003046,
+      "map": 91,
+      "side": 1,
+      "tick": 492,
+      "active_samples": 30,
+      "observation": "eddf48a967fa7d9a266f15d1cc13402f9f5b949f7208b5c6c6e0186b41075758",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.8430226009813945,
+      "closing": true,
+      "box_distance": 6.259916305541992,
+      "keep": "draw",
+      "release": "draw",
+      "keep_active": [
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 10,
+      "release_remaining": 6601
+    },
+    {
+      "seed": 619003096,
+      "map": 25,
+      "side": 1,
+      "tick": 504,
+      "active_samples": 32,
+      "observation": "134cfc7f30b66d054ebc8e83c32e05cdd16bf1a0030c5c0f7c633bd768b2e03f",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.17612713430558852,
+      "closing": true,
+      "box_distance": 6.04018497467041,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 4,
+      "release_remaining": 519
+    },
+    {
+      "seed": 619003108,
+      "map": 13,
+      "side": 1,
+      "tick": 628,
+      "active_samples": 36,
+      "observation": "1a1115fec1c5441d7cfa6ecd106228d25d70f21ad95af137cd1aadd0240dac77",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9480224248556203,
+      "closing": true,
+      "box_distance": 6.695160388946533,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 20,
+      "release_remaining": 803
+    },
+    {
+      "seed": 619003071,
+      "map": 53,
+      "side": 0,
+      "tick": 644,
+      "active_samples": 25,
+      "observation": "8bdfd041e5d5b7282a532680b73896aaed3937148e9efbfb680cc38a5bbf661d",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.6269514466882382,
+      "closing": true,
+      "box_distance": 5.136637210845947,
+      "keep": "b",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 83,
+      "release_remaining": 7247
+    },
+    {
+      "seed": 619003022,
+      "map": 74,
+      "side": 1,
+      "tick": 708,
+      "active_samples": 24,
+      "observation": "d3deaf56d71cce48dc7bf46d2aa94c3024b211ae9514f9885d07f829ba54d28b",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": -0.3723839090359358,
+      "closing": true,
+      "box_distance": 5.53250789642334,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 157,
+      "release_remaining": 167
+    },
+    {
+      "seed": 619003032,
+      "map": 116,
+      "side": 0,
+      "tick": 1172,
+      "active_samples": 14,
+      "observation": "dc7f6b762f6ca0eabf687105706d41e227b97eca0a527e18302406b13c0d8722",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.8427942808232821,
+      "closing": true,
+      "box_distance": 5.999151706695557,
+      "keep": "b",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        null
+      ],
+      "release_active": [
+        1,
+        0,
+        0
+      ],
+      "keep_remaining": 13,
+      "release_remaining": 15
+    },
+    {
+      "seed": 619003067,
+      "map": 54,
+      "side": 1,
+      "tick": 1464,
+      "active_samples": 18,
+      "observation": "f94546524340534e34c0b1f9d14f3800d27789fe635654dacf27fc99a58f3924",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.3965555462325338,
+      "closing": false,
+      "box_distance": 3.0746257305145264,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 84,
+      "release_remaining": 81
+    },
+    {
+      "seed": 619003107,
+      "map": 107,
+      "side": 1,
+      "tick": 3276,
+      "active_samples": 21,
+      "observation": "1930b8a264a6a0050110a9b33098ece8c56a7de751e83b71365843e86bc0b8ce",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.8905332816985355,
+      "closing": false,
+      "box_distance": 5.879261493682861,
+      "keep": "b",
+      "release": "b",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 4106,
+      "release_remaining": 4691
+    },
+    {
+      "seed": 619003080,
+      "map": 79,
+      "side": 0,
+      "tick": 7244,
+      "active_samples": 21,
+      "observation": "f70b8bd3c603f56602ec3b6e8ddb5978f7965733fe77b124dfa988dc33d125ee",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.9640333583021524,
+      "closing": false,
+      "box_distance": 4.060513019561768,
+      "keep": "a",
+      "release": "draw",
+      "keep_active": [
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 16,
+      "release_remaining": 198
+    },
+    {
+      "seed": 619003044,
+      "map": 14,
+      "side": 0,
+      "tick": 7728,
+      "active_samples": 28,
+      "observation": "ad5c3291df880226d9a09c3d60e2b0da33f6914de0201ad61519ca6fdb4b6a7a",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.19601600972771338,
+      "closing": true,
+      "box_distance": 6.0955023765563965,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 43,
+      "release_remaining": 43
+    },
+    {
+      "seed": 619003107,
+      "map": 107,
+      "side": 0,
+      "tick": 8424,
+      "active_samples": 20,
+      "observation": "54ceda2cd326e283e49772a1bd26fd1aa679fefe595a9ba5330d981ee4d3d51b",
+      "ground_samples": 0,
+      "line_known": true,
+      "aim_dot": 0.992092756292394,
+      "closing": true,
+      "box_distance": 5.124638557434082,
+      "keep": "a",
+      "release": "a",
+      "keep_active": [],
+      "release_active": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "keep_remaining": 4,
+      "release_remaining": 30
+    }
+  ]
+}

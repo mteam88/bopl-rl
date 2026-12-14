@@ -1,0 +1,147 @@
+{
+  "replay": "3e8290126e1db5ebe30ac22887354b94b4037eadfc5f1144b02ed014886066a7",
+  "weights": {
+    "base": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+    "founder": "a94f2e175e499111c58d8885290db774782f38d150fb833cdaaafbb019e3d9e5",
+    "ordinary": "73b207385296fd8ac76a13d887903996f8adab6dcea65a78bc53eb54cf514885",
+    "joint": "8dccf9bc7984a33bf0c7ff218733149ae3a35bb13fdf0217fb4fdd66cc8a92da",
+    "roll": "97209011b5eef5275f02dcea1f5e0042fc8ab738aae81236e321e3c9a51e8f67"
+  },
+  "ticks": {
+    "2172": {
+      "buttons": 15,
+      "beam_active": false,
+      "distance": 19.63780403137207,
+      "choices": {
+        "base": {
+          "release": 0.9988806830178596,
+          "beam_off": 0.9988806830355244
+        },
+        "founder": {
+          "release": 0.9999981090896335,
+          "beam_off": 0.9999981090901903
+        },
+        "ordinary": {
+          "release": 0.9999947109362091,
+          "beam_off": 0.999994710937844
+        },
+        "joint": {
+          "release": 0.9999789953714574,
+          "beam_off": 0.9999789953807897
+        },
+        "roll": {
+          "release": 0.9999869315538417,
+          "beam_off": 0.9999869315557414
+        }
+      }
+    },
+    "2216": {
+      "buttons": 15,
+      "beam_active": true,
+      "distance": 7.821575164794922,
+      "choices": {
+        "base": {
+          "release": 2.8874973776113076e-08,
+          "beam_off": 2.89108056664341e-08
+        },
+        "founder": {
+          "release": 8.703343773592517e-06,
+          "beam_off": 8.703546847917415e-06
+        },
+        "ordinary": {
+          "release": 1.849772710435474e-07,
+          "beam_off": 1.8504308316139552e-07
+        },
+        "joint": {
+          "release": 3.980670760678062e-08,
+          "beam_off": 3.995976630433946e-08
+        },
+        "roll": {
+          "release": 9.820948817685511e-06,
+          "beam_off": 9.821079283155461e-06
+        }
+      }
+    },
+    "2220": {
+      "buttons": 15,
+      "beam_active": true,
+      "distance": 6.676442623138428,
+      "choices": {
+        "base": {
+          "release": 3.896116387831327e-10,
+          "beam_off": 3.934132745634041e-10
+        },
+        "founder": {
+          "release": 3.50251992698704e-07,
+          "beam_off": 3.502743472509015e-07
+        },
+        "ordinary": {
+          "release": 7.198909706468485e-09,
+          "beam_off": 7.205046152847379e-09
+        },
+        "joint": {
+          "release": 1.1565817590036607e-09,
+          "beam_off": 1.1726149575520306e-09
+        },
+        "roll": {
+          "release": 2.653348507606834e-07,
+          "beam_off": 2.6534863840734213e-07
+        }
+      }
+    },
+    "2224": {
+      "buttons": 15,
+      "beam_active": true,
+      "distance": 5.521292686462402,
+      "choices": {
+        "base": {
+          "release": 1.3647931190930193e-11,
+          "beam_off": 1.3816499643350249e-11
+        },
+        "founder": {
+          "release": 9.740291477969052e-09,
+          "beam_off": 9.741295006575079e-09
+        },
+        "ordinary": {
+          "release": 2.541700515675357e-10,
+          "beam_off": 2.5451282296334433e-10
+        },
+        "joint": {
+          "release": 3.369131672604223e-11,
+          "beam_off": 3.4305889198189496e-11
+        },
+        "roll": {
+          "release": 5.5810383299157556e-09,
+          "beam_off": 5.581537670768665e-09
+        }
+      }
+    },
+    "2232": {
+      "buttons": 15,
+      "beam_active": true,
+      "distance": 3.108299970626831,
+      "choices": {
+        "base": {
+          "release": 1.748635202805538e-12,
+          "beam_off": 1.7518608373017657e-12
+        },
+        "founder": {
+          "release": 9.585542162757834e-11,
+          "beam_off": 9.586399647676931e-11
+        },
+        "ordinary": {
+          "release": 9.766991455563259e-12,
+          "beam_off": 9.77063099711571e-12
+        },
+        "joint": {
+          "release": 1.4832260212240636e-13,
+          "beam_off": 1.5307414417701444e-13
+        },
+        "roll": {
+          "release": 5.629806952620719e-11,
+          "beam_off": 5.6302575912879434e-11
+        }
+      }
+    }
+  }
+}
