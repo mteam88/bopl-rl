@@ -1,0 +1,238 @@
+{
+  "pin": "7ac46485c935109f9f47f3b0688b54b8331dcef857e9840ef79629653b3cc6c4",
+  "seal": "8dd45b94442f0e868d84f956dd3099a18a16557411b623a9c556f0f9c10b1149",
+  "arms": {
+    "mixed": {
+      "witnessed": 721794,
+      "inferred": 83858,
+      "games": 805652,
+      "min_per_row_seat": 926,
+      "roll_decision_bounds": {
+        "min": 193893248,
+        "max": 239983616
+      },
+      "decisions": 491520000,
+      "by_order": null,
+      "families": {
+        "roll": {
+          "rows": 96,
+          "games": 301217,
+          "witnessed": 282295,
+          "inferred": 18922,
+          "min_per_row_seat": 1099,
+          "decision_bounds": {
+            "min": 193893248,
+            "max": 239983616
+          }
+        },
+        "bow": {
+          "rows": 96,
+          "games": 302953,
+          "witnessed": 255772,
+          "inferred": 47181,
+          "min_per_row_seat": 926,
+          "decision_bounds": {
+            "min": 94438912,
+            "max": 139772032
+          }
+        },
+        "brawl": {
+          "rows": 32,
+          "games": 100933,
+          "witnessed": 86741,
+          "inferred": 14192,
+          "min_per_row_seat": 1036,
+          "decision_bounds": {
+            "min": 33053696,
+            "max": 54135552
+          }
+        },
+        "other": {
+          "rows": 32,
+          "games": 100549,
+          "witnessed": 96986,
+          "inferred": 3563,
+          "min_per_row_seat": 1132,
+          "decision_bounds": {
+            "min": 104338816,
+            "max": 126367360
+          }
+        }
+      }
+    },
+    "ordinary": {
+      "witnessed": 452702,
+      "inferred": 24151,
+      "games": 476853,
+      "min_per_row_seat": 576,
+      "roll_decision_bounds": {
+        "min": 0,
+        "max": 0
+      },
+      "decisions": 491520000,
+      "by_order": null,
+      "families": {
+        "roll": {
+          "rows": 0,
+          "games": 0,
+          "witnessed": 0,
+          "inferred": 0,
+          "min_per_row_seat": null,
+          "decision_bounds": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        "bow": {
+          "rows": 0,
+          "games": 0,
+          "witnessed": 0,
+          "inferred": 0,
+          "min_per_row_seat": null,
+          "decision_bounds": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        "brawl": {
+          "rows": 0,
+          "games": 0,
+          "witnessed": 0,
+          "inferred": 0,
+          "min_per_row_seat": null,
+          "decision_bounds": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        "other": {
+          "rows": 256,
+          "games": 476853,
+          "witnessed": 452702,
+          "inferred": 24151,
+          "min_per_row_seat": 576,
+          "decision_bounds": {
+            "min": 491520000,
+            "max": 491520000
+          }
+        }
+      }
+    },
+    "roll": {
+      "witnessed": 303903,
+      "inferred": 23539,
+      "games": 327442,
+      "min_per_row_seat": 430,
+      "roll_decision_bounds": {
+        "min": 171384448,
+        "max": 186453632
+      },
+      "decisions": 245760000,
+      "by_order": null,
+      "families": {
+        "roll": {
+          "rows": 192,
+          "games": 245706,
+          "witnessed": 228669,
+          "inferred": 17037,
+          "min_per_row_seat": 437,
+          "decision_bounds": {
+            "min": 171384448,
+            "max": 186453632
+          }
+        },
+        "bow": {
+          "rows": 0,
+          "games": 0,
+          "witnessed": 0,
+          "inferred": 0,
+          "min_per_row_seat": null,
+          "decision_bounds": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        "brawl": {
+          "rows": 32,
+          "games": 40769,
+          "witnessed": 35460,
+          "inferred": 5309,
+          "min_per_row_seat": 430,
+          "decision_bounds": {
+            "min": 14796288,
+            "max": 23382144
+          }
+        },
+        "other": {
+          "rows": 32,
+          "games": 40967,
+          "witnessed": 39774,
+          "inferred": 1193,
+          "min_per_row_seat": 547,
+          "decision_bounds": {
+            "min": 43366400,
+            "max": 52358144
+          }
+        }
+      }
+    },
+    "bow": {
+      "witnessed": 418618,
+      "inferred": 63035,
+      "games": 481653,
+      "min_per_row_seat": 509,
+      "roll_decision_bounds": {
+        "min": 0,
+        "max": 0
+      },
+      "decisions": 245760000,
+      "by_order": null,
+      "families": {
+        "roll": {
+          "rows": 0,
+          "games": 0,
+          "witnessed": 0,
+          "inferred": 0,
+          "min_per_row_seat": null,
+          "decision_bounds": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        "bow": {
+          "rows": 192,
+          "games": 361244,
+          "witnessed": 308418,
+          "inferred": 52826,
+          "min_per_row_seat": 509,
+          "decision_bounds": {
+            "min": 139002880,
+            "max": 160926976
+          }
+        },
+        "brawl": {
+          "rows": 32,
+          "games": 60190,
+          "witnessed": 52183,
+          "inferred": 8007,
+          "min_per_row_seat": 640,
+          "decision_bounds": {
+            "min": 21782784,
+            "max": 34379520
+          }
+        },
+        "other": {
+          "rows": 32,
+          "games": 60219,
+          "witnessed": 58017,
+          "inferred": 2202,
+          "min_per_row_seat": 669,
+          "decision_bounds": {
+            "min": 61370496,
+            "max": 74503424
+          }
+        }
+      }
+    }
+  }
+}
