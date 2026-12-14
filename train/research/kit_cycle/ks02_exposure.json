@@ -1,0 +1,49 @@
+{
+  "seal": "c4f34418bd8c95ede4e2bcc1f5c671f27abcc13524b00dda37e3038d345efa7f",
+  "arms": {
+    "film": {
+      "witnessed": 21822,
+      "inferred": 2080,
+      "games": 23902,
+      "min_per_row_seat": 23,
+      "roll_decision_bounds": {
+        "min": 7192704,
+        "max": 8652928
+      },
+      "decisions": 14745600,
+      "by_order": {
+        "16,28,14": 11999,
+        "4,37,26": 11903
+      }
+    },
+    "brawl": {
+      "witnessed": 45525,
+      "inferred": 10253,
+      "games": 55778,
+      "min_per_row_seat": 59,
+      "roll_decision_bounds": {
+        "min": 0,
+        "max": 0
+      },
+      "decisions": 14745600,
+      "by_order": {
+        "9,20,2": 14085,
+        "20,11,2": 13847,
+        "9,37,2": 14060,
+        "20,6,2": 13786
+      }
+    },
+    "ordinary": {
+      "witnessed": 26627,
+      "inferred": 1698,
+      "games": 28325,
+      "min_per_row_seat": 26,
+      "roll_decision_bounds": {
+        "min": 0,
+        "max": 0
+      },
+      "decisions": 29491200,
+      "by_order": null
+    }
+  }
+}

@@ -1,0 +1,1552 @@
+{
+  "groups": {
+    "dc": {
+      "base": {
+        "draws": 10,
+        "games": 744,
+        "late": 223,
+        "late_as_draw": 0.519489247311828,
+        "losses": 356,
+        "score": 0.5147849462365591,
+        "student_minus_this_pp": [
+          5.10752688172043,
+          4.255685900117594
+        ],
+        "timeouts": 0,
+        "wins": 378
+      },
+      "blend": {
+        "draws": 5,
+        "games": 744,
+        "late": 153,
+        "late_as_draw": 0.5887096774193549,
+        "losses": 310,
+        "score": 0.5799731182795699,
+        "student_minus_this_pp": [
+          -1.4112903225806452,
+          4.083747853379407
+        ],
+        "timeouts": 0,
+        "wins": 429
+      },
+      "broad": {
+        "draws": 5,
+        "games": 744,
+        "late": 177,
+        "late_as_draw": 0.6008064516129032,
+        "losses": 300,
+        "score": 0.5934139784946236,
+        "student_minus_this_pp": [
+          -2.755376344086022,
+          4.479990481069636
+        ],
+        "timeouts": 0,
+        "wins": 439
+      },
+      "g": {
+        "draws": 14,
+        "games": 744,
+        "late": 158,
+        "late_as_draw": 0.5893817204301075,
+        "losses": 299,
+        "score": 0.5887096774193549,
+        "student_minus_this_pp": [
+          -2.28494623655914,
+          4.026018046669916
+        ],
+        "timeouts": 0,
+        "wins": 431
+      },
+      "new": {
+        "draws": 8,
+        "games": 744,
+        "late": 156,
+        "late_as_draw": 0.5793010752688172,
+        "losses": 319,
+        "score": 0.5658602150537635,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 0,
+        "wins": 417
+      },
+      "ordinary": {
+        "draws": 7,
+        "games": 744,
+        "late": 150,
+        "late_as_draw": 0.5530913978494624,
+        "losses": 332,
+        "score": 0.5490591397849462,
+        "student_minus_this_pp": [
+          1.6801075268817205,
+          4.496584608427338
+        ],
+        "timeouts": 0,
+        "wins": 405
+      },
+      "prior": {
+        "draws": 6,
+        "games": 744,
+        "late": 162,
+        "late_as_draw": 0.5577956989247311,
+        "losses": 335,
+        "score": 0.5456989247311828,
+        "student_minus_this_pp": [
+          2.0161290322580645,
+          4.291137083490409
+        ],
+        "timeouts": 0,
+        "wins": 403
+      }
+    },
+    "dc_exact": {
+      "base": {
+        "draws": 5,
+        "games": 248,
+        "late": 49,
+        "late_as_draw": 0.5362903225806451,
+        "losses": 116,
+        "score": 0.5221774193548387,
+        "student_minus_this_pp": [
+          10.685483870967742,
+          7.145579792546139
+        ],
+        "timeouts": 0,
+        "wins": 127
+      },
+      "blend": {
+        "draws": 2,
+        "games": 248,
+        "late": 35,
+        "late_as_draw": 0.6431451612903226,
+        "losses": 90,
+        "score": 0.6330645161290323,
+        "student_minus_this_pp": [
+          -0.4032258064516129,
+          6.0947935608068295
+        ],
+        "timeouts": 0,
+        "wins": 156
+      },
+      "broad": {
+        "draws": 2,
+        "games": 248,
+        "late": 35,
+        "late_as_draw": 0.6754032258064516,
+        "losses": 78,
+        "score": 0.6814516129032258,
+        "student_minus_this_pp": [
+          -5.241935483870968,
+          5.918953216076201
+        ],
+        "timeouts": 0,
+        "wins": 168
+      },
+      "g": {
+        "draws": 3,
+        "games": 248,
+        "late": 30,
+        "late_as_draw": 0.6915322580645161,
+        "losses": 76,
+        "score": 0.6875,
+        "student_minus_this_pp": [
+          -5.846774193548387,
+          5.58603874854818
+        ],
+        "timeouts": 0,
+        "wins": 169
+      },
+      "new": {
+        "draws": 2,
+        "games": 248,
+        "late": 24,
+        "late_as_draw": 0.6532258064516129,
+        "losses": 91,
+        "score": 0.6290322580645161,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 0,
+        "wins": 155
+      },
+      "ordinary": {
+        "draws": 4,
+        "games": 248,
+        "late": 26,
+        "late_as_draw": 0.625,
+        "losses": 93,
+        "score": 0.6169354838709677,
+        "student_minus_this_pp": [
+          1.2096774193548387,
+          7.094316713246148
+        ],
+        "timeouts": 0,
+        "wins": 151
+      },
+      "prior": {
+        "draws": 4,
+        "games": 248,
+        "late": 27,
+        "late_as_draw": 0.6391129032258065,
+        "losses": 89,
+        "score": 0.6330645161290323,
+        "student_minus_this_pp": [
+          -0.4032258064516129,
+          6.638755572880957
+        ],
+        "timeouts": 0,
+        "wins": 155
+      }
+    },
+    "dc_other": {
+      "base": {
+        "draws": 5,
+        "games": 248,
+        "late": 124,
+        "late_as_draw": 0.4536290322580645,
+        "losses": 133,
+        "score": 0.4536290322580645,
+        "student_minus_this_pp": [
+          -3.629032258064516,
+          7.112903225806452
+        ],
+        "timeouts": 0,
+        "wins": 110
+      },
+      "blend": {
+        "draws": 3,
+        "games": 248,
+        "late": 97,
+        "late_as_draw": 0.4717741935483871,
+        "losses": 131,
+        "score": 0.4657258064516129,
+        "student_minus_this_pp": [
+          -4.838709677419355,
+          6.8876610414909
+        ],
+        "timeouts": 0,
+        "wins": 114
+      },
+      "broad": {
+        "draws": 0,
+        "games": 248,
+        "late": 111,
+        "late_as_draw": 0.4778225806451613,
+        "losses": 134,
+        "score": 0.4596774193548387,
+        "student_minus_this_pp": [
+          -4.233870967741935,
+          7.929766280602244
+        ],
+        "timeouts": 0,
+        "wins": 114
+      },
+      "g": {
+        "draws": 6,
+        "games": 248,
+        "late": 99,
+        "late_as_draw": 0.4536290322580645,
+        "losses": 131,
+        "score": 0.4596774193548387,
+        "student_minus_this_pp": [
+          -4.233870967741935,
+          7.929766280602244
+        ],
+        "timeouts": 0,
+        "wins": 111
+      },
+      "new": {
+        "draws": 3,
+        "games": 248,
+        "late": 101,
+        "late_as_draw": 0.4314516129032258,
+        "losses": 143,
+        "score": 0.4173387096774194,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 0,
+        "wins": 102
+      },
+      "ordinary": {
+        "draws": 2,
+        "games": 248,
+        "late": 92,
+        "late_as_draw": 0.43548387096774194,
+        "losses": 140,
+        "score": 0.4314516129032258,
+        "student_minus_this_pp": [
+          -1.4112903225806452,
+          7.596818982363319
+        ],
+        "timeouts": 0,
+        "wins": 106
+      },
+      "prior": {
+        "draws": 0,
+        "games": 248,
+        "late": 108,
+        "late_as_draw": 0.4435483870967742,
+        "losses": 141,
+        "score": 0.4314516129032258,
+        "student_minus_this_pp": [
+          -1.4112903225806452,
+          8.078855956642842
+        ],
+        "timeouts": 0,
+        "wins": 107
+      }
+    },
+    "dc_swap": {
+      "base": {
+        "draws": 0,
+        "games": 248,
+        "late": 50,
+        "late_as_draw": 0.5685483870967742,
+        "losses": 107,
+        "score": 0.5685483870967742,
+        "student_minus_this_pp": [
+          8.266129032258064,
+          7.78956260522619
+        ],
+        "timeouts": 0,
+        "wins": 141
+      },
+      "blend": {
+        "draws": 0,
+        "games": 248,
+        "late": 21,
+        "late_as_draw": 0.6512096774193549,
+        "losses": 89,
+        "score": 0.6411290322580645,
+        "student_minus_this_pp": [
+          1.0080645161290323,
+          7.128503378200664
+        ],
+        "timeouts": 0,
+        "wins": 159
+      },
+      "broad": {
+        "draws": 3,
+        "games": 248,
+        "late": 31,
+        "late_as_draw": 0.6491935483870968,
+        "losses": 88,
+        "score": 0.6391129032258065,
+        "student_minus_this_pp": [
+          1.2096774193548387,
+          7.628920533084787
+        ],
+        "timeouts": 0,
+        "wins": 157
+      },
+      "g": {
+        "draws": 5,
+        "games": 248,
+        "late": 29,
+        "late_as_draw": 0.6229838709677419,
+        "losses": 92,
+        "score": 0.6189516129032258,
+        "student_minus_this_pp": [
+          3.225806451612903,
+          7.610593369991881
+        ],
+        "timeouts": 0,
+        "wins": 151
+      },
+      "new": {
+        "draws": 3,
+        "games": 248,
+        "late": 31,
+        "late_as_draw": 0.6532258064516129,
+        "losses": 85,
+        "score": 0.6512096774193549,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 0,
+        "wins": 160
+      },
+      "ordinary": {
+        "draws": 1,
+        "games": 248,
+        "late": 32,
+        "late_as_draw": 0.5987903225806451,
+        "losses": 99,
+        "score": 0.5987903225806451,
+        "student_minus_this_pp": [
+          5.241935483870968,
+          7.67868138066863
+        ],
+        "timeouts": 0,
+        "wins": 148
+      },
+      "prior": {
+        "draws": 2,
+        "games": 248,
+        "late": 27,
+        "late_as_draw": 0.5907258064516129,
+        "losses": 105,
+        "score": 0.5725806451612904,
+        "student_minus_this_pp": [
+          7.862903225806452,
+          7.74182658345255
+        ],
+        "timeouts": 0,
+        "wins": 141
+      }
+    },
+    "exact": {
+      "base": {
+        "draws": 7,
+        "games": 496,
+        "late": 81,
+        "late_as_draw": 0.6350806451612904,
+        "losses": 183,
+        "score": 0.623991935483871,
+        "student_minus_this_pp": [
+          8.669354838709678,
+          4.868877946549682
+        ],
+        "timeouts": 0,
+        "wins": 306
+      },
+      "blend": {
+        "draws": 4,
+        "games": 496,
+        "late": 69,
+        "late_as_draw": 0.7207661290322581,
+        "losses": 144,
+        "score": 0.7056451612903226,
+        "student_minus_this_pp": [
+          0.5040322580645161,
+          4.107988863855703
+        ],
+        "timeouts": 0,
+        "wins": 348
+      },
+      "broad": {
+        "draws": 5,
+        "games": 496,
+        "late": 63,
+        "late_as_draw": 0.7399193548387096,
+        "losses": 127,
+        "score": 0.7389112903225806,
+        "student_minus_this_pp": [
+          -2.8225806451612905,
+          4.726650555785858
+        ],
+        "timeouts": 0,
+        "wins": 364
+      },
+      "g": {
+        "draws": 5,
+        "games": 496,
+        "late": 58,
+        "late_as_draw": 0.7207661290322581,
+        "losses": 138,
+        "score": 0.7167338709677419,
+        "student_minus_this_pp": [
+          -0.6048387096774194,
+          4.591635785754601
+        ],
+        "timeouts": 0,
+        "wins": 353
+      },
+      "new": {
+        "draws": 3,
+        "games": 496,
+        "late": 51,
+        "late_as_draw": 0.7298387096774194,
+        "losses": 142,
+        "score": 0.7106854838709677,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 0,
+        "wins": 351
+      },
+      "ordinary": {
+        "draws": 6,
+        "games": 496,
+        "late": 50,
+        "late_as_draw": 0.7167338709677419,
+        "losses": 144,
+        "score": 0.7036290322580645,
+        "student_minus_this_pp": [
+          0.7056451612903226,
+          4.796604260670572
+        ],
+        "timeouts": 0,
+        "wins": 346
+      },
+      "prior": {
+        "draws": 6,
+        "games": 496,
+        "late": 54,
+        "late_as_draw": 0.7288306451612904,
+        "losses": 136,
+        "score": 0.719758064516129,
+        "student_minus_this_pp": [
+          -0.907258064516129,
+          4.481623544445745
+        ],
+        "timeouts": 0,
+        "wins": 354
+      }
+    },
+    "exact_brawl": {
+      "base": {
+        "draws": 2,
+        "games": 248,
+        "late": 30,
+        "late_as_draw": 0.6532258064516129,
+        "losses": 86,
+        "score": 0.6491935483870968,
+        "timeouts": 0,
+        "wins": 160
+      },
+      "blend": {
+        "draws": 1,
+        "games": 248,
+        "late": 18,
+        "late_as_draw": 0.7842741935483871,
+        "losses": 57,
+        "score": 0.7681451612903226,
+        "timeouts": 0,
+        "wins": 190
+      },
+      "broad": {
+        "draws": 2,
+        "games": 248,
+        "late": 25,
+        "late_as_draw": 0.7641129032258065,
+        "losses": 58,
+        "score": 0.7620967741935484,
+        "timeouts": 0,
+        "wins": 188
+      },
+      "g": {
+        "draws": 1,
+        "games": 248,
+        "late": 20,
+        "late_as_draw": 0.7439516129032258,
+        "losses": 66,
+        "score": 0.7318548387096774,
+        "timeouts": 0,
+        "wins": 181
+      },
+      "new": {
+        "draws": 3,
+        "games": 248,
+        "late": 14,
+        "late_as_draw": 0.7641129032258065,
+        "losses": 64,
+        "score": 0.7358870967741935,
+        "timeouts": 0,
+        "wins": 181
+      },
+      "ordinary": {
+        "draws": 4,
+        "games": 248,
+        "late": 16,
+        "late_as_draw": 0.7741935483870968,
+        "losses": 58,
+        "score": 0.7580645161290323,
+        "timeouts": 0,
+        "wins": 186
+      },
+      "prior": {
+        "draws": 3,
+        "games": 248,
+        "late": 14,
+        "late_as_draw": 0.7721774193548387,
+        "losses": 59,
+        "score": 0.7560483870967742,
+        "timeouts": 0,
+        "wins": 186
+      }
+    },
+    "exact_film": {
+      "base": {
+        "draws": 5,
+        "games": 248,
+        "late": 51,
+        "late_as_draw": 0.6169354838709677,
+        "losses": 97,
+        "score": 0.5987903225806451,
+        "timeouts": 0,
+        "wins": 146
+      },
+      "blend": {
+        "draws": 3,
+        "games": 248,
+        "late": 51,
+        "late_as_draw": 0.657258064516129,
+        "losses": 87,
+        "score": 0.6431451612903226,
+        "timeouts": 0,
+        "wins": 158
+      },
+      "broad": {
+        "draws": 3,
+        "games": 248,
+        "late": 38,
+        "late_as_draw": 0.7157258064516129,
+        "losses": 69,
+        "score": 0.7157258064516129,
+        "timeouts": 0,
+        "wins": 176
+      },
+      "g": {
+        "draws": 4,
+        "games": 248,
+        "late": 38,
+        "late_as_draw": 0.6975806451612904,
+        "losses": 72,
+        "score": 0.7016129032258065,
+        "timeouts": 0,
+        "wins": 172
+      },
+      "new": {
+        "draws": 0,
+        "games": 248,
+        "late": 37,
+        "late_as_draw": 0.6955645161290323,
+        "losses": 78,
+        "score": 0.6854838709677419,
+        "timeouts": 0,
+        "wins": 170
+      },
+      "ordinary": {
+        "draws": 2,
+        "games": 248,
+        "late": 34,
+        "late_as_draw": 0.6592741935483871,
+        "losses": 86,
+        "score": 0.6491935483870968,
+        "timeouts": 0,
+        "wins": 160
+      },
+      "prior": {
+        "draws": 3,
+        "games": 248,
+        "late": 40,
+        "late_as_draw": 0.6854838709677419,
+        "losses": 77,
+        "score": 0.6834677419354839,
+        "timeouts": 0,
+        "wins": 168
+      }
+    },
+    "other": {
+      "base": {
+        "draws": 5,
+        "games": 496,
+        "late": 239,
+        "late_as_draw": 0.5241935483870968,
+        "losses": 232,
+        "score": 0.5272177419354839,
+        "student_minus_this_pp": [
+          3.3266129032258065,
+          5.151133131757959
+        ],
+        "timeouts": 0,
+        "wins": 259
+      },
+      "blend": {
+        "draws": 8,
+        "games": 496,
+        "late": 210,
+        "late_as_draw": 0.5493951612903226,
+        "losses": 216,
+        "score": 0.5564516129032258,
+        "student_minus_this_pp": [
+          0.4032258064516129,
+          4.634978079022283
+        ],
+        "timeouts": 0,
+        "wins": 272
+      },
+      "broad": {
+        "draws": 6,
+        "games": 496,
+        "late": 223,
+        "late_as_draw": 0.5756048387096774,
+        "losses": 214,
+        "score": 0.5625,
+        "student_minus_this_pp": [
+          -0.20161290322580644,
+          5.32303357195203
+        ],
+        "timeouts": 0,
+        "wins": 276
+      },
+      "g": {
+        "draws": 9,
+        "games": 496,
+        "late": 210,
+        "late_as_draw": 0.5675403225806451,
+        "losses": 199,
+        "score": 0.5897177419354839,
+        "student_minus_this_pp": [
+          -2.9233870967741935,
+          5.411936543086239
+        ],
+        "timeouts": 0,
+        "wins": 288
+      },
+      "new": {
+        "draws": 6,
+        "games": 496,
+        "late": 214,
+        "late_as_draw": 0.5463709677419355,
+        "losses": 215,
+        "score": 0.5604838709677419,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 1,
+        "wins": 275
+      },
+      "ordinary": {
+        "draws": 4,
+        "games": 496,
+        "late": 209,
+        "late_as_draw": 0.5383064516129032,
+        "losses": 223,
+        "score": 0.5463709677419355,
+        "student_minus_this_pp": [
+          1.4112903225806452,
+          4.901362614359537
+        ],
+        "timeouts": 0,
+        "wins": 269
+      },
+      "prior": {
+        "draws": 6,
+        "games": 496,
+        "late": 225,
+        "late_as_draw": 0.5372983870967742,
+        "losses": 217,
+        "score": 0.5564516129032258,
+        "student_minus_this_pp": [
+          0.4032258064516129,
+          5.708000630950434
+        ],
+        "timeouts": 2,
+        "wins": 273
+      }
+    },
+    "pooled": {
+      "base": {
+        "draws": 12,
+        "games": 1488,
+        "late": 407,
+        "late_as_draw": 0.6092069892473119,
+        "losses": 579,
+        "score": 0.6068548387096774,
+        "student_minus_this_pp": [
+          5.846774193548387,
+          2.772496096118922
+        ],
+        "timeouts": 0,
+        "wins": 897
+      },
+      "blend": {
+        "draws": 12,
+        "games": 1488,
+        "late": 324,
+        "late_as_draw": 0.6703629032258065,
+        "losses": 495,
+        "score": 0.6633064516129032,
+        "student_minus_this_pp": [
+          0.20161290322580647,
+          2.398620084569704
+        ],
+        "timeouts": 0,
+        "wins": 981
+      },
+      "broad": {
+        "draws": 14,
+        "games": 1488,
+        "late": 344,
+        "late_as_draw": 0.6801075268817204,
+        "losses": 478,
+        "score": 0.6740591397849462,
+        "student_minus_this_pp": [
+          -0.8736559139784947,
+          2.959190613003799
+        ],
+        "timeouts": 0,
+        "wins": 996
+      },
+      "g": {
+        "draws": 21,
+        "games": 1488,
+        "late": 329,
+        "late_as_draw": 0.6696908602150538,
+        "losses": 475,
+        "score": 0.6737231182795699,
+        "student_minus_this_pp": [
+          -0.8400537634408604,
+          2.831889627159137
+        ],
+        "timeouts": 0,
+        "wins": 992
+      },
+      "new": {
+        "draws": 14,
+        "games": 1488,
+        "late": 328,
+        "late_as_draw": 0.668010752688172,
+        "losses": 491,
+        "score": 0.6653225806451613,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 1,
+        "wins": 983
+      },
+      "ordinary": {
+        "draws": 13,
+        "games": 1488,
+        "late": 312,
+        "late_as_draw": 0.647513440860215,
+        "losses": 526,
+        "score": 0.6421370967741935,
+        "student_minus_this_pp": [
+          2.3185483870967745,
+          2.8523873673083706
+        ],
+        "timeouts": 0,
+        "wins": 949
+      },
+      "prior": {
+        "draws": 15,
+        "games": 1488,
+        "late": 333,
+        "late_as_draw": 0.6535618279569892,
+        "losses": 512,
+        "score": 0.6508736559139785,
+        "student_minus_this_pp": [
+          1.4448924731182795,
+          3.001403553111697
+        ],
+        "timeouts": 2,
+        "wins": 961
+      }
+    },
+    "r2": {
+      "base": {
+        "draws": 2,
+        "games": 744,
+        "late": 184,
+        "late_as_draw": 0.6989247311827957,
+        "losses": 223,
+        "score": 0.6989247311827957,
+        "student_minus_this_pp": [
+          6.586021505376344,
+          3.6136027475757517
+        ],
+        "timeouts": 0,
+        "wins": 519
+      },
+      "blend": {
+        "draws": 7,
+        "games": 744,
+        "late": 171,
+        "late_as_draw": 0.7520161290322581,
+        "losses": 185,
+        "score": 0.7466397849462365,
+        "student_minus_this_pp": [
+          1.814516129032258,
+          3.2317859444406007
+        ],
+        "timeouts": 0,
+        "wins": 552
+      },
+      "broad": {
+        "draws": 9,
+        "games": 744,
+        "late": 167,
+        "late_as_draw": 0.7594086021505376,
+        "losses": 178,
+        "score": 0.7547043010752689,
+        "student_minus_this_pp": [
+          1.0080645161290323,
+          3.215683578755333
+        ],
+        "timeouts": 0,
+        "wins": 557
+      },
+      "g": {
+        "draws": 7,
+        "games": 744,
+        "late": 171,
+        "late_as_draw": 0.75,
+        "losses": 176,
+        "score": 0.758736559139785,
+        "student_minus_this_pp": [
+          0.6048387096774194,
+          3.5348091536636708
+        ],
+        "timeouts": 0,
+        "wins": 561
+      },
+      "new": {
+        "draws": 6,
+        "games": 744,
+        "late": 172,
+        "late_as_draw": 0.7567204301075269,
+        "losses": 172,
+        "score": 0.7647849462365591,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 1,
+        "wins": 566
+      },
+      "ordinary": {
+        "draws": 6,
+        "games": 744,
+        "late": 162,
+        "late_as_draw": 0.7419354838709677,
+        "losses": 194,
+        "score": 0.7352150537634409,
+        "student_minus_this_pp": [
+          2.956989247311828,
+          3.670843986708017
+        ],
+        "timeouts": 0,
+        "wins": 544
+      },
+      "prior": {
+        "draws": 9,
+        "games": 744,
+        "late": 171,
+        "late_as_draw": 0.7493279569892473,
+        "losses": 177,
+        "score": 0.7560483870967742,
+        "student_minus_this_pp": [
+          0.8736559139784947,
+          3.664286344566343
+        ],
+        "timeouts": 2,
+        "wins": 558
+      }
+    },
+    "r2_exact": {
+      "base": {
+        "draws": 2,
+        "games": 248,
+        "late": 32,
+        "late_as_draw": 0.7338709677419355,
+        "losses": 67,
+        "score": 0.7258064516129032,
+        "student_minus_this_pp": [
+          6.653225806451613,
+          6.617974546334264
+        ],
+        "timeouts": 0,
+        "wins": 179
+      },
+      "blend": {
+        "draws": 2,
+        "games": 248,
+        "late": 34,
+        "late_as_draw": 0.7983870967741935,
+        "losses": 54,
+        "score": 0.7782258064516129,
+        "student_minus_this_pp": [
+          1.4112903225806452,
+          5.7305310586710805
+        ],
+        "timeouts": 0,
+        "wins": 192
+      },
+      "broad": {
+        "draws": 3,
+        "games": 248,
+        "late": 28,
+        "late_as_draw": 0.8044354838709677,
+        "losses": 49,
+        "score": 0.7963709677419355,
+        "student_minus_this_pp": [
+          -0.4032258064516129,
+          6.80271881240847
+        ],
+        "timeouts": 0,
+        "wins": 196
+      },
+      "g": {
+        "draws": 2,
+        "games": 248,
+        "late": 28,
+        "late_as_draw": 0.75,
+        "losses": 62,
+        "score": 0.7459677419354839,
+        "student_minus_this_pp": [
+          4.637096774193548,
+          6.624110291111051
+        ],
+        "timeouts": 0,
+        "wins": 184
+      },
+      "new": {
+        "draws": 1,
+        "games": 248,
+        "late": 27,
+        "late_as_draw": 0.8064516129032258,
+        "losses": 51,
+        "score": 0.7923387096774194,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 0,
+        "wins": 196
+      },
+      "ordinary": {
+        "draws": 2,
+        "games": 248,
+        "late": 24,
+        "late_as_draw": 0.8084677419354839,
+        "losses": 51,
+        "score": 0.7903225806451613,
+        "student_minus_this_pp": [
+          0.20161290322580644,
+          6.133725057207706
+        ],
+        "timeouts": 0,
+        "wins": 195
+      },
+      "prior": {
+        "draws": 2,
+        "games": 248,
+        "late": 27,
+        "late_as_draw": 0.8185483870967742,
+        "losses": 47,
+        "score": 0.8064516129032258,
+        "student_minus_this_pp": [
+          -1.4112903225806452,
+          6.025136489590643
+        ],
+        "timeouts": 0,
+        "wins": 199
+      }
+    },
+    "r2_other": {
+      "base": {
+        "draws": 0,
+        "games": 248,
+        "late": 115,
+        "late_as_draw": 0.594758064516129,
+        "losses": 99,
+        "score": 0.6008064516129032,
+        "student_minus_this_pp": [
+          10.28225806451613,
+          6.069641778432599
+        ],
+        "timeouts": 0,
+        "wins": 149
+      },
+      "blend": {
+        "draws": 5,
+        "games": 248,
+        "late": 113,
+        "late_as_draw": 0.6270161290322581,
+        "losses": 85,
+        "score": 0.6471774193548387,
+        "student_minus_this_pp": [
+          5.645161290322581,
+          6.218924759841201
+        ],
+        "timeouts": 0,
+        "wins": 158
+      },
+      "broad": {
+        "draws": 6,
+        "games": 248,
+        "late": 112,
+        "late_as_draw": 0.6733870967741935,
+        "losses": 80,
+        "score": 0.6653225806451613,
+        "student_minus_this_pp": [
+          3.8306451612903225,
+          6.61643972108183
+        ],
+        "timeouts": 0,
+        "wins": 162
+      },
+      "g": {
+        "draws": 3,
+        "games": 248,
+        "late": 111,
+        "late_as_draw": 0.6814516129032258,
+        "losses": 68,
+        "score": 0.719758064516129,
+        "student_minus_this_pp": [
+          -1.6129032258064515,
+          6.191099453558036
+        ],
+        "timeouts": 0,
+        "wins": 177
+      },
+      "new": {
+        "draws": 3,
+        "games": 248,
+        "late": 113,
+        "late_as_draw": 0.6612903225806451,
+        "losses": 72,
+        "score": 0.7036290322580645,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 1,
+        "wins": 173
+      },
+      "ordinary": {
+        "draws": 2,
+        "games": 248,
+        "late": 117,
+        "late_as_draw": 0.6411290322580645,
+        "losses": 83,
+        "score": 0.6612903225806451,
+        "student_minus_this_pp": [
+          4.233870967741935,
+          6.608760248080988
+        ],
+        "timeouts": 0,
+        "wins": 163
+      },
+      "prior": {
+        "draws": 6,
+        "games": 248,
+        "late": 117,
+        "late_as_draw": 0.6310483870967742,
+        "losses": 76,
+        "score": 0.6814516129032258,
+        "student_minus_this_pp": [
+          2.217741935483871,
+          6.733597708547476
+        ],
+        "timeouts": 2,
+        "wins": 166
+      }
+    },
+    "r2_swap": {
+      "base": {
+        "draws": 0,
+        "games": 248,
+        "late": 37,
+        "late_as_draw": 0.7681451612903226,
+        "losses": 57,
+        "score": 0.7701612903225806,
+        "student_minus_this_pp": [
+          2.8225806451612905,
+          6.353427570534645
+        ],
+        "timeouts": 0,
+        "wins": 191
+      },
+      "blend": {
+        "draws": 0,
+        "games": 248,
+        "late": 24,
+        "late_as_draw": 0.8306451612903226,
+        "losses": 46,
+        "score": 0.8145161290322581,
+        "student_minus_this_pp": [
+          -1.6129032258064515,
+          5.575688431158065
+        ],
+        "timeouts": 0,
+        "wins": 202
+      },
+      "broad": {
+        "draws": 0,
+        "games": 248,
+        "late": 27,
+        "late_as_draw": 0.8004032258064516,
+        "losses": 49,
+        "score": 0.8024193548387096,
+        "student_minus_this_pp": [
+          -0.4032258064516129,
+          6.120567988654613
+        ],
+        "timeouts": 0,
+        "wins": 199
+      },
+      "g": {
+        "draws": 2,
+        "games": 248,
+        "late": 32,
+        "late_as_draw": 0.8185483870967742,
+        "losses": 46,
+        "score": 0.8104838709677419,
+        "student_minus_this_pp": [
+          -1.2096774193548387,
+          5.934376108157273
+        ],
+        "timeouts": 0,
+        "wins": 200
+      },
+      "new": {
+        "draws": 2,
+        "games": 248,
+        "late": 32,
+        "late_as_draw": 0.8024193548387096,
+        "losses": 49,
+        "score": 0.7983870967741935,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 0,
+        "wins": 197
+      },
+      "ordinary": {
+        "draws": 2,
+        "games": 248,
+        "late": 21,
+        "late_as_draw": 0.7762096774193549,
+        "losses": 60,
+        "score": 0.7540322580645161,
+        "student_minus_this_pp": [
+          4.435483870967742,
+          6.147886545135125
+        ],
+        "timeouts": 0,
+        "wins": 186
+      },
+      "prior": {
+        "draws": 1,
+        "games": 248,
+        "late": 27,
+        "late_as_draw": 0.7983870967741935,
+        "losses": 54,
+        "score": 0.780241935483871,
+        "student_minus_this_pp": [
+          1.814516129032258,
+          5.6439196772529305
+        ],
+        "timeouts": 0,
+        "wins": 193
+      }
+    },
+    "swap": {
+      "base": {
+        "draws": 0,
+        "games": 496,
+        "late": 87,
+        "late_as_draw": 0.6683467741935484,
+        "losses": 164,
+        "score": 0.6693548387096774,
+        "student_minus_this_pp": [
+          5.544354838709677,
+          5.021087543323778
+        ],
+        "timeouts": 0,
+        "wins": 332
+      },
+      "blend": {
+        "draws": 0,
+        "games": 496,
+        "late": 45,
+        "late_as_draw": 0.7409274193548387,
+        "losses": 135,
+        "score": 0.7278225806451613,
+        "student_minus_this_pp": [
+          -0.3024193548387097,
+          4.146745059532636
+        ],
+        "timeouts": 0,
+        "wins": 361
+      },
+      "broad": {
+        "draws": 3,
+        "games": 496,
+        "late": 58,
+        "late_as_draw": 0.7247983870967742,
+        "losses": 137,
+        "score": 0.7207661290322581,
+        "student_minus_this_pp": [
+          0.4032258064516129,
+          4.939162720113637
+        ],
+        "timeouts": 0,
+        "wins": 356
+      },
+      "g": {
+        "draws": 7,
+        "games": 496,
+        "late": 61,
+        "late_as_draw": 0.7207661290322581,
+        "losses": 138,
+        "score": 0.7147177419354839,
+        "student_minus_this_pp": [
+          1.0080645161290323,
+          4.632101209971285
+        ],
+        "timeouts": 0,
+        "wins": 351
+      },
+      "new": {
+        "draws": 5,
+        "games": 496,
+        "late": 63,
+        "late_as_draw": 0.7278225806451613,
+        "losses": 134,
+        "score": 0.7247983870967742,
+        "student_minus_this_pp": [
+          0.0,
+          0.0
+        ],
+        "timeouts": 0,
+        "wins": 357
+      },
+      "ordinary": {
+        "draws": 3,
+        "games": 496,
+        "late": 53,
+        "late_as_draw": 0.6875,
+        "losses": 159,
+        "score": 0.6764112903225806,
+        "student_minus_this_pp": [
+          4.838709677419355,
+          5.008588007133251
+        ],
+        "timeouts": 0,
+        "wins": 334
+      },
+      "prior": {
+        "draws": 3,
+        "games": 496,
+        "late": 54,
+        "late_as_draw": 0.6945564516129032,
+        "losses": 159,
+        "score": 0.6764112903225806,
+        "student_minus_this_pp": [
+          4.838709677419355,
+          4.717240531410134
+        ],
+        "timeouts": 0,
+        "wins": 334
+      }
+    },
+    "swap_brawl": {
+      "base": {
+        "draws": 0,
+        "games": 248,
+        "late": 34,
+        "late_as_draw": 0.657258064516129,
+        "losses": 89,
+        "score": 0.6411290322580645,
+        "timeouts": 0,
+        "wins": 159
+      },
+      "blend": {
+        "draws": 0,
+        "games": 248,
+        "late": 19,
+        "late_as_draw": 0.7399193548387096,
+        "losses": 69,
+        "score": 0.7217741935483871,
+        "timeouts": 0,
+        "wins": 179
+      },
+      "broad": {
+        "draws": 2,
+        "games": 248,
+        "late": 21,
+        "late_as_draw": 0.7520161290322581,
+        "losses": 68,
+        "score": 0.7217741935483871,
+        "timeouts": 0,
+        "wins": 178
+      },
+      "g": {
+        "draws": 2,
+        "games": 248,
+        "late": 22,
+        "late_as_draw": 0.7459677419354839,
+        "losses": 64,
+        "score": 0.7379032258064516,
+        "timeouts": 0,
+        "wins": 182
+      },
+      "new": {
+        "draws": 2,
+        "games": 248,
+        "late": 16,
+        "late_as_draw": 0.7419354838709677,
+        "losses": 65,
+        "score": 0.7338709677419355,
+        "timeouts": 0,
+        "wins": 181
+      },
+      "ordinary": {
+        "draws": 3,
+        "games": 248,
+        "late": 16,
+        "late_as_draw": 0.6955645161290323,
+        "losses": 77,
+        "score": 0.6834677419354839,
+        "timeouts": 0,
+        "wins": 168
+      },
+      "prior": {
+        "draws": 1,
+        "games": 248,
+        "late": 16,
+        "late_as_draw": 0.7116935483870968,
+        "losses": 75,
+        "score": 0.6955645161290323,
+        "timeouts": 0,
+        "wins": 172
+      }
+    },
+    "swap_film": {
+      "base": {
+        "draws": 0,
+        "games": 248,
+        "late": 53,
+        "late_as_draw": 0.6794354838709677,
+        "losses": 75,
+        "score": 0.6975806451612904,
+        "timeouts": 0,
+        "wins": 173
+      },
+      "blend": {
+        "draws": 0,
+        "games": 248,
+        "late": 26,
+        "late_as_draw": 0.7419354838709677,
+        "losses": 66,
+        "score": 0.7338709677419355,
+        "timeouts": 0,
+        "wins": 182
+      },
+      "broad": {
+        "draws": 1,
+        "games": 248,
+        "late": 37,
+        "late_as_draw": 0.6975806451612904,
+        "losses": 69,
+        "score": 0.719758064516129,
+        "timeouts": 0,
+        "wins": 178
+      },
+      "g": {
+        "draws": 5,
+        "games": 248,
+        "late": 39,
+        "late_as_draw": 0.6955645161290323,
+        "losses": 74,
+        "score": 0.6915322580645161,
+        "timeouts": 0,
+        "wins": 169
+      },
+      "new": {
+        "draws": 3,
+        "games": 248,
+        "late": 47,
+        "late_as_draw": 0.7137096774193549,
+        "losses": 69,
+        "score": 0.7157258064516129,
+        "timeouts": 0,
+        "wins": 176
+      },
+      "ordinary": {
+        "draws": 0,
+        "games": 248,
+        "late": 37,
+        "late_as_draw": 0.6794354838709677,
+        "losses": 82,
+        "score": 0.6693548387096774,
+        "timeouts": 0,
+        "wins": 166
+      },
+      "prior": {
+        "draws": 2,
+        "games": 248,
+        "late": 38,
+        "late_as_draw": 0.6774193548387096,
+        "losses": 84,
+        "score": 0.657258064516129,
+        "timeouts": 0,
+        "wins": 162
+      }
+    }
+  },
+  "relative_swap_pp": {
+    "base": [
+      -3.125,
+      7.24366708631272
+    ],
+    "blend": [
+      -0.8064516129032258,
+      6.202367368370383
+    ],
+    "broad": [
+      3.225806451612903,
+      7.1904772674881565
+    ],
+    "g": [
+      1.6129032258064515,
+      6.779725536476922
+    ],
+    "new": [
+      0.0,
+      0.0
+    ],
+    "ordinary": [
+      4.133064516129032,
+      6.910547787724197
+    ],
+    "prior": [
+      5.745967741935484,
+      6.54600632325415
+    ]
+  },
+  "swap_minus_exact_pp": {
+    "base": [
+      4.536290322580645,
+      5.258697541433626
+    ],
+    "blend": [
+      2.217741935483871,
+      4.678190190785777
+    ],
+    "broad": [
+      -1.814516129032258,
+      4.9769308150939455
+    ],
+    "g": [
+      -0.20161290322580644,
+      4.514961411477019
+    ],
+    "new": [
+      1.4112903225806452,
+      4.877214626328534
+    ],
+    "ordinary": [
+      -2.721774193548387,
+      4.749258785785959
+    ],
+    "prior": [
+      -4.334677419354839,
+      5.1962833203287335
+    ]
+  }
+}
