@@ -1,0 +1,73 @@
+{
+  "pin": "cce47c89158c1be8f9bf965c2791ce92cd80202fe30c69e60d11b147a2bc9c40",
+  "seal": "4f5e7ce5a578f0b1a3753709b5c4bc5757a05f4516999d47b4ace4705c4848e8",
+  "counts_sha256": "b32814ca51f4d1f231dc01d213cbe88a492238379890be680c25f4dcf9d2c0ad",
+  "arms": {
+    "mixed": {
+      "bow_before_drill": {
+        "rows": 48,
+        "games": 216080,
+        "witnessed": 184775,
+        "inferred": 31305,
+        "decision_bounds": {
+          "min": 70882688,
+          "max": 112730624
+        }
+      },
+      "drill_before_bow": {
+        "rows": 48,
+        "games": 215664,
+        "witnessed": 176686,
+        "inferred": 38978,
+        "decision_bounds": {
+          "min": 50965248,
+          "max": 92111488
+        }
+      }
+    },
+    "ordinary": {
+      "bow_before_drill": {
+        "rows": 0,
+        "games": 0,
+        "witnessed": 0,
+        "inferred": 0,
+        "decision_bounds": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "drill_before_bow": {
+        "rows": 0,
+        "games": 0,
+        "witnessed": 0,
+        "inferred": 0,
+        "decision_bounds": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "targeted": {
+      "bow_before_drill": {
+        "rows": 48,
+        "games": 222166,
+        "witnessed": 191819,
+        "inferred": 30347,
+        "decision_bounds": {
+          "min": 75602688,
+          "max": 118725376
+        }
+      },
+      "drill_before_bow": {
+        "rows": 72,
+        "games": 332657,
+        "witnessed": 275837,
+        "inferred": 56820,
+        "decision_bounds": {
+          "min": 93064448,
+          "max": 149585792
+        }
+      }
+    }
+  }
+}
