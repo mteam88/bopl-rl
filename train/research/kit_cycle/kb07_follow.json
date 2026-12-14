@@ -1,0 +1,947 @@
+{
+  "pin": "6497aed4551611e663022e9fb226f6d8e91ad8809242eb5122fcf51d1657745d",
+  "seal": "e92614a68520dd844d9e244a37284f52967d144049ec311c3391a0b1295b11aa",
+  "source": "0dda6acf873eabcafb868c41db04de42b1e5a63c087bbc896039ceea50968b45",
+  "groups": {
+    "all": {
+      "starts": 2976,
+      "reasons": {
+        "edit": 1954,
+        "no_bow_slot": 988,
+        "ended": 5,
+        "already_aligned": 27,
+        "unknown_direction": 2
+      },
+      "groups": {
+        "all": {
+          "denominator": 2976,
+          "edits": 1954,
+          "better": 304,
+          "worse": 301,
+          "equal": 1349,
+          "base": {
+            "arrows": 1931,
+            "hits": 45,
+            "arrows_next": 1841,
+            "wins": 44,
+            "losses": 24,
+            "draws": 1,
+            "ongoing": 1885
+          },
+          "add": {
+            "arrows": 1931,
+            "hits": 48,
+            "arrows_next": 1841,
+            "wins": 49,
+            "losses": 26,
+            "draws": 1,
+            "ongoing": 1878
+          },
+          "terminal_pp": [
+            -0.08400537634408602,
+            1.6521260279891197
+          ],
+          "local_pp": [
+            0.05040322580645162,
+            0.23595396003715577
+          ]
+        },
+        "earlier_drill": {
+          "denominator": 2976,
+          "edits": 477,
+          "better": 81,
+          "worse": 63,
+          "equal": 333,
+          "base": {
+            "arrows": 470,
+            "hits": 26,
+            "arrows_next": 395,
+            "wins": 27,
+            "losses": 11,
+            "draws": 0,
+            "ongoing": 439
+          },
+          "add": {
+            "arrows": 470,
+            "hits": 25,
+            "arrows_next": 395,
+            "wins": 27,
+            "losses": 16,
+            "draws": 0,
+            "ongoing": 434
+          },
+          "terminal_pp": [
+            0.6048387096774196,
+            0.8203185539362307
+          ],
+          "local_pp": [
+            -0.084005376344086,
+            0.18349127664151332
+          ]
+        },
+        "other_history": {
+          "denominator": 2976,
+          "edits": 1477,
+          "better": 223,
+          "worse": 238,
+          "equal": 1016,
+          "base": {
+            "arrows": 1461,
+            "hits": 19,
+            "arrows_next": 1446,
+            "wins": 17,
+            "losses": 13,
+            "draws": 1,
+            "ongoing": 1446
+          },
+          "add": {
+            "arrows": 1461,
+            "hits": 23,
+            "arrows_next": 1446,
+            "wins": 22,
+            "losses": 10,
+            "draws": 1,
+            "ongoing": 1444
+          },
+          "terminal_pp": [
+            -0.6888440860215055,
+            1.351752845012098
+          ],
+          "local_pp": [
+            0.13440860215053765,
+            0.15325254780661798
+          ]
+        },
+        "through_45": {
+          "denominator": 2976,
+          "edits": 1036,
+          "better": 159,
+          "worse": 159,
+          "equal": 718,
+          "base": {
+            "arrows": 1026,
+            "hits": 25,
+            "arrows_next": 968,
+            "wins": 23,
+            "losses": 7,
+            "draws": 1,
+            "ongoing": 1005
+          },
+          "add": {
+            "arrows": 1026,
+            "hits": 27,
+            "arrows_next": 968,
+            "wins": 27,
+            "losses": 8,
+            "draws": 1,
+            "ongoing": 1000
+          },
+          "terminal_pp": [
+            -0.10080645161290332,
+            1.134672573538263
+          ],
+          "local_pp": [
+            0.05040322580645162,
+            0.15831753632956727
+          ]
+        },
+        "above_45_through_90": {
+          "denominator": 2976,
+          "edits": 505,
+          "better": 78,
+          "worse": 72,
+          "equal": 355,
+          "base": {
+            "arrows": 502,
+            "hits": 11,
+            "arrows_next": 484,
+            "wins": 11,
+            "losses": 5,
+            "draws": 0,
+            "ongoing": 489
+          },
+          "add": {
+            "arrows": 502,
+            "hits": 9,
+            "arrows_next": 484,
+            "wins": 9,
+            "losses": 5,
+            "draws": 0,
+            "ongoing": 491
+          },
+          "terminal_pp": [
+            0.1680107526881722,
+            0.8160731390586049
+          ],
+          "local_pp": [
+            -0.03360215053763441,
+            0.10438782010924698
+          ]
+        },
+        "above_90": {
+          "denominator": 2976,
+          "edits": 411,
+          "better": 66,
+          "worse": 70,
+          "equal": 275,
+          "base": {
+            "arrows": 401,
+            "hits": 9,
+            "arrows_next": 387,
+            "wins": 10,
+            "losses": 12,
+            "draws": 0,
+            "ongoing": 389
+          },
+          "add": {
+            "arrows": 401,
+            "hits": 11,
+            "arrows_next": 387,
+            "wins": 12,
+            "losses": 13,
+            "draws": 0,
+            "ongoing": 386
+          },
+          "terminal_pp": [
+            -0.168010752688172,
+            0.7007582036766301
+          ],
+          "local_pp": [
+            0.0168010752688172,
+            0.12802072666411454
+          ]
+        },
+        "neutral": {
+          "denominator": 2976,
+          "edits": 2,
+          "better": 1,
+          "worse": 0,
+          "equal": 1,
+          "base": {
+            "arrows": 2,
+            "hits": 0,
+            "arrows_next": 2,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "ongoing": 2
+          },
+          "add": {
+            "arrows": 2,
+            "hits": 1,
+            "arrows_next": 2,
+            "wins": 1,
+            "losses": 0,
+            "draws": 0,
+            "ongoing": 1
+          },
+          "terminal_pp": [
+            0.016801075268817207,
+            0.03293010752688173
+          ],
+          "local_pp": [
+            0.016801075268817207,
+            0.032930107526881726
+          ]
+        },
+        "drill_earlier": {
+          "denominator": 1488,
+          "edits": 723,
+          "better": 120,
+          "worse": 111,
+          "equal": 492,
+          "base": {
+            "arrows": 709,
+            "hits": 20,
+            "arrows_next": 645,
+            "wins": 21,
+            "losses": 9,
+            "draws": 0,
+            "ongoing": 693
+          },
+          "add": {
+            "arrows": 709,
+            "hits": 22,
+            "arrows_next": 645,
+            "wins": 24,
+            "losses": 14,
+            "draws": 0,
+            "ongoing": 685
+          },
+          "terminal_pp": [
+            0.5712365591397849,
+            2.1084887969496107
+          ],
+          "local_pp": [
+            -0.06720430107526881,
+            0.33697565380571504
+          ]
+        },
+        "bow_earlier": {
+          "denominator": 1488,
+          "edits": 1231,
+          "better": 184,
+          "worse": 190,
+          "equal": 857,
+          "base": {
+            "arrows": 1222,
+            "hits": 25,
+            "arrows_next": 1196,
+            "wins": 23,
+            "losses": 15,
+            "draws": 1,
+            "ongoing": 1192
+          },
+          "add": {
+            "arrows": 1222,
+            "hits": 26,
+            "arrows_next": 1196,
+            "wins": 25,
+            "losses": 12,
+            "draws": 1,
+            "ongoing": 1193
+          },
+          "terminal_pp": [
+            -0.7392473118279569,
+            2.4387446891046687
+          ],
+          "local_pp": [
+            0.16801075268817206,
+            0.31574282693286293
+          ]
+        }
+      },
+      "drill_earlier_minus_bow_earlier": {
+        "terminal_pp": [
+          1.310483870967742,
+          3.141388177471875
+        ],
+        "local_pp": [
+          -0.23521505376344087,
+          0.45143677631073337
+        ]
+      }
+    },
+    "dc": {
+      "starts": 1488,
+      "reasons": {
+        "edit": 975,
+        "no_bow_slot": 495,
+        "ended": 4,
+        "already_aligned": 14
+      },
+      "groups": {
+        "all": {
+          "denominator": 1488,
+          "edits": 975,
+          "better": 168,
+          "worse": 170,
+          "equal": 637,
+          "base": {
+            "arrows": 964,
+            "hits": 14,
+            "arrows_next": 924,
+            "wins": 14,
+            "losses": 12,
+            "draws": 0,
+            "ongoing": 949
+          },
+          "add": {
+            "arrows": 963,
+            "hits": 19,
+            "arrows_next": 923,
+            "wins": 21,
+            "losses": 15,
+            "draws": 0,
+            "ongoing": 939
+          },
+          "terminal_pp": [
+            -0.36962365591397833,
+            2.488380378318234
+          ],
+          "local_pp": [
+            0.13440860215053765,
+            0.3733181085080051
+          ]
+        },
+        "earlier_drill": {
+          "denominator": 1488,
+          "edits": 222,
+          "better": 45,
+          "worse": 32,
+          "equal": 145,
+          "base": {
+            "arrows": 217,
+            "hits": 8,
+            "arrows_next": 187,
+            "wins": 9,
+            "losses": 7,
+            "draws": 0,
+            "ongoing": 206
+          },
+          "add": {
+            "arrows": 217,
+            "hits": 8,
+            "arrows_next": 187,
+            "wins": 10,
+            "losses": 10,
+            "draws": 0,
+            "ongoing": 202
+          },
+          "terminal_pp": [
+            0.9072580645161291,
+            1.2601060448528452
+          ],
+          "local_pp": [
+            -0.06720430107526881,
+            0.2803032814706521
+          ]
+        },
+        "other_history": {
+          "denominator": 1488,
+          "edits": 753,
+          "better": 123,
+          "worse": 138,
+          "equal": 492,
+          "base": {
+            "arrows": 747,
+            "hits": 6,
+            "arrows_next": 737,
+            "wins": 5,
+            "losses": 5,
+            "draws": 0,
+            "ongoing": 743
+          },
+          "add": {
+            "arrows": 746,
+            "hits": 11,
+            "arrows_next": 736,
+            "wins": 11,
+            "losses": 5,
+            "draws": 0,
+            "ongoing": 737
+          },
+          "terminal_pp": [
+            -1.2768817204301075,
+            2.0126586240175484
+          ],
+          "local_pp": [
+            0.20161290322580644,
+            0.24484714786848075
+          ]
+        },
+        "through_45": {
+          "denominator": 1488,
+          "edits": 507,
+          "better": 91,
+          "worse": 88,
+          "equal": 328,
+          "base": {
+            "arrows": 501,
+            "hits": 11,
+            "arrows_next": 473,
+            "wins": 10,
+            "losses": 4,
+            "draws": 0,
+            "ongoing": 493
+          },
+          "add": {
+            "arrows": 500,
+            "hits": 11,
+            "arrows_next": 472,
+            "wins": 12,
+            "losses": 5,
+            "draws": 0,
+            "ongoing": 490
+          },
+          "terminal_pp": [
+            0.10080645161290333,
+            1.694884569922922
+          ],
+          "local_pp": [
+            0.033602150537634407,
+            0.2560414533282291
+          ]
+        },
+        "above_45_through_90": {
+          "denominator": 1488,
+          "edits": 235,
+          "better": 35,
+          "worse": 37,
+          "equal": 163,
+          "base": {
+            "arrows": 235,
+            "hits": 2,
+            "arrows_next": 227,
+            "wins": 2,
+            "losses": 2,
+            "draws": 0,
+            "ongoing": 231
+          },
+          "add": {
+            "arrows": 235,
+            "hits": 4,
+            "arrows_next": 227,
+            "wins": 4,
+            "losses": 2,
+            "draws": 0,
+            "ongoing": 229
+          },
+          "terminal_pp": [
+            -0.16801075268817195,
+            1.1041461432735749
+          ],
+          "local_pp": [
+            0.06720430107526883,
+            0.16154236943091824
+          ]
+        },
+        "above_90": {
+          "denominator": 1488,
+          "edits": 231,
+          "better": 41,
+          "worse": 45,
+          "equal": 145,
+          "base": {
+            "arrows": 226,
+            "hits": 1,
+            "arrows_next": 222,
+            "wins": 2,
+            "losses": 6,
+            "draws": 0,
+            "ongoing": 223
+          },
+          "add": {
+            "arrows": 226,
+            "hits": 3,
+            "arrows_next": 222,
+            "wins": 4,
+            "losses": 8,
+            "draws": 0,
+            "ongoing": 219
+          },
+          "terminal_pp": [
+            -0.33602150537634407,
+            1.1245421321537574
+          ],
+          "local_pp": [
+            0.0,
+            0.20911319199949324
+          ]
+        },
+        "neutral": {
+          "denominator": 1488,
+          "edits": 2,
+          "better": 1,
+          "worse": 0,
+          "equal": 1,
+          "base": {
+            "arrows": 2,
+            "hits": 0,
+            "arrows_next": 2,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "ongoing": 2
+          },
+          "add": {
+            "arrows": 2,
+            "hits": 1,
+            "arrows_next": 2,
+            "wins": 1,
+            "losses": 0,
+            "draws": 0,
+            "ongoing": 1
+          },
+          "terminal_pp": [
+            0.03360215053763441,
+            0.06586021505376347
+          ],
+          "local_pp": [
+            0.03360215053763441,
+            0.06586021505376345
+          ]
+        },
+        "drill_earlier": {
+          "denominator": 744,
+          "edits": 346,
+          "better": 69,
+          "worse": 62,
+          "equal": 215,
+          "base": {
+            "arrows": 337,
+            "hits": 8,
+            "arrows_next": 312,
+            "wins": 9,
+            "losses": 7,
+            "draws": 0,
+            "ongoing": 330
+          },
+          "add": {
+            "arrows": 337,
+            "hits": 10,
+            "arrows_next": 312,
+            "wins": 12,
+            "losses": 10,
+            "draws": 0,
+            "ongoing": 324
+          },
+          "terminal_pp": [
+            0.9408602150537639,
+            3.352129094372112
+          ],
+          "local_pp": [
+            2.865091676452017e-17,
+            0.5611095747633985
+          ]
+        },
+        "bow_earlier": {
+          "denominator": 744,
+          "edits": 629,
+          "better": 99,
+          "worse": 108,
+          "equal": 422,
+          "base": {
+            "arrows": 627,
+            "hits": 6,
+            "arrows_next": 612,
+            "wins": 5,
+            "losses": 5,
+            "draws": 0,
+            "ongoing": 619
+          },
+          "add": {
+            "arrows": 626,
+            "hits": 9,
+            "arrows_next": 611,
+            "wins": 9,
+            "losses": 5,
+            "draws": 0,
+            "ongoing": 615
+          },
+          "terminal_pp": [
+            -1.6801075268817205,
+            3.4181140555911362
+          ],
+          "local_pp": [
+            0.2688172043010753,
+            0.45567425208611795
+          ]
+        }
+      },
+      "drill_earlier_minus_bow_earlier": {
+        "terminal_pp": [
+          2.6209677419354844,
+          4.590468243647329
+        ],
+        "local_pp": [
+          -0.26881720430107525,
+          0.6982122293764492
+        ]
+      }
+    },
+    "r2": {
+      "starts": 1488,
+      "reasons": {
+        "edit": 979,
+        "no_bow_slot": 493,
+        "already_aligned": 13,
+        "unknown_direction": 2,
+        "ended": 1
+      },
+      "groups": {
+        "all": {
+          "denominator": 1488,
+          "edits": 979,
+          "better": 136,
+          "worse": 131,
+          "equal": 712,
+          "base": {
+            "arrows": 967,
+            "hits": 31,
+            "arrows_next": 917,
+            "wins": 30,
+            "losses": 12,
+            "draws": 1,
+            "ongoing": 936
+          },
+          "add": {
+            "arrows": 968,
+            "hits": 29,
+            "arrows_next": 918,
+            "wins": 28,
+            "losses": 11,
+            "draws": 1,
+            "ongoing": 939
+          },
+          "terminal_pp": [
+            0.20161290322580655,
+            1.9746638302275088
+          ],
+          "local_pp": [
+            -0.03360215053763442,
+            0.2881814647920967
+          ]
+        },
+        "earlier_drill": {
+          "denominator": 1488,
+          "edits": 255,
+          "better": 36,
+          "worse": 31,
+          "equal": 188,
+          "base": {
+            "arrows": 253,
+            "hits": 18,
+            "arrows_next": 208,
+            "wins": 18,
+            "losses": 4,
+            "draws": 0,
+            "ongoing": 233
+          },
+          "add": {
+            "arrows": 253,
+            "hits": 17,
+            "arrows_next": 208,
+            "wins": 17,
+            "losses": 6,
+            "draws": 0,
+            "ongoing": 232
+          },
+          "terminal_pp": [
+            0.3024193548387097,
+            1.0504619115677143
+          ],
+          "local_pp": [
+            -0.10080645161290323,
+            0.2185950062467007
+          ]
+        },
+        "other_history": {
+          "denominator": 1488,
+          "edits": 724,
+          "better": 100,
+          "worse": 100,
+          "equal": 524,
+          "base": {
+            "arrows": 714,
+            "hits": 13,
+            "arrows_next": 709,
+            "wins": 12,
+            "losses": 8,
+            "draws": 1,
+            "ongoing": 703
+          },
+          "add": {
+            "arrows": 715,
+            "hits": 12,
+            "arrows_next": 710,
+            "wins": 11,
+            "losses": 5,
+            "draws": 1,
+            "ongoing": 707
+          },
+          "terminal_pp": [
+            -0.10080645161290303,
+            1.8360655309493947
+          ],
+          "local_pp": [
+            0.06720430107526883,
+            0.18665905425400253
+          ]
+        },
+        "through_45": {
+          "denominator": 1488,
+          "edits": 529,
+          "better": 68,
+          "worse": 71,
+          "equal": 390,
+          "base": {
+            "arrows": 525,
+            "hits": 14,
+            "arrows_next": 495,
+            "wins": 13,
+            "losses": 3,
+            "draws": 1,
+            "ongoing": 512
+          },
+          "add": {
+            "arrows": 526,
+            "hits": 16,
+            "arrows_next": 496,
+            "wins": 15,
+            "losses": 3,
+            "draws": 1,
+            "ongoing": 510
+          },
+          "terminal_pp": [
+            -0.3024193548387096,
+            1.4967988279752682
+          ],
+          "local_pp": [
+            0.06720430107526883,
+            0.18665905425400253
+          ]
+        },
+        "above_45_through_90": {
+          "denominator": 1488,
+          "edits": 270,
+          "better": 43,
+          "worse": 35,
+          "equal": 192,
+          "base": {
+            "arrows": 267,
+            "hits": 9,
+            "arrows_next": 257,
+            "wins": 9,
+            "losses": 3,
+            "draws": 0,
+            "ongoing": 258
+          },
+          "add": {
+            "arrows": 267,
+            "hits": 5,
+            "arrows_next": 257,
+            "wins": 5,
+            "losses": 3,
+            "draws": 0,
+            "ongoing": 262
+          },
+          "terminal_pp": [
+            0.5040322580645162,
+            1.139974738256773
+          ],
+          "local_pp": [
+            -0.13440860215053765,
+            0.13010416730061794
+          ]
+        },
+        "above_90": {
+          "denominator": 1488,
+          "edits": 180,
+          "better": 25,
+          "worse": 25,
+          "equal": 130,
+          "base": {
+            "arrows": 175,
+            "hits": 8,
+            "arrows_next": 165,
+            "wins": 8,
+            "losses": 6,
+            "draws": 0,
+            "ongoing": 166
+          },
+          "add": {
+            "arrows": 175,
+            "hits": 8,
+            "arrows_next": 165,
+            "wins": 8,
+            "losses": 5,
+            "draws": 0,
+            "ongoing": 167
+          },
+          "terminal_pp": [
+            -5.730183352904034e-17,
+            0.8571090331725857
+          ],
+          "local_pp": [
+            0.033602150537634407,
+            0.17485583824356035
+          ]
+        },
+        "neutral": {
+          "denominator": 1488,
+          "edits": 0,
+          "better": 0,
+          "worse": 0,
+          "equal": 0,
+          "base": {},
+          "add": {},
+          "terminal_pp": [
+            0.0,
+            0.0
+          ],
+          "local_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "drill_earlier": {
+          "denominator": 744,
+          "edits": 377,
+          "better": 51,
+          "worse": 49,
+          "equal": 277,
+          "base": {
+            "arrows": 372,
+            "hits": 12,
+            "arrows_next": 333,
+            "wins": 12,
+            "losses": 2,
+            "draws": 0,
+            "ongoing": 363
+          },
+          "add": {
+            "arrows": 372,
+            "hits": 12,
+            "arrows_next": 333,
+            "wins": 12,
+            "losses": 4,
+            "draws": 0,
+            "ongoing": 361
+          },
+          "terminal_pp": [
+            0.20161290322580636,
+            2.588032104664596
+          ],
+          "local_pp": [
+            -0.13440860215053763,
+            0.37331810850800506
+          ]
+        },
+        "bow_earlier": {
+          "denominator": 744,
+          "edits": 602,
+          "better": 85,
+          "worse": 82,
+          "equal": 435,
+          "base": {
+            "arrows": 595,
+            "hits": 19,
+            "arrows_next": 584,
+            "wins": 18,
+            "losses": 10,
+            "draws": 1,
+            "ongoing": 573
+          },
+          "add": {
+            "arrows": 596,
+            "hits": 17,
+            "arrows_next": 585,
+            "wins": 16,
+            "losses": 7,
+            "draws": 1,
+            "ongoing": 578
+          },
+          "terminal_pp": [
+            0.20161290322580663,
+            3.4409826268083616
+          ],
+          "local_pp": [
+            0.06720430107526883,
+            0.4384787109776021
+          ]
+        }
+      },
+      "drill_earlier_minus_bow_earlier": {
+        "terminal_pp": [
+          -1.1460366705808067e-16,
+          4.634582425193035
+        ],
+        "local_pp": [
+          -0.20161290322580644,
+          0.5753831363902444
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,500 @@
+{
+  "games": 5952,
+  "groups": {
+    "all": {
+      "add": {
+        "arrows": 5945,
+        "bow_at_edit": 0,
+        "draws": 23,
+        "early_losses": 422,
+        "early_wins": 914,
+        "hits": 201,
+        "late_losses": 159,
+        "late_wins": 87,
+        "losses": 956,
+        "timeouts": 0,
+        "wins": 1997
+      },
+      "base": {
+        "arrows": 5959,
+        "bow_at_edit": 0,
+        "draws": 22,
+        "early_losses": 426,
+        "early_wins": 912,
+        "hits": 170,
+        "late_losses": 160,
+        "late_wins": 84,
+        "losses": 954,
+        "timeouts": 0,
+        "wins": 2000
+      },
+      "better": 304,
+      "delta_pp": [
+        -0.08400537634408602,
+        1.6521260279891197
+      ],
+      "early_pp": [
+        0.10080645161290322,
+        1.1660332708814543
+      ],
+      "edits": 1954,
+      "equal": 1349,
+      "late_as_draw_pp": [
+        -0.15120967741935484,
+        1.6070273207889363
+      ],
+      "starts": 2976,
+      "worse": 301
+    },
+    "dc": {
+      "add": {
+        "arrows": 3112,
+        "bow_at_edit": 0,
+        "draws": 13,
+        "early_losses": 228,
+        "early_wins": 454,
+        "hits": 82,
+        "late_losses": 55,
+        "late_wins": 36,
+        "losses": 511,
+        "timeouts": 0,
+        "wins": 964
+      },
+      "base": {
+        "arrows": 3208,
+        "bow_at_edit": 0,
+        "draws": 12,
+        "early_losses": 234,
+        "early_wins": 445,
+        "hits": 74,
+        "late_losses": 57,
+        "late_wins": 38,
+        "losses": 506,
+        "timeouts": 0,
+        "wins": 970
+      },
+      "better": 168,
+      "delta_pp": [
+        -0.3696236559139785,
+        2.488380378318234
+      ],
+      "early_pp": [
+        0.5040322580645161,
+        1.5440223169227114
+      ],
+      "edits": 975,
+      "equal": 637,
+      "late_as_draw_pp": [
+        -0.3696236559139785,
+        2.4440530419485813
+      ],
+      "starts": 1488,
+      "worse": 170
+    },
+    "order0": {
+      "add": {
+        "arrows": 1522,
+        "bow_at_edit": 0,
+        "draws": 3,
+        "early_losses": 68,
+        "early_wins": 133,
+        "hits": 39,
+        "late_losses": 28,
+        "late_wins": 18,
+        "losses": 165,
+        "timeouts": 0,
+        "wins": 328
+      },
+      "base": {
+        "arrows": 1571,
+        "bow_at_edit": 0,
+        "draws": 3,
+        "early_losses": 61,
+        "early_wins": 125,
+        "hits": 33,
+        "late_losses": 36,
+        "late_wins": 16,
+        "losses": 167,
+        "timeouts": 0,
+        "wins": 326
+      },
+      "better": 73,
+      "delta_pp": [
+        0.4032258064516129,
+        4.64346129323158
+      ],
+      "early_pp": [
+        0.10080645161290322,
+        3.4417562987174035
+      ],
+      "edits": 444,
+      "equal": 302,
+      "late_as_draw_pp": [
+        -0.6048387096774194,
+        4.5051092441576115
+      ],
+      "starts": 496,
+      "worse": 69
+    },
+    "order1": {
+      "add": {
+        "arrows": 1378,
+        "bow_at_edit": 0,
+        "draws": 4,
+        "early_losses": 73,
+        "early_wins": 135,
+        "hits": 36,
+        "late_losses": 28,
+        "late_wins": 19,
+        "losses": 168,
+        "timeouts": 0,
+        "wins": 324
+      },
+      "base": {
+        "arrows": 1411,
+        "bow_at_edit": 0,
+        "draws": 4,
+        "early_losses": 73,
+        "early_wins": 143,
+        "hits": 37,
+        "late_losses": 22,
+        "late_wins": 16,
+        "losses": 165,
+        "timeouts": 0,
+        "wins": 327
+      },
+      "better": 56,
+      "delta_pp": [
+        -0.6048387096774194,
+        3.8555091855579633
+      ],
+      "early_pp": [
+        -0.8064516129032258,
+        2.773691471958386
+      ],
+      "edits": 401,
+      "equal": 288,
+      "late_as_draw_pp": [
+        -0.3024193548387097,
+        3.7793105199249073
+      ],
+      "starts": 496,
+      "worse": 57
+    },
+    "order2": {
+      "add": {
+        "arrows": 1019,
+        "bow_at_edit": 0,
+        "draws": 2,
+        "early_losses": 72,
+        "early_wins": 150,
+        "hits": 41,
+        "late_losses": 26,
+        "late_wins": 11,
+        "losses": 158,
+        "timeouts": 0,
+        "wins": 336
+      },
+      "base": {
+        "arrows": 1063,
+        "bow_at_edit": 0,
+        "draws": 2,
+        "early_losses": 65,
+        "early_wins": 134,
+        "hits": 36,
+        "late_losses": 24,
+        "late_wins": 13,
+        "losses": 148,
+        "timeouts": 0,
+        "wins": 346
+      },
+      "better": 55,
+      "delta_pp": [
+        -2.0161290322580645,
+        3.9912514944352786
+      ],
+      "early_pp": [
+        0.907258064516129,
+        3.023924959661295
+      ],
+      "edits": 386,
+      "equal": 267,
+      "late_as_draw_pp": [
+        -1.6129032258064515,
+        3.7532289987725425
+      ],
+      "starts": 496,
+      "worse": 64
+    },
+    "order3": {
+      "add": {
+        "arrows": 630,
+        "bow_at_edit": 0,
+        "draws": 7,
+        "early_losses": 74,
+        "early_wins": 147,
+        "hits": 23,
+        "late_losses": 26,
+        "late_wins": 15,
+        "losses": 169,
+        "timeouts": 0,
+        "wins": 320
+      },
+      "base": {
+        "arrows": 627,
+        "bow_at_edit": 0,
+        "draws": 4,
+        "early_losses": 72,
+        "early_wins": 159,
+        "hits": 27,
+        "late_losses": 26,
+        "late_wins": 15,
+        "losses": 173,
+        "timeouts": 0,
+        "wins": 319
+      },
+      "better": 38,
+      "delta_pp": [
+        0.5040322580645161,
+        3.336116054455954
+      ],
+      "early_pp": [
+        -1.4112903225806452,
+        1.9879772013606658
+      ],
+      "edits": 219,
+      "equal": 144,
+      "late_as_draw_pp": [
+        0.5040322580645161,
+        3.2885903323320163
+      ],
+      "starts": 496,
+      "worse": 37
+    },
+    "order4": {
+      "add": {
+        "arrows": 776,
+        "bow_at_edit": 0,
+        "draws": 4,
+        "early_losses": 61,
+        "early_wins": 188,
+        "hits": 33,
+        "late_losses": 25,
+        "late_wins": 12,
+        "losses": 147,
+        "timeouts": 0,
+        "wins": 345
+      },
+      "base": {
+        "arrows": 685,
+        "bow_at_edit": 0,
+        "draws": 6,
+        "early_losses": 75,
+        "early_wins": 185,
+        "hits": 21,
+        "late_losses": 21,
+        "late_wins": 16,
+        "losses": 147,
+        "timeouts": 0,
+        "wins": 343
+      },
+      "better": 40,
+      "delta_pp": [
+        0.20161290322580644,
+        3.721809302360203
+      ],
+      "early_pp": [
+        1.7137096774193548,
+        2.215044941167926
+      ],
+      "edits": 267,
+      "equal": 190,
+      "late_as_draw_pp": [
+        1.0080645161290323,
+        3.6320390696583162
+      ],
+      "starts": 496,
+      "worse": 37
+    },
+    "order5": {
+      "add": {
+        "arrows": 620,
+        "bow_at_edit": 0,
+        "draws": 3,
+        "early_losses": 74,
+        "early_wins": 161,
+        "hits": 29,
+        "late_losses": 26,
+        "late_wins": 12,
+        "losses": 149,
+        "timeouts": 0,
+        "wins": 344
+      },
+      "base": {
+        "arrows": 602,
+        "bow_at_edit": 0,
+        "draws": 3,
+        "early_losses": 80,
+        "early_wins": 166,
+        "hits": 16,
+        "late_losses": 31,
+        "late_wins": 8,
+        "losses": 154,
+        "timeouts": 0,
+        "wins": 339
+      },
+      "better": 42,
+      "delta_pp": [
+        1.0080645161290323,
+        3.4084436373612865
+      ],
+      "early_pp": [
+        0.10080645161290322,
+        2.0327344944501373
+      ],
+      "edits": 237,
+      "equal": 158,
+      "late_as_draw_pp": [
+        0.10080645161290322,
+        3.0540030747580507
+      ],
+      "starts": 496,
+      "worse": 37
+    },
+    "r2": {
+      "add": {
+        "arrows": 2833,
+        "bow_at_edit": 0,
+        "draws": 10,
+        "early_losses": 194,
+        "early_wins": 460,
+        "hits": 119,
+        "late_losses": 104,
+        "late_wins": 51,
+        "losses": 445,
+        "timeouts": 0,
+        "wins": 1033
+      },
+      "base": {
+        "arrows": 2751,
+        "bow_at_edit": 0,
+        "draws": 10,
+        "early_losses": 192,
+        "early_wins": 467,
+        "hits": 96,
+        "late_losses": 103,
+        "late_wins": 46,
+        "losses": 448,
+        "timeouts": 0,
+        "wins": 1030
+      },
+      "better": 136,
+      "delta_pp": [
+        0.20161290322580644,
+        1.9746638302275088
+      ],
+      "early_pp": [
+        -0.3024193548387097,
+        1.4909444659680822
+      ],
+      "edits": 979,
+      "equal": 712,
+      "late_as_draw_pp": [
+        0.06720430107526881,
+        1.8609520264324937
+      ],
+      "starts": 1488,
+      "worse": 131
+    },
+    "seat0": {
+      "add": {
+        "arrows": 2950,
+        "bow_at_edit": 0,
+        "draws": 13,
+        "early_losses": 220,
+        "early_wins": 466,
+        "hits": 103,
+        "late_losses": 82,
+        "late_wins": 43,
+        "losses": 491,
+        "timeouts": 0,
+        "wins": 984
+      },
+      "base": {
+        "arrows": 2963,
+        "bow_at_edit": 0,
+        "draws": 10,
+        "early_losses": 216,
+        "early_wins": 457,
+        "hits": 87,
+        "late_losses": 88,
+        "late_wins": 39,
+        "losses": 490,
+        "timeouts": 0,
+        "wins": 988
+      },
+      "better": 157,
+      "delta_pp": [
+        -0.16801075268817203,
+        2.4213812257367793
+      ],
+      "early_pp": [
+        0.16801075268817203,
+        1.5909080796049833
+      ],
+      "edits": 954,
+      "equal": 640,
+      "late_as_draw_pp": [
+        -0.5040322580645161,
+        2.324060989488517
+      ],
+      "starts": 1488,
+      "worse": 157
+    },
+    "seat1": {
+      "add": {
+        "arrows": 2995,
+        "bow_at_edit": 0,
+        "draws": 10,
+        "early_losses": 202,
+        "early_wins": 448,
+        "hits": 98,
+        "late_losses": 77,
+        "late_wins": 44,
+        "losses": 465,
+        "timeouts": 0,
+        "wins": 1013
+      },
+      "base": {
+        "arrows": 2996,
+        "bow_at_edit": 0,
+        "draws": 12,
+        "early_losses": 210,
+        "early_wins": 455,
+        "hits": 83,
+        "late_losses": 72,
+        "late_wins": 45,
+        "losses": 464,
+        "timeouts": 0,
+        "wins": 1012
+      },
+      "better": 147,
+      "delta_pp": [
+        0.0,
+        2.2189658915542676
+      ],
+      "early_pp": [
+        0.033602150537634407,
+        1.7357553025182588
+      ],
+      "edits": 1000,
+      "equal": 709,
+      "late_as_draw_pp": [
+        0.20161290322580644,
+        2.1281412434777676
+      ],
+      "starts": 1488,
+      "worse": 144
+    }
+  }
+}
