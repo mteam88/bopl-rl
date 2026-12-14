@@ -1,0 +1,656 @@
+{
+  "games": 5952,
+  "groups": {
+    "all": {
+      "base": {
+        "dash": 3,
+        "draws": 12,
+        "early_losses": 337,
+        "early_wins": 1042,
+        "late_losses": 235,
+        "late_wins": 180,
+        "losses": 858,
+        "rock": 3,
+        "timeouts": 0,
+        "wins": 2106
+      },
+      "better": 60,
+      "dash_gain": 282,
+      "dash_loss": 0,
+      "dash_pp": [
+        9.475806451612904,
+        1.6179975896738672
+      ],
+      "delta_pp": [
+        -0.655241935483871,
+        0.8211080992129615
+      ],
+      "early_pp": [
+        -1.0920698924731183,
+        0.5153350766100216
+      ],
+      "edits": 450,
+      "equal": 311,
+      "late_as_draw_pp": [
+        -0.7560483870967742,
+        0.7398214869382387
+      ],
+      "release": {
+        "dash": 285,
+        "draws": 11,
+        "early_losses": 348,
+        "early_wins": 988,
+        "late_losses": 227,
+        "late_wins": 178,
+        "losses": 878,
+        "rock": 144,
+        "timeouts": 0,
+        "wins": 2087
+      },
+      "rock_pp": [
+        4.737903225806452,
+        1.0999221807991537
+      ],
+      "starts": 2976,
+      "worse": 79
+    },
+    "dc": {
+      "base": {
+        "dash": 3,
+        "draws": 8,
+        "early_losses": 172,
+        "early_wins": 418,
+        "late_losses": 149,
+        "late_wins": 132,
+        "losses": 498,
+        "rock": 2,
+        "timeouts": 0,
+        "wins": 982
+      },
+      "better": 42,
+      "dash_gain": 151,
+      "dash_loss": 0,
+      "dash_pp": [
+        10.147849462365592,
+        2.0365562336602907
+      ],
+      "delta_pp": [
+        -0.6384408602150538,
+        1.265244910393071
+      ],
+      "early_pp": [
+        -1.3776881720430108,
+        0.8349969839938369
+      ],
+      "edits": 262,
+      "equal": 169,
+      "late_as_draw_pp": [
+        -0.7728494623655914,
+        1.1656702939017762
+      ],
+      "release": {
+        "dash": 154,
+        "draws": 7,
+        "early_losses": 181,
+        "early_wins": 386,
+        "late_losses": 139,
+        "late_wins": 126,
+        "losses": 508,
+        "rock": 93,
+        "timeouts": 0,
+        "wins": 973
+      },
+      "rock_pp": [
+        6.115591397849462,
+        1.5091989940944839
+      ],
+      "starts": 1488,
+      "worse": 51
+    },
+    "order2": {
+      "base": {
+        "dash": 3,
+        "draws": 3,
+        "early_losses": 165,
+        "early_wins": 583,
+        "late_losses": 105,
+        "late_wins": 57,
+        "losses": 383,
+        "rock": 3,
+        "timeouts": 0,
+        "wins": 1102
+      },
+      "better": 33,
+      "dash_gain": 96,
+      "dash_loss": 0,
+      "dash_pp": [
+        6.451612903225806,
+        1.6180411797324628
+      ],
+      "delta_pp": [
+        -0.8400537634408602,
+        1.2192566573203145
+      ],
+      "early_pp": [
+        -1.310483870967742,
+        0.7444367105603148
+      ],
+      "edits": 256,
+      "equal": 178,
+      "late_as_draw_pp": [
+        -0.907258064516129,
+        1.199662841069416
+      ],
+      "release": {
+        "dash": 99,
+        "draws": 2,
+        "early_losses": 175,
+        "early_wins": 554,
+        "late_losses": 100,
+        "late_wins": 54,
+        "losses": 396,
+        "rock": 144,
+        "timeouts": 0,
+        "wins": 1090
+      },
+      "rock_pp": [
+        9.475806451612904,
+        2.1998443615983074
+      ],
+      "rock_request": {
+        "no": {
+          "dash_pp": [
+            6.451612903225806,
+            1.6180411797324628
+          ],
+          "delta_pp": [
+            0.571236559139785,
+            0.7559068915005331
+          ],
+          "edits": 105,
+          "rock_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "yes": {
+          "dash_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": [
+            -1.4112903225806452,
+            0.948586381816777
+          ],
+          "edits": 151,
+          "rock_pp": [
+            9.475806451612904,
+            2.1998443615983074
+          ]
+        }
+      },
+      "starts": 1488,
+      "worse": 45
+    },
+    "order2/dc": {
+      "base": {
+        "dash": 3,
+        "draws": 3,
+        "early_losses": 86,
+        "early_wins": 231,
+        "late_losses": 67,
+        "late_wins": 43,
+        "losses": 223,
+        "rock": 2,
+        "timeouts": 0,
+        "wins": 518
+      },
+      "better": 21,
+      "dash_gain": 46,
+      "dash_loss": 0,
+      "dash_pp": [
+        6.182795698924731,
+        1.9958731264273757
+      ],
+      "delta_pp": [
+        -0.8736559139784946,
+        1.8498522053848887
+      ],
+      "early_pp": [
+        -1.6129032258064515,
+        1.1480663801835689
+      ],
+      "edits": 153,
+      "equal": 105,
+      "late_as_draw_pp": [
+        -0.9408602150537635,
+        1.8345764069825365
+      ],
+      "release": {
+        "dash": 49,
+        "draws": 2,
+        "early_losses": 94,
+        "early_wins": 215,
+        "late_losses": 61,
+        "late_wins": 38,
+        "losses": 230,
+        "rock": 93,
+        "timeouts": 0,
+        "wins": 512
+      },
+      "rock_pp": [
+        12.231182795698924,
+        3.0183979881889678
+      ],
+      "starts": 744,
+      "worse": 27
+    },
+    "order2/r2": {
+      "base": {
+        "dash": 0,
+        "draws": 0,
+        "early_losses": 79,
+        "early_wins": 352,
+        "late_losses": 38,
+        "late_wins": 14,
+        "losses": 160,
+        "rock": 1,
+        "timeouts": 0,
+        "wins": 584
+      },
+      "better": 12,
+      "dash_gain": 50,
+      "dash_loss": 0,
+      "dash_pp": [
+        6.720430107526882,
+        2.363459569183652
+      ],
+      "delta_pp": [
+        -0.8064516129032258,
+        1.5806451612903225
+      ],
+      "early_pp": [
+        -1.0080645161290323,
+        0.9084805493970142
+      ],
+      "edits": 103,
+      "equal": 73,
+      "late_as_draw_pp": [
+        -0.8736559139784946,
+        1.4705704206880705
+      ],
+      "release": {
+        "dash": 50,
+        "draws": 0,
+        "early_losses": 81,
+        "early_wins": 339,
+        "late_losses": 39,
+        "late_wins": 16,
+        "losses": 166,
+        "rock": 51,
+        "timeouts": 0,
+        "wins": 578
+      },
+      "rock_pp": [
+        6.720430107526882,
+        2.3034929654611895
+      ],
+      "starts": 744,
+      "worse": 18
+    },
+    "order3": {
+      "base": {
+        "dash": 0,
+        "draws": 9,
+        "early_losses": 172,
+        "early_wins": 459,
+        "late_losses": 130,
+        "late_wins": 123,
+        "losses": 475,
+        "rock": 0,
+        "timeouts": 0,
+        "wins": 1004
+      },
+      "better": 27,
+      "dash_gain": 186,
+      "dash_loss": 0,
+      "dash_pp": [
+        12.5,
+        2.3695394479854213
+      ],
+      "delta_pp": [
+        -0.47043010752688175,
+        1.1423387917720986
+      ],
+      "early_pp": [
+        -0.8736559139784946,
+        0.6761454034024258
+      ],
+      "edits": 194,
+      "equal": 133,
+      "late_as_draw_pp": [
+        -0.6048387096774194,
+        1.0188493808957433
+      ],
+      "release": {
+        "dash": 186,
+        "draws": 9,
+        "early_losses": 173,
+        "early_wins": 434,
+        "late_losses": 127,
+        "late_wins": 124,
+        "losses": 482,
+        "rock": 0,
+        "timeouts": 0,
+        "wins": 997
+      },
+      "rock_pp": [
+        0.0,
+        0.0
+      ],
+      "rock_request": {
+        "no": {
+          "dash_pp": [
+            2.7553763440860215,
+            0.948586381816777
+          ],
+          "delta_pp": [
+            -0.13440860215053763,
+            0.560606562941304
+          ],
+          "edits": 45,
+          "rock_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "yes": {
+          "dash_pp": [
+            9.744623655913978,
+            2.1220344658344543
+          ],
+          "delta_pp": [
+            -0.33602150537634407,
+            0.9967343573721
+          ],
+          "edits": 149,
+          "rock_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "starts": 1488,
+      "worse": 34
+    },
+    "order3/dc": {
+      "base": {
+        "dash": 0,
+        "draws": 5,
+        "early_losses": 86,
+        "early_wins": 187,
+        "late_losses": 82,
+        "late_wins": 89,
+        "losses": 275,
+        "rock": 0,
+        "timeouts": 0,
+        "wins": 464
+      },
+      "better": 21,
+      "dash_gain": 105,
+      "dash_loss": 0,
+      "dash_pp": [
+        14.112903225806452,
+        3.085691263121652
+      ],
+      "delta_pp": [
+        -0.4032258064516129,
+        1.8119856697074666
+      ],
+      "early_pp": [
+        -1.14247311827957,
+        1.0301396781805476
+      ],
+      "edits": 109,
+      "equal": 64,
+      "late_as_draw_pp": [
+        -0.6048387096774194,
+        1.6430856610487117
+      ],
+      "release": {
+        "dash": 105,
+        "draws": 5,
+        "early_losses": 87,
+        "early_wins": 171,
+        "late_losses": 78,
+        "late_wins": 88,
+        "losses": 278,
+        "rock": 0,
+        "timeouts": 0,
+        "wins": 461
+      },
+      "rock_pp": [
+        0.0,
+        0.0
+      ],
+      "starts": 744,
+      "worse": 24
+    },
+    "order3/r2": {
+      "base": {
+        "dash": 0,
+        "draws": 4,
+        "early_losses": 86,
+        "early_wins": 272,
+        "late_losses": 48,
+        "late_wins": 34,
+        "losses": 200,
+        "rock": 0,
+        "timeouts": 0,
+        "wins": 540
+      },
+      "better": 6,
+      "dash_gain": 81,
+      "dash_loss": 0,
+      "dash_pp": [
+        10.887096774193548,
+        2.8499445793071754
+      ],
+      "delta_pp": [
+        -0.5376344086021505,
+        1.1181896243087994
+      ],
+      "early_pp": [
+        -0.6048387096774194,
+        0.7973414901559079
+      ],
+      "edits": 85,
+      "equal": 69,
+      "late_as_draw_pp": [
+        -0.6048387096774194,
+        1.044283511999256
+      ],
+      "release": {
+        "dash": 81,
+        "draws": 4,
+        "early_losses": 86,
+        "early_wins": 263,
+        "late_losses": 49,
+        "late_wins": 36,
+        "losses": 204,
+        "rock": 0,
+        "timeouts": 0,
+        "wins": 536
+      },
+      "rock_pp": [
+        0.0,
+        0.0
+      ],
+      "starts": 744,
+      "worse": 10
+    },
+    "r2": {
+      "base": {
+        "dash": 0,
+        "draws": 4,
+        "early_losses": 165,
+        "early_wins": 624,
+        "late_losses": 86,
+        "late_wins": 48,
+        "losses": 360,
+        "rock": 1,
+        "timeouts": 0,
+        "wins": 1124
+      },
+      "better": 18,
+      "dash_gain": 131,
+      "dash_loss": 0,
+      "dash_pp": [
+        8.803763440860216,
+        2.0936599869104366
+      ],
+      "delta_pp": [
+        -0.6720430107526881,
+        0.9462786540239734
+      ],
+      "early_pp": [
+        -0.8064516129032258,
+        0.5663642272542532
+      ],
+      "edits": 188,
+      "equal": 142,
+      "late_as_draw_pp": [
+        -0.739247311827957,
+        0.8624411501768757
+      ],
+      "release": {
+        "dash": 131,
+        "draws": 4,
+        "early_losses": 167,
+        "early_wins": 602,
+        "late_losses": 88,
+        "late_wins": 52,
+        "losses": 370,
+        "rock": 51,
+        "timeouts": 0,
+        "wins": 1114
+      },
+      "rock_pp": [
+        3.360215053763441,
+        1.1517464827305948
+      ],
+      "starts": 1488,
+      "worse": 28
+    },
+    "seat0": {
+      "base": {
+        "dash": 3,
+        "draws": 5,
+        "early_losses": 171,
+        "early_wins": 523,
+        "late_losses": 116,
+        "late_wins": 83,
+        "losses": 424,
+        "rock": 2,
+        "timeouts": 0,
+        "wins": 1059
+      },
+      "better": 27,
+      "dash_gain": 131,
+      "dash_loss": 0,
+      "dash_pp": [
+        8.803763440860216,
+        1.82590588233693
+      ],
+      "delta_pp": [
+        -0.5376344086021505,
+        1.053763440860215
+      ],
+      "early_pp": [
+        -0.739247311827957,
+        0.6811339400454391
+      ],
+      "edits": 212,
+      "equal": 150,
+      "late_as_draw_pp": [
+        -0.6720430107526881,
+        1.0045580826606229
+      ],
+      "release": {
+        "dash": 134,
+        "draws": 5,
+        "early_losses": 171,
+        "early_wins": 501,
+        "late_losses": 111,
+        "late_wins": 82,
+        "losses": 432,
+        "rock": 64,
+        "timeouts": 0,
+        "wins": 1051
+      },
+      "rock_pp": [
+        4.166666666666667,
+        1.3159185962290334
+      ],
+      "starts": 1488,
+      "worse": 35
+    },
+    "seat1": {
+      "base": {
+        "dash": 0,
+        "draws": 7,
+        "early_losses": 166,
+        "early_wins": 519,
+        "late_losses": 119,
+        "late_wins": 97,
+        "losses": 434,
+        "rock": 1,
+        "timeouts": 0,
+        "wins": 1047
+      },
+      "better": 33,
+      "dash_gain": 151,
+      "dash_loss": 0,
+      "dash_pp": [
+        10.147849462365592,
+        2.2331917008108264
+      ],
+      "delta_pp": [
+        -0.7728494623655914,
+        1.16941562307791
+      ],
+      "early_pp": [
+        -1.4448924731182795,
+        0.6874982508454649
+      ],
+      "edits": 238,
+      "equal": 161,
+      "late_as_draw_pp": [
+        -0.8400537634408602,
+        0.9984135081497431
+      ],
+      "release": {
+        "dash": 151,
+        "draws": 6,
+        "early_losses": 177,
+        "early_wins": 487,
+        "late_losses": 116,
+        "late_wins": 96,
+        "losses": 446,
+        "rock": 80,
+        "timeouts": 0,
+        "wins": 1036
+      },
+      "rock_pp": [
+        5.309139784946237,
+        1.3400834493821518
+      ],
+      "starts": 1488,
+      "worse": 44
+    }
+  },
+  "order3_minus_2_pp": [
+    0.3696236559139785,
+    1.69887473959736
+  ]
+}
