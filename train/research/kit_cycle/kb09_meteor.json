@@ -1,0 +1,1048 @@
+{
+  "study": "kb09",
+  "pin": "95172cc51fa89bb0339a268a13abd34130c3a4e47556074e8b2e1e7dcd4fadce",
+  "seal": "af3b33f4a6ee1bde96cb4c12e02b97dcf2b9db8595f1aa0faed6ef920eab3783",
+  "report": "3e0ab218d2a74755a9672c3182fddecd2c0234bef2777e2ff82d608b4edbef6c",
+  "groups": {
+    "all": {
+      "starts": 2976,
+      "edits": 1291,
+      "continued": 1171,
+      "meteor": 471,
+      "unknown": 0,
+      "eligible": 471,
+      "base": {
+        "released": {
+          "pairs": 241,
+          "requests": 19,
+          "activations": 19
+        },
+        "held": {
+          "pairs": 230,
+          "requests": 230,
+          "activations": 5
+        },
+        "request": 249,
+        "activation": 24,
+        "ended": 120,
+        "unknown": 0,
+        "unfiltered": 24,
+        "only": {
+          "only": 3,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 3,
+          "base_to_edit": {
+            "11_0": 1,
+            "12_0": 2
+          }
+        }
+      },
+      "edit": {
+        "released": {
+          "pairs": 362,
+          "requests": 55,
+          "activations": 54
+        },
+        "held": {
+          "pairs": 109,
+          "requests": 109,
+          "activations": 2
+        },
+        "request": 164,
+        "activation": 56,
+        "ended": 120,
+        "unknown": 0,
+        "unfiltered": 56,
+        "only": {
+          "only": 35,
+          "both_pressed": 35,
+          "release_only": 35,
+          "aim_change": 32,
+          "base_to_edit": {
+            "15_13": 27,
+            "7_13": 8
+          }
+        }
+      },
+      "request_pp": [
+        -2.8561827956989254,
+        0.7788838222172305
+      ],
+      "request_only": {
+        "base": 87,
+        "edit": 2
+      },
+      "activation_pp": [
+        1.0752688172043012,
+        0.4756667192458695
+      ],
+      "activation_only": {
+        "base": 3,
+        "edit": 35
+      },
+      "unfiltered_pp": [
+        1.0752688172043012,
+        0.4756667192458695
+      ],
+      "unfiltered_only": {
+        "base": 3,
+        "edit": 35
+      },
+      "early_score": {
+        "all_pp": [
+          0.0840053763440861,
+          0.5359975238741226
+        ],
+        "contribution_pp": [
+          -0.2520161290322581,
+          0.3391012106119033
+        ],
+        "conditional_pp": -1.5923566878980893
+      }
+    },
+    "9/20/2": {
+      "starts": 496,
+      "edits": 213,
+      "continued": 174,
+      "meteor": 140,
+      "unknown": 0,
+      "eligible": 140,
+      "base": {
+        "released": {
+          "pairs": 76,
+          "requests": 0,
+          "activations": 0
+        },
+        "held": {
+          "pairs": 64,
+          "requests": 64,
+          "activations": 3
+        },
+        "request": 64,
+        "activation": 3,
+        "ended": 39,
+        "unknown": 0,
+        "unfiltered": 3,
+        "only": {
+          "only": 2,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 2,
+          "base_to_edit": {
+            "12_0": 2
+          }
+        }
+      },
+      "edit": {
+        "released": {
+          "pairs": 116,
+          "requests": 0,
+          "activations": 0
+        },
+        "held": {
+          "pairs": 24,
+          "requests": 24,
+          "activations": 1
+        },
+        "request": 24,
+        "activation": 1,
+        "ended": 39,
+        "unknown": 0,
+        "unfiltered": 1,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "request_pp": [
+        -8.064516129032258,
+        2.6644367828802453
+      ],
+      "request_only": {
+        "base": 40,
+        "edit": 0
+      },
+      "activation_pp": [
+        -0.4032258064516129,
+        0.7903225806451608
+      ],
+      "activation_only": {
+        "base": 2,
+        "edit": 0
+      },
+      "unfiltered_pp": [
+        -0.4032258064516129,
+        0.7903225806451608
+      ],
+      "unfiltered_only": {
+        "base": 2,
+        "edit": 0
+      },
+      "early_score": {
+        "all_pp": [
+          -0.8064516129032258,
+          1.2777395078652831
+        ],
+        "contribution_pp": [
+          -0.8064516129032258,
+          1.2777395078652831
+        ],
+        "conditional_pp": -2.857142857142857
+      }
+    },
+    "9/2/20": {
+      "starts": 496,
+      "edits": 235,
+      "continued": 197,
+      "meteor": 0,
+      "unknown": 0,
+      "eligible": 0,
+      "base": {
+        "released": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "held": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "request": 0,
+        "activation": 0,
+        "ended": 38,
+        "unknown": 0,
+        "unfiltered": 0,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "edit": {
+        "released": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "held": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "request": 0,
+        "activation": 0,
+        "ended": 38,
+        "unknown": 0,
+        "unfiltered": 0,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "request_pp": [
+        0.0,
+        0.0
+      ],
+      "request_only": {
+        "base": 0,
+        "edit": 0
+      },
+      "activation_pp": [
+        0.0,
+        0.0
+      ],
+      "activation_only": {
+        "base": 0,
+        "edit": 0
+      },
+      "unfiltered_pp": [
+        0.0,
+        0.0
+      ],
+      "unfiltered_only": {
+        "base": 0,
+        "edit": 0
+      },
+      "early_score": {
+        "all_pp": [
+          1.2096774193548387,
+          1.1368305298263115
+        ],
+        "contribution_pp": [
+          0.0,
+          0.0
+        ],
+        "conditional_pp": null
+      }
+    },
+    "20/9/2": {
+      "starts": 496,
+      "edits": 213,
+      "continued": 170,
+      "meteor": 147,
+      "unknown": 0,
+      "eligible": 147,
+      "base": {
+        "released": {
+          "pairs": 57,
+          "requests": 0,
+          "activations": 0
+        },
+        "held": {
+          "pairs": 90,
+          "requests": 90,
+          "activations": 1
+        },
+        "request": 90,
+        "activation": 1,
+        "ended": 43,
+        "unknown": 0,
+        "unfiltered": 1,
+        "only": {
+          "only": 1,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 1,
+          "base_to_edit": {
+            "11_0": 1
+          }
+        }
+      },
+      "edit": {
+        "released": {
+          "pairs": 89,
+          "requests": 1,
+          "activations": 0
+        },
+        "held": {
+          "pairs": 58,
+          "requests": 58,
+          "activations": 0
+        },
+        "request": 59,
+        "activation": 0,
+        "ended": 43,
+        "unknown": 0,
+        "unfiltered": 0,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "request_pp": [
+        -6.25,
+        2.3556580195259094
+      ],
+      "request_only": {
+        "base": 33,
+        "edit": 2
+      },
+      "activation_pp": [
+        -0.20161290322580644,
+        0.3951612903225804
+      ],
+      "activation_only": {
+        "base": 1,
+        "edit": 0
+      },
+      "unfiltered_pp": [
+        -0.20161290322580644,
+        0.3951612903225804
+      ],
+      "unfiltered_only": {
+        "base": 1,
+        "edit": 0
+      },
+      "early_score": {
+        "all_pp": [
+          0.10080645161290322,
+          0.9917509647163631
+        ],
+        "contribution_pp": [
+          0.10080645161290322,
+          0.9917509647163631
+        ],
+        "conditional_pp": 0.3401360544217687
+      }
+    },
+    "20/2/9": {
+      "starts": 496,
+      "edits": 251,
+      "continued": 251,
+      "meteor": 184,
+      "unknown": 0,
+      "eligible": 184,
+      "base": {
+        "released": {
+          "pairs": 108,
+          "requests": 19,
+          "activations": 19
+        },
+        "held": {
+          "pairs": 76,
+          "requests": 76,
+          "activations": 1
+        },
+        "request": 95,
+        "activation": 20,
+        "ended": 0,
+        "unknown": 0,
+        "unfiltered": 20,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "edit": {
+        "released": {
+          "pairs": 157,
+          "requests": 54,
+          "activations": 54
+        },
+        "held": {
+          "pairs": 27,
+          "requests": 27,
+          "activations": 1
+        },
+        "request": 81,
+        "activation": 55,
+        "ended": 0,
+        "unknown": 0,
+        "unfiltered": 55,
+        "only": {
+          "only": 35,
+          "both_pressed": 35,
+          "release_only": 35,
+          "aim_change": 32,
+          "base_to_edit": {
+            "15_13": 27,
+            "7_13": 8
+          }
+        }
+      },
+      "request_pp": [
+        -2.8225806451612905,
+        1.7028244953551455
+      ],
+      "request_only": {
+        "base": 14,
+        "edit": 0
+      },
+      "activation_pp": [
+        7.056451612903226,
+        2.5442767255963785
+      ],
+      "activation_only": {
+        "base": 0,
+        "edit": 35
+      },
+      "unfiltered_pp": [
+        7.056451612903226,
+        2.5442767255963785
+      ],
+      "unfiltered_only": {
+        "base": 0,
+        "edit": 35
+      },
+      "early_score": {
+        "all_pp": [
+          -0.907258064516129,
+          1.6158929722203004
+        ],
+        "contribution_pp": [
+          -0.8064516129032258,
+          1.477699283013749
+        ],
+        "conditional_pp": -2.1739130434782608
+      },
+      "pre_step": {
+        "code7": {
+          "edits": 104,
+          "eligible": 104,
+          "activation_pp": [
+            7.056451612903226,
+            2.5442767255963785
+          ],
+          "unfiltered_pp": [
+            7.056451612903226,
+            2.5442767255963785
+          ],
+          "base": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 20,
+            "request": 88,
+            "activation": 20,
+            "only": 0
+          },
+          "edit": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 55,
+            "request": 78,
+            "activation": 55,
+            "only": 35
+          },
+          "early_score_pp": [
+            -0.4032258064516129,
+            0.9692542165855094
+          ]
+        },
+        "other": {
+          "edits": 147,
+          "eligible": 80,
+          "activation_pp": [
+            0.0,
+            0.0
+          ],
+          "unfiltered_pp": [
+            0.0,
+            0.0
+          ],
+          "base": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 0,
+            "request": 7,
+            "activation": 0,
+            "only": 0
+          },
+          "edit": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 0,
+            "request": 3,
+            "activation": 0,
+            "only": 0
+          },
+          "early_score_pp": [
+            -0.5040322580645161,
+            1.297825751811046
+          ]
+        }
+      }
+    },
+    "20/2/9/dc": {
+      "starts": 248,
+      "edits": 125,
+      "continued": 125,
+      "meteor": 93,
+      "unknown": 0,
+      "eligible": 93,
+      "base": {
+        "released": {
+          "pairs": 50,
+          "requests": 11,
+          "activations": 11
+        },
+        "held": {
+          "pairs": 43,
+          "requests": 43,
+          "activations": 1
+        },
+        "request": 54,
+        "activation": 12,
+        "ended": 0,
+        "unknown": 0,
+        "unfiltered": 12,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "edit": {
+        "released": {
+          "pairs": 76,
+          "requests": 30,
+          "activations": 30
+        },
+        "held": {
+          "pairs": 17,
+          "requests": 17,
+          "activations": 1
+        },
+        "request": 47,
+        "activation": 31,
+        "ended": 0,
+        "unknown": 0,
+        "unfiltered": 31,
+        "only": {
+          "only": 19,
+          "both_pressed": 19,
+          "release_only": 19,
+          "aim_change": 19,
+          "base_to_edit": {
+            "15_13": 15,
+            "7_13": 4
+          }
+        }
+      },
+      "request_pp": [
+        -2.8225806451612905,
+        2.0393594782544238
+      ],
+      "request_only": {
+        "base": 7,
+        "edit": 0
+      },
+      "activation_pp": [
+        7.661290322580645,
+        3.7294762938732795
+      ],
+      "activation_only": {
+        "base": 0,
+        "edit": 19
+      },
+      "unfiltered_pp": [
+        7.661290322580645,
+        3.7294762938732795
+      ],
+      "unfiltered_only": {
+        "base": 0,
+        "edit": 19
+      },
+      "early_score": {
+        "all_pp": [
+          0.6048387096774194,
+          2.0588753246238873
+        ],
+        "contribution_pp": [
+          0.4032258064516129,
+          1.681819688823912
+        ],
+        "conditional_pp": 1.075268817204301
+      },
+      "pre_step": {
+        "code7": {
+          "edits": 57,
+          "eligible": 57,
+          "activation_pp": [
+            7.661290322580645,
+            3.7294762938732795
+          ],
+          "unfiltered_pp": [
+            7.661290322580645,
+            3.7294762938732795
+          ],
+          "base": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 12,
+            "request": 51,
+            "activation": 12,
+            "only": 0
+          },
+          "edit": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 31,
+            "request": 45,
+            "activation": 31,
+            "only": 19
+          },
+          "early_score_pp": [
+            0.20161290322580644,
+            1.0491350294613617
+          ]
+        },
+        "other": {
+          "edits": 68,
+          "eligible": 36,
+          "activation_pp": [
+            0.0,
+            0.0
+          ],
+          "unfiltered_pp": [
+            0.0,
+            0.0
+          ],
+          "base": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 0,
+            "request": 3,
+            "activation": 0,
+            "only": 0
+          },
+          "edit": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 0,
+            "request": 2,
+            "activation": 0,
+            "only": 0
+          },
+          "early_score_pp": [
+            0.4032258064516129,
+            1.7729527406580583
+          ]
+        }
+      }
+    },
+    "20/2/9/r2": {
+      "starts": 248,
+      "edits": 126,
+      "continued": 126,
+      "meteor": 91,
+      "unknown": 0,
+      "eligible": 91,
+      "base": {
+        "released": {
+          "pairs": 58,
+          "requests": 8,
+          "activations": 8
+        },
+        "held": {
+          "pairs": 33,
+          "requests": 33,
+          "activations": 0
+        },
+        "request": 41,
+        "activation": 8,
+        "ended": 0,
+        "unknown": 0,
+        "unfiltered": 8,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "edit": {
+        "released": {
+          "pairs": 81,
+          "requests": 24,
+          "activations": 24
+        },
+        "held": {
+          "pairs": 10,
+          "requests": 10,
+          "activations": 0
+        },
+        "request": 34,
+        "activation": 24,
+        "ended": 0,
+        "unknown": 0,
+        "unfiltered": 24,
+        "only": {
+          "only": 16,
+          "both_pressed": 16,
+          "release_only": 16,
+          "aim_change": 13,
+          "base_to_edit": {
+            "15_13": 12,
+            "7_13": 4
+          }
+        }
+      },
+      "request_pp": [
+        -2.8225806451612905,
+        2.327737721718407
+      ],
+      "request_only": {
+        "base": 7,
+        "edit": 0
+      },
+      "activation_pp": [
+        6.451612903225806,
+        2.9622636125967867
+      ],
+      "activation_only": {
+        "base": 0,
+        "edit": 16
+      },
+      "unfiltered_pp": [
+        6.451612903225806,
+        2.9622636125967867
+      ],
+      "unfiltered_only": {
+        "base": 0,
+        "edit": 16
+      },
+      "early_score": {
+        "all_pp": [
+          -2.4193548387096775,
+          2.4081574956723686
+        ],
+        "contribution_pp": [
+          -2.0161290322580645,
+          2.35377101274179
+        ],
+        "conditional_pp": -5.4945054945054945
+      },
+      "pre_step": {
+        "code7": {
+          "edits": 47,
+          "eligible": 47,
+          "activation_pp": [
+            6.451612903225806,
+            2.9622636125967867
+          ],
+          "unfiltered_pp": [
+            6.451612903225806,
+            2.9622636125967867
+          ],
+          "base": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 8,
+            "request": 37,
+            "activation": 8,
+            "only": 0
+          },
+          "edit": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 24,
+            "request": 33,
+            "activation": 24,
+            "only": 16
+          },
+          "early_score_pp": [
+            -1.0080645161290323,
+            1.626171981885841
+          ]
+        },
+        "other": {
+          "edits": 79,
+          "eligible": 44,
+          "activation_pp": [
+            0.0,
+            0.0
+          ],
+          "unfiltered_pp": [
+            0.0,
+            0.0
+          ],
+          "base": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 0,
+            "request": 4,
+            "activation": 0,
+            "only": 0
+          },
+          "edit": {
+            "ended": 0,
+            "unknown": 0,
+            "unfiltered": 0,
+            "request": 1,
+            "activation": 0,
+            "only": 0
+          },
+          "early_score_pp": [
+            -1.4112903225806452,
+            1.801014840201122
+          ]
+        }
+      }
+    },
+    "2/9/20": {
+      "starts": 496,
+      "edits": 187,
+      "continued": 187,
+      "meteor": 0,
+      "unknown": 0,
+      "eligible": 0,
+      "base": {
+        "released": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "held": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "request": 0,
+        "activation": 0,
+        "ended": 0,
+        "unknown": 0,
+        "unfiltered": 0,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "edit": {
+        "released": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "held": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "request": 0,
+        "activation": 0,
+        "ended": 0,
+        "unknown": 0,
+        "unfiltered": 0,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "request_pp": [
+        0.0,
+        0.0
+      ],
+      "request_only": {
+        "base": 0,
+        "edit": 0
+      },
+      "activation_pp": [
+        0.0,
+        0.0
+      ],
+      "activation_only": {
+        "base": 0,
+        "edit": 0
+      },
+      "unfiltered_pp": [
+        0.0,
+        0.0
+      ],
+      "unfiltered_only": {
+        "base": 0,
+        "edit": 0
+      },
+      "early_score": {
+        "all_pp": [
+          0.10080645161290322,
+          1.104401621777245
+        ],
+        "contribution_pp": [
+          0.0,
+          0.0
+        ],
+        "conditional_pp": null
+      }
+    },
+    "2/20/9": {
+      "starts": 496,
+      "edits": 192,
+      "continued": 192,
+      "meteor": 0,
+      "unknown": 0,
+      "eligible": 0,
+      "base": {
+        "released": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "held": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "request": 0,
+        "activation": 0,
+        "ended": 0,
+        "unknown": 0,
+        "unfiltered": 0,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "edit": {
+        "released": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "held": {
+          "pairs": 0,
+          "requests": 0,
+          "activations": 0
+        },
+        "request": 0,
+        "activation": 0,
+        "ended": 0,
+        "unknown": 0,
+        "unfiltered": 0,
+        "only": {
+          "only": 0,
+          "both_pressed": 0,
+          "release_only": 0,
+          "aim_change": 0,
+          "base_to_edit": {}
+        }
+      },
+      "request_pp": [
+        0.0,
+        0.0
+      ],
+      "request_only": {
+        "base": 0,
+        "edit": 0
+      },
+      "activation_pp": [
+        0.0,
+        0.0
+      ],
+      "activation_only": {
+        "base": 0,
+        "edit": 0
+      },
+      "unfiltered_pp": [
+        0.0,
+        0.0
+      ],
+      "unfiltered_only": {
+        "base": 0,
+        "edit": 0
+      },
+      "early_score": {
+        "all_pp": [
+          0.8064516129032258,
+          1.477699283013749
+        ],
+        "contribution_pp": [
+          0.0,
+          0.0
+        ],
+        "conditional_pp": null
+      }
+    }
+  },
+  "activation_vs_other_orders_pp": [
+    7.17741935483871,
+    2.544845494238325
+  ]
+}
