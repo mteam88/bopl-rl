@@ -1,0 +1,56 @@
+{
+  "files": {
+    "0-0.jsonl": "a75da6a10f7ade70b7bb31a11ae548818d686647b1e04b448ab787c9b63ded60",
+    "0-0.npy": "95c9cc4461d15a810dd777efc2c8ad5048dfb20b65fb5ea071f8a67299619712",
+    "0-1.jsonl": "1d77075426a23782dd95f1484532b33ddcb47dbfd27c8d6550fa1b315515ff8b",
+    "0-1.npy": "e51e1c8598750b16fc03194fc140d941f19739176b060b3e688359f3f223a832",
+    "1-0.jsonl": "b2de0788cf294ed83328d9e1e849acf7a0ad32e71463b0a5887779edd70fb5bb",
+    "1-0.npy": "e5921f233e6844515de651367c1053f45315050f17b961d49fa8eecd7196c47a",
+    "1-1.jsonl": "2d2cb60cf8ae6847f6d6d9f6ca78cb3d8ecb4f9d17567dc99a2a2aa69b1c475d",
+    "1-1.npy": "87a127f4017c7fdb1c4bf216d9488e39021cc5d4b2043bb92b7ed9a3ccb46289",
+    "2-0.jsonl": "3883cf32780c7ea135383794440a6ac9a73cedc74614dbd30609615433e71bf4",
+    "2-0.npy": "a125804f54633e7546ff2955764ef087c17f4465d4bec90c302b365b677451b8",
+    "2-1.jsonl": "d12cf82f4bd5e40f48777f71486ba1a36979a447d00307a05d9ada3c5f2e949a",
+    "2-1.npy": "13fb9eb46c35fa8fc91f1033e4b8fb8de79e05090e0866585ba707e8800504be",
+    "3-0.jsonl": "603b0c8ce64af6c5874d71e8aeb31fdc3624e7a8c65959b21e47dd087f1c3381",
+    "3-0.npy": "9dc5e6498828d342e24422727f2758da302edc9135be4fb55187f1cc5ce5b32a",
+    "3-1.jsonl": "cc9bc0e7ae0c94c8574b459f71e6de7d10eaef303f2091b1d7cd51b287c22dad",
+    "3-1.npy": "88a8030f05dfeac326b8d8ac17a3f5c304ce87159da6690f41a787fe470ac117"
+  },
+  "pin": "95f10944e364d810224549288ab92ffc965688a0d43c66750bb98f4f761628ae",
+  "summary": {
+    "all": {
+      "changed": 729,
+      "half95": 3.575143205931789,
+      "improved": 163,
+      "platform": 0.5640120967741935,
+      "pp": -2.0161290322580645,
+      "raw": 0.5841733870967742,
+      "starts": 992,
+      "triggered_pp": -2.7434842249657065,
+      "worse": 177
+    },
+    "counter": {
+      "changed": 391,
+      "half95": 5.851574134484507,
+      "improved": 112,
+      "platform": 0.4949596774193548,
+      "pp": -1.1088709677419355,
+      "raw": 0.5060483870967742,
+      "starts": 496,
+      "triggered_pp": -1.4066496163682864,
+      "worse": 111
+    },
+    "random": {
+      "changed": 338,
+      "half95": 3.894480242447287,
+      "improved": 51,
+      "platform": 0.6330645161290323,
+      "pp": -2.9233870967741935,
+      "raw": 0.6622983870967742,
+      "starts": 496,
+      "triggered_pp": -4.289940828402367,
+      "worse": 66
+    }
+  }
+}
