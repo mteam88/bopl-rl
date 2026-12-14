@@ -1,0 +1,1365 @@
+{
+  "full": {
+    "base/d9/d9": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[[2173, 28]]": 16
+          },
+          "n": 16,
+          "past_180": 16,
+          "points": 9.5,
+          "results": {
+            "draw": 1,
+            "loss": 6,
+            "win": 9
+          },
+          "seed_order": "DWWLLWLLLWWWWWWL"
+        },
+        "natural": {
+          "activation_first20": {
+            "[[2173, 28]]": 16
+          },
+          "n": 16,
+          "past_180": 16,
+          "points": 12.5,
+          "results": {
+            "draw": 3,
+            "loss": 2,
+            "win": 11
+          },
+          "seed_order": "WWWWWWWLDWWDWLDW"
+        },
+        "platform": {
+          "activation_first20": {
+            "[[2173, 14]]": 16
+          },
+          "n": 16,
+          "past_180": 16,
+          "points": 5,
+          "results": {
+            "loss": 11,
+            "win": 5
+          },
+          "seed_order": "LWWLLLWLLWLWLLLL"
+        }
+      },
+      "differences": {
+        "platform minus beam": {
+          "delta_points": -4.5,
+          "improved": 1,
+          "n": 16,
+          "worse": 6
+        }
+      }
+    },
+    "base/parent/student": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[[2173, 28]]": 16
+          },
+          "n": 16,
+          "past_180": 16,
+          "points": 9.5,
+          "results": {
+            "draw": 3,
+            "loss": 5,
+            "win": 8
+          },
+          "seed_order": "WWWLWLLWLWWDDDWL"
+        },
+        "natural": {
+          "activation_first20": {
+            "[]": 16
+          },
+          "n": 16,
+          "past_180": 16,
+          "points": 5.0,
+          "results": {
+            "draw": 4,
+            "loss": 9,
+            "win": 3
+          },
+          "seed_order": "LLLLDLLLDLWDWWDL"
+        },
+        "platform": {
+          "activation_first20": {
+            "[[2173, 14]]": 16
+          },
+          "n": 16,
+          "past_180": 16,
+          "points": 6.0,
+          "results": {
+            "draw": 2,
+            "loss": 9,
+            "win": 5
+          },
+          "seed_order": "LWLLWLLLDLLWLWWD"
+        }
+      },
+      "differences": {
+        "platform minus beam": {
+          "delta_points": -3.5,
+          "improved": 4,
+          "n": 16,
+          "worse": 6
+        }
+      }
+    },
+    "base/pooled": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[[2173, 28]]": 32
+          },
+          "n": 32,
+          "past_180": 32,
+          "points": 19.0,
+          "results": {
+            "draw": 4,
+            "loss": 11,
+            "win": 17
+          },
+          "seed_order": "DWWLLWLLLWWWWWWLWWWLWLLWLWWDDDWL"
+        },
+        "natural": {
+          "activation_first20": {
+            "[[2173, 28]]": 16,
+            "[]": 16
+          },
+          "n": 32,
+          "past_180": 32,
+          "points": 17.5,
+          "results": {
+            "draw": 7,
+            "loss": 11,
+            "win": 14
+          },
+          "seed_order": "WWWWWWWLDWWDWLDWLLLLDLLLDLWDWWDL"
+        },
+        "platform": {
+          "activation_first20": {
+            "[[2173, 14]]": 32
+          },
+          "n": 32,
+          "past_180": 32,
+          "points": 11.0,
+          "results": {
+            "draw": 2,
+            "loss": 20,
+            "win": 10
+          },
+          "seed_order": "LWWLLLWLLWLWLLLLLWLLWLLLDLLWLWWD"
+        }
+      },
+      "differences": {
+        "platform minus beam": {
+          "delta_points": -8.0,
+          "improved": 5,
+          "n": 32,
+          "worse": 12
+        }
+      }
+    },
+    "bit/d9/d9": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "minus_beam": {
+          "activation_first20": {
+            "[[2228, 14]]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "natural": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "release": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 5.0,
+          "results": {
+            "draw": 2,
+            "loss": 6,
+            "win": 4
+          },
+          "seed_order": "LLLLDDLWWLWW"
+        }
+      },
+      "differences": {
+        "minus_beam minus natural": {
+          "delta_points": 0,
+          "improved": 0,
+          "n": 12,
+          "worse": 0
+        },
+        "release minus minus_beam": {
+          "delta_points": 5.0,
+          "improved": 6,
+          "n": 12,
+          "worse": 0
+        },
+        "release minus natural": {
+          "delta_points": 5.0,
+          "improved": 6,
+          "n": 12,
+          "worse": 0
+        }
+      }
+    },
+    "bit/parent/parent": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "minus_beam": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 4,
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "seed_order": "LWLWWLLLWLLL"
+        },
+        "natural": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "release": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 6,
+          "results": {
+            "loss": 6,
+            "win": 6
+          },
+          "seed_order": "WLLWWLLLWWWL"
+        }
+      },
+      "differences": {
+        "minus_beam minus natural": {
+          "delta_points": 4,
+          "improved": 4,
+          "n": 12,
+          "worse": 0
+        },
+        "release minus minus_beam": {
+          "delta_points": 2,
+          "improved": 3,
+          "n": 12,
+          "worse": 1
+        },
+        "release minus natural": {
+          "delta_points": 6,
+          "improved": 6,
+          "n": 12,
+          "worse": 0
+        }
+      }
+    },
+    "bit/parent/student": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "minus_beam": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 7.5,
+          "results": {
+            "draw": 1,
+            "loss": 4,
+            "win": 7
+          },
+          "seed_order": "LWWLLDWLWWWW"
+        },
+        "natural": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "release": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 7.5,
+          "results": {
+            "draw": 1,
+            "loss": 4,
+            "win": 7
+          },
+          "seed_order": "DWWLLWLWWWWL"
+        }
+      },
+      "differences": {
+        "minus_beam minus natural": {
+          "delta_points": 7.5,
+          "improved": 8,
+          "n": 12,
+          "worse": 0
+        },
+        "release minus minus_beam": {
+          "delta_points": 0.0,
+          "improved": 3,
+          "n": 12,
+          "worse": 2
+        },
+        "release minus natural": {
+          "delta_points": 7.5,
+          "improved": 8,
+          "n": 12,
+          "worse": 0
+        }
+      }
+    },
+    "bit/parent/teacher": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "minus_beam": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 7.5,
+          "results": {
+            "draw": 1,
+            "loss": 4,
+            "win": 7
+          },
+          "seed_order": "WWWWLWLLWLWD"
+        },
+        "natural": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "release": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 8,
+          "results": {
+            "loss": 4,
+            "win": 8
+          },
+          "seed_order": "WLWLWWLLWWWW"
+        }
+      },
+      "differences": {
+        "minus_beam minus natural": {
+          "delta_points": 7.5,
+          "improved": 8,
+          "n": 12,
+          "worse": 0
+        },
+        "release minus minus_beam": {
+          "delta_points": 0.5,
+          "improved": 3,
+          "n": 12,
+          "worse": 2
+        },
+        "release minus natural": {
+          "delta_points": 8,
+          "improved": 8,
+          "n": 12,
+          "worse": 0
+        }
+      }
+    },
+    "bit/pooled": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[]": 48
+          },
+          "n": 48,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 48
+          },
+          "seed_order": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "minus_beam": {
+          "activation_first20": {
+            "[[2228, 14]]": 12,
+            "[]": 36
+          },
+          "n": 48,
+          "past_180": 36,
+          "points": 19.0,
+          "results": {
+            "draw": 2,
+            "loss": 28,
+            "win": 18
+          },
+          "seed_order": "LLLLLLLLLLLLLWLWWLLLWLLLLWWLLDWLWWWWWWWWLWLLWLWD"
+        },
+        "natural": {
+          "activation_first20": {
+            "[]": 48
+          },
+          "n": 48,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 48
+          },
+          "seed_order": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "release": {
+          "activation_first20": {
+            "[]": 48
+          },
+          "n": 48,
+          "past_180": 48,
+          "points": 26.5,
+          "results": {
+            "draw": 3,
+            "loss": 20,
+            "win": 25
+          },
+          "seed_order": "LLLLDDLWWLWWWLLWWLLLWWWLDWWLLWLWWWWLWLWLWWLLWWWW"
+        }
+      },
+      "differences": {
+        "minus_beam minus natural": {
+          "delta_points": 19.0,
+          "improved": 20,
+          "n": 48,
+          "worse": 0
+        },
+        "release minus minus_beam": {
+          "delta_points": 7.5,
+          "improved": 15,
+          "n": 48,
+          "worse": 5
+        },
+        "release minus natural": {
+          "delta_points": 26.5,
+          "improved": 28,
+          "n": 48,
+          "worse": 0
+        }
+      }
+    },
+    "full/d9/d9": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "early": {
+          "activation_first20": {
+            "[[2228, 14]]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "late": {
+          "activation_first20": {
+            "[[2232, 14]]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 3,
+          "results": {
+            "loss": 9,
+            "win": 3
+          },
+          "seed_order": "LWLWLLLLWLLL"
+        },
+        "left4": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 5.0,
+          "results": {
+            "draw": 2,
+            "loss": 6,
+            "win": 4
+          },
+          "seed_order": "LWLDWLDLWLWL"
+        },
+        "natural": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "release_left": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 4.5,
+          "results": {
+            "draw": 1,
+            "loss": 7,
+            "win": 4
+          },
+          "seed_order": "WWLDWLLLLLWL"
+        }
+      },
+      "differences": {
+        "late minus early": {
+          "delta_points": 3,
+          "improved": 3,
+          "n": 12,
+          "worse": 0
+        },
+        "late minus left4": {
+          "delta_points": -2.0,
+          "improved": 1,
+          "n": 12,
+          "worse": 3
+        },
+        "late minus release_left": {
+          "delta_points": -1.5,
+          "improved": 2,
+          "n": 12,
+          "worse": 3
+        },
+        "release_left minus natural": {
+          "delta_points": 4.5,
+          "improved": 5,
+          "n": 12,
+          "worse": 0
+        }
+      }
+    },
+    "full/parent/student": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[]": 20
+          },
+          "n": 20,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 20
+          },
+          "seed_order": "LLLLLLLLLLLLLLLLLLLL"
+        },
+        "early": {
+          "activation_first20": {
+            "[[2228, 14]]": 20
+          },
+          "n": 20,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 20
+          },
+          "seed_order": "LLLLLLLLLLLLLLLLLLLL"
+        },
+        "late": {
+          "activation_first20": {
+            "[[2232, 14]]": 20
+          },
+          "n": 20,
+          "past_180": 20,
+          "points": 6.5,
+          "results": {
+            "draw": 1,
+            "loss": 13,
+            "win": 6
+          },
+          "seed_order": "WLWLLLWWLLLWWLDLLLLL"
+        },
+        "left4": {
+          "activation_first20": {
+            "[]": 20
+          },
+          "n": 20,
+          "past_180": 20,
+          "points": 4.0,
+          "results": {
+            "draw": 2,
+            "loss": 15,
+            "win": 3
+          },
+          "seed_order": "DLWLLDLLLWLLLLLLLWLL"
+        },
+        "natural": {
+          "activation_first20": {
+            "[]": 20
+          },
+          "n": 20,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 20
+          },
+          "seed_order": "LLLLLLLLLLLLLLLLLLLL"
+        },
+        "release_left": {
+          "activation_first20": {
+            "[]": 20
+          },
+          "n": 20,
+          "past_180": 20,
+          "points": 9.5,
+          "results": {
+            "draw": 1,
+            "loss": 10,
+            "win": 9
+          },
+          "seed_order": "LLWLWWLWDWWLLLWLWLLW"
+        }
+      },
+      "differences": {
+        "late minus early": {
+          "delta_points": 6.5,
+          "improved": 7,
+          "n": 20,
+          "worse": 0
+        },
+        "late minus left4": {
+          "delta_points": 2.5,
+          "improved": 6,
+          "n": 20,
+          "worse": 3
+        },
+        "late minus release_left": {
+          "delta_points": -3.0,
+          "improved": 4,
+          "n": 20,
+          "worse": 8
+        },
+        "release_left minus natural": {
+          "delta_points": 9.5,
+          "improved": 10,
+          "n": 20,
+          "worse": 0
+        }
+      }
+    },
+    "full/pooled": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[]": 44
+          },
+          "n": 44,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 44
+          },
+          "seed_order": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "early": {
+          "activation_first20": {
+            "[[2228, 14]]": 44
+          },
+          "n": 44,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 44
+          },
+          "seed_order": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "late": {
+          "activation_first20": {
+            "[[2232, 14]]": 44
+          },
+          "n": 44,
+          "past_180": 44,
+          "points": 13.0,
+          "results": {
+            "draw": 2,
+            "loss": 30,
+            "win": 12
+          },
+          "seed_order": "LWLWLLLLWLLLWLWLLLWWLLLWWLDLLLLLLLLLLWDWLWLL"
+        },
+        "left4": {
+          "activation_first20": {
+            "[]": 44
+          },
+          "n": 44,
+          "past_180": 44,
+          "points": 13.0,
+          "results": {
+            "draw": 4,
+            "loss": 29,
+            "win": 11
+          },
+          "seed_order": "LWLDWLDLWLWLDLWLLDLLLWLLLLLLLWLLWLWLWLLLLLWL"
+        },
+        "natural": {
+          "activation_first20": {
+            "[]": 44
+          },
+          "n": 44,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 44
+          },
+          "seed_order": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "release_left": {
+          "activation_first20": {
+            "[]": 44
+          },
+          "n": 44,
+          "past_180": 44,
+          "points": 20.0,
+          "results": {
+            "draw": 2,
+            "loss": 23,
+            "win": 19
+          },
+          "seed_order": "WWLDWLLLLLWLLLWLWWLWDWWLLLWLWLLWWLLWLWWLWLWL"
+        }
+      },
+      "differences": {
+        "late minus early": {
+          "delta_points": 13.0,
+          "improved": 14,
+          "n": 44,
+          "worse": 0
+        },
+        "late minus left4": {
+          "delta_points": 0.0,
+          "improved": 11,
+          "n": 44,
+          "worse": 10
+        },
+        "late minus release_left": {
+          "delta_points": -7.0,
+          "improved": 8,
+          "n": 44,
+          "worse": 16
+        },
+        "release_left minus natural": {
+          "delta_points": 20.0,
+          "improved": 21,
+          "n": 44,
+          "worse": 0
+        }
+      }
+    },
+    "full/teacher/student": {
+      "arms": {
+        "beam": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "early": {
+          "activation_first20": {
+            "[[2228, 14]]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "late": {
+          "activation_first20": {
+            "[[2232, 14]]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 3.5,
+          "results": {
+            "draw": 1,
+            "loss": 8,
+            "win": 3
+          },
+          "seed_order": "LLLLLWDWLWLL"
+        },
+        "left4": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 4,
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "seed_order": "WLWLWLLLLLWL"
+        },
+        "natural": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 0,
+          "points": 0,
+          "results": {
+            "loss": 12
+          },
+          "seed_order": "LLLLLLLLLLLL"
+        },
+        "release_left": {
+          "activation_first20": {
+            "[]": 12
+          },
+          "n": 12,
+          "past_180": 12,
+          "points": 6,
+          "results": {
+            "loss": 6,
+            "win": 6
+          },
+          "seed_order": "WLLWLWWLWLWL"
+        }
+      },
+      "differences": {
+        "late minus early": {
+          "delta_points": 3.5,
+          "improved": 4,
+          "n": 12,
+          "worse": 0
+        },
+        "late minus left4": {
+          "delta_points": -0.5,
+          "improved": 4,
+          "n": 12,
+          "worse": 4
+        },
+        "late minus release_left": {
+          "delta_points": -2.5,
+          "improved": 2,
+          "n": 12,
+          "worse": 5
+        },
+        "release_left minus natural": {
+          "delta_points": 6,
+          "improved": 6,
+          "n": 12,
+          "worse": 0
+        }
+      }
+    }
+  },
+  "inputs": {
+    "code_sha": "7fc79011f62c5f3affb4bd6a909817c0c252d7b16e245aff667643352ac0dfe1",
+    "hashes": {
+      "eval/agent_shim.py": "91deaab5cf2d00e7048150aedb1723279b3a2ba3352c7e3aa30caaf39c83b835",
+      "eval/replay_data.py": "af4aeaf2e6b6df77b82f3b6e1137d077b6e7a9dddcdbde6cc9ede1710f640ece",
+      "native/artifacts/rl/human/20261211-204153/20261211-204153-r1-1676.rep": "3e8290126e1db5ebe30ac22887354b94b4037eadfc5f1144b02ed014886066a7",
+      "native/artifacts/rl/human/20261211-204153/film/branch1.rep": "8f9919806f41db78d1740cb9d1650bda3183279976ac52be0079212c591ca97a",
+      "native/artifacts/rl/human/20261211-204153/film/branch4.rep": "e076d3b4d2845f017bfd601d5d58a082fbe41ca3ee9aad554a9db7b2f31f6d4c",
+      "native/artifacts/rl/human/20261211-204153/games.jsonl": "4ac0337455d3d89047ef8c4bde3044c89212d0ae3b8898dd1fc7260d8258ac93",
+      "native/artifacts/rl/kc01/round10.bin": "819c7f521baff6c9c1de83432782d1d77792547e60acc851c2d09a3a1ac25189",
+      "native/artifacts/rl/kc01/round10.bin.json": "d16269540c71b8682afa4a1498b9a7bc1baa5508ddb6e43b9f99f6bc6bddefbc",
+      "native/artifacts/rl/ks01/film/train/checkpoints/policy-073728000.bin": "908aa4200a31a6295ed27bc8d1a1d1d9fdf1808cdb3c80eb2efad4a3c1c8d49c",
+      "native/artifacts/rl/ks01/film/train/checkpoints/policy-073728000.bin.json": "2e43b35bbf290d9316c895ab461457ac9876aa8c600f81860bdd7de5de0718b5",
+      "native/artifacts/rl/libbopl_agent.so": "6b1d6499329076f170b04b7665f24565de08c2e8b04ae8870fab94db23f0b61e",
+      "native/artifacts/rl/libbopl_research.so": "99e617f3b087b9ab799a067ec72c57987c2e758b7e4505824603e9b7a4dd0a00",
+      "native/artifacts/rl/menu00/x01.so": "fac43bf7487d92d36bd8d15397ed3198b1d5d1b30c9c7a14432e7c837040ce23",
+      "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+      "native/artifacts/rl/v5_h512_142b/v5-142b-ema.bin.json": "e91f1a1152d2cdce13b6c0950aeaf4fc1465be657d8cffef100521318ac5009f",
+      "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-000000000.bin": "b6b0a6a1cec4583362f06882bb050e659df44fb906c8c564279be111e09c2e1e",
+      "native/artifacts/rl/zero_ab/base0_12201/checkpoints/policy-000000000.bin.json": "3872a0c5ad3a864e3ecfd62fb33c22f9375ec66b0e785119aeac71b8b58f9105",
+      "native/fixtures/movement.rep": "813fda56cec79199cb3930c12c081352c7f80d8f15483983d9ff8f1e7595e7eb",
+      "native/target-q32/release/libbopl_sim.so": "4a955ebe9fa1cf50a8dbc12112f7c4b82e35dcf65cad092246c4ed89094f34da",
+      "train/bopl_agent.c": "144c003b1ea5ce3afb38417b2ad72ce0700a89c0553a109580856bde9ff71e1c",
+      "train/research/actor_drift/probe.py": "be9064555a81640cb131796d1cb85fafeba77486efbe38cfd1d1c35a1a1411c3",
+      "train/research/consolidate/film.json": "f1071744b7bd2910318eed182dbea5f8a67fa72e492b3c1fc4a6f939615ffdb4",
+      "train/research/consolidate/film.py": "eab986c82439dc702fa32ac7d4a8369fb778b54023fec5b91177fa1ff378f647",
+      "train/research/mac_runtime/clock.py": "cd1cf121d7526e9b986a55e758df9faf3a9c606da2af762c03207102b080ad5f"
+    }
+  },
+  "opponent_packet_differences_natural_vs_release": [
+    0,
+    0,
+    36
+  ],
+  "panels": {
+    "action": {
+      "outcomes": {
+        "cut": 120,
+        "loss": 168
+      },
+      "sha256": "f5ac3e0e7a52d5d953b640467a7b5ce87fd2b88f046027ae42fdcdb32f742299"
+    },
+    "aim": {
+      "outcomes": {
+        "cut": 56
+      },
+      "sha256": "07713ce68fbe0e02bdb6112fbb1dbff626bc98c10abf482bc4dcbc82f2e331f6"
+    },
+    "base": {
+      "outcomes": {
+        "draw": 13,
+        "loss": 42,
+        "win": 41
+      },
+      "sha256": "a6ce8f5900fbdd64624b852f6b815033b684077d38f8bea4d492162abfadd0c9"
+    },
+    "bit": {
+      "outcomes": {
+        "draw": 2,
+        "loss": 124,
+        "win": 18
+      },
+      "sha256": "1de6ccdcb0bea82d574c33442d88d48ba7761d17238f72bf0346da3a0a47728f"
+    },
+    "combo": {
+      "outcomes": {
+        "cut": 12,
+        "loss": 48
+      },
+      "sha256": "72d47275a7d5709d22f48ee5825e93555dd72063b78626abf6bf63d8095b31fa"
+    },
+    "dodge": {
+      "outcomes": {
+        "cut": 240,
+        "loss": 60
+      },
+      "sha256": "763e412974e7cf1d69b98adcf06d5978b15578c86ed6663b949a35dd37a4c04f"
+    },
+    "full": {
+      "outcomes": {
+        "draw": 8,
+        "loss": 214,
+        "win": 42
+      },
+      "sha256": "7b542f20edca7c8bbd61e4cb2c878e7523e5b33bae9a110fa26ac6c904baf1e1"
+    },
+    "late": {
+      "outcomes": {
+        "cut": 70,
+        "loss": 74
+      },
+      "sha256": "0d017660807ebdd0c910f38faadc0b8b7e256f9e61bbd1a19947f553f7a8a6fb"
+    },
+    "release": {
+      "outcomes": {
+        "draw": 3,
+        "loss": 20,
+        "win": 25
+      },
+      "sha256": "9aa8fd65c985b66cf89358ca48ebcde8969f32148df0f0fbad1bd54742088aea"
+    },
+    "rob": {
+      "outcomes": {
+        "cut": 240,
+        "loss": 185
+      },
+      "sha256": "73c9fea12152351734463a1d9a037d94116f1909993b6d85fb61c178dc8b6eb7"
+    },
+    "scout": {
+      "outcomes": {
+        "cut": 144
+      },
+      "sha256": "f5970122b3e803298c0a6beef2869116866b714f8701aa81fa02ebd8a8ca8252"
+    },
+    "timing": {
+      "outcomes": {
+        "cut": 32,
+        "loss": 192
+      },
+      "sha256": "5ee92b0fa01cd35aa0ffab642555012ad78cc281d5b5c3719af09593329bf347"
+    }
+  },
+  "prefixes": {
+    "2172": "cc8830497eda18dc4a7037269af728ea97bcf7874f64a8907741c1bd85b21cb8",
+    "2180": "1ac08760413ff17133124d331f66c1e351dcf50a0af3408b785525ee6ce4b841",
+    "2196": "07ece7222f42b4a7806e62ee35f8535d618e7105386b5f9c9b0a2c5465f23103",
+    "2204": "7f0420c1dd41d40d00802bcf7db34316fed1506af00b9877563811933e9f4e41",
+    "2208": "a5911706e2a747984e043bbff65cd16a5ca5767df8dcab12f073fda206acc57f",
+    "2212": "34633da09b1514f490588f6edcf17a674eefbf92946b9f6eac05a39e2afbf76e",
+    "2216": "d9e21671d49983e2ae5e85dc79f73122f102844d4c9d59ff13740d59b7895205",
+    "2220": "48555fe67e2da94866e2e97a1835cba1557cc264299a637b0a80eeea91bddb7d",
+    "2224": "796adab97f2bf2e46f4913a5e75c50f32d51040be36cdd0786fc8ba0447afa3b",
+    "2228": "5796c7e6f95d9bad6623e00a19920c68207dddb30766204f98b2dd80b9a5491f"
+  },
+  "scripts": {
+    "diagnose.py": "26f85a8b07f3d631a9c5cc8816e32f4b00f73daabb214038600f30b16740b67f",
+    "plan.py": "e187fbf06798501abd4b83a2f8e263b65dc17e845aaea831271cdddb24b562a0",
+    "score.py": "afea05ce94405de6b5258fd81548c3fddcb40d37eb44ea97da1d604c13a6ec50"
+  },
+  "short": {
+    "action d9/d9 2216 [[98, 15], [129, 0]]": {
+      "loss": 8
+    },
+    "action d9/d9 2216 []": {
+      "loss": 8
+    },
+    "action d9/d9 2220 [[129, 0]]": {
+      "cut": 8
+    },
+    "action d9/d9 2220 [[95, 0]]": {
+      "cut": 8
+    },
+    "action d9/d9 2220 [[95, 11]]": {
+      "loss": 8
+    },
+    "action d9/d9 2220 [[95, 15]]": {
+      "loss": 8
+    },
+    "action d9/d9 2220 [[95, 4]]": {
+      "loss": 8
+    },
+    "action d9/d9 2220 [[95, 8]]": {
+      "cut": 8
+    },
+    "action d9/d9 2220 []": {
+      "loss": 8
+    },
+    "action parent/parent 2216 [[98, 15], [129, 0]]": {
+      "loss": 8
+    },
+    "action parent/parent 2216 []": {
+      "loss": 8
+    },
+    "action parent/parent 2220 [[129, 0]]": {
+      "cut": 8
+    },
+    "action parent/parent 2220 [[95, 0]]": {
+      "cut": 8
+    },
+    "action parent/parent 2220 [[95, 11]]": {
+      "cut": 8
+    },
+    "action parent/parent 2220 [[95, 15]]": {
+      "loss": 8
+    },
+    "action parent/parent 2220 [[95, 4]]": {
+      "loss": 8
+    },
+    "action parent/parent 2220 [[95, 8]]": {
+      "cut": 8
+    },
+    "action parent/parent 2220 []": {
+      "loss": 8
+    },
+    "action parent/student 2216 [[98, 15], [129, 0]]": {
+      "loss": 8
+    },
+    "action parent/student 2216 []": {
+      "loss": 8
+    },
+    "action parent/student 2220 [[129, 0]]": {
+      "cut": 8
+    },
+    "action parent/student 2220 [[95, 0]]": {
+      "cut": 8
+    },
+    "action parent/student 2220 [[95, 11]]": {
+      "cut": 8
+    },
+    "action parent/student 2220 [[95, 15]]": {
+      "loss": 8
+    },
+    "action parent/student 2220 [[95, 4]]": {
+      "loss": 8
+    },
+    "action parent/student 2220 [[95, 8]]": {
+      "cut": 8
+    },
+    "action parent/student 2220 []": {
+      "loss": 8
+    },
+    "action parent/teacher 2216 [[98, 15], [129, 0]]": {
+      "loss": 8
+    },
+    "action parent/teacher 2216 []": {
+      "loss": 8
+    },
+    "action parent/teacher 2220 [[129, 0]]": {
+      "cut": 8
+    },
+    "action parent/teacher 2220 [[95, 0]]": {
+      "cut": 8
+    },
+    "action parent/teacher 2220 [[95, 11]]": {
+      "cut": 8
+    },
+    "action parent/teacher 2220 [[95, 15]]": {
+      "loss": 8
+    },
+    "action parent/teacher 2220 [[95, 4]]": {
+      "loss": 8
+    },
+    "action parent/teacher 2220 [[95, 8]]": {
+      "cut": 8
+    },
+    "action parent/teacher 2220 []": {
+      "loss": 8
+    },
+    "rob parent/student 2208 [[0, 0]]": {
+      "cut": 5
+    },
+    "rob parent/student 2208 [[129, 0]]": {
+      "cut": 5
+    },
+    "rob parent/student 2208 [[129, 8], [129, 8], [129, 8]]": {
+      "cut": 5
+    },
+    "rob parent/student 2208 []": {
+      "cut": 5
+    },
+    "rob parent/student 2212 [[0, 0]]": {
+      "cut": 5
+    },
+    "rob parent/student 2212 [[129, 0]]": {
+      "cut": 5
+    },
+    "rob parent/student 2212 [[129, 8], [129, 8], [129, 8]]": {
+      "loss": 5
+    },
+    "rob parent/student 2212 []": {
+      "cut": 5
+    },
+    "rob parent/student 2216 [[0, 0]]": {
+      "loss": 5
+    },
+    "rob parent/student 2216 [[129, 0]]": {
+      "loss": 5
+    },
+    "rob parent/student 2216 [[129, 8], [129, 8], [129, 8]]": {
+      "loss": 5
+    },
+    "rob parent/student 2216 []": {
+      "loss": 5
+    },
+    "rob parent/student 2220 [[0, 0]]": {
+      "cut": 5
+    },
+    "rob parent/student 2220 [[129, 0]]": {
+      "cut": 5
+    },
+    "rob parent/student 2220 [[129, 8], [129, 8], [129, 8]]": {
+      "loss": 5
+    },
+    "rob parent/student 2220 []": {
+      "loss": 5
+    },
+    "rob parent/student 2224 [[0, 0]]": {
+      "loss": 5
+    },
+    "rob parent/student 2224 [[129, 0]]": {
+      "loss": 5
+    },
+    "rob parent/student 2224 [[129, 8], [129, 8], [129, 8]]": {
+      "loss": 5
+    },
+    "rob parent/student 2224 []": {
+      "loss": 5
+    },
+    "timing d9/d9 2216 [[95, 0]]": {
+      "loss": 8
+    },
+    "timing d9/d9 2216 [[98, 15], [95, 0]]": {
+      "loss": 8
+    },
+    "timing d9/d9 2216 []": {
+      "loss": 8
+    },
+    "timing d9/d9 2220 [[95, 0]]": {
+      "cut": 8
+    },
+    "timing d9/d9 2220 []": {
+      "loss": 8
+    },
+    "timing d9/d9 2224 [[95, 0]]": {
+      "loss": 8
+    },
+    "timing d9/d9 2224 []": {
+      "loss": 8
+    },
+    "timing parent/parent 2216 [[95, 0]]": {
+      "loss": 8
+    },
+    "timing parent/parent 2216 [[98, 15], [95, 0]]": {
+      "loss": 8
+    },
+    "timing parent/parent 2216 []": {
+      "loss": 8
+    },
+    "timing parent/parent 2220 [[95, 0]]": {
+      "cut": 8
+    },
+    "timing parent/parent 2220 []": {
+      "loss": 8
+    },
+    "timing parent/parent 2224 [[95, 0]]": {
+      "loss": 8
+    },
+    "timing parent/parent 2224 []": {
+      "loss": 8
+    },
+    "timing parent/student 2216 [[95, 0]]": {
+      "loss": 8
+    },
+    "timing parent/student 2216 [[98, 15], [95, 0]]": {
+      "loss": 8
+    },
+    "timing parent/student 2216 []": {
+      "loss": 8
+    },
+    "timing parent/student 2220 [[95, 0]]": {
+      "cut": 8
+    },
+    "timing parent/student 2220 []": {
+      "loss": 8
+    },
+    "timing parent/student 2224 [[95, 0]]": {
+      "loss": 8
+    },
+    "timing parent/student 2224 []": {
+      "loss": 8
+    },
+    "timing parent/teacher 2216 [[95, 0]]": {
+      "loss": 8
+    },
+    "timing parent/teacher 2216 [[98, 15], [95, 0]]": {
+      "loss": 8
+    },
+    "timing parent/teacher 2216 []": {
+      "loss": 8
+    },
+    "timing parent/teacher 2220 [[95, 0]]": {
+      "cut": 8
+    },
+    "timing parent/teacher 2220 []": {
+      "loss": 8
+    },
+    "timing parent/teacher 2224 [[95, 0]]": {
+      "loss": 8
+    },
+    "timing parent/teacher 2224 []": {
+      "loss": 8
+    }
+  },
+  "traces_sha": "42884cd0b6372b69c915027fbc0c892c17b0b19813f484a3a489f3c7561d4aab"
+}
