@@ -1,0 +1,19 @@
+{
+  "replay": "6b0ef0579c27476c83a92d56e0d5f8fb993cdd554db32e95dd21d874e782f599",
+  "report": "4fabc0442cc8ac59e1ae45e6e402e9eb3ec2ac6878231d4b3e77dbbc988fc413",
+  "source": "62f13d3ac4b13f3a5417675528d8753051c658abff7ecb910b28ad0b84a11d85",
+  "edits": 382,
+  "draws": 764,
+  "actual_pp": [
+    99.21465968586386,
+    0.8852415067160482
+  ],
+  "expected_pp": [
+    99.44309539030633,
+    0.3871979164545385
+  ],
+  "actual_minus_expected_pp": [
+    -0.22843570444244296,
+    0.7858262310535912
+  ]
+}

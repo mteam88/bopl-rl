@@ -1,0 +1,381 @@
+{
+  "assigned": 2976,
+  "beam": 104,
+  "design": "677dba56806699752cd262374bd605c60c9607f18d5ca487b6f2fe870daf5ccc",
+  "edits": 382,
+  "eligible": 486,
+  "files": {
+    "dc_0.npz": "4dc6045d70dbc1c0342a95b5347d47e5acdf7178ad1a48a1b38f062dc03a7784",
+    "dc_1.npz": "6f5f781a9c84b097188091e4654681a1e3de87cafcec99217f2b97e68a070ce2",
+    "dc_2.npz": "6ca92f102ab6740ac95a0ed6d293f51c2d51fdc69824258ef7c747e3bbf94a74",
+    "dc_3.npz": "02fca7d7f2bb94f787f7d083fef2b60a85ba204a01d27abee3d585d2f818a31c",
+    "dc_4.npz": "9bd0fbaa32cc55439808109e1017832c0af457e7fe3a9f565fbb10b6f6c9a8cd",
+    "dc_5.npz": "029271745979f72fd9ba33359ac423552d559bd078bff30c7ee9a7977fe7ed91",
+    "r2_0.npz": "998e93406cb6ebe845513dabc946d241ca16b613d012c9aeb41ef92a96e95866",
+    "r2_1.npz": "2628d709cab849382948ebc505b8699fbb30f6d15b1483ddc878efcb7e2c7406",
+    "r2_2.npz": "9a35de5f4dc298aca1f04d1965eed6ddf47913f0efd6e8dda1d9e9dd05815448",
+    "r2_3.npz": "ff154eaea71e138033c4c0c7f67ef2c7267ab4955f3bb2c95f1a2369caf91049",
+    "r2_4.npz": "0ce71b00db93900c8f7d8a270031ebc8ba859a375b219240503bda3309d4f775",
+    "r2_5.npz": "ad68a6f6ea5b04b18004f9338e75888fa8ce1174bb03513b198dc0a87a9cfe66"
+  },
+  "live_packets": 417452,
+  "pin": "eaedd435d1ef8d2cc2e63fcd1388e1bc433f537dfb7b0cb43783c8366523bc50",
+  "report": "9ad90cc6904c06d1850b1f1a770a71274ab9d129883bb2d1ecfedc9d7d46c535",
+  "seal": "5d006e6c76d2d5cc143b6bc5a67ecb5046797da3f417f470126e9b0c3eca971d",
+  "source": "d1586de1efb8b73648ef4b5cce8430856b0b301926be205f9097ca3d2a103332",
+  "replay": "6b0ef0579c27476c83a92d56e0d5f8fb993cdd554db32e95dd21d874e782f599",
+  "groups": {
+    "all": {
+      "assigned": 2976,
+      "eligible": 486,
+      "beam": 104,
+      "edits": 382,
+      "maps": 91,
+      "changed": 379,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 382,
+      "tv_edits_pp": [
+        99.33105549646606,
+        0.4570993802278478
+      ],
+      "tv_assigned_pp": [
+        12.750155645043696,
+        2.4299211542279266
+      ],
+      "changed_edits_pp": [
+        99.21465968586386,
+        0.8852415067160482
+      ],
+      "changed_assigned_pp": [
+        12.73521505376344,
+        2.4409922173540775
+      ],
+      "distance_bins": [
+        53.27486910994765,
+        3.1928165385395317
+      ]
+    },
+    "dc": {
+      "assigned": 1488,
+      "eligible": 292,
+      "beam": 54,
+      "edits": 238,
+      "maps": 76,
+      "changed": 235,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 238,
+      "tv_edits_pp": [
+        99.21596287778964,
+        0.6382320740500107
+      ],
+      "tv_assigned_pp": [
+        15.869219868893772,
+        3.347106904489397
+      ],
+      "changed_edits_pp": [
+        98.73949579831933,
+        1.4199167579734242
+      ],
+      "changed_assigned_pp": [
+        15.793010752688172,
+        3.360513659256034
+      ],
+      "distance_bins": [
+        51.9453781512605,
+        3.8734849533539504
+      ]
+    },
+    "r2": {
+      "assigned": 1488,
+      "eligible": 194,
+      "beam": 50,
+      "edits": 144,
+      "maps": 52,
+      "changed": 144,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 144,
+      "tv_edits_pp": [
+        99.52127801900073,
+        0.6466978459362639
+      ],
+      "tv_assigned_pp": [
+        9.631091421193616,
+        2.7584647407154574
+      ],
+      "changed_edits_pp": [
+        100.0,
+        0.0
+      ],
+      "changed_assigned_pp": [
+        9.67741935483871,
+        2.770332936278741
+      ],
+      "distance_bins": [
+        55.472222222222214,
+        4.696327422825355
+      ]
+    },
+    "seat0": {
+      "assigned": 1488,
+      "eligible": 247,
+      "beam": 40,
+      "edits": 207,
+      "maps": 65,
+      "changed": 206,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 207,
+      "tv_edits_pp": [
+        99.40019880630273,
+        0.6362063698964112
+      ],
+      "tv_assigned_pp": [
+        13.827850237167114,
+        3.3206933696735725
+      ],
+      "changed_edits_pp": [
+        99.51690821256038,
+        0.9432055804651129
+      ],
+      "changed_assigned_pp": [
+        13.844086021505376,
+        3.329497573080916
+      ],
+      "distance_bins": [
+        56.78743961352657,
+        4.600261948154901
+      ]
+    },
+    "seat1": {
+      "assigned": 1488,
+      "eligible": 239,
+      "beam": 64,
+      "edits": 175,
+      "maps": 64,
+      "changed": 173,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 175,
+      "tv_edits_pp": [
+        99.24926883854498,
+        0.7053431063392027
+      ],
+      "tv_assigned_pp": [
+        11.672461052920276,
+        2.7750402602313726
+      ],
+      "changed_edits_pp": [
+        98.85714285714286,
+        1.5989419330813277
+      ],
+      "changed_assigned_pp": [
+        11.626344086021504,
+        2.7919143770160697
+      ],
+      "distance_bins": [
+        49.12,
+        4.563909444914598
+      ]
+    },
+    "order0": {
+      "assigned": 496,
+      "eligible": 76,
+      "beam": 12,
+      "edits": 64,
+      "maps": 51,
+      "changed": 63,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 64,
+      "tv_edits_pp": [
+        99.21288746188239,
+        1.0413749826019467
+      ],
+      "tv_assigned_pp": [
+        12.801662898307404,
+        3.0308394882981955
+      ],
+      "changed_edits_pp": [
+        98.4375,
+        3.061381314036479
+      ],
+      "changed_assigned_pp": [
+        12.701612903225806,
+        3.0473967804034143
+      ],
+      "distance_bins": [
+        59.34375,
+        9.81375050406322
+      ]
+    },
+    "order1": {
+      "assigned": 496,
+      "eligible": 99,
+      "beam": 27,
+      "edits": 72,
+      "maps": 52,
+      "changed": 72,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 72,
+      "tv_edits_pp": [
+        99.2441242873917,
+        1.3839491238371282
+      ],
+      "tv_assigned_pp": [
+        14.406405138492346,
+        3.4125939114172397
+      ],
+      "changed_edits_pp": [
+        100.0,
+        0.0
+      ],
+      "changed_assigned_pp": [
+        14.516129032258066,
+        3.4175568906458835
+      ],
+      "distance_bins": [
+        45.347222222222214,
+        6.624443415624568
+      ]
+    },
+    "order2": {
+      "assigned": 496,
+      "eligible": 54,
+      "beam": 14,
+      "edits": 40,
+      "maps": 32,
+      "changed": 40,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 40,
+      "tv_edits_pp": [
+        99.99919590612706,
+        0.0015687541990054513
+      ],
+      "tv_assigned_pp": [
+        8.064451282752183,
+        2.6046709695275188
+      ],
+      "changed_edits_pp": [
+        100.0,
+        0.0
+      ],
+      "changed_assigned_pp": [
+        8.064516129032258,
+        2.604684129616116
+      ],
+      "distance_bins": [
+        66.35,
+        11.804628681205445
+      ]
+    },
+    "order3": {
+      "assigned": 496,
+      "eligible": 57,
+      "beam": 16,
+      "edits": 41,
+      "maps": 32,
+      "changed": 41,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 41,
+      "tv_edits_pp": [
+        99.99771604599485,
+        0.004326090070474527
+      ],
+      "tv_assigned_pp": [
+        8.265940237672961,
+        2.6745696601662905
+      ],
+      "changed_edits_pp": [
+        100.0,
+        0.0
+      ],
+      "changed_assigned_pp": [
+        8.266129032258064,
+        2.674661333559954
+      ],
+      "distance_bins": [
+        70.1951219512195,
+        9.84143299505023
+      ]
+    },
+    "order4": {
+      "assigned": 496,
+      "eligible": 118,
+      "beam": 18,
+      "edits": 100,
+      "maps": 67,
+      "changed": 99,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 100,
+      "tv_edits_pp": [
+        99.94173165898046,
+        0.07737618937948418
+      ],
+      "tv_assigned_pp": [
+        20.149542673181543,
+        4.186126936724531
+      ],
+      "changed_edits_pp": [
+        99.0,
+        1.967164013067782
+      ],
+      "changed_assigned_pp": [
+        19.959677419354836,
+        4.198203641264223
+      ],
+      "distance_bins": [
+        46.96,
+        5.40060308039432
+      ]
+    },
+    "order5": {
+      "assigned": 496,
+      "eligible": 82,
+      "beam": 17,
+      "edits": 65,
+      "maps": 46,
+      "changed": 64,
+      "to_neutral": 0,
+      "from_neutral": 0,
+      "both_neutral": 0,
+      "directional": 65,
+      "tv_edits_pp": [
+        97.77252451336066,
+        1.9073049983485544
+      ],
+      "tv_assigned_pp": [
+        12.812931639855732,
+        3.410462174488511
+      ],
+      "changed_edits_pp": [
+        98.46153846153847,
+        2.9266865851985067
+      ],
+      "changed_assigned_pp": [
+        12.903225806451612,
+        3.4353413484126833
+      ],
+      "distance_bins": [
+        47.07692307692307,
+        7.29059653210317
+      ]
+    }
+  }
+}
