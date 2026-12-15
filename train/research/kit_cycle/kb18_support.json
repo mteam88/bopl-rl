@@ -1,0 +1,95 @@
+{
+  "groups": {
+    "all": {
+      "assigned": 2976,
+      "by600": 196,
+      "eligible": 401,
+      "immediate": 0,
+      "natural": 927,
+      "prior": 395,
+      "through15": 116,
+      "through3": 49
+    },
+    "dc": {
+      "assigned": 1488,
+      "by600": 114,
+      "eligible": 239,
+      "immediate": 0,
+      "natural": 491,
+      "prior": 235,
+      "through15": 66,
+      "through3": 30
+    },
+    "order0": {
+      "assigned": 496,
+      "by600": 41,
+      "eligible": 58,
+      "immediate": 0,
+      "natural": 151,
+      "prior": 58,
+      "through15": 22,
+      "through3": 8
+    },
+    "order1": {
+      "assigned": 496,
+      "by600": 34,
+      "eligible": 78,
+      "immediate": 0,
+      "natural": 189,
+      "prior": 78,
+      "through15": 23,
+      "through3": 11
+    },
+    "order2": {
+      "assigned": 496,
+      "by600": 25,
+      "eligible": 51,
+      "immediate": 0,
+      "natural": 123,
+      "prior": 47,
+      "through15": 12,
+      "through3": 2
+    },
+    "order3": {
+      "assigned": 496,
+      "by600": 28,
+      "eligible": 50,
+      "immediate": 0,
+      "natural": 103,
+      "prior": 48,
+      "through15": 18,
+      "through3": 7
+    },
+    "order4": {
+      "assigned": 496,
+      "by600": 38,
+      "eligible": 102,
+      "immediate": 0,
+      "natural": 207,
+      "prior": 102,
+      "through15": 23,
+      "through3": 15
+    },
+    "order5": {
+      "assigned": 496,
+      "by600": 30,
+      "eligible": 62,
+      "immediate": 0,
+      "natural": 154,
+      "prior": 62,
+      "through15": 18,
+      "through3": 6
+    },
+    "r2": {
+      "assigned": 1488,
+      "by600": 82,
+      "eligible": 162,
+      "immediate": 0,
+      "natural": 436,
+      "prior": 160,
+      "through15": 50,
+      "through3": 19
+    }
+  },
+  "kb16": "e7a22f5c57115f67869fc92cf5da45a8049e6039917d19985f5ddd7ff98aa388"
+}
