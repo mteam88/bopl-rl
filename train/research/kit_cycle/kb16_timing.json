@@ -1,0 +1,113 @@
+{
+  "pin": "f9a457bf4b66d1c2cbce97c7ae528bdeaea9365b459fe596b0a23f6a37617798",
+  "seal": "e7a22f5c57115f67869fc92cf5da45a8049e6039917d19985f5ddd7ff98aa388",
+  "score": "546a8e8979e401f81f21f09596d7197e1bd4fffd798054e213788114f9d39c18",
+  "source": "e3fce251bfeda0f80c3a84c32abb7678eab1425749c042d32062bc54f245230d",
+  "groups": {
+    "all": {
+      "starts": 2976,
+      "base_early_win_to_omitted": {
+        "win_by_600": 243,
+        "win_later": 115,
+        "loss": 44,
+        "draw": 5
+      },
+      "omitted_early_win_to_base": {
+        "win_by_600": 243,
+        "win_later": 41,
+        "loss": 14,
+        "draw": 5
+      },
+      "early_pp": [
+        -1.780913978494624,
+        0.9510553819279451
+      ],
+      "terminal_pp": [
+        -0.7392473118279569,
+        1.2469824395851918
+      ],
+      "after_600_pp": [
+        1.0416666666666665,
+        1.0657594923794649
+      ],
+      "early_same_result_pp": [
+        -1.1592741935483872,
+        0.6551326735032631
+      ],
+      "early_changed_result_pp": [
+        -0.6216397849462366,
+        0.5100386897883568
+      ]
+    },
+    "dc": {
+      "starts": 1488,
+      "base_early_win_to_omitted": {
+        "win_by_600": 117,
+        "win_later": 29,
+        "loss": 30,
+        "draw": 4
+      },
+      "omitted_early_win_to_base": {
+        "win_by_600": 117,
+        "win_later": 20,
+        "loss": 13,
+        "draw": 5
+      },
+      "early_pp": [
+        -0.9408602150537635,
+        1.2610711772486702
+      ],
+      "terminal_pp": [
+        -1.5120967741935485,
+        2.079251233273894
+      ],
+      "after_600_pp": [
+        -0.5712365591397849,
+        1.686792291945063
+      ],
+      "early_same_result_pp": [
+        -0.20161290322580644,
+        0.6332701453182691
+      ],
+      "early_changed_result_pp": [
+        -0.739247311827957,
+        0.8624411501768758
+      ]
+    },
+    "r2": {
+      "starts": 1488,
+      "base_early_win_to_omitted": {
+        "win_by_600": 126,
+        "win_later": 86,
+        "loss": 14,
+        "draw": 1
+      },
+      "omitted_early_win_to_base": {
+        "win_by_600": 126,
+        "win_later": 21,
+        "loss": 1,
+        "draw": 0
+      },
+      "early_pp": [
+        -2.6209677419354844,
+        1.1547431997381354
+      ],
+      "terminal_pp": [
+        0.033602150537634316,
+        1.3949463393821857
+      ],
+      "after_600_pp": [
+        2.654569892473119,
+        1.5461221279885442
+      ],
+      "early_same_result_pp": [
+        -2.1169354838709684,
+        1.0518038838329105
+      ],
+      "early_changed_result_pp": [
+        -0.5040322580645161,
+        0.48225638761877004
+      ]
+    }
+  }
+}

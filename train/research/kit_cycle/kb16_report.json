@@ -1,0 +1,819 @@
+{
+  "games": 5952,
+  "groups": {
+    "all": {
+      "base": {
+        "draws": 80,
+        "early_losses": 78,
+        "early_wins": 407,
+        "late_losses": 314,
+        "late_wins": 880,
+        "losses": 653,
+        "timeouts": 0,
+        "wins": 2243
+      },
+      "better": 141,
+      "both_live": 927,
+      "delta_pp": [
+        -0.739247311827957,
+        1.2469824395851916
+      ],
+      "early": {
+        "draws": 76,
+        "early_losses": 80,
+        "early_wins": 303,
+        "late_losses": 318,
+        "late_wins": 897,
+        "losses": 677,
+        "timeouts": 0,
+        "wins": 2223
+      },
+      "early_pp": [
+        -1.7809139784946237,
+        0.951055381927945
+      ],
+      "edits": 927,
+      "equal": 624,
+      "jump_off_pp": [
+        -0.47043010752688175,
+        0.5685393324176156
+      ],
+      "jump_on_pp": [
+        -0.26881720430107525,
+        1.0925716449746141
+      ],
+      "jump_start": 538,
+      "late_as_draw_pp": [
+        -0.9576612903225806,
+        1.1749474551249572
+      ],
+      "next_roll_base": 504,
+      "next_roll_early": 263,
+      "next_roll_pp": [
+        -8.098118279569892,
+        2.511626887443457
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 927,
+      "roll4_early": 496,
+      "roll4_pp": [
+        -14.48252688172043,
+        3.0625820434909965
+      ],
+      "roll_base": 927,
+      "roll_early": 0,
+      "roll_pp": [
+        -31.149193548387096,
+        4.467847795485202
+      ],
+      "same_activation": 0,
+      "starts": 2976,
+      "worse": 162
+    },
+    "dc": {
+      "base": {
+        "draws": 76,
+        "early_losses": 64,
+        "early_wins": 180,
+        "late_losses": 192,
+        "late_wins": 208,
+        "losses": 492,
+        "timeouts": 0,
+        "wins": 920
+      },
+      "better": 104,
+      "both_live": 491,
+      "delta_pp": [
+        -1.5120967741935485,
+        2.0792512332738946
+      ],
+      "early": {
+        "draws": 71,
+        "early_losses": 67,
+        "early_wins": 155,
+        "late_losses": 202,
+        "late_wins": 212,
+        "losses": 517,
+        "timeouts": 0,
+        "wins": 900
+      },
+      "early_pp": [
+        -0.9408602150537635,
+        1.26107117724867
+      ],
+      "edits": 491,
+      "equal": 262,
+      "jump_off_pp": [
+        -0.8736559139784946,
+        1.099681695817276
+      ],
+      "jump_on_pp": [
+        -0.6384408602150538,
+        1.7270378741160326
+      ],
+      "jump_start": 280,
+      "late_as_draw_pp": [
+        -1.310483870967742,
+        1.9332894833925038
+      ],
+      "next_roll_base": 256,
+      "next_roll_early": 135,
+      "next_roll_pp": [
+        -8.131720430107526,
+        2.8455608657973914
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 491,
+      "roll4_early": 253,
+      "roll4_pp": [
+        -15.994623655913978,
+        3.576247789739467
+      ],
+      "roll_base": 491,
+      "roll_early": 0,
+      "roll_pp": [
+        -32.99731182795699,
+        5.2115746465715125
+      ],
+      "same_activation": 0,
+      "starts": 1488,
+      "worse": 125
+    },
+    "order0": {
+      "base": {
+        "draws": 9,
+        "early_losses": 13,
+        "early_wins": 79,
+        "late_losses": 54,
+        "late_wins": 165,
+        "losses": 108,
+        "timeouts": 0,
+        "wins": 379
+      },
+      "better": 24,
+      "both_live": 151,
+      "delta_pp": [
+        -0.8064516129032258,
+        2.8159363181334642
+      ],
+      "early": {
+        "draws": 9,
+        "early_losses": 14,
+        "early_wins": 66,
+        "late_losses": 55,
+        "late_wins": 165,
+        "losses": 112,
+        "timeouts": 0,
+        "wins": 375
+      },
+      "early_pp": [
+        -1.4112903225806452,
+        1.5420225610132872
+      ],
+      "edits": 151,
+      "equal": 100,
+      "jump_off_pp": [
+        -0.5040322580645161,
+        1.7832163266964907
+      ],
+      "jump_on_pp": [
+        -0.3024193548387097,
+        2.2525546220788057
+      ],
+      "jump_start": 75,
+      "late_as_draw_pp": [
+        -0.7056451612903226,
+        2.232172935944718
+      ],
+      "next_roll_base": 80,
+      "next_roll_early": 60,
+      "next_roll_pp": [
+        -4.032258064516129,
+        2.4060478522576436
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 151,
+      "roll4_early": 90,
+      "roll4_pp": [
+        -12.298387096774194,
+        3.3897691398458436
+      ],
+      "roll_base": 151,
+      "roll_early": 0,
+      "roll_pp": [
+        -30.443548387096776,
+        4.973358366345503
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 27
+    },
+    "order1": {
+      "base": {
+        "draws": 9,
+        "early_losses": 16,
+        "early_wins": 63,
+        "late_losses": 66,
+        "late_wins": 141,
+        "losses": 134,
+        "timeouts": 0,
+        "wins": 353
+      },
+      "better": 33,
+      "both_live": 189,
+      "delta_pp": [
+        -0.907258064516129,
+        3.151385734703143
+      ],
+      "early": {
+        "draws": 10,
+        "early_losses": 16,
+        "early_wins": 44,
+        "late_losses": 65,
+        "late_wins": 143,
+        "losses": 138,
+        "timeouts": 0,
+        "wins": 348
+      },
+      "early_pp": [
+        -1.9153225806451613,
+        1.4317740464200455
+      ],
+      "edits": 189,
+      "equal": 119,
+      "jump_off_pp": [
+        -1.1088709677419355,
+        2.244650402026053
+      ],
+      "jump_on_pp": [
+        0.20161290322580644,
+        2.4131605071793962
+      ],
+      "jump_start": 96,
+      "late_as_draw_pp": [
+        -1.2096774193548387,
+        2.7548616573919658
+      ],
+      "next_roll_base": 98,
+      "next_roll_early": 76,
+      "next_roll_pp": [
+        -4.435483870967742,
+        2.383783877148891
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 189,
+      "roll4_early": 121,
+      "roll4_pp": [
+        -13.709677419354838,
+        4.060000551360028
+      ],
+      "roll_base": 189,
+      "roll_early": 0,
+      "roll_pp": [
+        -38.104838709677416,
+        5.336848520331505
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 37
+    },
+    "order2": {
+      "base": {
+        "draws": 14,
+        "early_losses": 17,
+        "early_wins": 86,
+        "late_losses": 47,
+        "late_wins": 126,
+        "losses": 99,
+        "timeouts": 0,
+        "wins": 383
+      },
+      "better": 18,
+      "both_live": 123,
+      "delta_pp": [
+        -0.10080645161290322,
+        2.090010165309209
+      ],
+      "early": {
+        "draws": 13,
+        "early_losses": 12,
+        "early_wins": 71,
+        "late_losses": 49,
+        "late_wins": 134,
+        "losses": 100,
+        "timeouts": 0,
+        "wins": 383
+      },
+      "early_pp": [
+        -1.0080645161290323,
+        1.3914152565519073
+      ],
+      "edits": 123,
+      "equal": 87,
+      "jump_off_pp": [
+        0.3024193548387097,
+        1.103251502619353
+      ],
+      "jump_on_pp": [
+        -0.4032258064516129,
+        1.7729527406580585
+      ],
+      "jump_start": 75,
+      "late_as_draw_pp": [
+        -0.7056451612903226,
+        1.867374421542462
+      ],
+      "next_roll_base": 62,
+      "next_roll_early": 27,
+      "next_roll_pp": [
+        -7.056451612903226,
+        3.484327086318439
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 123,
+      "roll4_early": 55,
+      "roll4_pp": [
+        -13.709677419354838,
+        3.8612672405038113
+      ],
+      "roll_base": 123,
+      "roll_early": 0,
+      "roll_pp": [
+        -24.798387096774192,
+        4.939548255861953
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 18
+    },
+    "order3": {
+      "base": {
+        "draws": 15,
+        "early_losses": 10,
+        "early_wins": 51,
+        "late_losses": 64,
+        "late_wins": 188,
+        "losses": 102,
+        "timeouts": 0,
+        "wins": 379
+      },
+      "better": 9,
+      "both_live": 103,
+      "delta_pp": [
+        -2.318548387096774,
+        2.0686409175503715
+      ],
+      "early": {
+        "draws": 14,
+        "early_losses": 13,
+        "early_wins": 38,
+        "late_losses": 68,
+        "late_wins": 189,
+        "losses": 114,
+        "timeouts": 0,
+        "wins": 368
+      },
+      "early_pp": [
+        -1.6129032258064515,
+        1.3735081598573133
+      ],
+      "edits": 103,
+      "equal": 74,
+      "jump_off_pp": [
+        -1.6129032258064515,
+        1.5099932479347633
+      ],
+      "jump_on_pp": [
+        -0.7056451612903226,
+        1.438850038475454
+      ],
+      "jump_start": 48,
+      "late_as_draw_pp": [
+        -2.0161290322580645,
+        1.847983031553095
+      ],
+      "next_roll_base": 41,
+      "next_roll_early": 23,
+      "next_roll_pp": [
+        -3.629032258064516,
+        2.6134426662577344
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 103,
+      "roll4_early": 49,
+      "roll4_pp": [
+        -10.887096774193548,
+        3.3779511986783155
+      ],
+      "roll_base": 103,
+      "roll_early": 0,
+      "roll_pp": [
+        -20.766129032258064,
+        4.583333640970493
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 20
+    },
+    "order4": {
+      "base": {
+        "draws": 10,
+        "early_losses": 12,
+        "early_wins": 75,
+        "late_losses": 36,
+        "late_wins": 110,
+        "losses": 109,
+        "timeouts": 0,
+        "wins": 377
+      },
+      "better": 31,
+      "both_live": 207,
+      "delta_pp": [
+        0.5040322580645161,
+        3.000745512915652
+      ],
+      "early": {
+        "draws": 15,
+        "early_losses": 11,
+        "early_wins": 58,
+        "late_losses": 33,
+        "late_wins": 106,
+        "losses": 104,
+        "timeouts": 0,
+        "wins": 377
+      },
+      "early_pp": [
+        -1.6129032258064515,
+        1.7287216396267182
+      ],
+      "edits": 207,
+      "equal": 147,
+      "jump_off_pp": [
+        0.10080645161290322,
+        1.2387682983816508
+      ],
+      "jump_on_pp": [
+        0.4032258064516129,
+        2.615870388719226
+      ],
+      "jump_start": 145,
+      "late_as_draw_pp": [
+        0.6048387096774194,
+        2.6888631749888567
+      ],
+      "next_roll_base": 133,
+      "next_roll_early": 42,
+      "next_roll_pp": [
+        -18.346774193548388,
+        5.053378841155767
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 207,
+      "roll4_early": 108,
+      "roll4_pp": [
+        -19.95967741935484,
+        4.660245189591347
+      ],
+      "roll_base": 207,
+      "roll_early": 0,
+      "roll_pp": [
+        -41.733870967741936,
+        6.113823101692774
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 29
+    },
+    "order5": {
+      "base": {
+        "draws": 23,
+        "early_losses": 10,
+        "early_wins": 53,
+        "late_losses": 47,
+        "late_wins": 150,
+        "losses": 101,
+        "timeouts": 0,
+        "wins": 372
+      },
+      "better": 26,
+      "both_live": 154,
+      "delta_pp": [
+        -0.8064516129032258,
+        2.9789308841355377
+      ],
+      "early": {
+        "draws": 15,
+        "early_losses": 14,
+        "early_wins": 26,
+        "late_losses": 48,
+        "late_wins": 160,
+        "losses": 109,
+        "timeouts": 0,
+        "wins": 372
+      },
+      "early_pp": [
+        -3.125,
+        1.6508688574585866
+      ],
+      "edits": 154,
+      "equal": 97,
+      "jump_off_pp": [
+        0.0,
+        1.683328724290195
+      ],
+      "jump_on_pp": [
+        -0.8064516129032258,
+        2.4577293623253316
+      ],
+      "jump_start": 99,
+      "late_as_draw_pp": [
+        -1.7137096774193548,
+        2.5611237483909712
+      ],
+      "next_roll_base": 90,
+      "next_roll_early": 35,
+      "next_roll_pp": [
+        -11.088709677419354,
+        3.6923576432996046
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 154,
+      "roll4_early": 73,
+      "roll4_pp": [
+        -16.330645161290324,
+        4.047943985182889
+      ],
+      "roll_base": 154,
+      "roll_early": 0,
+      "roll_pp": [
+        -31.048387096774192,
+        4.967355980048001
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 31
+    },
+    "r2": {
+      "base": {
+        "draws": 4,
+        "early_losses": 14,
+        "early_wins": 227,
+        "late_losses": 122,
+        "late_wins": 672,
+        "losses": 161,
+        "timeouts": 0,
+        "wins": 1323
+      },
+      "better": 37,
+      "both_live": 436,
+      "delta_pp": [
+        0.033602150537634407,
+        1.3949463393821855
+      ],
+      "early": {
+        "draws": 5,
+        "early_losses": 13,
+        "early_wins": 148,
+        "late_losses": 116,
+        "late_wins": 685,
+        "losses": 160,
+        "timeouts": 0,
+        "wins": 1323
+      },
+      "early_pp": [
+        -2.620967741935484,
+        1.154743199738135
+      ],
+      "edits": 436,
+      "equal": 362,
+      "jump_off_pp": [
+        -0.06720430107526881,
+        0.6059512259690933
+      ],
+      "jump_on_pp": [
+        0.10080645161290322,
+        1.2281326886108197
+      ],
+      "jump_start": 258,
+      "late_as_draw_pp": [
+        -0.6048387096774194,
+        1.225387419502395
+      ],
+      "next_roll_base": 248,
+      "next_roll_early": 128,
+      "next_roll_pp": [
+        -8.064516129032258,
+        3.173759538875619
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 436,
+      "roll4_early": 243,
+      "roll4_pp": [
+        -12.970430107526882,
+        3.2734192979616314
+      ],
+      "roll_base": 436,
+      "roll_early": 0,
+      "roll_pp": [
+        -29.301075268817204,
+        5.261958994815205
+      ],
+      "same_activation": 0,
+      "starts": 1488,
+      "worse": 37
+    },
+    "seat0": {
+      "base": {
+        "draws": 42,
+        "early_losses": 44,
+        "early_wins": 207,
+        "late_losses": 158,
+        "late_wins": 435,
+        "losses": 330,
+        "timeouts": 0,
+        "wins": 1116
+      },
+      "better": 79,
+      "both_live": 462,
+      "delta_pp": [
+        -0.6384408602150538,
+        1.803822454249356
+      ],
+      "early": {
+        "draws": 35,
+        "early_losses": 38,
+        "early_wins": 160,
+        "late_losses": 163,
+        "late_wins": 433,
+        "losses": 343,
+        "timeouts": 0,
+        "wins": 1110
+      },
+      "early_pp": [
+        -1.3776881720430108,
+        1.1442974011304232
+      ],
+      "edits": 462,
+      "equal": 295,
+      "jump_off_pp": [
+        -0.47043010752688175,
+        0.6885489822018593
+      ],
+      "jump_on_pp": [
+        -0.16801075268817203,
+        1.5659749452113294
+      ],
+      "jump_start": 277,
+      "late_as_draw_pp": [
+        -0.4032258064516129,
+        1.5463615990555348
+      ],
+      "next_roll_base": 264,
+      "next_roll_early": 130,
+      "next_roll_pp": [
+        -9.005376344086022,
+        3.210261558836243
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 462,
+      "roll4_early": 227,
+      "roll4_pp": [
+        -15.793010752688172,
+        3.6975496002835966
+      ],
+      "roll_base": 462,
+      "roll_early": 0,
+      "roll_pp": [
+        -31.048387096774192,
+        5.184451091172214
+      ],
+      "same_activation": 0,
+      "starts": 1488,
+      "worse": 88
+    },
+    "seat1": {
+      "base": {
+        "draws": 38,
+        "early_losses": 34,
+        "early_wins": 200,
+        "late_losses": 156,
+        "late_wins": 445,
+        "losses": 323,
+        "timeouts": 0,
+        "wins": 1127
+      },
+      "better": 62,
+      "both_live": 465,
+      "delta_pp": [
+        -0.8400537634408602,
+        1.4844970058368807
+      ],
+      "early": {
+        "draws": 41,
+        "early_losses": 42,
+        "early_wins": 143,
+        "late_losses": 155,
+        "late_wins": 464,
+        "losses": 334,
+        "timeouts": 0,
+        "wins": 1113
+      },
+      "early_pp": [
+        -2.1841397849462365,
+        1.3339510968012978
+      ],
+      "edits": 465,
+      "equal": 329,
+      "jump_off_pp": [
+        -0.47043010752688175,
+        0.9220430107526881
+      ],
+      "jump_on_pp": [
+        -0.3696236559139785,
+        1.1866583020972237
+      ],
+      "jump_start": 261,
+      "late_as_draw_pp": [
+        -1.5120967741935485,
+        1.4618034538405513
+      ],
+      "next_roll_base": 240,
+      "next_roll_early": 133,
+      "next_roll_pp": [
+        -7.190860215053763,
+        2.9592859477529547
+      ],
+      "other_base": 0,
+      "other_early": 0,
+      "other_pp": [
+        0.0,
+        0.0
+      ],
+      "roll4_base": 465,
+      "roll4_early": 269,
+      "roll4_pp": [
+        -13.172043010752688,
+        3.218424034931315
+      ],
+      "roll_base": 465,
+      "roll_early": 0,
+      "roll_pp": [
+        -31.25,
+        5.2823333388029585
+      ],
+      "same_activation": 0,
+      "starts": 1488,
+      "worse": 74
+    }
+  }
+}
