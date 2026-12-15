@@ -40,3 +40,20 @@ Use the artifact Python on CPU with -B, one thread and CUDA hidden. Run [kb13_ma
 
 - Reader SHA-256 `58c4533f78562761078d7e3d0c7897d805c24a433cdc62ca7476aa91736d8fc5`
 - [Full results](kb13_mass.json) SHA-256 `752ab4185ba86ac309c49807e8b90baf36b3d1c12131396ef7ed325ef6e7a00d`
+
+## The bot almost always asked for several abilities together
+
+At decision 31 the bot made **124 ability requests against random kits and 46 against the counter** across the same 2,808 pairs. Roll was part of 122 and 46 of those requests respectively. Every one of the 168 Roll requests activated Roll and included another ability button. None of the other buttons pressed alongside Roll had a ready timer. At this decision almost the entire difference in sampled Roll use came from whether the bot pressed any ability.
+
+All 168 starts continued to the next decision with all 16 button codes legal. The counts below include decision 31 and stop at the first observed release. No run ended with an unfinished observation before decision 16 of the run. The populations differ, and the counter counts came from only 19 maps.
+
+| Kit | Rival | Ready | Activated / maps | Held ≥2 | ≥4 | ≥8 | ≥16 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Random | DC | 1,379 | 63 / 34 | 61 | 58 | 53 | 31 |
+| Random | R2 | 1,429 | 59 / 32 | 52 | 48 | 43 | 35 |
+| Counter | DC | 1,379 | 22 / 13 | 17 | 17 | 16 | 13 |
+| Counter | R2 | 1,429 | 24 / 13 | 19 | 19 | 18 | 15 |
+
+The bot kept pressing Roll on the next decision in 113/122 random openings (92.62 ± 7.20%) and 36/46 counter openings (78.26 ± 18.80%). In 148 of these 149 continuations it pressed all three abilities and jump. The paired KB14 edit adds only Roll and leaves the next decision to the policy. The [component logic](KB14_FOLLOW.md) distinguishes activation, charging, cancellation and release. This evidence concerns the input sequence and activation only. A held button does not establish a completed dash.
+
+An independent recount matched all four duration counts for both rivals on both assignments. The next-decision button combinations and readiness of other buttons were examined after seeing the counts. Use [kb14_follow.py](kb14_follow.py) with arguments `kb13 HISTORY_DIR` on CPU. Reader SHA-256 `453ebf632b6e6d676d64ea65e88573a2fdea6ad193a1d1bd824d555557d5d5ed`, [report](kb13_follow.json) SHA-256 `d167120692042203612405a8766322d0a41cc3acb55158ebae33f8082ea3ef6a`.

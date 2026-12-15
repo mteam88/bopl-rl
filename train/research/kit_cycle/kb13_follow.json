@@ -1,0 +1,329 @@
+{
+  "history": "ef9a21d19abdc250840d06fd8703058a952ce9310d73808f56a3c0032bd65c23",
+  "seal": "aefdd5c2a7ebde0460fb3221167035d219b554c0efb136ef86a725a1aeb306e1",
+  "groups": {
+    "random": {
+      "all": {
+        "counts": {
+          "starts": 2808,
+          "any_ability": 124,
+          "pressed": 122,
+          "multi": 122,
+          "co_ready": 0,
+          "fired": 122,
+          "failed": 0,
+          "without_press": 0,
+          "joint": 122,
+          "ended": 0,
+          "both": 122,
+          "keep_only": 0,
+          "release_only": 0,
+          "full_mask": 122,
+          "all_buttons": 112,
+          "voluntary_keep": 113,
+          "released": 56,
+          "censored": 0
+        },
+        "held": {
+          "2": {
+            "n": 113,
+            "pct": [
+              92.62295081967213,
+              7.202467039212067
+            ]
+          },
+          "4": {
+            "n": 106,
+            "pct": [
+              86.88524590163934,
+              9.178492504381904
+            ]
+          },
+          "8": {
+            "n": 96,
+            "pct": [
+              78.68852459016394,
+              11.360088567180314
+            ]
+          },
+          "16": {
+            "n": 66,
+            "pct": [
+              54.09836065573771,
+              12.441880818792457
+            ]
+          }
+        },
+        "joint_maps": 56
+      },
+      "dc": {
+        "counts": {
+          "starts": 1379,
+          "any_ability": 65,
+          "pressed": 63,
+          "multi": 63,
+          "co_ready": 0,
+          "fired": 63,
+          "failed": 0,
+          "without_press": 0,
+          "joint": 63,
+          "ended": 0,
+          "both": 63,
+          "keep_only": 0,
+          "release_only": 0,
+          "full_mask": 63,
+          "all_buttons": 60,
+          "voluntary_keep": 61,
+          "released": 32,
+          "censored": 0
+        },
+        "held": {
+          "2": {
+            "n": 61,
+            "pct": [
+              96.82539682539682,
+              4.390830560771944
+            ]
+          },
+          "4": {
+            "n": 58,
+            "pct": [
+              92.06349206349206,
+              7.9345278689316565
+            ]
+          },
+          "8": {
+            "n": 53,
+            "pct": [
+              84.12698412698413,
+              12.543826315504239
+            ]
+          },
+          "16": {
+            "n": 31,
+            "pct": [
+              49.2063492063492,
+              17.181225251293437
+            ]
+          }
+        },
+        "joint_maps": 34
+      },
+      "r2": {
+        "counts": {
+          "starts": 1429,
+          "any_ability": 59,
+          "pressed": 59,
+          "multi": 59,
+          "co_ready": 0,
+          "fired": 59,
+          "failed": 0,
+          "without_press": 0,
+          "joint": 59,
+          "ended": 0,
+          "both": 59,
+          "keep_only": 0,
+          "release_only": 0,
+          "full_mask": 59,
+          "all_buttons": 52,
+          "voluntary_keep": 52,
+          "released": 24,
+          "censored": 0
+        },
+        "held": {
+          "2": {
+            "n": 52,
+            "pct": [
+              88.13559322033898,
+              13.524767136023739
+            ]
+          },
+          "4": {
+            "n": 48,
+            "pct": [
+              81.35593220338984,
+              16.452097449039798
+            ]
+          },
+          "8": {
+            "n": 43,
+            "pct": [
+              72.88135593220339,
+              18.687400040547995
+            ]
+          },
+          "16": {
+            "n": 35,
+            "pct": [
+              59.32203389830508,
+              18.862738162485325
+            ]
+          }
+        },
+        "joint_maps": 32
+      }
+    },
+    "counter": {
+      "all": {
+        "counts": {
+          "starts": 2808,
+          "any_ability": 46,
+          "pressed": 46,
+          "multi": 46,
+          "co_ready": 0,
+          "fired": 46,
+          "failed": 0,
+          "without_press": 0,
+          "joint": 46,
+          "ended": 0,
+          "both": 46,
+          "keep_only": 0,
+          "release_only": 0,
+          "full_mask": 46,
+          "all_buttons": 36,
+          "voluntary_keep": 36,
+          "released": 18,
+          "censored": 0
+        },
+        "held": {
+          "2": {
+            "n": 36,
+            "pct": [
+              78.26086956521739,
+              18.802328656522615
+            ]
+          },
+          "4": {
+            "n": 36,
+            "pct": [
+              78.26086956521739,
+              18.802328656522615
+            ]
+          },
+          "8": {
+            "n": 34,
+            "pct": [
+              73.91304347826086,
+              20.7428796319125
+            ]
+          },
+          "16": {
+            "n": 28,
+            "pct": [
+              60.86956521739131,
+              22.132457784345586
+            ]
+          }
+        },
+        "joint_maps": 19
+      },
+      "dc": {
+        "counts": {
+          "starts": 1379,
+          "any_ability": 22,
+          "pressed": 22,
+          "multi": 22,
+          "co_ready": 0,
+          "fired": 22,
+          "failed": 0,
+          "without_press": 0,
+          "joint": 22,
+          "ended": 0,
+          "both": 22,
+          "keep_only": 0,
+          "release_only": 0,
+          "full_mask": 22,
+          "all_buttons": 17,
+          "voluntary_keep": 17,
+          "released": 9,
+          "censored": 0
+        },
+        "held": {
+          "2": {
+            "n": 17,
+            "pct": [
+              77.27272727272727,
+              23.875508236239664
+            ]
+          },
+          "4": {
+            "n": 17,
+            "pct": [
+              77.27272727272727,
+              23.875508236239664
+            ]
+          },
+          "8": {
+            "n": 16,
+            "pct": [
+              72.72727272727273,
+              25.920647509782867
+            ]
+          },
+          "16": {
+            "n": 13,
+            "pct": [
+              59.09090909090909,
+              27.48096912522874
+            ]
+          }
+        },
+        "joint_maps": 13
+      },
+      "r2": {
+        "counts": {
+          "starts": 1429,
+          "any_ability": 24,
+          "pressed": 24,
+          "multi": 24,
+          "co_ready": 0,
+          "fired": 24,
+          "failed": 0,
+          "without_press": 0,
+          "joint": 24,
+          "ended": 0,
+          "both": 24,
+          "keep_only": 0,
+          "release_only": 0,
+          "full_mask": 24,
+          "all_buttons": 19,
+          "voluntary_keep": 19,
+          "released": 9,
+          "censored": 0
+        },
+        "held": {
+          "2": {
+            "n": 19,
+            "pct": [
+              79.16666666666666,
+              20.92778618890789
+            ]
+          },
+          "4": {
+            "n": 19,
+            "pct": [
+              79.16666666666666,
+              20.92778618890789
+            ]
+          },
+          "8": {
+            "n": 18,
+            "pct": [
+              75.0,
+              20.905463210620017
+            ]
+          },
+          "16": {
+            "n": 15,
+            "pct": [
+              62.5,
+              26.72806912804327
+            ]
+          }
+        },
+        "joint_maps": 13
+      }
+    }
+  },
+  "source": "453ebf632b6e6d676d64ea65e88573a2fdea6ad193a1d1bd824d555557d5d5ed"
+}
