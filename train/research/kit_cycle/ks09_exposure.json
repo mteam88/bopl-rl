@@ -1,0 +1,600 @@
+{
+  "pin": "f91c42dffbf6183f59550260d310be2b3830a079a3d132cd2b09930ed69f7fc4",
+  "seal": "7331e2516c05459793052f5ed131bf751e6a534892a8a8bdedf90dc42ec34e83",
+  "arms": {
+    "mixed": {
+      "witnessed": 1053700,
+      "inferred": 132237,
+      "games": 1185937,
+      "min_per_row_seat": 1337,
+      "roll_decision_bounds": {
+        "min": 268320640,
+        "max": 336123008
+      },
+      "decisions": 688128000,
+      "by_order": null,
+      "families": {
+        "roll": {
+          "rows": 96,
+          "games": 444772,
+          "witnessed": 416365,
+          "inferred": 28407,
+          "min_per_row_seat": 1767,
+          "decision_bounds": {
+            "min": 268320640,
+            "max": 336123008
+          }
+        },
+        "bow": {
+          "rows": 96,
+          "games": 444504,
+          "witnessed": 368603,
+          "inferred": 75901,
+          "min_per_row_seat": 1337,
+          "decision_bounds": {
+            "min": 123408256,
+            "max": 189676288
+          }
+        },
+        "brawl": {
+          "rows": 32,
+          "games": 148533,
+          "witnessed": 125902,
+          "inferred": 22631,
+          "min_per_row_seat": 1540,
+          "decision_bounds": {
+            "min": 44836096,
+            "max": 75669760
+          }
+        },
+        "other": {
+          "rows": 32,
+          "games": 148128,
+          "witnessed": 142830,
+          "inferred": 5298,
+          "min_per_row_seat": 1602,
+          "decision_bounds": {
+            "min": 155215232,
+            "max": 187639552
+          }
+        }
+      },
+      "metrics": {
+        "records": 281,
+        "observed_learning_rate_mean": 2.9999999242136255e-05,
+        "configured_adam_lr": 1.5e-05,
+        "mean_kl": 0.00048408582320832896,
+        "mean_clip_fraction": 0.0032158211077434207
+      },
+      "momentum": {
+        "path": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/ks09/mixed/train/pool/momentum-1376256000.bin",
+        "size_bytes": 45308932,
+        "sha256": "0aedae675f7363b5ed6a9a6be7d2fbebc4ffab003b710e5bc227d4515ac59e18"
+      },
+      "roll_orders": [
+        {
+          "order": [
+            16,
+            28,
+            14
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 22,
+            "games": 55750,
+            "witnessed": 50970,
+            "inferred": 4780
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 18413,
+            "witnessed": 17204,
+            "inferred": 1209
+          }
+        },
+        {
+          "order": [
+            16,
+            14,
+            28
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 23,
+            "games": 55526,
+            "witnessed": 51151,
+            "inferred": 4375
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 18176,
+            "witnessed": 16998,
+            "inferred": 1178
+          }
+        },
+        {
+          "order": [
+            28,
+            16,
+            14
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 21,
+            "games": 55939,
+            "witnessed": 53228,
+            "inferred": 2711
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 18566,
+            "witnessed": 17510,
+            "inferred": 1056
+          }
+        },
+        {
+          "order": [
+            28,
+            14,
+            16
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 27,
+            "games": 55639,
+            "witnessed": 52314,
+            "inferred": 3325
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 18459,
+            "witnessed": 17567,
+            "inferred": 892
+          }
+        },
+        {
+          "order": [
+            14,
+            16,
+            28
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 22,
+            "games": 55665,
+            "witnessed": 51676,
+            "inferred": 3989
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 18462,
+            "witnessed": 17316,
+            "inferred": 1146
+          }
+        },
+        {
+          "order": [
+            14,
+            28,
+            16
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 22,
+            "games": 55813,
+            "witnessed": 53062,
+            "inferred": 2751
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 18364,
+            "witnessed": 17369,
+            "inferred": 995
+          }
+        }
+      ]
+    },
+    "ordinary": {
+      "witnessed": 636066,
+      "inferred": 35006,
+      "games": 671072,
+      "min_per_row_seat": 818,
+      "roll_decision_bounds": {
+        "min": 0,
+        "max": 0
+      },
+      "decisions": 688128000,
+      "by_order": null,
+      "families": {
+        "roll": {
+          "rows": 0,
+          "games": 0,
+          "witnessed": 0,
+          "inferred": 0,
+          "min_per_row_seat": null,
+          "decision_bounds": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        "bow": {
+          "rows": 0,
+          "games": 0,
+          "witnessed": 0,
+          "inferred": 0,
+          "min_per_row_seat": null,
+          "decision_bounds": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        "brawl": {
+          "rows": 0,
+          "games": 0,
+          "witnessed": 0,
+          "inferred": 0,
+          "min_per_row_seat": null,
+          "decision_bounds": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        "other": {
+          "rows": 256,
+          "games": 671072,
+          "witnessed": 636066,
+          "inferred": 35006,
+          "min_per_row_seat": 818,
+          "decision_bounds": {
+            "min": 688128000,
+            "max": 688128000
+          }
+        }
+      },
+      "metrics": {
+        "records": 281,
+        "observed_learning_rate_mean": 2.9999999242136255e-05,
+        "configured_adam_lr": 1.5e-05,
+        "mean_kl": 0.0005179491067873613,
+        "mean_clip_fraction": 0.003194969220358706
+      },
+      "momentum": {
+        "path": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/ks09/ordinary/train/pool/momentum-1376256000.bin",
+        "size_bytes": 45308932,
+        "sha256": "d6000976e3cd164fa12b26a3b13f8675dbd9e46da0dd026445bad3a68085ec69"
+      },
+      "roll_orders": [
+        {
+          "order": [
+            16,
+            28,
+            14
+          ],
+          "random": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          },
+          "counter": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          }
+        },
+        {
+          "order": [
+            16,
+            14,
+            28
+          ],
+          "random": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          },
+          "counter": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          }
+        },
+        {
+          "order": [
+            28,
+            16,
+            14
+          ],
+          "random": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          },
+          "counter": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          }
+        },
+        {
+          "order": [
+            28,
+            14,
+            16
+          ],
+          "random": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          },
+          "counter": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          }
+        },
+        {
+          "order": [
+            14,
+            16,
+            28
+          ],
+          "random": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          },
+          "counter": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          }
+        },
+        {
+          "order": [
+            14,
+            28,
+            16
+          ],
+          "random": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          },
+          "counter": {
+            "rows": 0,
+            "defender_ids": 0,
+            "games": 0,
+            "witnessed": 0,
+            "inferred": 0
+          }
+        }
+      ]
+    },
+    "standard": {
+      "witnessed": 1027740,
+      "inferred": 122741,
+      "games": 1150481,
+      "min_per_row_seat": 1287,
+      "roll_decision_bounds": {
+        "min": 269963392,
+        "max": 335873664
+      },
+      "decisions": 688128000,
+      "by_order": null,
+      "families": {
+        "roll": {
+          "rows": 96,
+          "games": 431469,
+          "witnessed": 404052,
+          "inferred": 27417,
+          "min_per_row_seat": 1668,
+          "decision_bounds": {
+            "min": 269963392,
+            "max": 335873664
+          }
+        },
+        "bow": {
+          "rows": 96,
+          "games": 431141,
+          "witnessed": 362287,
+          "inferred": 68854,
+          "min_per_row_seat": 1287,
+          "decision_bounds": {
+            "min": 131769600,
+            "max": 196311424
+          }
+        },
+        "brawl": {
+          "rows": 32,
+          "games": 144157,
+          "witnessed": 122732,
+          "inferred": 21425,
+          "min_per_row_seat": 1461,
+          "decision_bounds": {
+            "min": 44594944,
+            "max": 74566784
+          }
+        },
+        "other": {
+          "rows": 32,
+          "games": 143714,
+          "witnessed": 138669,
+          "inferred": 5045,
+          "min_per_row_seat": 1603,
+          "decision_bounds": {
+            "min": 148003968,
+            "max": 179499904
+          }
+        }
+      },
+      "metrics": {
+        "records": 281,
+        "observed_learning_rate_mean": 1.9999999494757503e-05,
+        "configured_adam_lr": 1e-05,
+        "mean_kl": 0.00037122525467812433,
+        "mean_clip_fraction": 0.00237841594968823
+      },
+      "momentum": {
+        "path": "/home/mte/Documents/Coding/bopl-re/ripped/bopl-rl/native/artifacts/rl/ks09/standard/train/pool/momentum-1376256000.bin",
+        "size_bytes": 45308932,
+        "sha256": "b3eaee1eb4ddb1efa34da63888f7dee7d38e4e74386dfee9137e826fd7926bc4"
+      },
+      "roll_orders": [
+        {
+          "order": [
+            16,
+            28,
+            14
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 22,
+            "games": 54148,
+            "witnessed": 49553,
+            "inferred": 4595
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 17862,
+            "witnessed": 16639,
+            "inferred": 1223
+          }
+        },
+        {
+          "order": [
+            16,
+            14,
+            28
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 23,
+            "games": 53814,
+            "witnessed": 49756,
+            "inferred": 4058
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 17634,
+            "witnessed": 16412,
+            "inferred": 1222
+          }
+        },
+        {
+          "order": [
+            28,
+            16,
+            14
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 21,
+            "games": 54326,
+            "witnessed": 51772,
+            "inferred": 2554
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 17994,
+            "witnessed": 16950,
+            "inferred": 1044
+          }
+        },
+        {
+          "order": [
+            28,
+            14,
+            16
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 27,
+            "games": 53925,
+            "witnessed": 50617,
+            "inferred": 3308
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 17858,
+            "witnessed": 16967,
+            "inferred": 891
+          }
+        },
+        {
+          "order": [
+            14,
+            16,
+            28
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 22,
+            "games": 53992,
+            "witnessed": 50022,
+            "inferred": 3970
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 17911,
+            "witnessed": 16780,
+            "inferred": 1131
+          }
+        },
+        {
+          "order": [
+            14,
+            28,
+            16
+          ],
+          "random": {
+            "rows": 12,
+            "defender_ids": 22,
+            "games": 54182,
+            "witnessed": 51800,
+            "inferred": 2382
+          },
+          "counter": {
+            "rows": 4,
+            "defender_ids": 5,
+            "games": 17823,
+            "witnessed": 16784,
+            "inferred": 1039
+          }
+        }
+      ]
+    }
+  }
+}
