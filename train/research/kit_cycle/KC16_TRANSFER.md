@@ -1,0 +1,9 @@
+# KC16 · How much did the exact counter matchups matter?
+
+Post hoc after [KC16](KC16_RESULTS.md). The mean shifts by family and defender are already known. Freeze this sensitivity analysis before reconstructing paired widths or rival splits. Keep all original decisions. Use only the verified panel. No new games or claims of independent replication.
+
+For each target compare the exact counter against the random defenders excluded from the specialist defender tables. Estimate higher rates minus original rates, matched ordinary, KC05, KC08 student, KS06 specialist merge, the candidate's founder midpoint, KS07 and KS08 mixed. Also compare original rates to their own midpoint. Compute both target effects separately, their equal average, and counter minus random for each. Report pooled and by rival. Average over both seats and all six rotations.
+
+As a sensitivity check give zero weight to the exact counters on both targets. Keep equal weight for random Roll, random Bow and the unchanged other-kit panel. Compare against the official overall contrast and give the paired shift. There are 4,464 starts per random target and 3,968 other starts per actor. The 2,976 removed starts are one quarter of the targets and one sixth of the score weight. Do not change the Brawl tests. Do not recalculate qualification.
+
+For each family and defender type use equal starts with [map residuals](KC_RETENTION.md) over all 124 maps. A rival sees only 62 maps per exact counter. Combine the means and residuals using identical coefficients before taking 1.96 standard errors. Verify the original overall means and widths for each rival and pooled, and both pooled target splits against the recorded score. Check with synthetic data and independent raw reconstruction. These comparisons use the same games and relate to opponent composition. They cannot isolate training exposure, cause, deployment prevalence or human performance.
