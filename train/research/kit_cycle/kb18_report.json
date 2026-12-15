@@ -1,0 +1,731 @@
+{
+  "games": 5952,
+  "groups": {
+    "all": {
+      "base": {
+        "draws": 67,
+        "early_losses": 99,
+        "early_wins": 424,
+        "late_losses": 313,
+        "late_wins": 862,
+        "losses": 681,
+        "timeouts": 0,
+        "wins": 2228
+      },
+      "beam16_base": 108,
+      "beam16_early": 382,
+      "beam16_pp": [
+        9.206989247311828,
+        1.9398541524814252
+      ],
+      "beam4_base": 53,
+      "beam4_early": 382,
+      "beam4_pp": [
+        11.05510752688172,
+        2.2600567502048627
+      ],
+      "beam600_base": 199,
+      "beam600_early": 382,
+      "beam600_pp": [
+        6.149193548387097,
+        1.3599231051668075
+      ],
+      "beam_base": 0,
+      "beam_early": 382,
+      "beam_pp": [
+        12.836021505376344,
+        2.4450989069857076
+      ],
+      "better": 59,
+      "both_live": 382,
+      "delta_pp": [
+        -0.48723118279569894,
+        0.6647511870265999
+      ],
+      "early": {
+        "draws": 68,
+        "early_losses": 101,
+        "early_wins": 390,
+        "late_losses": 306,
+        "late_wins": 852,
+        "losses": 695,
+        "timeouts": 0,
+        "wins": 2213
+      },
+      "early_pp": [
+        -0.6048387096774194,
+        0.30936808599395815
+      ],
+      "edits": 382,
+      "equal": 244,
+      "jump_start": 92,
+      "late_as_draw_pp": [
+        -0.4368279569892473,
+        0.6550855719115779
+      ],
+      "same_activation": 0,
+      "starts": 2976,
+      "worse": 79
+    },
+    "dc": {
+      "base": {
+        "draws": 57,
+        "early_losses": 82,
+        "early_wins": 199,
+        "late_losses": 207,
+        "late_wins": 195,
+        "losses": 533,
+        "timeouts": 0,
+        "wins": 898
+      },
+      "beam16_base": 62,
+      "beam16_early": 238,
+      "beam16_pp": [
+        11.827956989247312,
+        2.723914405710904
+      ],
+      "beam4_base": 34,
+      "beam4_early": 238,
+      "beam4_pp": [
+        13.709677419354838,
+        3.0169956691929003
+      ],
+      "beam600_base": 124,
+      "beam600_early": 238,
+      "beam600_pp": [
+        7.661290322580645,
+        1.9128705031372961
+      ],
+      "beam_base": 0,
+      "beam_early": 238,
+      "beam_pp": [
+        15.994623655913978,
+        3.36975653805715
+      ],
+      "better": 51,
+      "both_live": 238,
+      "delta_pp": [
+        -0.8064516129032258,
+        1.1780236068847687
+      ],
+      "early": {
+        "draws": 59,
+        "early_losses": 83,
+        "early_wins": 177,
+        "late_losses": 198,
+        "late_wins": 196,
+        "losses": 544,
+        "timeouts": 0,
+        "wins": 885
+      },
+      "early_pp": [
+        -0.7728494623655914,
+        0.49808405570982045
+      ],
+      "edits": 238,
+      "equal": 118,
+      "jump_start": 57,
+      "late_as_draw_pp": [
+        -1.14247311827957,
+        1.2133565143860898
+      ],
+      "same_activation": 0,
+      "starts": 1488,
+      "worse": 69
+    },
+    "order0": {
+      "base": {
+        "draws": 12,
+        "early_losses": 12,
+        "early_wins": 74,
+        "late_losses": 58,
+        "late_wins": 163,
+        "losses": 108,
+        "timeouts": 0,
+        "wins": 376
+      },
+      "beam16_base": 21,
+      "beam16_early": 64,
+      "beam16_pp": [
+        8.669354838709678,
+        2.4486731092103717
+      ],
+      "beam4_base": 9,
+      "beam4_early": 64,
+      "beam4_pp": [
+        11.088709677419354,
+        2.7086206578644
+      ],
+      "beam600_base": 46,
+      "beam600_early": 64,
+      "beam600_pp": [
+        3.629032258064516,
+        1.6544216984285565
+      ],
+      "beam_base": 0,
+      "beam_early": 64,
+      "beam_pp": [
+        12.903225806451612,
+        3.046771822927437
+      ],
+      "better": 8,
+      "both_live": 64,
+      "delta_pp": [
+        -2.0161290322580645,
+        2.049914918267602
+      ],
+      "early": {
+        "draws": 12,
+        "early_losses": 14,
+        "early_wins": 67,
+        "late_losses": 58,
+        "late_wins": 157,
+        "losses": 118,
+        "timeouts": 0,
+        "wins": 366
+      },
+      "early_pp": [
+        -0.907258064516129,
+        0.8020819032999028
+      ],
+      "edits": 64,
+      "equal": 36,
+      "jump_start": 15,
+      "late_as_draw_pp": [
+        -1.4112903225806452,
+        1.567336775360282
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 20
+    },
+    "order1": {
+      "base": {
+        "draws": 8,
+        "early_losses": 12,
+        "early_wins": 71,
+        "late_losses": 82,
+        "late_wins": 128,
+        "losses": 153,
+        "timeouts": 0,
+        "wins": 335
+      },
+      "beam16_base": 17,
+      "beam16_early": 72,
+      "beam16_pp": [
+        11.088709677419354,
+        3.0373820302287866
+      ],
+      "beam4_base": 12,
+      "beam4_early": 72,
+      "beam4_pp": [
+        12.096774193548388,
+        3.0980094408951917
+      ],
+      "beam600_base": 28,
+      "beam600_early": 72,
+      "beam600_pp": [
+        8.870967741935484,
+        2.8163871203965196
+      ],
+      "beam_base": 0,
+      "beam_early": 72,
+      "beam_pp": [
+        14.516129032258064,
+        3.4175568906458844
+      ],
+      "better": 14,
+      "both_live": 72,
+      "delta_pp": [
+        0.3024193548387097,
+        1.9731541993992097
+      ],
+      "early": {
+        "draws": 7,
+        "early_losses": 12,
+        "early_wins": 67,
+        "late_losses": 81,
+        "late_wins": 129,
+        "losses": 152,
+        "timeouts": 0,
+        "wins": 337
+      },
+      "early_pp": [
+        -0.4032258064516129,
+        0.6835113781291767
+      ],
+      "edits": 72,
+      "equal": 45,
+      "jump_start": 20,
+      "late_as_draw_pp": [
+        0.10080645161290322,
+        1.49764675260239
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 13
+    },
+    "order2": {
+      "base": {
+        "draws": 7,
+        "early_losses": 17,
+        "early_wins": 77,
+        "late_losses": 33,
+        "late_wins": 126,
+        "losses": 86,
+        "timeouts": 0,
+        "wins": 403
+      },
+      "beam16_base": 11,
+      "beam16_early": 40,
+      "beam16_pp": [
+        5.846774193548387,
+        2.252061421079649
+      ],
+      "beam4_base": 4,
+      "beam4_early": 40,
+      "beam4_pp": [
+        7.258064516129032,
+        2.495152360389539
+      ],
+      "beam600_base": 25,
+      "beam600_early": 40,
+      "beam600_pp": [
+        3.024193548387097,
+        1.4407237571944715
+      ],
+      "beam_base": 0,
+      "beam_early": 40,
+      "beam_pp": [
+        8.064516129032258,
+        2.6046841296161167
+      ],
+      "better": 2,
+      "both_live": 40,
+      "delta_pp": [
+        -1.4112903225806452,
+        1.2920660510085626
+      ],
+      "early": {
+        "draws": 7,
+        "early_losses": 18,
+        "early_wins": 70,
+        "late_losses": 33,
+        "late_wins": 123,
+        "losses": 93,
+        "timeouts": 0,
+        "wins": 396
+      },
+      "early_pp": [
+        -0.8064516129032258,
+        0.7284671631863365
+      ],
+      "edits": 40,
+      "equal": 29,
+      "jump_start": 11,
+      "late_as_draw_pp": [
+        -1.1088709677419355,
+        1.1906930528340873
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 9
+    },
+    "order3": {
+      "base": {
+        "draws": 10,
+        "early_losses": 14,
+        "early_wins": 71,
+        "late_losses": 61,
+        "late_wins": 183,
+        "losses": 108,
+        "timeouts": 0,
+        "wins": 378
+      },
+      "beam16_base": 19,
+      "beam16_early": 41,
+      "beam16_pp": [
+        4.435483870967742,
+        1.687847735707977
+      ],
+      "beam4_base": 7,
+      "beam4_early": 41,
+      "beam4_pp": [
+        6.854838709677419,
+        2.4028799142777673
+      ],
+      "beam600_base": 29,
+      "beam600_early": 41,
+      "beam600_pp": [
+        2.4193548387096775,
+        1.306235472791146
+      ],
+      "beam_base": 0,
+      "beam_early": 41,
+      "beam_pp": [
+        8.266129032258064,
+        2.6746613335599543
+      ],
+      "better": 8,
+      "both_live": 41,
+      "delta_pp": [
+        0.4032258064516129,
+        1.4560626934341276
+      ],
+      "early": {
+        "draws": 10,
+        "early_losses": 12,
+        "early_wins": 65,
+        "late_losses": 60,
+        "late_wins": 187,
+        "losses": 106,
+        "timeouts": 0,
+        "wins": 380
+      },
+      "early_pp": [
+        -0.4032258064516129,
+        0.6835113781291767
+      ],
+      "edits": 41,
+      "equal": 26,
+      "jump_start": 16,
+      "late_as_draw_pp": [
+        -0.10080645161290322,
+        1.3599231051668075
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 7
+    },
+    "order4": {
+      "base": {
+        "draws": 11,
+        "early_losses": 25,
+        "early_wins": 80,
+        "late_losses": 27,
+        "late_wins": 116,
+        "losses": 118,
+        "timeouts": 0,
+        "wins": 367
+      },
+      "beam16_base": 21,
+      "beam16_early": 100,
+      "beam16_pp": [
+        15.92741935483871,
+        3.901010253395678
+      ],
+      "beam4_base": 11,
+      "beam4_early": 100,
+      "beam4_pp": [
+        17.943548387096776,
+        4.1446397337658825
+      ],
+      "beam600_base": 38,
+      "beam600_early": 100,
+      "beam600_pp": [
+        12.5,
+        3.436080369900938
+      ],
+      "beam_base": 0,
+      "beam_early": 100,
+      "beam_pp": [
+        20.161290322580644,
+        4.1868483263441885
+      ],
+      "better": 18,
+      "both_live": 100,
+      "delta_pp": [
+        0.5040322580645161,
+        2.0113879147861113
+      ],
+      "early": {
+        "draws": 14,
+        "early_losses": 25,
+        "early_wins": 77,
+        "late_losses": 24,
+        "late_wins": 112,
+        "losses": 114,
+        "timeouts": 0,
+        "wins": 368
+      },
+      "early_pp": [
+        -0.3024193548387097,
+        0.655785018740102
+      ],
+      "edits": 100,
+      "equal": 66,
+      "jump_start": 14,
+      "late_as_draw_pp": [
+        0.6048387096774194,
+        1.9407992348536145
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 16
+    },
+    "order5": {
+      "base": {
+        "draws": 19,
+        "early_losses": 19,
+        "early_wins": 51,
+        "late_losses": 52,
+        "late_wins": 146,
+        "losses": 108,
+        "timeouts": 0,
+        "wins": 369
+      },
+      "beam16_base": 19,
+      "beam16_early": 65,
+      "beam16_pp": [
+        9.274193548387096,
+        2.94075713089292
+      ],
+      "beam4_base": 10,
+      "beam4_early": 65,
+      "beam4_pp": [
+        11.088709677419354,
+        3.1890784659882905
+      ],
+      "beam600_base": 33,
+      "beam600_early": 65,
+      "beam600_pp": [
+        6.451612903225806,
+        2.304717381093001
+      ],
+      "beam_base": 0,
+      "beam_early": 65,
+      "beam_pp": [
+        13.10483870967742,
+        3.524898641027189
+      ],
+      "better": 9,
+      "both_live": 65,
+      "delta_pp": [
+        -0.7056451612903226,
+        1.5945392329941452
+      ],
+      "early": {
+        "draws": 18,
+        "early_losses": 20,
+        "early_wins": 44,
+        "late_losses": 50,
+        "late_wins": 144,
+        "losses": 112,
+        "timeouts": 0,
+        "wins": 366
+      },
+      "early_pp": [
+        -0.8064516129032258,
+        0.6722748092245895
+      ],
+      "edits": 65,
+      "equal": 42,
+      "jump_start": 16,
+      "late_as_draw_pp": [
+        -0.7056451612903226,
+        1.4925519792176072
+      ],
+      "same_activation": 0,
+      "starts": 496,
+      "worse": 14
+    },
+    "r2": {
+      "base": {
+        "draws": 10,
+        "early_losses": 17,
+        "early_wins": 225,
+        "late_losses": 106,
+        "late_wins": 667,
+        "losses": 148,
+        "timeouts": 0,
+        "wins": 1330
+      },
+      "beam16_base": 46,
+      "beam16_early": 144,
+      "beam16_pp": [
+        6.586021505376344,
+        2.269811288048723
+      ],
+      "beam4_base": 19,
+      "beam4_early": 144,
+      "beam4_pp": [
+        8.400537634408602,
+        2.641760765279068
+      ],
+      "beam600_base": 75,
+      "beam600_early": 144,
+      "beam600_pp": [
+        4.637096774193548,
+        1.5457685552756977
+      ],
+      "beam_base": 0,
+      "beam_early": 144,
+      "beam_pp": [
+        9.67741935483871,
+        2.770332936278742
+      ],
+      "better": 8,
+      "both_live": 144,
+      "delta_pp": [
+        -0.16801075268817203,
+        0.5484923310980324
+      ],
+      "early": {
+        "draws": 9,
+        "early_losses": 18,
+        "early_wins": 213,
+        "late_losses": 108,
+        "late_wins": 656,
+        "losses": 151,
+        "timeouts": 0,
+        "wins": 1328
+      },
+      "early_pp": [
+        -0.4368279569892473,
+        0.3214981646425109
+      ],
+      "edits": 144,
+      "equal": 126,
+      "jump_start": 35,
+      "late_as_draw_pp": [
+        0.26881720430107525,
+        0.46517167737071685
+      ],
+      "same_activation": 0,
+      "starts": 1488,
+      "worse": 10
+    },
+    "seat0": {
+      "base": {
+        "draws": 34,
+        "early_losses": 48,
+        "early_wins": 232,
+        "late_losses": 157,
+        "late_wins": 432,
+        "losses": 342,
+        "timeouts": 0,
+        "wins": 1112
+      },
+      "beam16_base": 54,
+      "beam16_early": 207,
+      "beam16_pp": [
+        10.28225806451613,
+        2.6981849863157676
+      ],
+      "beam4_base": 22,
+      "beam4_early": 207,
+      "beam4_pp": [
+        12.432795698924732,
+        3.115693751000663
+      ],
+      "beam600_base": 106,
+      "beam600_early": 207,
+      "beam600_pp": [
+        6.787634408602151,
+        2.0262792979908815
+      ],
+      "beam_base": 0,
+      "beam_early": 207,
+      "beam_pp": [
+        13.911290322580646,
+        3.3391220385841383
+      ],
+      "better": 35,
+      "both_live": 207,
+      "delta_pp": [
+        -0.23521505376344087,
+        0.9998253425710788
+      ],
+      "early": {
+        "draws": 35,
+        "early_losses": 51,
+        "early_wins": 216,
+        "late_losses": 154,
+        "late_wins": 424,
+        "losses": 345,
+        "timeouts": 0,
+        "wins": 1108
+      },
+      "early_pp": [
+        -0.6384408602150538,
+        0.38608836373396244
+      ],
+      "edits": 207,
+      "equal": 130,
+      "jump_start": 52,
+      "late_as_draw_pp": [
+        -0.06720430107526881,
+        0.9304191619002264
+      ],
+      "same_activation": 0,
+      "starts": 1488,
+      "worse": 42
+    },
+    "seat1": {
+      "base": {
+        "draws": 33,
+        "early_losses": 51,
+        "early_wins": 192,
+        "late_losses": 156,
+        "late_wins": 430,
+        "losses": 339,
+        "timeouts": 0,
+        "wins": 1116
+      },
+      "beam16_base": 54,
+      "beam16_early": 175,
+      "beam16_pp": [
+        8.131720430107526,
+        2.2712712435932048
+      ],
+      "beam4_base": 31,
+      "beam4_early": 175,
+      "beam4_pp": [
+        9.67741935483871,
+        2.5942653513388536
+      ],
+      "beam600_base": 93,
+      "beam600_early": 175,
+      "beam600_pp": [
+        5.510752688172043,
+        1.585812720273487
+      ],
+      "beam_base": 0,
+      "beam_early": 175,
+      "beam_pp": [
+        11.760752688172044,
+        2.7868573814736286
+      ],
+      "better": 24,
+      "both_live": 175,
+      "delta_pp": [
+        -0.739247311827957,
+        0.9675791319672861
+      ],
+      "early": {
+        "draws": 33,
+        "early_losses": 50,
+        "early_wins": 174,
+        "late_losses": 152,
+        "late_wins": 428,
+        "losses": 350,
+        "timeouts": 0,
+        "wins": 1105
+      },
+      "early_pp": [
+        -0.571236559139785,
+        0.44196336480678294
+      ],
+      "edits": 175,
+      "equal": 114,
+      "jump_start": 40,
+      "late_as_draw_pp": [
+        -0.8064516129032258,
+        0.9099544119925039
+      ],
+      "same_activation": 0,
+      "starts": 1488,
+      "worse": 37
+    }
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "changes": [
+    {
+      "index": 1,
+      "new": [
+        28,
+        16,
+        14,
+        32,
+        23,
+        21
+      ],
+      "old": [
+        28,
+        16,
+        14,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 17,
+      "new": [
+        16,
+        14,
+        28,
+        14,
+        23,
+        16
+      ],
+      "old": [
+        16,
+        14,
+        28,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 23,
+      "new": [
+        4,
+        26,
+        37,
+        31,
+        3,
+        11
+      ],
+      "old": [
+        4,
+        26,
+        37,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 24,
+      "new": [
+        26,
+        37,
+        4,
+        26,
+        32,
+        37
+      ],
+      "old": [
+        26,
+        37,
+        4,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 25,
+      "new": [
+        37,
+        26,
+        4,
+        29,
+        28,
+        3
+      ],
+      "old": [
+        37,
+        26,
+        4,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 37,
+      "new": [
+        28,
+        16,
+        14,
+        28,
+        16,
+        22
+      ],
+      "old": [
+        28,
+        16,
+        14,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 40,
+      "new": [
+        14,
+        28,
+        16,
+        38,
+        5,
+        29
+      ],
+      "old": [
+        14,
+        28,
+        16,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 43,
+      "new": [
+        14,
+        16,
+        28,
+        37,
+        16,
+        7
+      ],
+      "old": [
+        14,
+        16,
+        28,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 48,
+      "new": [
+        16,
+        28,
+        14,
+        27,
+        34,
+        9
+      ],
+      "old": [
+        16,
+        28,
+        14,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 52,
+      "new": [
+        26,
+        37,
+        4,
+        25,
+        37,
+        19
+      ],
+      "old": [
+        26,
+        37,
+        4,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 53,
+      "new": [
+        4,
+        37,
+        26,
+        30,
+        17,
+        8
+      ],
+      "old": [
+        4,
+        37,
+        26,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 86,
+      "new": [
+        37,
+        26,
+        4,
+        27,
+        36,
+        27
+      ],
+      "old": [
+        37,
+        26,
+        4,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 97,
+      "new": [
+        4,
+        37,
+        26,
+        5,
+        4,
+        27
+      ],
+      "old": [
+        4,
+        37,
+        26,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 110,
+      "new": [
+        16,
+        28,
+        14,
+        28,
+        5,
+        22
+      ],
+      "old": [
+        16,
+        28,
+        14,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 127,
+      "new": [
+        28,
+        14,
+        16,
+        24,
+        4,
+        21
+      ],
+      "old": [
+        28,
+        14,
+        16,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 137,
+      "new": [
+        26,
+        4,
+        37,
+        19,
+        35,
+        37
+      ],
+      "old": [
+        26,
+        4,
+        37,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 143,
+      "new": [
+        37,
+        4,
+        26,
+        22,
+        31,
+        17
+      ],
+      "old": [
+        37,
+        4,
+        26,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 144,
+      "new": [
+        26,
+        4,
+        37,
+        16,
+        17,
+        7
+      ],
+      "old": [
+        26,
+        4,
+        37,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 149,
+      "new": [
+        28,
+        14,
+        16,
+        32,
+        7,
+        5
+      ],
+      "old": [
+        28,
+        14,
+        16,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 165,
+      "new": [
+        14,
+        16,
+        28,
+        7,
+        23,
+        23
+      ],
+      "old": [
+        14,
+        16,
+        28,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 179,
+      "new": [
+        16,
+        14,
+        28,
+        20,
+        30,
+        31
+      ],
+      "old": [
+        16,
+        14,
+        28,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 193,
+      "new": [
+        37,
+        4,
+        26,
+        2,
+        6,
+        38
+      ],
+      "old": [
+        37,
+        4,
+        26,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 244,
+      "new": [
+        14,
+        28,
+        16,
+        22,
+        5,
+        23
+      ],
+      "old": [
+        14,
+        28,
+        16,
+        4,
+        2,
+        30
+      ]
+    },
+    {
+      "index": 248,
+      "new": [
+        4,
+        26,
+        37,
+        24,
+        24,
+        32
+      ],
+      "old": [
+        4,
+        26,
+        37,
+        3,
+        2,
+        10
+      ]
+    }
+  ],
+  "historical": {
+    "mixed": {
+      "bow/cross": {
+        "boundary_witnessed": 52328,
+        "games": 55786,
+        "reconstruction_only": 3458,
+        "rows": 12
+      },
+      "bow/own": {
+        "boundary_witnessed": 41308,
+        "games": 55566,
+        "reconstruction_only": 14258,
+        "rows": 12
+      },
+      "bow/random": {
+        "boundary_witnessed": 274967,
+        "games": 333152,
+        "reconstruction_only": 58185,
+        "rows": 72
+      },
+      "rehearsal": {
+        "boundary_witnessed": 268732,
+        "games": 296661,
+        "reconstruction_only": 27929,
+        "rows": 64
+      },
+      "roll/cross": {
+        "boundary_witnessed": 51701,
+        "games": 55209,
+        "reconstruction_only": 3508,
+        "rows": 12
+      },
+      "roll/own": {
+        "boundary_witnessed": 52263,
+        "games": 55231,
+        "reconstruction_only": 2968,
+        "rows": 12
+      },
+      "roll/random": {
+        "boundary_witnessed": 312401,
+        "games": 334332,
+        "reconstruction_only": 21931,
+        "rows": 72
+      }
+    },
+    "standard": {
+      "bow/cross": {
+        "boundary_witnessed": 50893,
+        "games": 54147,
+        "reconstruction_only": 3254,
+        "rows": 12
+      },
+      "bow/own": {
+        "boundary_witnessed": 42015,
+        "games": 53877,
+        "reconstruction_only": 11862,
+        "rows": 12
+      },
+      "bow/random": {
+        "boundary_witnessed": 269379,
+        "games": 323117,
+        "reconstruction_only": 53738,
+        "rows": 72
+      },
+      "rehearsal": {
+        "boundary_witnessed": 261401,
+        "games": 287871,
+        "reconstruction_only": 26470,
+        "rows": 64
+      },
+      "roll/cross": {
+        "boundary_witnessed": 49945,
+        "games": 53529,
+        "reconstruction_only": 3584,
+        "rows": 12
+      },
+      "roll/own": {
+        "boundary_witnessed": 50587,
+        "games": 53553,
+        "reconstruction_only": 2966,
+        "rows": 12
+      },
+      "roll/random": {
+        "boundary_witnessed": 303520,
+        "games": 324387,
+        "reconstruction_only": 20867,
+        "rows": 72
+      }
+    }
+  },
+  "inputs": {
+    "ks03": "9b22eab539530fbb2b9d4e5cb7a6b3bab4a61fcdfe480a41657ef5b8b1525b8f",
+    "ks09": "7331e2516c05459793052f5ed131bf751e6a534892a8a8bdedf90dc42ec34e83"
+  },
+  "source": "a92d6dfea12074fd4735d26fe7261340f0ed5e41ee6c4c606e9148664da0306d",
+  "table_hashes": {
+    "mixed": "59ad6f79cff3cd8b0a53e00e3da35058bd37b25380e73d2677f30de9b731ce29",
+    "ordinary": "578e5b47dcb305db698d048cb756fbe4c2fc4206e50a694b3f18dc07ebc77e92",
+    "standard": "3e281c7544812e44f5935743551f68e333e46b218923fcfefe9bc103dd496757"
+  }
+}
