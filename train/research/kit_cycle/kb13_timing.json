@@ -1,0 +1,1372 @@
+{
+  "pin": "5714795d44c2d99f90f98ab8ac5aa20a6e4648cc9979b62cc45d6e922810fdff",
+  "seal": "aefdd5c2a7ebde0460fb3221167035d219b554c0efb136ef86a725a1aeb306e1",
+  "source": "c53093648203a8a2f7df79658d21faa84cec2f5b4d0c846217f446272f27dbb2",
+  "starts_per_cell": 2976,
+  "counts": {
+    "random": {
+      "ordinary": {
+        "none": 238,
+        "unknown": 0,
+        "multiple": 0,
+        "none_ongoing": 180,
+        "no_request_ongoing": 177,
+        "silent_with_free_roll": 177,
+        "silent_with_free_roll_by240": 177,
+        "silent_rival_activated": 55,
+        "silent_rival_requested_no_activation": 37,
+        "request_through120": 253,
+        "activated_through120": 0,
+        "request_through240": 1527,
+        "roll_unpressed": 0,
+        "roll_previous_unknown": 0,
+        "roll_new": 1749,
+        "roll_repeated": 201,
+        "roll_not_ready": 254,
+        "roll_only_ready": 1327,
+        "roll_others_unpressed": 9,
+        "roll_contest_first": 360,
+        "roll_contest_later": 0,
+        "roll_locked": 0,
+        "roll_before241": 1512,
+        "roll_from241": 438,
+        "beam_unpressed": 0,
+        "beam_previous_unknown": 0,
+        "beam_new": 636,
+        "beam_repeated": 1,
+        "beam_not_ready": 0,
+        "beam_only_ready": 0,
+        "beam_others_unpressed": 11,
+        "beam_contest_first": 626,
+        "beam_contest_later": 0,
+        "beam_locked": 0,
+        "beam_before241": 0,
+        "beam_from241": 637,
+        "platform_unpressed": 0,
+        "platform_previous_unknown": 0,
+        "platform_new": 151,
+        "platform_repeated": 0,
+        "platform_not_ready": 8,
+        "platform_only_ready": 0,
+        "platform_others_unpressed": 8,
+        "platform_contest_first": 135,
+        "platform_contest_later": 0,
+        "platform_locked": 0,
+        "platform_before241": 0,
+        "platform_from241": 151
+      },
+      "mixed": {
+        "none": 163,
+        "unknown": 0,
+        "multiple": 0,
+        "none_ongoing": 113,
+        "no_request_ongoing": 113,
+        "silent_with_free_roll": 113,
+        "silent_with_free_roll_by240": 113,
+        "silent_rival_activated": 33,
+        "silent_rival_requested_no_activation": 32,
+        "request_through120": 73,
+        "activated_through120": 0,
+        "request_through240": 1867,
+        "roll_unpressed": 0,
+        "roll_previous_unknown": 0,
+        "roll_new": 2212,
+        "roll_repeated": 54,
+        "roll_not_ready": 79,
+        "roll_only_ready": 1873,
+        "roll_others_unpressed": 36,
+        "roll_contest_first": 278,
+        "roll_contest_later": 0,
+        "roll_locked": 0,
+        "roll_before241": 1860,
+        "roll_from241": 406,
+        "beam_unpressed": 0,
+        "beam_previous_unknown": 0,
+        "beam_new": 405,
+        "beam_repeated": 1,
+        "beam_not_ready": 0,
+        "beam_only_ready": 0,
+        "beam_others_unpressed": 3,
+        "beam_contest_first": 403,
+        "beam_contest_later": 0,
+        "beam_locked": 0,
+        "beam_before241": 0,
+        "beam_from241": 406,
+        "platform_unpressed": 0,
+        "platform_previous_unknown": 0,
+        "platform_new": 139,
+        "platform_repeated": 2,
+        "platform_not_ready": 7,
+        "platform_only_ready": 0,
+        "platform_others_unpressed": 24,
+        "platform_contest_first": 110,
+        "platform_contest_later": 0,
+        "platform_locked": 0,
+        "platform_before241": 0,
+        "platform_from241": 141
+      },
+      "blend": {
+        "none": 182,
+        "unknown": 0,
+        "multiple": 0,
+        "none_ongoing": 145,
+        "no_request_ongoing": 144,
+        "silent_with_free_roll": 144,
+        "silent_with_free_roll_by240": 144,
+        "silent_rival_activated": 46,
+        "silent_rival_requested_no_activation": 31,
+        "request_through120": 244,
+        "activated_through120": 0,
+        "request_through240": 1809,
+        "roll_unpressed": 0,
+        "roll_previous_unknown": 0,
+        "roll_new": 1980,
+        "roll_repeated": 196,
+        "roll_not_ready": 240,
+        "roll_only_ready": 1623,
+        "roll_others_unpressed": 28,
+        "roll_contest_first": 285,
+        "roll_contest_later": 0,
+        "roll_locked": 0,
+        "roll_before241": 1798,
+        "roll_from241": 378,
+        "beam_unpressed": 0,
+        "beam_previous_unknown": 0,
+        "beam_new": 493,
+        "beam_repeated": 0,
+        "beam_not_ready": 0,
+        "beam_only_ready": 0,
+        "beam_others_unpressed": 1,
+        "beam_contest_first": 492,
+        "beam_contest_later": 0,
+        "beam_locked": 0,
+        "beam_before241": 0,
+        "beam_from241": 493,
+        "platform_unpressed": 0,
+        "platform_previous_unknown": 0,
+        "platform_new": 124,
+        "platform_repeated": 1,
+        "platform_not_ready": 9,
+        "platform_only_ready": 0,
+        "platform_others_unpressed": 21,
+        "platform_contest_first": 95,
+        "platform_contest_later": 0,
+        "platform_locked": 0,
+        "platform_before241": 0,
+        "platform_from241": 125
+      }
+    },
+    "counter": {
+      "ordinary": {
+        "none": 890,
+        "unknown": 0,
+        "multiple": 0,
+        "none_ongoing": 867,
+        "no_request_ongoing": 864,
+        "silent_with_free_roll": 864,
+        "silent_with_free_roll_by240": 864,
+        "silent_rival_activated": 168,
+        "silent_rival_requested_no_activation": 426,
+        "request_through120": 184,
+        "activated_through120": 0,
+        "request_through240": 1200,
+        "roll_unpressed": 0,
+        "roll_previous_unknown": 0,
+        "roll_new": 1479,
+        "roll_repeated": 78,
+        "roll_not_ready": 118,
+        "roll_only_ready": 1066,
+        "roll_others_unpressed": 5,
+        "roll_contest_first": 368,
+        "roll_contest_later": 0,
+        "roll_locked": 0,
+        "roll_before241": 1157,
+        "roll_from241": 400,
+        "beam_unpressed": 0,
+        "beam_previous_unknown": 0,
+        "beam_new": 391,
+        "beam_repeated": 0,
+        "beam_not_ready": 0,
+        "beam_only_ready": 0,
+        "beam_others_unpressed": 0,
+        "beam_contest_first": 391,
+        "beam_contest_later": 0,
+        "beam_locked": 0,
+        "beam_before241": 0,
+        "beam_from241": 391,
+        "platform_unpressed": 0,
+        "platform_previous_unknown": 0,
+        "platform_new": 138,
+        "platform_repeated": 0,
+        "platform_not_ready": 8,
+        "platform_only_ready": 0,
+        "platform_others_unpressed": 2,
+        "platform_contest_first": 128,
+        "platform_contest_later": 0,
+        "platform_locked": 0,
+        "platform_before241": 0,
+        "platform_from241": 138
+      },
+      "mixed": {
+        "none": 925,
+        "unknown": 0,
+        "multiple": 0,
+        "none_ongoing": 902,
+        "no_request_ongoing": 898,
+        "silent_with_free_roll": 898,
+        "silent_with_free_roll_by240": 898,
+        "silent_rival_activated": 162,
+        "silent_rival_requested_no_activation": 398,
+        "request_through120": 45,
+        "activated_through120": 0,
+        "request_through240": 984,
+        "roll_unpressed": 0,
+        "roll_previous_unknown": 0,
+        "roll_new": 1509,
+        "roll_repeated": 11,
+        "roll_not_ready": 20,
+        "roll_only_ready": 990,
+        "roll_others_unpressed": 36,
+        "roll_contest_first": 474,
+        "roll_contest_later": 0,
+        "roll_locked": 0,
+        "roll_before241": 964,
+        "roll_from241": 556,
+        "beam_unpressed": 0,
+        "beam_previous_unknown": 0,
+        "beam_new": 352,
+        "beam_repeated": 0,
+        "beam_not_ready": 2,
+        "beam_only_ready": 0,
+        "beam_others_unpressed": 6,
+        "beam_contest_first": 344,
+        "beam_contest_later": 0,
+        "beam_locked": 0,
+        "beam_before241": 0,
+        "beam_from241": 352,
+        "platform_unpressed": 0,
+        "platform_previous_unknown": 0,
+        "platform_new": 179,
+        "platform_repeated": 0,
+        "platform_not_ready": 3,
+        "platform_only_ready": 0,
+        "platform_others_unpressed": 7,
+        "platform_contest_first": 169,
+        "platform_contest_later": 0,
+        "platform_locked": 0,
+        "platform_before241": 0,
+        "platform_from241": 179
+      },
+      "blend": {
+        "none": 942,
+        "unknown": 0,
+        "multiple": 0,
+        "none_ongoing": 926,
+        "no_request_ongoing": 917,
+        "silent_with_free_roll": 917,
+        "silent_with_free_roll_by240": 917,
+        "silent_rival_activated": 160,
+        "silent_rival_requested_no_activation": 429,
+        "request_through120": 150,
+        "activated_through120": 0,
+        "request_through240": 1228,
+        "roll_unpressed": 0,
+        "roll_previous_unknown": 0,
+        "roll_new": 1545,
+        "roll_repeated": 43,
+        "roll_not_ready": 58,
+        "roll_only_ready": 1166,
+        "roll_others_unpressed": 16,
+        "roll_contest_first": 348,
+        "roll_contest_later": 0,
+        "roll_locked": 0,
+        "roll_before241": 1189,
+        "roll_from241": 399,
+        "beam_unpressed": 0,
+        "beam_previous_unknown": 0,
+        "beam_new": 311,
+        "beam_repeated": 0,
+        "beam_not_ready": 2,
+        "beam_only_ready": 0,
+        "beam_others_unpressed": 2,
+        "beam_contest_first": 307,
+        "beam_contest_later": 0,
+        "beam_locked": 0,
+        "beam_before241": 0,
+        "beam_from241": 311,
+        "platform_unpressed": 0,
+        "platform_previous_unknown": 0,
+        "platform_new": 135,
+        "platform_repeated": 0,
+        "platform_not_ready": 4,
+        "platform_only_ready": 0,
+        "platform_others_unpressed": 4,
+        "platform_contest_first": 127,
+        "platform_contest_later": 0,
+        "platform_locked": 0,
+        "platform_before241": 0,
+        "platform_from241": 135
+      }
+    }
+  },
+  "initial_angles": {
+    "ordinary": {
+      "pairs": 2976,
+      "same_buttons_hold": 2846,
+      "changed_angle_same_buttons_hold": 2462,
+      "both_directional_same_buttons_hold": 2846,
+      "directional_quartiles_deg": [
+        9.882352941176471,
+        80.47058823529412,
+        158.11764705882354
+      ]
+    },
+    "mixed": {
+      "pairs": 2976,
+      "same_buttons_hold": 2878,
+      "changed_angle_same_buttons_hold": 2678,
+      "both_directional_same_buttons_hold": 2878,
+      "directional_quartiles_deg": [
+        18.35294117647059,
+        105.88235294117648,
+        155.29411764705884
+      ]
+    },
+    "blend": {
+      "pairs": 2976,
+      "same_buttons_hold": 2879,
+      "changed_angle_same_buttons_hold": 2667,
+      "both_directional_same_buttons_hold": 2879,
+      "directional_quartiles_deg": [
+        16.941176470588236,
+        110.11764705882354,
+        158.11764705882354
+      ]
+    }
+  },
+  "starts_per_rival_cell": 1488,
+  "silent_by_rival": {
+    "dc": {
+      "ordinary": {
+        "no_request_ongoing": {
+          "random": 65,
+          "counter": 171,
+          "counter_minus_random_pp": [
+            7.123655913978495,
+            3.232506046650152
+          ]
+        },
+        "silent_with_free_roll_by240": {
+          "random": 65,
+          "counter": 171,
+          "counter_minus_random_pp": [
+            7.123655913978495,
+            3.232506046650152
+          ]
+        },
+        "silent_rival_activated": {
+          "random": 38,
+          "counter": 54,
+          "counter_minus_random_pp": [
+            1.075268817204301,
+            2.1729083851858153
+          ]
+        },
+        "silent_rival_requested_no_activation": {
+          "random": 0,
+          "counter": 2,
+          "counter_minus_random_pp": [
+            0.13440860215053763,
+            0.26344086021505375
+          ]
+        }
+      },
+      "mixed": {
+        "no_request_ongoing": {
+          "random": 38,
+          "counter": 251,
+          "counter_minus_random_pp": [
+            14.314516129032258,
+            3.634290943415942
+          ]
+        },
+        "silent_with_free_roll_by240": {
+          "random": 38,
+          "counter": 251,
+          "counter_minus_random_pp": [
+            14.314516129032258,
+            3.634290943415942
+          ]
+        },
+        "silent_rival_activated": {
+          "random": 25,
+          "counter": 58,
+          "counter_minus_random_pp": [
+            2.217741935483871,
+            1.6423987163994875
+          ]
+        },
+        "silent_rival_requested_no_activation": {
+          "random": 1,
+          "counter": 0,
+          "counter_minus_random_pp": [
+            -0.06720430107526881,
+            0.13172043010752688
+          ]
+        }
+      },
+      "blend": {
+        "no_request_ongoing": {
+          "random": 46,
+          "counter": 225,
+          "counter_minus_random_pp": [
+            12.029569892473118,
+            3.429978680677888
+          ]
+        },
+        "silent_with_free_roll_by240": {
+          "random": 46,
+          "counter": 225,
+          "counter_minus_random_pp": [
+            12.029569892473118,
+            3.429978680677888
+          ]
+        },
+        "silent_rival_activated": {
+          "random": 35,
+          "counter": 48,
+          "counter_minus_random_pp": [
+            0.8736559139784946,
+            1.7021202239996835
+          ]
+        },
+        "silent_rival_requested_no_activation": {
+          "random": 0,
+          "counter": 0,
+          "counter_minus_random_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "r2": {
+      "ordinary": {
+        "no_request_ongoing": {
+          "random": 112,
+          "counter": 693,
+          "counter_minus_random_pp": [
+            39.045698924731184,
+            7.053947919618126
+          ]
+        },
+        "silent_with_free_roll_by240": {
+          "random": 112,
+          "counter": 693,
+          "counter_minus_random_pp": [
+            39.045698924731184,
+            7.053947919618126
+          ]
+        },
+        "silent_rival_activated": {
+          "random": 17,
+          "counter": 114,
+          "counter_minus_random_pp": [
+            6.518817204301075,
+            2.52021208970569
+          ]
+        },
+        "silent_rival_requested_no_activation": {
+          "random": 37,
+          "counter": 424,
+          "counter_minus_random_pp": [
+            26.008064516129032,
+            6.396519926082774
+          ]
+        }
+      },
+      "mixed": {
+        "no_request_ongoing": {
+          "random": 75,
+          "counter": 647,
+          "counter_minus_random_pp": [
+            38.44086021505376,
+            7.31049593061777
+          ]
+        },
+        "silent_with_free_roll_by240": {
+          "random": 75,
+          "counter": 647,
+          "counter_minus_random_pp": [
+            38.44086021505376,
+            7.31049593061777
+          ]
+        },
+        "silent_rival_activated": {
+          "random": 8,
+          "counter": 104,
+          "counter_minus_random_pp": [
+            6.451612903225806,
+            2.663801409845605
+          ]
+        },
+        "silent_rival_requested_no_activation": {
+          "random": 31,
+          "counter": 398,
+          "counter_minus_random_pp": [
+            24.663978494623656,
+            6.21569170080749
+          ]
+        }
+      },
+      "blend": {
+        "no_request_ongoing": {
+          "random": 98,
+          "counter": 692,
+          "counter_minus_random_pp": [
+            39.91935483870968,
+            7.423428057581241
+          ]
+        },
+        "silent_with_free_roll_by240": {
+          "random": 98,
+          "counter": 692,
+          "counter_minus_random_pp": [
+            39.91935483870968,
+            7.423428057581241
+          ]
+        },
+        "silent_rival_activated": {
+          "random": 11,
+          "counter": 112,
+          "counter_minus_random_pp": [
+            6.787634408602151,
+            2.9947283288225224
+          ]
+        },
+        "silent_rival_requested_no_activation": {
+          "random": 31,
+          "counter": 429,
+          "counter_minus_random_pp": [
+            26.747311827956988,
+            6.460952512906848
+          ]
+        }
+      }
+    }
+  },
+  "silent_free_roll_windows_min_median_max": {
+    "random": {
+      "ordinary": [
+        100.0,
+        119.0,
+        119.0
+      ],
+      "mixed": [
+        100.0,
+        119.0,
+        119.0
+      ],
+      "blend": [
+        100.0,
+        119.0,
+        119.0
+      ]
+    },
+    "counter": {
+      "ordinary": [
+        119.0,
+        119.0,
+        119.0
+      ],
+      "mixed": [
+        119.0,
+        119.0,
+        119.0
+      ],
+      "blend": [
+        119.0,
+        119.0,
+        119.0
+      ]
+    }
+  },
+  "counter_minus_random_pp": {
+    "ordinary": {
+      "none": [
+        21.908602150537636,
+        4.443712865504494
+      ],
+      "unknown": [
+        0.0,
+        0.0
+      ],
+      "multiple": [
+        0.0,
+        0.0
+      ],
+      "none_ongoing": [
+        23.08467741935484,
+        4.333639908472072
+      ],
+      "no_request_ongoing": [
+        23.08467741935484,
+        4.367812665438583
+      ],
+      "silent_with_free_roll": [
+        23.08467741935484,
+        4.367812665438583
+      ],
+      "silent_with_free_roll_by240": [
+        23.08467741935484,
+        4.367812665438583
+      ],
+      "silent_rival_activated": [
+        3.797043010752688,
+        1.7595656710590368
+      ],
+      "silent_rival_requested_no_activation": [
+        13.071236559139784,
+        3.2088276938142757
+      ],
+      "request_through120": [
+        -2.318548387096774,
+        2.8630985576951207
+      ],
+      "activated_through120": [
+        0.0,
+        0.0
+      ],
+      "request_through240": [
+        -10.987903225806452,
+        5.948036951374686
+      ],
+      "roll_unpressed": [
+        0.0,
+        0.0
+      ],
+      "roll_previous_unknown": [
+        0.0,
+        0.0
+      ],
+      "roll_new": [
+        -9.07258064516129,
+        4.124408128070633
+      ],
+      "roll_repeated": [
+        -4.133064516129032,
+        1.8169902115505423
+      ],
+      "roll_not_ready": [
+        -4.56989247311828,
+        2.2896115652838005
+      ],
+      "roll_only_ready": [
+        -8.77016129032258,
+        4.851983550923557
+      ],
+      "roll_others_unpressed": [
+        -0.13440860215053763,
+        0.26344086021505375
+      ],
+      "roll_contest_first": [
+        0.26881720430107525,
+        2.220427514552473
+      ],
+      "roll_contest_later": [
+        0.0,
+        0.0
+      ],
+      "roll_locked": [
+        0.0,
+        0.0
+      ],
+      "roll_before241": [
+        -11.928763440860216,
+        5.736973586157708
+      ],
+      "roll_from241": [
+        -1.2768817204301075,
+        2.2776591581283294
+      ],
+      "beam_unpressed": [
+        0.0,
+        0.0
+      ],
+      "beam_previous_unknown": [
+        0.0,
+        0.0
+      ],
+      "beam_new": [
+        -8.23252688172043,
+        2.2647329604354685
+      ],
+      "beam_repeated": [
+        -0.033602150537634407,
+        0.06586021505376344
+      ],
+      "beam_not_ready": [
+        0.0,
+        0.0
+      ],
+      "beam_only_ready": [
+        0.0,
+        0.0
+      ],
+      "beam_others_unpressed": [
+        -0.3696236559139785,
+        0.20936599869104364
+      ],
+      "beam_contest_first": [
+        -7.896505376344086,
+        2.249922967437841
+      ],
+      "beam_contest_later": [
+        0.0,
+        0.0
+      ],
+      "beam_locked": [
+        0.0,
+        0.0
+      ],
+      "beam_before241": [
+        0.0,
+        0.0
+      ],
+      "beam_from241": [
+        -8.266129032258064,
+        2.2541274467534507
+      ],
+      "platform_unpressed": [
+        0.0,
+        0.0
+      ],
+      "platform_previous_unknown": [
+        0.0,
+        0.0
+      ],
+      "platform_new": [
+        -0.4368279569892473,
+        1.3546227599482792
+      ],
+      "platform_repeated": [
+        0.0,
+        0.0
+      ],
+      "platform_not_ready": [
+        0.0,
+        0.26450959020259934
+      ],
+      "platform_only_ready": [
+        0.0,
+        0.0
+      ],
+      "platform_others_unpressed": [
+        -0.20161290322580644,
+        0.22628402596225447
+      ],
+      "platform_contest_first": [
+        -0.23521505376344087,
+        1.2557327076045435
+      ],
+      "platform_contest_later": [
+        0.0,
+        0.0
+      ],
+      "platform_locked": [
+        0.0,
+        0.0
+      ],
+      "platform_before241": [
+        0.0,
+        0.0
+      ],
+      "platform_from241": [
+        -0.4368279569892473,
+        1.3546227599482792
+      ]
+    },
+    "mixed": {
+      "none": [
+        25.60483870967742,
+        4.532205636704538
+      ],
+      "unknown": [
+        0.0,
+        0.0
+      ],
+      "multiple": [
+        0.0,
+        0.0
+      ],
+      "none_ongoing": [
+        26.512096774193548,
+        4.467721505495321
+      ],
+      "no_request_ongoing": [
+        26.377688172043012,
+        4.508047598627875
+      ],
+      "silent_with_free_roll": [
+        26.377688172043012,
+        4.508047598627875
+      ],
+      "silent_with_free_roll_by240": [
+        26.377688172043012,
+        4.508047598627875
+      ],
+      "silent_rival_activated": [
+        4.334677419354839,
+        1.6791651129066039
+      ],
+      "silent_rival_requested_no_activation": [
+        12.298387096774194,
+        3.098624064339568
+      ],
+      "request_through120": [
+        -0.9408602150537635,
+        1.3417140097706322
+      ],
+      "activated_through120": [
+        0.0,
+        0.0
+      ],
+      "request_through240": [
+        -29.670698924731184,
+        6.637552305719791
+      ],
+      "roll_unpressed": [
+        0.0,
+        0.0
+      ],
+      "roll_previous_unknown": [
+        0.0,
+        0.0
+      ],
+      "roll_new": [
+        -23.622311827956988,
+        5.340966889009147
+      ],
+      "roll_repeated": [
+        -1.4448924731182795,
+        1.0030650203988873
+      ],
+      "roll_not_ready": [
+        -1.98252688172043,
+        1.2528086680455017
+      ],
+      "roll_only_ready": [
+        -29.670698924731184,
+        6.5746682347377785
+      ],
+      "roll_others_unpressed": [
+        0.0,
+        0.6060676095725807
+      ],
+      "roll_contest_first": [
+        6.586021505376344,
+        2.3807640670083967
+      ],
+      "roll_contest_later": [
+        0.0,
+        0.0
+      ],
+      "roll_locked": [
+        0.0,
+        0.0
+      ],
+      "roll_before241": [
+        -30.107526881720432,
+        6.520066639576986
+      ],
+      "roll_from241": [
+        5.040322580645161,
+        2.537559408067977
+      ],
+      "beam_unpressed": [
+        0.0,
+        0.0
+      ],
+      "beam_previous_unknown": [
+        0.0,
+        0.0
+      ],
+      "beam_new": [
+        -1.7809139784946237,
+        2.1410850198636586
+      ],
+      "beam_repeated": [
+        -0.033602150537634407,
+        0.06586021505376344
+      ],
+      "beam_not_ready": [
+        0.06720430107526881,
+        0.09276101710346049
+      ],
+      "beam_only_ready": [
+        0.0,
+        0.0
+      ],
+      "beam_others_unpressed": [
+        0.10080645161290322,
+        0.21859500624670067
+      ],
+      "beam_contest_first": [
+        -1.98252688172043,
+        2.1149681974109087
+      ],
+      "beam_contest_later": [
+        0.0,
+        0.0
+      ],
+      "beam_locked": [
+        0.0,
+        0.0
+      ],
+      "beam_before241": [
+        0.0,
+        0.0
+      ],
+      "beam_from241": [
+        -1.814516129032258,
+        2.1473429068930017
+      ],
+      "platform_unpressed": [
+        0.0,
+        0.0
+      ],
+      "platform_previous_unknown": [
+        0.0,
+        0.0
+      ],
+      "platform_new": [
+        1.3440860215053763,
+        1.4534446583044027
+      ],
+      "platform_repeated": [
+        -0.06720430107526881,
+        0.09276101710346049
+      ],
+      "platform_not_ready": [
+        -0.13440860215053763,
+        0.20775969433438563
+      ],
+      "platform_only_ready": [
+        0.0,
+        0.0
+      ],
+      "platform_others_unpressed": [
+        -0.571236559139785,
+        0.3540710275102813
+      ],
+      "platform_contest_first": [
+        1.98252688172043,
+        1.3273786942052739
+      ],
+      "platform_contest_later": [
+        0.0,
+        0.0
+      ],
+      "platform_locked": [
+        0.0,
+        0.0
+      ],
+      "platform_before241": [
+        0.0,
+        0.0
+      ],
+      "platform_from241": [
+        1.2768817204301075,
+        1.4523281361329397
+      ]
+    },
+    "blend": {
+      "none": [
+        25.537634408602152,
+        4.557485407454849
+      ],
+      "unknown": [
+        0.0,
+        0.0
+      ],
+      "multiple": [
+        0.0,
+        0.0
+      ],
+      "none_ongoing": [
+        26.243279569892472,
+        4.450702847641347
+      ],
+      "no_request_ongoing": [
+        25.974462365591396,
+        4.504541697965485
+      ],
+      "silent_with_free_roll": [
+        25.974462365591396,
+        4.504541697965485
+      ],
+      "silent_with_free_roll_by240": [
+        25.974462365591396,
+        4.504541697965485
+      ],
+      "silent_rival_activated": [
+        3.8306451612903225,
+        1.7733902759748754
+      ],
+      "silent_rival_requested_no_activation": [
+        13.373655913978494,
+        3.230476256453424
+      ],
+      "request_through120": [
+        -3.1586021505376345,
+        3.226544002797087
+      ],
+      "activated_through120": [
+        0.0,
+        0.0
+      ],
+      "request_through240": [
+        -19.522849462365592,
+        6.571857036450303
+      ],
+      "roll_unpressed": [
+        0.0,
+        0.0
+      ],
+      "roll_previous_unknown": [
+        0.0,
+        0.0
+      ],
+      "roll_new": [
+        -14.616935483870968,
+        4.94984306736507
+      ],
+      "roll_repeated": [
+        -5.141129032258065,
+        2.126607901779442
+      ],
+      "roll_not_ready": [
+        -6.115591397849462,
+        2.446598401691744
+      ],
+      "roll_only_ready": [
+        -15.356182795698924,
+        5.988358480494317
+      ],
+      "roll_others_unpressed": [
+        -0.4032258064516129,
+        0.46212931852068034
+      ],
+      "roll_contest_first": [
+        2.1169354838709675,
+        2.321996439000554
+      ],
+      "roll_contest_later": [
+        0.0,
+        0.0
+      ],
+      "roll_locked": [
+        0.0,
+        0.0
+      ],
+      "roll_before241": [
+        -20.463709677419356,
+        6.320625396577673
+      ],
+      "roll_from241": [
+        0.7056451612903226,
+        2.5140968207790846
+      ],
+      "beam_unpressed": [
+        0.0,
+        0.0
+      ],
+      "beam_previous_unknown": [
+        0.0,
+        0.0
+      ],
+      "beam_new": [
+        -6.115591397849462,
+        2.1518051956545396
+      ],
+      "beam_repeated": [
+        0.0,
+        0.0
+      ],
+      "beam_not_ready": [
+        0.06720430107526881,
+        0.09276101710346049
+      ],
+      "beam_only_ready": [
+        0.0,
+        0.0
+      ],
+      "beam_others_unpressed": [
+        0.033602150537634407,
+        0.11438196247910486
+      ],
+      "beam_contest_first": [
+        -6.216397849462366,
+        2.153959200439489
+      ],
+      "beam_contest_later": [
+        0.0,
+        0.0
+      ],
+      "beam_locked": [
+        0.0,
+        0.0
+      ],
+      "beam_before241": [
+        0.0,
+        0.0
+      ],
+      "beam_from241": [
+        -6.115591397849462,
+        2.1518051956545396
+      ],
+      "platform_unpressed": [
+        0.0,
+        0.0
+      ],
+      "platform_previous_unknown": [
+        0.0,
+        0.0
+      ],
+      "platform_new": [
+        0.3696236559139785,
+        1.2924890283269592
+      ],
+      "platform_repeated": [
+        -0.033602150537634407,
+        0.06586021505376344
+      ],
+      "platform_not_ready": [
+        -0.16801075268817203,
+        0.2543833153038585
+      ],
+      "platform_only_ready": [
+        0.0,
+        0.0
+      ],
+      "platform_others_unpressed": [
+        -0.571236559139785,
+        0.3540710275102813
+      ],
+      "platform_contest_first": [
+        1.075268817204301,
+        1.129486023567948
+      ],
+      "platform_contest_later": [
+        0.0,
+        0.0
+      ],
+      "platform_locked": [
+        0.0,
+        0.0
+      ],
+      "platform_before241": [
+        0.0,
+        0.0
+      ],
+      "platform_from241": [
+        0.33602150537634407,
+        1.3012042930521879
+      ]
+    }
+  },
+  "counter_minus_random_mixed_minus_blend_pp": {
+    "none": [
+      0.06720430107526881,
+      2.5145526510583527
+    ],
+    "unknown": [
+      0.0,
+      0.0
+    ],
+    "multiple": [
+      0.0,
+      0.0
+    ],
+    "none_ongoing": [
+      0.26881720430107525,
+      2.4038776783574236
+    ],
+    "no_request_ongoing": [
+      0.4032258064516129,
+      2.4069270950614325
+    ],
+    "silent_with_free_roll": [
+      0.4032258064516129,
+      2.4069270950614325
+    ],
+    "silent_with_free_roll_by240": [
+      0.4032258064516129,
+      2.4069270950614325
+    ],
+    "silent_rival_activated": [
+      0.5040322580645161,
+      1.1284083514502488
+    ],
+    "silent_rival_requested_no_activation": [
+      -1.075268817204301,
+      1.3708353624621479
+    ],
+    "request_through120": [
+      2.217741935483871,
+      2.558430441820487
+    ],
+    "activated_through120": [
+      0.0,
+      0.0
+    ],
+    "request_through240": [
+      -10.147849462365592,
+      3.531775016425747
+    ],
+    "roll_unpressed": [
+      0.0,
+      0.0
+    ],
+    "roll_previous_unknown": [
+      0.0,
+      0.0
+    ],
+    "roll_new": [
+      -9.005376344086022,
+      3.200712361060613
+    ],
+    "roll_repeated": [
+      3.696236559139785,
+      1.598614421722243
+    ],
+    "roll_not_ready": [
+      4.133064516129032,
+      1.7052561347951607
+    ],
+    "roll_only_ready": [
+      -14.314516129032258,
+      3.600443310179056
+    ],
+    "roll_others_unpressed": [
+      0.4032258064516129,
+      0.6018636216522195
+    ],
+    "roll_contest_first": [
+      4.469086021505376,
+      2.0513852513601383
+    ],
+    "roll_contest_later": [
+      0.0,
+      0.0
+    ],
+    "roll_locked": [
+      0.0,
+      0.0
+    ],
+    "roll_before241": [
+      -9.643817204301076,
+      3.5008408046474653
+    ],
+    "roll_from241": [
+      4.334677419354839,
+      2.3029034834046715
+    ],
+    "beam_unpressed": [
+      0.0,
+      0.0
+    ],
+    "beam_previous_unknown": [
+      0.0,
+      0.0
+    ],
+    "beam_new": [
+      4.334677419354839,
+      2.0153113816827437
+    ],
+    "beam_repeated": [
+      -0.033602150537634407,
+      0.06586021505376344
+    ],
+    "beam_not_ready": [
+      0.0,
+      0.0935182624605664
+    ],
+    "beam_only_ready": [
+      0.0,
+      0.0
+    ],
+    "beam_others_unpressed": [
+      0.06720430107526881,
+      0.24714084805213563
+    ],
+    "beam_contest_first": [
+      4.233870967741935,
+      1.9793728921536389
+    ],
+    "beam_contest_later": [
+      0.0,
+      0.0
+    ],
+    "beam_locked": [
+      0.0,
+      0.0
+    ],
+    "beam_before241": [
+      0.0,
+      0.0
+    ],
+    "beam_from241": [
+      4.301075268817204,
+      2.0121329106295605
+    ],
+    "platform_unpressed": [
+      0.0,
+      0.0
+    ],
+    "platform_previous_unknown": [
+      0.0,
+      0.0
+    ],
+    "platform_new": [
+      0.9744623655913979,
+      1.3968663272838975
+    ],
+    "platform_repeated": [
+      -0.033602150537634407,
+      0.11438196247910486
+    ],
+    "platform_not_ready": [
+      0.033602150537634407,
+      0.3170802540004742
+    ],
+    "platform_only_ready": [
+      0.0,
+      0.0
+    ],
+    "platform_others_unpressed": [
+      0.0,
+      0.47685144516371974
+    ],
+    "platform_contest_first": [
+      0.907258064516129,
+      1.2496520507860376
+    ],
+    "platform_contest_later": [
+      0.0,
+      0.0
+    ],
+    "platform_locked": [
+      0.0,
+      0.0
+    ],
+    "platform_before241": [
+      0.0,
+      0.0
+    ],
+    "platform_from241": [
+      0.9408602150537635,
+      1.3834341814456343
+    ]
+  }
+}
